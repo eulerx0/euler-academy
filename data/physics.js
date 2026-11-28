@@ -212,7 +212,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-05",
       "num": "05",
       "unit": "الجزء 2: التحولات النووية (Nucléaire)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "جميع المحاور الـ 2 مكتملة (100% من المحاور)",
       "titleAr": "النوى والكتلة والطاقة",
       "titleFr": "Noyaux, masse et énergie",
       "summary": "علاقة تكافؤ الكتلة-الطاقة لأينشتاين $E = \\Delta m \\cdot c^2$، النقص الكتلي، طاقة الربط للنويدة $\\xi = E_l/A$، منحنى أستون، والانشطار والاندماج النووي.",
@@ -221,13 +222,25 @@ window.EulerAcademy.registerSubject({
           "id": "p05-ax1",
           "num": "المحور 01",
           "titleAr": "النقص الكتلي $\\Delta m$، طاقة الربط للنواة $E_l = \\Delta m \\cdot c^2$، وطاقة الربط بالنسبة لنويدة $\\xi = E_l/A$ ومنحنى أستون",
-          "titleFr": "Défaut de masse, énergie de liaison et courbe d’Aston"
+          "titleFr": "Défaut de masse, énergie de liaison et courbe d’Aston",
+          "status": "completed",
+          "requirements": [
+            "تعريف وحساب النقص الكتلي $\\Delta m = [Z m_p + (A-Z)m_n] - m({}_{Z}^{A}X) > 0$ وطاقة الربط $E_\\ell = \\Delta m \\cdot c^2$ بوحدتَي $\\text{MeV}$ و $\\text{J}$.",
+            "حساب طاقة الربط بالنسبة لنويدة $\\xi = E_\\ell / A$ لمقارنة استقرار النوى دون الوقوع في فخ مقارنة $E_\\ell$ الكلية.",
+            "قراءة وتحليل منحنى أستون $-E_\\ell/A = f(A)$ لتحديد منطقة الاستقرار ($40 \\lesssim A \\lesssim 190$) وإبراز الفائدة الطاقية للاندماج والانشطار."
+          ]
         },
         {
           "id": "p05-ax2",
           "num": "المحور 02",
           "titleAr": "الحصيلة الطاقية لتحول نووي $\\Delta E$ وتفاعلا الانشطار والاندماج النوويين",
-          "titleFr": "Bilan énergétique, fission et fusion nucléaires"
+          "titleFr": "Bilan énergétique, fission et fusion nucléaires",
+          "status": "completed",
+          "requirements": [
+            "التمييز بين الانشطار النووي والاندماج النووي وكتابة معادلتيهما بقانوني صودي مع التعرف على التطبيقات والأخطار.",
+            "حساب الحصيلة الطاقية $\\Delta E$ بالطرق الثلاث: بالكتل ($\\sum m_{\\text{prod}} - \\sum m_{\\text{réact}}$)، بطاقات الربط ($\\sum E_\\ell(\\text{réact}) - \\sum E_\\ell(\\text{prod})$)، وبمخطط الطاقة.",
+            "استنتاج الطاقة المحررة $E_{\\text{lib}} = |\\Delta E|$ لنواة واحدة ولعينة ماكروسكوبية كتلتها $m$ عبر $E_{\\text{tot}} = N \\cdot E_{\\text{lib}}$."
+          ]
         }
       ]
     },

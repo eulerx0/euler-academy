@@ -1167,6 +1167,24 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open phys-05 to verify p05-ax1..p05-ax2, SVGs, KaTeX & toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-05`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(200);
+      const phys5Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return axDetails.length >= 2 && axDetails.every((d) => d.open);
+      });
+      if (!phys5Open) issues.push(`[${vp.name}] phys-05: #btnToggleAllSolutions did not expand all 2 axis <details>`);
+      const phys5Stats = await inspectDom('lesson-phys-05');
+      if (phys5Stats.katexCount < 250) issues.push(`[${vp.name}] phys-05 expected >=250 KaTeX nodes, got ${phys5Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys5Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
+      if (!phys5Collapsed) issues.push(`[${vp.name}] phys-05: #btnToggleAllSolutions did not collapse axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
