@@ -1113,23 +1113,59 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-05 to verify m05-ax1..m05-ax3, SVGs, KaTeX & toggleAll
+      // Cold deep-link open math-05 to verify m05-ax1..m05-ax3, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-05`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const math5Open = await page.evaluate(() => {
+        const sol = document.getElementById('math5-master-solution');
+        const tr = document.querySelector('[onclick*="math5-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length >= 3 && axDetails.every((d) => d.open);
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && axDetails.length >= 3 && axDetails.every((d) => d.open)
+        );
       });
-      if (!math5Open) issues.push(`[${vp.name}] math-05: #btnToggleAllSolutions did not expand all 3 axis <details>`);
+      if (!math5Open) issues.push(`[${vp.name}] math-05: #btnToggleAllSolutions did not expand #math5-master-solution and all 3 axis <details>`);
       const math5Stats = await inspectDom('lesson-math-05');
-      if (math5Stats.katexCount < 350) issues.push(`[${vp.name}] math-05 expected >=350 KaTeX nodes, got ${math5Stats.katexCount}`);
+      if (math5Stats.katexCount < 500) issues.push(`[${vp.name}] math-05 expected >=500 KaTeX nodes, got ${math5Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
-      const math5Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
-      if (!math5Collapsed) issues.push(`[${vp.name}] math-05: #btnToggleAllSolutions did not collapse axis <details>`);
+      const math5Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math5-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.every((d) => !d.open));
+      });
+      if (!math5Collapsed) issues.push(`[${vp.name}] math-05: #btnToggleAllSolutions did not collapse #math5-master-solution and axis <details>`);
+      for (const m5Mode of ['ln-explore', 'limits', 'base-a', 'log-deriv']) {
+        await page.click(`[data-m5-mode="${m5Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math5-sim-${m5Mode}`);
+        if (m5Mode === 'ln-explore') {
+          await page.click('[data-m5-cmp="growth"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math5-sim-ln-growth');
+          await page.click('[data-m5-cmp="tangent"]');
+        } else if (m5Mode === 'limits') {
+          await page.click('[data-m5-lim="zero"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math5-sim-lim-zero');
+          await page.click('[data-m5-lim="inf"]');
+        } else if (m5Mode === 'base-a') {
+          await page.click('[data-m5-base="2"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math5-sim-base-2');
+          await page.click('[data-m5-base="0.5"]');
+        } else if (m5Mode === 'log-deriv') {
+          await page.click('[data-m5-abs="toggle"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math5-sim-deriv-noabs');
+          await page.click('[data-m5-abs="toggle"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

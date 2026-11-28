@@ -259,10 +259,17 @@ window.EulerAcademy.registerSubject({
       "num": "05",
       "semester": 1,
       "status": "active",
-      "progressText": "جميع المحاور الـ 3 مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم والمختبر البصري والفرض 20/20)",
       "titleAr": "الدوال اللوغاريتمية",
       "titleFr": "Fonctions logarithmiques",
       "summary": "دالة اللوغاريتم النيبيري $\\ln$، خصائصها الجبرية، النهايات الأساسية، مشتقة ودوال أصلية لـ $u'/u$، ودالة اللوغاريتم للأساس $a$ واللوغاريتم العشري $\\log$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°5 (20/20)",
+      "simulator": {
+        "navLabel": "🧪 المختبر البصري للوغاريتم (4 أنماط)",
+        "script": "./simulators/math-05.js"
+      },
       "axes": [
         {
           "id": "m05-ax1",
