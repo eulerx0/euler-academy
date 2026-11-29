@@ -187,7 +187,8 @@ window.EulerAcademy.registerSubject({
       "id": "chem-05",
       "num": "05",
       "unit": "الجزء 2: التحولات غير الكلية",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "جميع المحاور الـ 2 مكتملة (100% من المحاور)",
       "titleAr": "التحولات المقرونة بالتفاعلات حمض-قاعدة في محلول مائي",
       "titleFr": "Transformations liées à des réactions acide-base",
       "summary": "الجداء الأيوني للماء $K_e$، ثابتة الحمضية $K_A$ و $pK_A$، مخطط هيمنة الأنواع الحمضية والقاعدية، والمعايرة الحمضية-القاعدية.",
@@ -196,13 +197,25 @@ window.EulerAcademy.registerSubject({
           "id": "c05-ax1",
           "num": "المحور 01",
           "titleAr": "التحلل البروتوني الذاتي للماء، الجداء الأيوني $K_e = [H_3O^+][HO^-]$، ثابتة الحمضية $K_A$ و $pK_A$، ومخطط الهيمنة",
-          "titleFr": "Produit ionique de l’eau, K_A, pK_A et diagramme de prédominance"
+          "titleFr": "Produit ionique de l’eau, K_A, pK_A et diagramme de prédominance",
+          "status": "completed",
+          "requirements": [
+            "معرفة وتطبيق الجداء الأيوني للماء $K_e = [H_3O^+][HO^-]$ و $pK_e$ لتحديد طبيعة المحلول ($pH$ مقارناً بـ $pK_e / 2$) عند أي درجة حرارة $T$.",
+            "تحديد ثابتة الحمضية $K_A$ و $pK_A$ وعلاقة هندرسون، واستنتاج ثابتة التوازن $K$ لتفاعل حمض-قاعدة ($10^{pK_{A2}-pK_{A1}}$، $K_e/K_A$، و $K_A/K_e$).",
+            "استغلال مخططي الهيمنة والتوزيع المئوي لتحديد النوع المهيمن ونسب المعايشة عند أي $pH$."
+          ]
         },
         {
           "id": "c05-ax2",
           "num": "المحور 02",
           "titleAr": "المعايرة pH-مترية، تحديد نقطة التكافؤ $E(V_E, pH_E)$، علاقة التكافؤ، وتحديد $pK_A$ عند نصف التكافؤ والكاشف الملون الملائم",
-          "titleFr": "Dosage acido-basique, repérage de l’équivalence et choix de l’indicateur"
+          "titleFr": "Dosage acido-basique, repérage de l’équivalence et choix de l’indicateur",
+          "status": "completed",
+          "requirements": [
+            "كتابة معادلة تفاعل المعايرة بسهم واحد فقط ($\\to$) وتبرير ميزاته الثلاث (سريع، كلي، انتقائي).",
+            "تحديد نقطة التكافؤ $E(V_{BE}, pH_E)$ مبيانياً بالمماسات المتوازية أو ذروة $\\frac{dpH}{dV}$ وتطبيق $C_A V_A = C_B V_{BE}$ مع حساب الـ $pH$ قبل التكافؤ.",
+            "استثمار نقطة نصف التكافؤ ($pH_{1/2} = pK_A$) وتحديد موقع $pH_E$ مقارنة بـ $7$ لتعليل اختيار الكاشف الملون الملائم."
+          ]
         }
       ]
     },
