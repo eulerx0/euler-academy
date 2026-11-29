@@ -213,10 +213,17 @@ window.EulerAcademy.registerSubject({
       "num": "05",
       "unit": "الجزء 2: التحولات النووية (Nucléaire)",
       "status": "active",
-      "progressText": "جميع المحاور الـ 2 مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم والمختبر النووي والفرض 20/20)",
       "titleAr": "النوى والكتلة والطاقة",
       "titleFr": "Noyaux, masse et énergie",
       "summary": "علاقة تكافؤ الكتلة-الطاقة لأينشتاين $E = \\Delta m \\cdot c^2$، النقص الكتلي، طاقة الربط للنويدة $\\xi = E_l/A$، منحنى أستون، والانشطار والاندماج النووي.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°5 (20/20)",
+      "simulator": {
+        "navLabel": "⚛️ المختبر الطاقي ومنحنى أستون (4 أنماط)",
+        "script": "./simulators/phys-05.js"
+      },
       "axes": [
         {
           "id": "p05-ax1",
