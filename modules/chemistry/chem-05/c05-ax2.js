@@ -173,7 +173,7 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax2', `
                     <p class="text-xs text-slate-300 mb-3 leading-relaxed">
                       نعاير حجماً $V_B = 20.0\\text{ mL}$ من محلول الأمونياك $\\text{NH}_3$ تركيزه $C_B = 2.50 \\times 10^{-2}\\text{ mol}\\cdot\\text{L}^{-1}$ بمحلول حمض الكلوريدريك تركيزه $C_A = 2.00 \\times 10^{-2}\\text{ mol}\\cdot\\text{L}^{-1}$ عند $25^\\circ\\text{C}$ (حيث $pK_A(\\text{NH}_4^+/\\text{NH}_3) = 9.20$).<br/>
                       <b>1.</b> اكتب معادلة تفاعل المعايرة، احسب ثابتة توازنه $K$، واستنتج الحجم عند التكافؤ $V_{AE}$. <span class="text-emerald-400 font-mono">(0.75 ن)</span><br/>
-                      <b>2.</b> برّر حسابياً أن $pH_E = 5.58 \\lt 7$، واختر الكاشف الأنسب: أحمر الميثيل ($4.2 - 6.2$) أم الفينول فتالئين ($8.2 - 10.0$). <span class="text-emerald-400 font-mono">(0.75 ن)</span>
+                      <b>2.</b> برّر لماذا يكون <b>$pH_E \\lt 7$</b> عند التكافؤ ثم تحقق من المعطى التجريبي <b>$pH_E = 5.58$</b>، واختر الكاشف الأنسب: أحمر الميثيل ($4.2 - 6.2$) أم الفينول فتالئين ($8.2 - 10.0$). <span class="text-emerald-400 font-mono">(0.75 ن)</span>
                     </p>
                     <div class="p-4 rounded-xl bg-slate-900/90 border border-cyan-500/20 text-xs text-slate-200 space-y-2.5 leading-relaxed">
                       <p class="font-bold text-cyan-300">💡 عناصر الإجابة النموذجية وسلم التنقيط:</p>
@@ -181,7 +181,7 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax2', `
                       • $K = \\frac{1}{K_A} = 10^{pK_A} = 10^{9.20} \\approx 1.58 \\times 10^9 \\gg 10^4$ (كلي).<br/>
                       • عند التكافؤ: $C_B V_B = C_A V_{AE} \\implies V_{AE} = \\frac{2.50\\times 10^{-2} \\times 20.0}{2.00\\times 10^{-2}} = 25.0\\text{ mL}$.</p>
                       <p><b>2. نوعية الوسط عند التكافؤ والكاشف (0.75 ن):</b><br/>
-                      عند التكافؤ يتكون محلول لحمض $\\text{NH}_4^+$ (تركيزه $\\frac{C_B V_B}{V_B + V_{AE}} \\approx 1.11 \\times 10^{-2}\\text{ mol/L}$)، الذي يتفاعل مع الماء وينتج $\\text{H}_3\\text{O}^+$ فـيكون <b>$pH_E = 5.58 \\lt 7$</b>! وبما أن $5.58 \\in [4.2,\\; 6.2]$ فإن <b>أحمر الميثيل</b> هو الملائم.</p>
+                      عند التكافؤ يُستهلك كل من $\\text{NH}_3$ و $\\text{H}_3\\text{O}^+$ المضاف ويتبقى فقط محلول لحمض <b>$\\text{NH}_4^+$</b> بتركيز $c_E = \\frac{C_B V_B}{V_B + V_{AE}} \\approx 1.11 \\times 10^{-2}\\text{ mol/L}$؛ تفاعله مع الماء ($\\text{NH}_4^+ + \\text{H}_2\\text{O} \\rightleftharpoons \\text{NH}_3 + \\text{H}_3\\text{O}^+$) يرفع $[\\text{H}_3\\text{O}^+]$ فيكون <b>$pH_E \\lt 7$</b> (وبتحقق معادلة التوازن $[\\text{H}_3\\text{O}^+]_E \\approx \\sqrt{K_A \\cdot c_E} = 2.65\\times 10^{-6}\\text{ mol/L} \\implies pH_E = 5.58$). وبما أن $5.58 \\in [4.2,\\; 6.2]$ فإن <b>أحمر الميثيل</b> هو الملائم.</p>
                     </div>
                   </div>
                 </div>

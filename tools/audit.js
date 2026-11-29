@@ -1221,23 +1221,60 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open chem-05 to verify c05-ax1..c05-ax2, SVGs, KaTeX & toggleAll
+      // Cold deep-link open chem-05 to verify c05-ax1..c05-ax2, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/chem-05`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const chem5Open = await page.evaluate(() => {
+        const sol = document.getElementById('chem5-master-solution');
+        const tr = document.querySelector('[onclick*="chem5-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length >= 2 && axDetails.every((d) => d.open);
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && axDetails.length >= 2 && axDetails.every((d) => d.open)
+        );
       });
-      if (!chem5Open) issues.push(`[${vp.name}] chem-05: #btnToggleAllSolutions did not expand all 2 axis <details>`);
+      if (!chem5Open) issues.push(`[${vp.name}] chem-05: #btnToggleAllSolutions did not expand #chem5-master-solution and all 2 axis <details>`);
       const chem5Stats = await inspectDom('lesson-chem-05');
-      if (chem5Stats.katexCount < 250) issues.push(`[${vp.name}] chem-05 expected >=250 KaTeX nodes, got ${chem5Stats.katexCount}`);
+      if (chem5Stats.katexCount < 480) issues.push(`[${vp.name}] chem-05 expected >=480 KaTeX nodes, got ${chem5Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
-      const chem5Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
-      if (!chem5Collapsed) issues.push(`[${vp.name}] chem-05: #btnToggleAllSolutions did not collapse axis <details>`);
+      const chem5Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('chem5-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.every((d) => !d.open));
+      });
+      if (!chem5Collapsed) issues.push(`[${vp.name}] chem-05: #btnToggleAllSolutions did not collapse #chem5-master-solution and axis <details>`);
+      for (const c5Mode of ['ke-neutral', 'predominance', 'titration', 'k-pairs']) {
+        await page.click(`[data-c5-mode="${c5Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`chem5-sim-${c5Mode}`);
+        if (c5Mode === 'ke-neutral') {
+          await page.click('[data-c5-ph="7.30"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem5-sim-ke-730');
+          await page.click('[data-c5-ph="6.80"]');
+        } else if (c5Mode === 'predominance') {
+          await page.click('[data-c5-pair="2"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem5-sim-predom-nh4');
+          await page.click('[data-c5-pair="1"]');
+        } else if (c5Mode === 'titration') {
+          await page.click('[data-c5-titr="weak-base"]');
+          await page.click('[data-c5-ind="cycle"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem5-sim-titration-base');
+          await page.click('[data-c5-titr="weak-acid"]');
+        } else if (c5Mode === 'k-pairs') {
+          await page.click('[data-c5-rx="1"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem5-sim-kpairs-lim');
+          await page.click('[data-c5-rx="0"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

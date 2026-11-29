@@ -188,10 +188,17 @@ window.EulerAcademy.registerSubject({
       "num": "05",
       "unit": "الجزء 2: التحولات غير الكلية",
       "status": "active",
-      "progressText": "جميع المحاور الـ 2 مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم والمختبر البصري والفرض 20/20)",
       "titleAr": "التحولات المقرونة بالتفاعلات حمض-قاعدة في محلول مائي",
       "titleFr": "Transformations liées à des réactions acide-base",
       "summary": "الجداء الأيوني للماء $K_e$، ثابتة الحمضية $K_A$ و $pK_A$، مخطط هيمنة الأنواع الحمضية والقاعدية، والمعايرة الحمضية-القاعدية.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°5 (20/20)",
+      "simulator": {
+        "navLabel": "🧪 مختبر التوازن حمض-قاعدة والمعايرة (4 أنماط)",
+        "script": "./simulators/chem-05.js"
+      },
       "axes": [
         {
           "id": "c05-ax1",
