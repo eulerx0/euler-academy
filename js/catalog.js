@@ -254,6 +254,11 @@
 
     document.getElementById('catalogView').classList.remove('hidden');
     document.getElementById('lessonView').classList.add('hidden');
+    const simHost = document.getElementById('lessonSimulatorHost');
+    if (simHost) {
+      simHost.innerHTML = '';
+      simHost.classList.add('hidden');
+    }
 
     ['math', 'physics', 'chemistry'].forEach((k) => {
       const btn = document.getElementById('tab-' + k);

@@ -90,6 +90,9 @@ function checkTextIntegrity(label, text, errors) {
     if (/[\u0600-\u06FF]/.test(seg)) {
       errors.push(`${label}: Arabic character found inside math delimiters: ${JSON.stringify(seg.slice(0, 80))}`);
     }
+    if (seg.includes('\t')) {
+      errors.push(`${label}: literal TAB char (single-backslash \\t escape like \\text/\\times/\\to) inside math delimiters: ${JSON.stringify(seg.slice(0, 80))}`);
+    }
   }
 
   // 4. Forbidden internal terms
@@ -233,9 +236,13 @@ function runStaticAudit() {
           for (const term of FORBIDDEN_INTERNAL_TERMS) {
             if (simSrc.includes(term)) errors.push(`${lesson.simulator.script}: forbidden internal term "${term}"`);
           }
+          if (simSrc.includes('requestAnimationFrame') && !simSrc.includes('isConnected')) {
+            errors.push(`${lesson.simulator.script}: animating simulator missing canvas.isConnected lifecycle guard`);
+          }
         }
       }
 
+      let lessonCompletedAxes = 0;
       for (const ax of lesson.axes || []) {
         if (!ax.id) {
           errors.push(`Axis missing id in ${lesson.id}`);
@@ -246,6 +253,7 @@ function runStaticAudit() {
 
         if (ax.status === 'completed') {
           completedAxes += 1;
+          lessonCompletedAxes += 1;
           const axFile = ax.module
             ? path.join(HUB_DIR, ax.module)
             : path.join(baseDir, `${ax.id}.js`);
@@ -261,6 +269,10 @@ function runStaticAudit() {
             }
           }
         }
+      }
+
+      if (lessonCompletedAxes > 0 && lesson.status !== 'active') {
+        errors.push(`Lesson ${lesson.id} has ${lessonCompletedAxes} completed axes but status="${lesson.status}" (expected "active")`);
       }
     }
   }

@@ -152,7 +152,10 @@
     }
 
     function stepAnim(ts) {
-      if (!state.playing) return;
+      if (!state.playing || !canvas.isConnected) {
+        stopAnim();
+        return;
+      }
       const dt = state.lastTs ? Math.min(0.05, (ts - state.lastTs) / 1000) : 0.016;
       state.lastTs = ts;
       state.phaseTime += dt;

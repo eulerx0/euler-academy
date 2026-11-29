@@ -154,7 +154,7 @@ window.EulerAcademy.registerExam('phys-02', `
               <ol class="list-decimal list-inside text-xs text-slate-300 space-y-1.5 leading-relaxed">
                 <li>حدّد الدور $T$ والتردد $N$ للموجة فوق الصوتية بالكيلوهرتز ($\\text{kHz}$). <span class="font-mono text-cyan-400 text-[11px]">(1.25 ن)</span></li>
                 <li>احسب طول الموجة $\\lambda_{\\text{air}}$ ثم استنتج سرعة انتشار الموجات فوق الصوتية في الهواء $v_{\\text{air}}$. <span class="font-mono text-cyan-400 text-[11px]">(1.25 ن)</span></li>
-                <li>نغمر نفس التركيب في غاز ثنائي أكسيد الكربون ($\text{CO}_2$) حيث تبلغ سرعة انتشار الصوت $v_{\\text{gaz}} = 272\\text{ m}\\cdot\\text{s}^{-1}$. ما قيمتا تردد الموجة $N_{\\text{gaz}}$ وطول موجتها $\\lambda_{\\text{gaz}}$ في هذا الغاز؟ <span class="font-mono text-cyan-400 text-[11px]">(1.25 ن)</span></li>
+                <li>نغمر نفس التركيب في غاز ثنائي أكسيد الكربون ($\\text{CO}_2$) حيث تبلغ سرعة انتشار الصوت $v_{\\text{gaz}} = 272\\text{ m}\\cdot\\text{s}^{-1}$. ما قيمتا تردد الموجة $N_{\\text{gaz}}$ وطول موجتها $\\lambda_{\\text{gaz}}$ في هذا الغاز؟ <span class="font-mono text-cyan-400 text-[11px]">(1.25 ن)</span></li>
                 <li>اقترح تبيانة لتركيب تجريبي مُمَيَّز بالرموز يُمكّن من إبراز ظاهرة حيود هذه الموجات فوق الصوتية. نضع شقاً عرضه $a = 8.0\\text{ mm}$: قارن وضوح الحيود بين الهواء وغاز $\\text{CO}_2$! <span class="font-mono text-cyan-400 text-[11px]">(1.75 ن)</span></li>
               </ol>
             </div>

@@ -549,7 +549,10 @@
     }
 
     function stepAnim(ts) {
-      if (!state.playing) return;
+      if (!state.playing || !canvas.isConnected) {
+        stopAnim();
+        return;
+      }
       if (!state.lastTs) state.lastTs = ts;
       const dt = Math.min(0.05, (ts - state.lastTs) / 1000);
       state.lastTs = ts;

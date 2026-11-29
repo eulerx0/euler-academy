@@ -579,7 +579,10 @@
       playBtn.textContent = '⏸ إيقاف مؤقت';
       state.lastTs = performance.now();
       const tick = (now) => {
-        if (!state.playing) return;
+        if (!state.playing || !canvas.isConnected) {
+          stopAnim();
+          return;
+        }
         const dt = Math.min(0.05, (now - state.lastTs) / 1000);
         state.lastTs = now;
         state.t += dt * 1.4;

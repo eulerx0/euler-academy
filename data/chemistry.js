@@ -144,7 +144,7 @@ window.EulerAcademy.registerSubject({
       "id": "chem-04",
       "num": "04",
       "unit": "الجزء 2: التحولات غير الكلية",
-      "status": "completed",
+      "status": "active",
       "progressText": "مكتمل (100% — المعجم والمختبر البصري والفرض 20/20)",
       "titleAr": "حالة توازن مجموعة كيميائية",
       "titleFr": "État d’équilibre d’un système chimique",
