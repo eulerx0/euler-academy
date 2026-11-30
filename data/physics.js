@@ -255,7 +255,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-06",
       "num": "06",
       "unit": "الجزء 3: الكهرباء (Électricité)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
       "titleAr": "ثنائي القطب RC",
       "titleFr": "Dipôle RC",
       "summary": "المكثف، العلاقة $i = C \\frac{du_C}{dt}$، المعادلة التفاضلية لشحن وتفريغ مكثف، ثابتة الزمن $\\tau = RC$، والطاقة الكهربائية المخزونة $E_e = \\frac{1}{2}Cu_C^2$.",
@@ -264,13 +265,25 @@ window.EulerAcademy.registerSubject({
           "id": "p06-ax1",
           "num": "المحور 01",
           "titleAr": "المكثف، العلاقة بين الشحنة والتوتر $q = C \\cdot u_C$، وتجميع المكثفات على التوالي والتوازي",
-          "titleFr": "Le condensateur et associations de condensateurs"
+          "titleFr": "Le condensateur et associations de condensateurs",
+          "status": "completed",
+          "requirements": [
+            "تمثيل التوترين $u_R$ و$u_C$ في اصطلاح مستقبل وتحديد إشارة شحنتي لبوسي المكثف وتطبيق $q=Cu_C$ و$i=C\\frac{du_C}{dt}$.",
+            "تعيين السعة $C$ مبيانياً انطلاقاً من الشحن بتيار ثابت $I_0$ ($u_C = \\frac{I_0}{C}t$) وإتقان التحويلات نحو الفاراد ($\\mu\\text{F}, \\text{nF}, \\text{pF}$).",
+            "إثبات وتطبيق قوانين تجميع المكثفات على التوازي ($C_{\\text{éq}} = \\sum C_i$) وعلى التوالي ($\\frac{1}{C_{\\text{éq}}} = \\sum \\frac{1}{C_i}$) مع بيان الفائدة العملية لكل منهما."
+          ]
         },
         {
           "id": "p06-ax2",
           "num": "المحور 02",
           "titleAr": "استجابة ثنائي القطب RC لرتبة توتر صاعدة ونازلة (المعادلة التفاضلية، الحل، وثابتة الزمن $\\tau = RC$)",
-          "titleFr": "Réponse d’un dipôle RC à un échelon de tension"
+          "titleFr": "Réponse d’un dipôle RC à un échelon de tension",
+          "status": "completed",
+          "requirements": [
+            "إثبات المعادلات التفاضلية للشحن ($u_C + RC\\frac{du_C}{dt} = E$) والتفريغ ($u_C + RC\\frac{du_C}{dt} = 0$) وتعيين حلول $u_C(t), q(t), i(t), u_R(t)$ بما فيها $u_C(0) \\neq 0$.",
+            "التحقق من وحدة $\\tau = RC$ بمعادلة الأبعاد ($[T]$)، وتحديد $\\tau$ و$5\\tau$ مبيانياً ($0.63E$, $0.37E$ والمماس عند $t=0$) وأثر $R$ و$C$ و$E$.",
+            "اقتراح تبيانة التركيب التجريبي وتوصيل راسم التذبذب (Masse, $Y_1, Y_2$ والزر INV) لمعاينة $u_C(t)$ و$u_R(t)$."
+          ]
         },
         {
           "id": "p06-ax3",

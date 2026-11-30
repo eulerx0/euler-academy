@@ -1342,6 +1342,24 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open phys-06 to verify p06-ax1..p06-ax2, SVGs, KaTeX & toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-06`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(200);
+      const phys6Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return axDetails.length >= 2 && axDetails.every((d) => d.open);
+      });
+      if (!phys6Open) issues.push(`[${vp.name}] phys-06: #btnToggleAllSolutions did not expand all 2 axis <details>`);
+      const phys6Stats = await inspectDom('lesson-phys-06');
+      if (phys6Stats.katexCount < 260) issues.push(`[${vp.name}] phys-06 expected >=260 KaTeX nodes, got ${phys6Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys6Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
+      if (!phys6Collapsed) issues.push(`[${vp.name}] phys-06: #btnToggleAllSolutions did not collapse axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
