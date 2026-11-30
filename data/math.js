@@ -313,7 +313,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-06",
       "num": "06",
       "semester": 1,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
       "titleAr": "الأعداد العقدية (الجزء الأول)",
       "titleFr": "Nombres complexes — Partie 1",
       "summary": "الكتابة الجبرية، المرافق، المعيار، التمثيل الهندسي (اللحق والمسافة)، الشكل المثلثي، العمدة، والتأويل الهندسي للاستقامية والزوايا الموجهة.",
@@ -322,13 +323,25 @@ window.EulerAcademy.registerSubject({
           "id": "m06-ax1",
           "num": "المحور 01",
           "titleAr": "الكتابة الجبرية $z = a + ib$، العمليات في $\\mathbb{C}$، المرافق $\\bar{z}$، والمعيار $|z| = \\sqrt{z\\bar{z}}$",
-          "titleFr": "Forme algébrique, conjugué et module"
+          "titleFr": "Forme algébrique, conjugué et module",
+          "status": "completed",
+          "requirements": [
+            "تحديد الجزءين الحقيقي $\\text{Re}(z)$ والتخيلي $\\text{Im}(z)$، حل معادلات جبرية تمزج $z$ و$\\bar{z}$، وتبسيط خارج وقوى الأعداد العقدية.",
+            "تطبيق خواص المرافق ومعياري الحقيقة ($\\bar{z}=z$) والتخيل الصرف ($\\bar{z}=-z$) في البرهان وتعيين مجموعات النقط.",
+            "استثمار خواص المعيار $|z| = \\sqrt{a^2+b^2} = \\sqrt{z\\bar{z}}$ ($|z_1 z_2|, |z_1/z_2|, |z^n|$) والمتفاوتة المثلثية."
+          ]
         },
         {
           "id": "m06-ax2",
           "num": "المحور 02",
           "titleAr": "التمثيل الهندسي لعدد عقدي، لحق نقطة ولحق متجهة، المسافة $AB = |z_B - z_A|$، استقامية ثلاث نقط، وتداور أربع نقط (Cocyclicité)",
-          "titleFr": "Représentation géométrique, affixe, distance et alignement"
+          "titleFr": "Représentation géométrique, affixe, distance et alignement",
+          "status": "completed",
+          "requirements": [
+            "ترجمة متساوية متجهية، منتصف قطعة، مركز ثقل، ومتوازي أضلاع عقدياً باستعمال $z_{\\overrightarrow{AB}} = z_B - z_A$.",
+            "حساب المسافة $AB = |z_B - z_A|$ وتحديد المجموعات الهندسية (الدائرة وواسط القطعة، مع توظيف $|\\bar{W}|=|W|$).",
+            "استعمال خارج الألحاق $\\frac{z_C-z_A}{z_B-z_A}$ لإثبات استقامية ثلاث نقط ($\\in\\mathbb{R}$) أو تعامدهما ($\\in i\\mathbb{R}^*$) وتداور أربع نقط ($\\text{Cocyclicité}$)."
+          ]
         },
         {
           "id": "m06-ax3",

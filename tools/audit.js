@@ -1288,6 +1288,24 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open math-06 to verify m06-ax1..m06-ax2, SVGs, KaTeX & toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/math-06`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(200);
+      const math6Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return axDetails.length >= 2 && axDetails.every((d) => d.open);
+      });
+      if (!math6Open) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not expand all 2 axis <details>`);
+      const math6Stats = await inspectDom('lesson-math-06');
+      if (math6Stats.katexCount < 260) issues.push(`[${vp.name}] math-06 expected >=260 KaTeX nodes, got ${math6Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const math6Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
+      if (!math6Collapsed) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not collapse axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
