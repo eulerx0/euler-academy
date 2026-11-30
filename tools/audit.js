@@ -1288,23 +1288,59 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-06 to verify m06-ax1..m06-ax3, SVGs, KaTeX & toggleAll
+      // Cold deep-link open math-06 to verify m06-ax1..m06-ax3, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-06`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const math6Open = await page.evaluate(() => {
+        const sol = document.getElementById('math6-master-solution');
+        const tr = document.querySelector('[onclick*="math6-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length >= 3 && axDetails.every((d) => d.open);
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && axDetails.length >= 3 && axDetails.every((d) => d.open)
+        );
       });
-      if (!math6Open) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not expand all 3 axis <details>`);
+      if (!math6Open) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not expand #math6-master-solution and all 3 axis <details>`);
       const math6Stats = await inspectDom('lesson-math-06');
-      if (math6Stats.katexCount < 400) issues.push(`[${vp.name}] math-06 expected >=400 KaTeX nodes, got ${math6Stats.katexCount}`);
+      if (math6Stats.katexCount < 620) issues.push(`[${vp.name}] math-06 expected >=620 KaTeX nodes, got ${math6Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
-      const math6Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
-      if (!math6Collapsed) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not collapse axis <details>`);
+      const math6Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math6-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.every((d) => !d.open));
+      });
+      if (!math6Collapsed) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not collapse #math6-master-solution and axis <details>`);
+      for (const m6Mode of ['alg-conj', 'trig-polar', 'loci-angles', 'tri-cocyc']) {
+        await page.click(`[data-m6-mode="${m6Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math6-sim-${m6Mode}`);
+        if (m6Mode === 'alg-conj') {
+          await page.click('[data-m6-im="-3"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math6-sim-alg-im3');
+          await page.click('[data-m6-im="2"]');
+        } else if (m6Mode === 'trig-polar') {
+          await page.click('[data-m6-n="3"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math6-sim-trig-n3');
+          await page.click('[data-m6-n="2"]');
+        } else if (m6Mode === 'loci-angles') {
+          await page.click('[data-m6-loc="mediatrice"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math6-sim-loci-med');
+          await page.click('[data-m6-loc="circle"]');
+        } else if (m6Mode === 'tri-cocyc') {
+          await page.click('[data-m6-geo="cocyclic"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math6-sim-tri-cocyc');
+          await page.click('[data-m6-geo="equilateral"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

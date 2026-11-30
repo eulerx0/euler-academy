@@ -314,10 +314,17 @@ window.EulerAcademy.registerSubject({
       "num": "06",
       "semester": 1,
       "status": "active",
-      "progressText": "جميع المحاور الـ 3 مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم والمختبر البصري والفرض 20/20)",
       "titleAr": "الأعداد العقدية (الجزء الأول)",
       "titleFr": "Nombres complexes — Partie 1",
       "summary": "الكتابة الجبرية، المرافق، المعيار، التمثيل الهندسي (اللحق والمسافة)، الشكل المثلثي، العمدة، والتأويل الهندسي للاستقامية والزوايا الموجهة.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°6 (20/20)",
+      "simulator": {
+        "navLabel": "🧭 مختبر المستوى العقدي والزوايا (4 أنماط)",
+        "script": "./simulators/math-06.js"
+      },
       "axes": [
         {
           "id": "m06-ax1",
