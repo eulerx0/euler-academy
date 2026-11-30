@@ -314,7 +314,7 @@ window.EulerAcademy.registerSubject({
       "num": "06",
       "semester": 1,
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
+      "progressText": "جميع المحاور الـ 3 مكتملة (100% من المحاور)",
       "titleAr": "الأعداد العقدية (الجزء الأول)",
       "titleFr": "Nombres complexes — Partie 1",
       "summary": "الكتابة الجبرية، المرافق، المعيار، التمثيل الهندسي (اللحق والمسافة)، الشكل المثلثي، العمدة، والتأويل الهندسي للاستقامية والزوايا الموجهة.",
@@ -347,7 +347,13 @@ window.EulerAcademy.registerSubject({
           "id": "m06-ax3",
           "num": "المحور 03",
           "titleAr": "عمدة عدد عقدي غير منعدم $\\arg(z)$، الشكل المثلثي $[r, \\theta]$، وقياس الزاوية الموجهة $(\\overrightarrow{AB}, \\overrightarrow{AC}) \\equiv \\arg\\left(\\frac{z_C-z_A}{z_B-z_A}\\right) [2\\pi]$",
-          "titleFr": "Argument, forme trigonométrique et mesure d’angles orientés"
+          "titleFr": "Argument, forme trigonométrique et mesure d’angles orientés",
+          "status": "completed",
+          "requirements": [
+            "الانتقال بدقة بين الشكل الجبري والشكل المثلثي $[r, \\theta]$ ($r \\gt 0$) وتطبيق خواص العمدة على الجداء والخارج والقوى والمرافق والمقابل.",
+            "استغلال الشكل المثلثي لتحديد قيم مضبوطة للنسب المثلثية وتعيين الأس $n$ بحيث $Z^n \\in \\mathbb{R}$ أو $i\\mathbb{R}$.",
+            "حساب قياس الزوايا الموجهة $(\\widehat{\\overrightarrow{AB}, \\overrightarrow{AC}}) \\equiv \\arg\\left(\\frac{z_C-z_A}{z_B-z_A}\\right)[2\\pi]$ وتحديد طبيعة المثلثات ومجموعات النقط الموجهة."
+          ]
         }
       ]
     },

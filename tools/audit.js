@@ -1288,7 +1288,7 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-06 to verify m06-ax1..m06-ax2, SVGs, KaTeX & toggleAll
+      // Cold deep-link open math-06 to verify m06-ax1..m06-ax3, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-06`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
@@ -1296,11 +1296,11 @@ async function runBrowserAudit() {
       await page.waitForTimeout(200);
       const math6Open = await page.evaluate(() => {
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length >= 2 && axDetails.every((d) => d.open);
+        return axDetails.length >= 3 && axDetails.every((d) => d.open);
       });
-      if (!math6Open) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not expand all 2 axis <details>`);
+      if (!math6Open) issues.push(`[${vp.name}] math-06: #btnToggleAllSolutions did not expand all 3 axis <details>`);
       const math6Stats = await inspectDom('lesson-math-06');
-      if (math6Stats.katexCount < 260) issues.push(`[${vp.name}] math-06 expected >=260 KaTeX nodes, got ${math6Stats.katexCount}`);
+      if (math6Stats.katexCount < 400) issues.push(`[${vp.name}] math-06 expected >=400 KaTeX nodes, got ${math6Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math6Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
