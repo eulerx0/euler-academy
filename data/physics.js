@@ -256,7 +256,7 @@ window.EulerAcademy.registerSubject({
       "num": "06",
       "unit": "الجزء 3: الكهرباء (Électricité)",
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
+      "progressText": "3 من 3 محاور مكتملة (100% من المحاور — بانتظار الختام)",
       "titleAr": "ثنائي القطب RC",
       "titleFr": "Dipôle RC",
       "summary": "المكثف، العلاقة $i = C \\frac{du_C}{dt}$، المعادلة التفاضلية لشحن وتفريغ مكثف، ثابتة الزمن $\\tau = RC$، والطاقة الكهربائية المخزونة $E_e = \\frac{1}{2}Cu_C^2$.",
@@ -289,7 +289,13 @@ window.EulerAcademy.registerSubject({
           "id": "p06-ax3",
           "num": "المحور 03",
           "titleAr": "الطاقة الكهربائية المخزونة في المكثف $E_e = \\frac{1}{2}Cu_C^2 = \\frac{1}{2}\\frac{q^2}{C}$",
-          "titleFr": "Énergie électrique emmagasinée dans un condensateur"
+          "titleFr": "Énergie électrique emmagasinée dans un condensateur",
+          "status": "completed",
+          "requirements": [
+            "إثبات تعبير الطاقة الكهربائية المخزونة في المكثف انطلاقاً من القدرة $P = u_C i = \\frac{dE_e}{dt}$ وتوظيف الصيغ المكافئة $E_e = \\frac{1}{2}Cu_C^2 = \\frac{1}{2}\\frac{q^2}{C} = \\frac{1}{2}qu_C$.",
+            "تحليل التطور الزمني للطاقة $E_e(t)$ أثناء الشحن والتفريغ مع تحديد ثابتة الزمن الطاقية $\\tau_E = \\frac{\\tau}{2}$ بمماس التفريغ وتجنب فخ $0.63E$ عند $\\tau$.",
+            "إنجاز الحصيلة الطاقية للشحن ($E_{\\text{gén}} = CE^2$، $E_J = \\frac{1}{2}CE^2$، مردود $\\rho = 50\\%$) وحساب الطاقة المبددة بمفعول جول أثناء التفريغ وعند تجميع مكثفين."
+          ]
         }
       ]
     },

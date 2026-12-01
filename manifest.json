@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "bundleHash": "a41e288b0300ca9b",
-  "generatedAt": "2026-11-30T23:09:38.683Z",
+  "bundleHash": "da901c0f90542f9b",
+  "generatedAt": "2026-12-01T05:15:07.206Z",
   "stats": {
     "totalLessons": 37,
     "activeLessons": 17,
     "totalAxes": 91,
-    "completedAxes": 44,
+    "completedAxes": 45,
     "completedExams": 16,
     "completedSimulators": 16
   },
-  "fileCount": 139,
+  "fileCount": 140,
   "files": {
     "index.html": "95efb889e3e9ed426a45c49d7ce6c38a78b5879e0a1d6bffee949106f0d5c2ed",
     "icon.svg": "df5bd0c8ffc6bb1e3e085cc1b88e095a751e27864e0dd63ef72e3949f063b1d7",
@@ -18,7 +18,7 @@
     "css/styles.css": "f0e38608c393dcce827703698d3e6ef927dd7e8b58cf13d913321e9725a835d1",
     "data/chemistry.js": "f494605ca6dcd7624c94d22015182706e0ce3ae19c70ae7c1b174394dd9c3bc9",
     "data/math.js": "0085f4eff7d02d53fcd5847d1174175b123d8db17962f629bcf96b76680db301",
-    "data/physics.js": "f20cd7a25d89c9171bb560374f91f99a10d673254b60ea06af1557486af389d0",
+    "data/physics.js": "43b838acff0461459fa901dbfae96ceba668f9d6ccab13a1ed290980e77bb23e",
     "js/canvasUtils.js": "b0c84504ef26156718724d71a79b98b9c617f33ab964d1c99d4ecd348473da4c",
     "js/catalog.js": "26e9e00653d3ce2fc7b0f31a99c56aba6cfe1280f4ecacefe36ce2acddc40253",
     "js/core.js": "73bc99323029fb9b8f58ac9129fe7ed4f4c149242c6bb21efcacc928e67ad440",
@@ -100,6 +100,7 @@
     "modules/physics/phys-05/p05-ax2.js": "8aac058cc47c84aedb0486a09c18af26fa6d51e9fb20dfdd081976400f952122",
     "modules/physics/phys-06/p06-ax1.js": "b6db7649cf277362763542ac795d08714e08d5e0778c19caf25cc65955a3c542",
     "modules/physics/phys-06/p06-ax2.js": "e6eb61a7eb415de43b47c52bd0344bf7e9677c3d54551b55ceaba808c0978837",
+    "modules/physics/phys-06/p06-ax3.js": "1bb2caed219c1ee4e6c06140eaf09d90d1de092dfb2388fa1293969cfd3eb9d1",
     "simulators/chem-01.js": "d95900d4bdc2a659910eeb550360a44b14d76be624d09fbfcc9640786976d90a",
     "simulators/chem-02.js": "392ca14ae41bdcf163edf276c46bc57db4743fcbb7020de9c92416d0d222ce44",
     "simulators/chem-03.js": "40492629ba1ca75379a57e4409e2d15b175f81cc421714f64a4c12901fd2c1a9",
