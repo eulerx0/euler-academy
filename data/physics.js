@@ -256,10 +256,17 @@ window.EulerAcademy.registerSubject({
       "num": "06",
       "unit": "الجزء 3: الكهرباء (Électricité)",
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة (100% من المحاور — بانتظار الختام)",
+      "progressText": "مكتمل (100% — المعجم ومختبر RC والفرض 20/20)",
       "titleAr": "ثنائي القطب RC",
       "titleFr": "Dipôle RC",
       "summary": "المكثف، العلاقة $i = C \\frac{du_C}{dt}$، المعادلة التفاضلية لشحن وتفريغ مكثف، ثابتة الزمن $\\tau = RC$، والطاقة الكهربائية المخزونة $E_e = \\frac{1}{2}Cu_C^2$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°6 (20/20)",
+      "simulator": {
+        "navLabel": "🔋 مختبر ثنائي القطب RC (4 أنماط)",
+        "script": "./simulators/phys-06.js"
+      },
       "axes": [
         {
           "id": "p06-ax1",

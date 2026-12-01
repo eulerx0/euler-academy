@@ -1,16 +1,16 @@
 {
   "schema": 1,
-  "bundleHash": "da901c0f90542f9b",
-  "generatedAt": "2026-12-01T05:15:07.206Z",
+  "bundleHash": "2228084e77ea9cbb",
+  "generatedAt": "2026-12-01T11:11:08.268Z",
   "stats": {
     "totalLessons": 37,
     "activeLessons": 17,
     "totalAxes": 91,
     "completedAxes": 45,
-    "completedExams": 16,
-    "completedSimulators": 16
+    "completedExams": 17,
+    "completedSimulators": 17
   },
-  "fileCount": 140,
+  "fileCount": 143,
   "files": {
     "index.html": "95efb889e3e9ed426a45c49d7ce6c38a78b5879e0a1d6bffee949106f0d5c2ed",
     "icon.svg": "df5bd0c8ffc6bb1e3e085cc1b88e095a751e27864e0dd63ef72e3949f063b1d7",
@@ -18,7 +18,7 @@
     "css/styles.css": "f0e38608c393dcce827703698d3e6ef927dd7e8b58cf13d913321e9725a835d1",
     "data/chemistry.js": "f494605ca6dcd7624c94d22015182706e0ce3ae19c70ae7c1b174394dd9c3bc9",
     "data/math.js": "0085f4eff7d02d53fcd5847d1174175b123d8db17962f629bcf96b76680db301",
-    "data/physics.js": "43b838acff0461459fa901dbfae96ceba668f9d6ccab13a1ed290980e77bb23e",
+    "data/physics.js": "49aa2eb72dc6d2eb300a8a6af11e169cd10776439fc30dca3bcbf1d1ea39cad9",
     "js/canvasUtils.js": "b0c84504ef26156718724d71a79b98b9c617f33ab964d1c99d4ecd348473da4c",
     "js/catalog.js": "26e9e00653d3ce2fc7b0f31a99c56aba6cfe1280f4ecacefe36ce2acddc40253",
     "js/core.js": "73bc99323029fb9b8f58ac9129fe7ed4f4c149242c6bb21efcacc928e67ad440",
@@ -98,6 +98,8 @@
     "modules/physics/phys-05/lexique.js": "46678a355461d5720e37fa7dcdc7bee70129a6819954dc1d3604c7c54d0878f3",
     "modules/physics/phys-05/p05-ax1.js": "b37ab09f8268a60c06a258e71ca9fbf551f1e5aa5ac4e1281067ad40027ea2e2",
     "modules/physics/phys-05/p05-ax2.js": "8aac058cc47c84aedb0486a09c18af26fa6d51e9fb20dfdd081976400f952122",
+    "modules/physics/phys-06/exam.js": "bfdf6954fde359b04798208876e27c572340e377e17c3061291c63bda36443ec",
+    "modules/physics/phys-06/lexique.js": "7de2cb91b402a331f6ee0c195f39f44d7ec875d5f1c4c31b53cdbf48de6566c9",
     "modules/physics/phys-06/p06-ax1.js": "b6db7649cf277362763542ac795d08714e08d5e0778c19caf25cc65955a3c542",
     "modules/physics/phys-06/p06-ax2.js": "e6eb61a7eb415de43b47c52bd0344bf7e9677c3d54551b55ceaba808c0978837",
     "modules/physics/phys-06/p06-ax3.js": "1bb2caed219c1ee4e6c06140eaf09d90d1de092dfb2388fa1293969cfd3eb9d1",
@@ -117,6 +119,7 @@
     "simulators/phys-03.js": "8512a1da98f4092f69af129e9e87fa2e1170d1f00bef494e12c198af5f2230bf",
     "simulators/phys-04.js": "e1d9faac3113fb6eda8a3d903c1a6bb9d23edc391d74402a5c9c93b119be8c89",
     "simulators/phys-05.js": "58863a22e4a8b5426eaba8534f17df2a920793eb79b399f32ac37b094e1d45a1",
+    "simulators/phys-06.js": "8c926e0cf9abea1a0393a32ff3b691d0478e990a467ed8ca175de3884cf58237",
     "vendor/fonts/font-01.woff2": "748022f50c427456ad66031e855349be3448ee1f05a5f1eb59574ebe0c686749",
     "vendor/fonts/font-02.woff2": "da6ada83c3a87c2f0211325dc0a123702e1d4a940958b3e943ac4f37b31d5371",
     "vendor/fonts/font-03.woff2": "82c13cbd1352d76e97c3d335caa912ae68fecdc3949a43cf8d149eb892384c1b",

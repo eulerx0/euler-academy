@@ -1342,23 +1342,60 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-06 to verify p06-ax1..p06-ax3, SVGs, KaTeX & toggleAll
+      // Cold deep-link open phys-06 to verify p06-ax1..p06-ax3, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-06`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const phys6Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys6-master-solution');
+        const tr = document.querySelector('[onclick*="phys6-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length >= 3 && axDetails.every((d) => d.open);
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && axDetails.length >= 3 && axDetails.every((d) => d.open)
+        );
       });
-      if (!phys6Open) issues.push(`[${vp.name}] phys-06: #btnToggleAllSolutions did not expand all 3 axis <details>`);
+      if (!phys6Open) issues.push(`[${vp.name}] phys-06: #btnToggleAllSolutions did not expand #phys6-master-solution and all 3 axis <details>`);
       const phys6Stats = await inspectDom('lesson-phys-06');
-      if (phys6Stats.katexCount < 390) issues.push(`[${vp.name}] phys-06 expected >=390 KaTeX nodes, got ${phys6Stats.katexCount}`);
+      if (phys6Stats.katexCount < 650) issues.push(`[${vp.name}] phys-06 expected >=650 KaTeX nodes, got ${phys6Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
-      const phys6Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
-      if (!phys6Collapsed) issues.push(`[${vp.name}] phys-06: #btnToggleAllSolutions did not collapse axis <details>`);
+      const phys6Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys6-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.every((d) => !d.open));
+      });
+      if (!phys6Collapsed) issues.push(`[${vp.name}] phys-06: #btnToggleAllSolutions did not collapse #phys6-master-solution and axis <details>`);
+      for (const p6Mode of ['step-rc', 'tau-dim', 'ideal-assoc', 'energy-rc']) {
+        await page.click(`[data-p6-mode="${p6Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys6-sim-${p6Mode}`);
+        if (p6Mode === 'step-rc') {
+          await page.click('[data-p6-step="init-u0"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys6-sim-step-init');
+          await page.click('[data-p6-step="charge"]');
+        } else if (p6Mode === 'tau-dim') {
+          await page.click('[data-p6-tautype="discharge"]');
+          await page.click('[data-p6-e="cycle"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys6-sim-tau-dis');
+          await page.click('[data-p6-tautype="charge"]');
+        } else if (p6Mode === 'ideal-assoc') {
+          await page.click('[data-p6-assoc="series"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys6-sim-assoc-ser');
+          await page.click('[data-p6-assoc="ideal"]');
+        } else if (p6Mode === 'energy-rc') {
+          await page.click('[data-p6-en="discharge-e"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys6-sim-en-dis');
+          await page.click('[data-p6-en="charge-bil"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
