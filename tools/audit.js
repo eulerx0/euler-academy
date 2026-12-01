@@ -1397,6 +1397,60 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open chem-06 to verify c06-ax1, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/chem-06`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const chem6Open = await page.evaluate(() => {
+        const sol = document.getElementById('chem6-master-solution');
+        const tr = document.querySelector('[onclick*="chem6-master-solution"]');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && axDetails.length >= 1 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!chem6Open) issues.push(`[${vp.name}] chem-06: #btnToggleAllSolutions did not expand #chem6-master-solution and axis <details>`);
+      const chem6Stats = await inspectDom('lesson-chem-06');
+      if (chem6Stats.katexCount < 300) issues.push(`[${vp.name}] chem-06 expected >=300 KaTeX nodes, got ${chem6Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const chem6Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('chem6-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.every((d) => !d.open));
+      });
+      if (!chem6Collapsed) issues.push(`[${vp.name}] chem-06: #btnToggleAllSolutions did not collapse #chem6-master-solution and axis <details>`);
+      for (const c6Mode of ['criterion', 'acid-base', 'dilution-solid', 'mix-eq']) {
+        await page.click(`[data-c6-mode="${c6Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`chem6-sim-${c6Mode}`);
+        if (c6Mode === 'criterion') {
+          await page.click('[data-c6-log="1.4"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem6-sim-crit-inv');
+          await page.click('[data-c6-log="-1.5"]');
+        } else if (c6Mode === 'acid-base') {
+          await page.click('[data-c6-ab="direct"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem6-sim-ab-dir');
+          await page.click('[data-c6-ab="inverse"]');
+        } else if (c6Mode === 'dilution-solid') {
+          await page.click('[data-c6-sol="absent"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem6-sim-sol-abs');
+          await page.click('[data-c6-sol="present"]');
+        } else if (c6Mode === 'mix-eq') {
+          await page.click('[data-c6-sn="inverse"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem6-sim-sn-inv');
+          await page.click('[data-c6-sn="direct"]');
+        }
+      }
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);

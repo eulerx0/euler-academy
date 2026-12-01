@@ -230,16 +230,30 @@ window.EulerAcademy.registerSubject({
       "id": "chem-06",
       "num": "06",
       "unit": "الجزء 3: منحى تطور مجموعة كيميائية",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "مكتمل (100% — المعجم ومختبر التطور والفرض 20/20)",
       "titleAr": "التطور التلقائي لمجموعة كيميائية",
       "titleFr": "Évolution spontanée d’un système chimique",
       "summary": "معيار التطور التلقائي لمجموعة كيميائية عن طريق مقارنة خارج التفاعل في الحالة البدئية $Q_{r,i}$ مع ثابتة التوازن $K$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°6 (20/20)",
+      "simulator": {
+        "navLabel": "🧭 مختبر معيار التطور التلقائي (4 أنماط)",
+        "script": "./simulators/chem-06.js"
+      },
       "axes": [
         {
           "id": "c06-ax1",
           "num": "المحور 01",
           "titleAr": "معيار التطور التلقائي ($Q_{r,i} < K$ في المنحى المباشر، $Q_{r,i} > K$ في المنحى المعاكس، و $Q_{r,i} = K$ حالة توازن)",
-          "titleFr": "Critère d’évolution spontanée d’un système chimique"
+          "titleFr": "Critère d’évolution spontanée d’un système chimique",
+          "status": "completed",
+          "requirements": [
+            "كتابة عبارة خارج التفاعل $Q_r$ مع إقصاء الأجسام الصلبة ($s$) والماء المذيب وحساب التراكيز البدئية $[X]_i = \\frac{n_i}{V_{\\text{tot}}}$ بعد المزج.",
+            "تطبيق معيار التطور التلقائي ($Q_{r,i} < K$ نحو المباشر، $Q_{r,i} > K$ نحو المعاكس مع حضور المتفاعلات الصلبة، $Q_{r,i} = K$ توازن) في التحولات حمض-قاعدة والأكسدة-اختزال.",
+            "ضبط جدول التقدم حسب منحى التطور لتعيين التقدم عند التوازن $x_{\\text{éq}}$ (أو $x'_{\\text{éq}}$) انطلاقاً من $Q_{r,\\text{éq}} = K$."
+          ]
         }
       ]
     },
