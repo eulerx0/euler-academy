@@ -1,7 +1,7 @@
 {
   "schema": 1,
-  "bundleHash": "94b01dd5eb276322",
-  "generatedAt": "2026-12-01T23:11:21.399Z",
+  "bundleHash": "5edf5469c82d8f31",
+  "generatedAt": "2026-12-02T00:44:42.996Z",
   "stats": {
     "totalLessons": 37,
     "activeLessons": 18,
@@ -20,7 +20,7 @@
     "data/math.js": "0085f4eff7d02d53fcd5847d1174175b123d8db17962f629bcf96b76680db301",
     "data/physics.js": "49aa2eb72dc6d2eb300a8a6af11e169cd10776439fc30dca3bcbf1d1ea39cad9",
     "js/canvasUtils.js": "b0c84504ef26156718724d71a79b98b9c617f33ab964d1c99d4ecd348473da4c",
-    "js/catalog.js": "26e9e00653d3ce2fc7b0f31a99c56aba6cfe1280f4ecacefe36ce2acddc40253",
+    "js/catalog.js": "7776c5c164132ab07d1781296603a04733479463247ffc2cb758c24337b6c35f",
     "js/core.js": "73bc99323029fb9b8f58ac9129fe7ed4f4c149242c6bb21efcacc928e67ad440",
     "js/lessonView.js": "f42071fd3a96906d6532d9b1051147b843333e25329953ebc244336ef8d4df16",
     "js/router.js": "620be3208dcbf9b43fba6639feadce86a95b2aad79264979e099ea5d799cf4ff",

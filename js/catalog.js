@@ -18,29 +18,59 @@
     return { totalAxes, completedAxes, progressPct };
   }
 
+  const SUBJECT_BUILD_PRIORITY = { math: 1, physics: 2, chemistry: 3 };
+
+  function getLessonRecencyScore(subjKey, lesson, index) {
+    const rawTs = lesson.updatedAt || lesson.addedAt;
+    const ts = rawTs ? Date.parse(rawTs) : 0;
+    return {
+      ts: Number.isFinite(ts) ? ts : 0,
+      lessonNum: parseInt(lesson.num, 10) || 0,
+      subjPriority: SUBJECT_BUILD_PRIORITY[subjKey] || 0,
+      index
+    };
+  }
+
+  function compareLatestAdditions(a, b) {
+    if (b.recency.ts !== a.recency.ts) return b.recency.ts - a.recency.ts;
+    if (b.recency.lessonNum !== a.recency.lessonNum) return b.recency.lessonNum - a.recency.lessonNum;
+    if (b.recency.subjPriority !== a.recency.subjPriority) return b.recency.subjPriority - a.recency.subjPriority;
+    return b.recency.index - a.recency.index;
+  }
+
   function getGlobalStats() {
     const curriculum = global.EulerAcademy.curriculum;
     let totalLessons = 0;
     let activeLessons = 0;
     let totalAxes = 0;
     let completedAxes = 0;
-    const activeShortcuts = [];
+    const activeItems = [];
 
     for (const [subjKey, subj] of Object.entries(curriculum)) {
-      for (const lesson of subj.lessons || []) {
+      const lessons = subj.lessons || [];
+      for (let idx = 0; idx < lessons.length; idx += 1) {
+        const lesson = lessons[idx];
         totalLessons += 1;
         const st = getLessonStats(lesson);
         totalAxes += st.totalAxes;
         completedAxes += st.completedAxes;
         if (lesson.status === 'active' || st.completedAxes > 0) {
           activeLessons += 1;
-          activeShortcuts.push({ subjKey, subjTitle: subj.titleAr, lesson, ...st });
+          activeItems.push({
+            subjKey,
+            subjTitle: subj.titleAr,
+            lesson,
+            recency: getLessonRecencyScore(subjKey, lesson, idx),
+            ...st
+          });
         }
       }
     }
 
+    activeItems.sort(compareLatestAdditions);
+    const latestAddition = activeItems[0] || null;
     const overallPct = totalAxes > 0 ? Math.round((completedAxes / totalAxes) * 100) : 0;
-    return { totalLessons, activeLessons, totalAxes, completedAxes, overallPct, activeShortcuts };
+    return { totalLessons, activeLessons, totalAxes, completedAxes, overallPct, latestAddition };
   }
 
   function renderOverallDashboard() {
@@ -49,13 +79,18 @@
     const stats = getGlobalStats();
     const esc = global.EulerAcademy.escapeHtml;
 
-    const shortcutsHtml = stats.activeShortcuts.map((item) => `
-      <button type="button" data-open-lesson="${esc(item.lesson.id)}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-cyan-500/30 text-xs font-bold text-slate-200 transition">
-        <span class="text-emerald-400">●</span>
-        <span>${esc(item.subjTitle)} — الدرس ${esc(item.lesson.num)}: ${esc(item.lesson.titleAr)}</span>
-        <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px]">${item.completedAxes}/${item.totalAxes}</span>
-      </button>
-    `).join('');
+    const latestHtml = stats.latestAddition
+      ? `
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] text-slate-400 font-semibold">آخر ما تمت إضافته:</span>
+            <button type="button" data-open-lesson="${esc(stats.latestAddition.lesson.id)}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-950 hover:bg-slate-800 border border-cyan-500/30 text-xs font-bold text-slate-200 transition">
+              <span class="text-emerald-400">●</span>
+              <span>${esc(stats.latestAddition.subjTitle)} — الدرس ${esc(stats.latestAddition.lesson.num)}: ${esc(stats.latestAddition.lesson.titleAr)}</span>
+              <span class="px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px]">${stats.latestAddition.completedAxes}/${stats.latestAddition.totalAxes}</span>
+            </button>
+          </div>
+        `
+      : '';
 
     host.innerHTML = `
       <div class="glass rounded-2xl p-4 sm:p-5 mb-6 border border-slate-800/90">
@@ -68,10 +103,7 @@
               <b class="text-cyan-400 font-mono">${stats.completedAxes}</b> من <b class="text-white font-mono">${stats.totalAxes}</b> محوراً مكتملة (${stats.overallPct}%) • <b class="text-emerald-300 font-mono">${stats.activeLessons}</b> من ${stats.totalLessons} دروس مفتوحة للدراسة
             </span>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] text-slate-400 font-semibold">الدروس النشطة حالياً:</span>
-            ${shortcutsHtml}
-          </div>
+          ${latestHtml}
         </div>
       </div>
     `;
