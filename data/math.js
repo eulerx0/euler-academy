@@ -368,7 +368,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-07",
       "num": "07",
       "semester": 2,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محورين مكتملين (100% من المحاور — بانتظار الختام)",
       "titleAr": "الدوال الأسية",
       "titleFr": "Fonctions exponentielles",
       "summary": "الدالة الأسية النيبيرية $\\exp(x) = e^x$، خصائصها الجبرية، النهايات الاعتيادية الأساسية، مشتقة ودوال أصلية لـ $u' e^u$، والدالة الأسية للأساس $a$.",
@@ -377,13 +378,25 @@ window.EulerAcademy.registerSubject({
           "id": "m07-ax1",
           "num": "المحور 01",
           "titleAr": "تعريف الدالة الأسية النيبيرية كدالة عكسية لـ $\\ln$، خصائصها الجبرية، وحل المعادلات والمتراجحات الأسية",
-          "titleFr": "Définition de exp, propriétés algébriques et équations"
+          "titleFr": "Définition de exp, propriétés algébriques et équations",
+          "status": "completed",
+          "requirements": [
+            "ربط $\\exp$ كدالة عكسية لـ $\\ln$ ($\\ln(e^x)=x$، $e^{\\ln y}=y$) وإتقان تغيراتها ومماسها ($y=x+1$) والتماثل بالنسبة للمنصف $y=x$.",
+            "تطبيق الخواص الجبرية ($e^{a+b}$, $(e^a)^r$) وإشارة $e^x \\gt 0$ لتبسيط العبارات وحل المعادلات والنظمات الأسية مع رفض الجذور $X \\le 0$.",
+            "حل المتراجحات الأسية والكسرية واللاجذرية مع ضبط حيز التعريف وإشارة $e^x - 1$ وشروط التربيع."
+          ]
         },
         {
           "id": "m07-ax2",
           "num": "المحور 02",
           "titleAr": "النهايات الأساسية ($\\lim_{+\\infty}\\frac{e^x}{x^n}=+\\infty$, $\\lim_{-\\infty}x^n e^x=0$, $\\lim_{0}\\frac{e^x-1}{x}=1$)، اشتقاق وأصلية $u'(x)e^{u(x)}$، والدالة الأسية للأساس $a$ ($a^x = e^{x\\ln a}$)",
-          "titleFr": "Limites fondamentales, dérivée et primitives de u’e^u"
+          "titleFr": "Limites fondamentales, dérivée et primitives de u’e^u",
+          "status": "completed",
+          "requirements": [
+            "توظيف النهايات الخمس الأساسية للأسية وتبرير القوى الجذرية ($r \\in \\mathbb{Q}_+^*$) بتغيير المتغير والتزايد المقارن بين $\\exp$ و $\\ln$.",
+            "حساب مشتقة $(e^{u(x)})' = u'(x)e^{u(x)}$ وتحديد الدوال الأصلية لصيغ $u'e^u$ مع الشرط البدئي $F(x_0)=y_0$.",
+            "توظيف تعريف ومشتقة الدالة الأسية للأساس $a$ ($a^x = e^{x\\ln a}$، $(a^x)' = (\\ln a)a^x$) ودراسة تغيراتها وحل معادلاتها."
+          ]
         }
       ]
     },
