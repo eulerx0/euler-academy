@@ -412,7 +412,7 @@ window.EulerAcademy.registerSubject({
       "num": "08",
       "semester": 2,
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
+      "progressText": "3 من 3 محاور مكتملة (100% من المحاور — بانتظار الختام)",
       "titleAr": "الأعداد العقدية (الجزء الثاني)",
       "titleFr": "Nombres complexes — Partie 2",
       "summary": "الترميز الأسي $r e^{i\\theta}$، صيغتا موافر وأويلر (الإخطاط)، حل معادلات الدرجة الثانية في $\\mathbb{C}$ بمعاملات حقيقية، والتحويلات الاعتيادية (الإزاحة، التحاكي، الدوران).",
@@ -445,7 +445,13 @@ window.EulerAcademy.registerSubject({
           "id": "m08-ax3",
           "num": "المحور 03",
           "titleAr": "الكتابة العقدية للتحويلات النقطية في المستوى: الإزاحة $T_{\\vec{u}}$، التحاكي $h(\\Omega, k)$، والدوران $R(\\Omega, \\theta)$",
-          "titleFr": "Écriture complexe de la translation, de l’homothétie et de la rotation"
+          "titleFr": "Écriture complexe de la translation, de l’homothétie et de la rotation",
+          "status": "completed",
+          "requirements": [
+            "التعبير عن الإزاحة $z' = z + b$ والتحاكي $z' - \\omega = k(z - \\omega)$ والدوران $z' - \\omega = e^{i\\theta}(z - \\omega)$ وتوظيفها لتحديد صور نقط ودوائر واستنتاج طبيعة المثلثات.",
+            "التعرف على طبيعة التحويل المعرّف بـ $z' = a z + b$ وتعيين مركزه الصامد $\\omega = \\frac{b}{1-a}$ (بالتمييز الصارم بين الإزاحة، التحاكي، والدوران الحصريين لمسلك 2BAC PC).",
+            "حساب الكتابة العقدية لتركيب تحويلين اعتياديين ($R \\circ T$ و$h \\circ R$) وتعيين عناصرهما المميزة بدقة."
+          ]
         }
       ]
     },

@@ -1622,7 +1622,7 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-08 to verify m08-ax1 + m08-ax2, SVGs, KaTeX & toggleAll
+      // Cold deep-link open math-08 to verify m08-ax1..m08-ax3, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-08`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
@@ -1633,19 +1633,20 @@ async function runBrowserAudit() {
         return Boolean(
           document.getElementById('svgCardEulerCircleAndFactoring')
           && document.getElementById('svgCardQuadraticRootsSymmetry')
-          && axDetails.length === 2 && axDetails.every((d) => d.open)
+          && document.getElementById('svgCardComplexTransforms')
+          && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!math8Open) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!math8Open) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
       const math8Stats = await inspectDom('lesson-math-08');
-      if (math8Stats.katexCount < 220) issues.push(`[${vp.name}] math-08 expected >=220 KaTeX nodes, got ${math8Stats.katexCount}`);
+      if (math8Stats.katexCount < 350) issues.push(`[${vp.name}] math-08 expected >=350 KaTeX nodes, got ${math8Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math8Collapsed = await page.evaluate(() => {
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length === 2 && axDetails.every((d) => !d.open);
+        return axDetails.length === 3 && axDetails.every((d) => !d.open);
       });
-      if (!math8Collapsed) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!math8Collapsed) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
