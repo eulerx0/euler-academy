@@ -411,7 +411,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-08",
       "num": "08",
       "semester": 2,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
       "titleAr": "الأعداد العقدية (الجزء الثاني)",
       "titleFr": "Nombres complexes — Partie 2",
       "summary": "الترميز الأسي $r e^{i\\theta}$، صيغتا موافر وأويلر (الإخطاط)، حل معادلات الدرجة الثانية في $\\mathbb{C}$ بمعاملات حقيقية، والتحويلات الاعتيادية (الإزاحة، التحاكي، الدوران).",
@@ -420,13 +421,25 @@ window.EulerAcademy.registerSubject({
           "id": "m08-ax1",
           "num": "المحور 01",
           "titleAr": "الترميز الأسي $z = r e^{i\\theta}$، صيغة موافر، وصيغتا أويلر لإخطاط $\\cos^n x$ و $\\sin^n x$",
-          "titleFr": "Notation exponentielle, formules de Moivre et d’Euler (linéarisation)"
+          "titleFr": "Notation exponentielle, formules de Moivre et d’Euler (linéarisation)",
+          "status": "completed",
+          "requirements": [
+            "التمكن من الترميز الأسي $z = r e^{i\\theta}$ ($r \\gt 0$) وقواعد الحساب وتطبيق تقنية زاوية المنتصف على $1 \\pm e^{i\\theta}$ و$e^{ia} \\pm e^{ib}$ مع الحذر من إشارة المعيار.",
+            "تطبيق صيغة موافر لنشر $\\cos(n\\theta)$ و$\\sin(n\\theta)$ وصيغ التحويل وحساب المجاميع المثلثية $C_n = \\sum \\cos(k\\theta)$ و$S_n = \\sum \\sin(k\\theta)$.",
+            "تطبيق صيغتي أويلر لإخطاط الجداءات والقوى $\\cos^p x \\sin^q x$ واستثمار النتيجة في إيجاد الدوال الأصلية."
+          ]
         },
         {
           "id": "m08-ax2",
           "num": "المحور 02",
           "titleAr": "حل المعادلة $az^2 + bz + c = 0$ ($a,b,c \\in \\mathbb{R}, a \\neq 0$) في المجموعة $\\mathbb{C}$",
-          "titleFr": "Équations du second degré à coefficients réels dans C"
+          "titleFr": "Équations du second degré à coefficients réels dans C",
+          "status": "completed",
+          "requirements": [
+            "حل المعادلة $az^2 + bz + c = 0$ بمعاملات حقيقية ($a,b,c \\in \\mathbb{R}, a \\neq 0$) في $\\mathbb{C}$ في حالات المميز $\\Delta \\gt 0$, $\\Delta = 0$, $\\Delta \\lt 0$ واستغلال علاقتي فييت والتعميل.",
+            "حل معادلات الدرجة الثالثة بمعرفة جذر خاص وتعميل $P(z)$ بالمطابقة مع التأويل الهندسي للحلول المترافقة في المستوى العقدي.",
+            "حل المعادلات التي تؤول للدرجة الثانية بمعاملات حقيقية بتغيير المتغير ($Z = z^2$ و$z^4+bz^2+c=0$) أو المعادلات الوسيطية ($\\Delta = -4\\sin^2\\theta$)."
+          ]
         },
         {
           "id": "m08-ax3",
