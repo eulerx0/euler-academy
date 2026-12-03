@@ -369,10 +369,17 @@ window.EulerAcademy.registerSubject({
       "num": "07",
       "semester": 2,
       "status": "active",
-      "progressText": "2 من 2 محورين مكتملين (100% من المحاور — بانتظار الختام)",
+      "progressText": "مكتمل (100% — المعجم والمختبر البصري والفرض 20/20)",
       "titleAr": "الدوال الأسية",
       "titleFr": "Fonctions exponentielles",
       "summary": "الدالة الأسية النيبيرية $\\exp(x) = e^x$، خصائصها الجبرية، النهايات الاعتيادية الأساسية، مشتقة ودوال أصلية لـ $u' e^u$، والدالة الأسية للأساس $a$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°7 (20/20)",
+      "simulator": {
+        "navLabel": "🚀 مختبر الدوال الأسية والأساس a (4 أنماط)",
+        "script": "./simulators/math-07.js"
+      },
       "axes": [
         {
           "id": "m07-ax1",

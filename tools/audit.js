@@ -1451,23 +1451,176 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-07 to verify m07-ax1..m07-ax2, SVGs, KaTeX & toggleAll
+      // Cold deep-link open math-07 to verify m07-ax1..m07-ax2, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-07`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const math7Open = await page.evaluate(() => {
+        const sol = document.getElementById('math7-master-solution');
+        const tr = document.querySelector('[onclick*="math7-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length >= 2 && axDetails.every((d) => d.open);
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && axDetails.length >= 2 && axDetails.every((d) => d.open)
+        );
       });
-      if (!math7Open) issues.push(`[${vp.name}] math-07: #btnToggleAllSolutions did not expand all 2 axis <details>`);
+      if (!math7Open) issues.push(`[${vp.name}] math-07: #btnToggleAllSolutions did not expand #math7-master-solution and all 2 axis <details>`);
       const math7Stats = await inspectDom('lesson-math-07');
-      if (math7Stats.katexCount < 250) issues.push(`[${vp.name}] math-07 expected >=250 KaTeX nodes, got ${math7Stats.katexCount}`);
+      if (math7Stats.katexCount < 500) issues.push(`[${vp.name}] math-07 expected >=500 KaTeX nodes, got ${math7Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
-      const math7Collapsed = await page.evaluate(() => Array.from(document.querySelectorAll('#lessonAxesContainer details')).every((d) => !d.open));
-      if (!math7Collapsed) issues.push(`[${vp.name}] math-07: #btnToggleAllSolutions did not collapse axis <details>`);
+      const math7Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math7-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.every((d) => !d.open));
+      });
+      if (!math7Collapsed) issues.push(`[${vp.name}] math-07: #btnToggleAllSolutions did not collapse #math7-master-solution and axis <details>`);
+      for (const m7Mode of ['exp-explore', 'limits', 'base-a', 'study-mixed']) {
+        await page.click(`[data-m7-mode="${m7Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math7-sim-${m7Mode}`);
+        if (m7Mode === 'exp-explore') {
+          await page.click('[data-m7-cmp="tangent"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math7-sim-exp-tan');
+          await page.click('[data-m7-cmp="sym"]');
+        } else if (m7Mode === 'limits') {
+          await page.click('[data-m7-lim="neg"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math7-sim-lim-neg');
+          await page.click('[data-m7-lim="zero"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math7-sim-lim-zero');
+          await page.click('[data-m7-lim="inf"]');
+        } else if (m7Mode === 'base-a') {
+          await page.click('[data-m7-base="0.5"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math7-sim-base-half');
+          await page.click('[data-m7-base="2"]');
+        } else if (m7Mode === 'study-mixed') {
+          await page.click('[data-m7-study="sig"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math7-sim-study-sig');
+          await page.click('[data-m7-study="exam"]');
+        }
+      }
+
+      // Cold deep-link open phys-07 to verify p07-ax1 + p07-ax2, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-07`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const phys7Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys7-master-solution');
+        const tr = document.querySelector('[onclick*="phys7-master-solution"]');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardInductorAndSquareWave')
+          && document.getElementById('svgCardRLGrowthDecayAndDiode')
+          && document.getElementById('svgCardExamPhys7Circuit')
+          && document.getElementById('svgCardExamPhys7Curves')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!phys7Open) issues.push(`[${vp.name}] phys-07: #btnToggleAllSolutions did not expand #phys7-master-solution and both axis <details> or SVG cards missing`);
+      const phys7Stats = await inspectDom('lesson-phys-07');
+      if (phys7Stats.katexCount < 550) issues.push(`[${vp.name}] phys-07 expected >=550 KaTeX nodes, got ${phys7Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys7Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys7-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!phys7Collapsed) issues.push(`[${vp.name}] phys-07: #btnToggleAllSolutions did not collapse #phys7-master-solution and axis <details>`);
+      for (const p7Mode of ['step-rl', 'tau-param', 'tri-coil', 'energy-rl']) {
+        await page.click(`[data-p7-mode="${p7Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys7-sim-${p7Mode}`);
+        if (p7Mode === 'step-rl') {
+          await page.click('[data-p7-step="decay"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys7-sim-step-dec');
+          await page.click('[data-p7-step="growth"]');
+        } else if (p7Mode === 'tau-param') {
+          await page.click('[data-p7-tautype="decay"]');
+          await page.click('[data-p7-l="cycle"]');
+          await page.click('[data-p7-e="cycle"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys7-sim-tau-dec');
+          await page.click('[data-p7-tautype="growth"]');
+        } else if (p7Mode === 'tri-coil') {
+          await page.click('[data-p7-coil="ideal"]');
+          await page.click('[data-p7-im="cycle"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys7-sim-tri-ideal');
+          await page.click('[data-p7-coil="real"]');
+        } else if (p7Mode === 'energy-rl') {
+          await page.click('[data-p7-en="decay-e"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys7-sim-en-dec');
+          await page.click('[data-p7-en="growth-e"]');
+        }
+      }
+
+      // Cold deep-link open chem-07 to verify c07-ax1 + c07-ax2, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/chem-07`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const chem7Open = await page.evaluate(() => {
+        const sol = document.getElementById('chem7-master-solution');
+        const tr = document.querySelector('[onclick*="chem7-master-solution"]');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardGalvanicPileSchematic')
+          && document.getElementById('svgCardPileQuantitativeTimeline')
+          && document.getElementById('svgCardExamChem7Cell')
+          && document.getElementById('svgCardExamChem7Graph')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!chem7Open) issues.push(`[${vp.name}] chem-07: #btnToggleAllSolutions did not expand #chem7-master-solution and both axis <details> or SVG cards missing`);
+      const chem7Stats = await inspectDom('lesson-chem-07');
+      if (chem7Stats.katexCount < 450) issues.push(`[${vp.name}] chem-07 expected >=450 KaTeX nodes, got ${chem7Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const chem7Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('chem7-master-solution');
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!chem7Collapsed) issues.push(`[${vp.name}] chem-07: #btnToggleAllSolutions did not collapse #chem7-master-solution and axis <details>`);
+      for (const c7Mode of ['polarity', 'salt-bridge', 'faraday', 'limit-q']) {
+        await page.click(`[data-c7-mode="${c7Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`chem7-sim-${c7Mode}`);
+        if (c7Mode === 'polarity') {
+          await page.click('[data-c7-cell="daniell"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem7-sim-daniell');
+          await page.click('[data-c7-cell="reversible"]');
+        } else if (c7Mode === 'faraday') {
+          await page.click('[data-c7-far="z6"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem7-sim-far-z6');
+          await page.click('[data-c7-far="z2"]');
+        } else if (c7Mode === 'limit-q') {
+          await page.click('[data-c7-lim="metal"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem7-sim-lim-metal');
+          await page.click('[data-c7-lim="ion"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

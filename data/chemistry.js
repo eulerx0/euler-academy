@@ -261,22 +261,42 @@ window.EulerAcademy.registerSubject({
       "id": "chem-07",
       "num": "07",
       "unit": "الجزء 3: منحى تطور مجموعة كيميائية",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "مكتمل (100% — المعجم ومختبر الأعمدة والفرض 20/20)",
       "titleAr": "التحولات التلقائية في الأعمدة وتحصيل الطاقة",
       "titleFr": "Transformations spontanées dans les piles et production d’énergie",
       "summary": "بنية واشتغال العمود الكهروكيميائي، تحديد القطبية ومنحى التيار، التبيانة الاصطلاحية للعمود، وكمية الكهرباء $Q = I \\cdot \\Delta t = n(e^-) \\cdot F$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°7 (20/20)",
+      "simulator": {
+        "navLabel": "🔋 مختبر الأعمدة الكهروكيميائية (4 أنماط)",
+        "script": "./simulators/chem-07.js"
+      },
       "axes": [
         {
           "id": "c07-ax1",
           "num": "المحور 01",
           "titleAr": "بنية العمود الكهروكيميائي، القنطرة الملحية، تحديد الأنود (أكسدة) والكاثود (اختزال)، والتبيانة الاصطلاحية",
-          "titleFr": "Constitution d’une pile, polarité et schéma conventionnel"
+          "titleFr": "Constitution d’une pile, polarité et schéma conventionnel",
+          "status": "completed",
+          "requirements": [
+            "تمثيل التبيانة التجريبية والتبيانة الاصطلاحية للعمود ($\\ominus M_1 \\mid M_1^{n+} \\parallel M_2^{m+} \\mid M_2 \\oplus$) وبيان الدور المزدوج للقنطرة الملحية.",
+            "تحديد الأنود ($\\ominus$، أكسدة) والكاثود ($\\oplus$، اختزال) ومنحى انتقال الإلكترونات والأيونات بمعيار التطور التلقائي $Q_{r,i}$ مقابل $K$ أو إشارة الأمبيرمتر وتغير الكتلة.",
+            "كتابة نصفي المعادلة عند الإلكترودين بسهمين ($\\rightleftharpoons$) والمعادلة الحصيلة لاشتغال العمود بسهم وحيد ($\\longrightarrow$) دون خلط حجوم المحاليل المنفصلة."
+          ]
         },
         {
           "id": "c07-ax2",
           "num": "المحور 02",
           "titleAr": "الدراسة الكمية للعمود والحصيلة المادية باستغلال العلاقة $Q = I \\cdot \\Delta t = n(e^-) \\cdot F$",
-          "titleFr": "Étude quantitative d’une pile et quantité d’électricité"
+          "titleFr": "Étude quantitative d’une pile et quantité d’électricité",
+          "status": "completed",
+          "requirements": [
+            "استغلال العلاقة $Q = I \\cdot \\Delta t = n(e^-) \\cdot F$ وربط $n(e^-) = z \\cdot x$ بمضاعف التبادل الإلكتري الحقيقي $z$ لحساب التقدم $x$ وتغير كتلة الصفيحتين ($\\Delta m$).",
+            "تحديد المتفاعل المحد من جدول التقدم وحساب السعة القصوى $Q_{\\max}$ والمدة القصوى لاشتغال العمود $\\Delta t_{\\max}$.",
+            "تتبع تطور التراكيز المولية للكاتيونات في كل نصف عمود منفصل بحجمه الخاص أثناء الاشتغال."
+          ]
         }
       ]
     },

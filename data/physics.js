@@ -310,22 +310,42 @@ window.EulerAcademy.registerSubject({
       "id": "phys-07",
       "num": "07",
       "unit": "الجزء 3: الكهرباء (Électricité)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "مكتمل (100% — المعجم ومختبر RL والفرض 20/20)",
       "titleAr": "ثنائي القطب RL",
       "titleFr": "Dipôle RL",
-      "summary": "الوشيعة، التوتر $u_L = r i + L \\frac{di}{dt}$، استجابة ثنائي القطب RL لرتبة توتر، ثابتة الزمن $\\tau = \\frac{L}{R_T}$، والطاقة المغنطيسية $E_m = \\frac{1}{2}Li^2$.",
+      "summary": "الوشيعة، التوتر $u_L = r i + L \\frac{di}{dt}$، استجابة ثنائي القطب RL لرتبة توتر صاعدة ونازلة، ثابتة الزمن $\\tau = \\frac{L}{R_T}$، الصمام الثنائي الحر، والطاقة المغنطيسية $E_m = \\frac{1}{2}Li^2$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°7 (20/20)",
+      "simulator": {
+        "navLabel": "🧲 مختبر ثنائي القطب RL (4 أنماط)",
+        "script": "./simulators/phys-07.js"
+      },
       "axes": [
         {
           "id": "p07-ax1",
           "num": "المحور 01",
           "titleAr": "الوشيعة وتعبير التوتر بين مربطيها $u_L = r \\cdot i + L \\frac{di}{dt}$ وتأثيرها على التيار",
-          "titleFr": "La bobine et tension à ses bornes"
+          "titleFr": "La bobine et tension à ses bornes",
+          "status": "completed",
+          "requirements": [
+            "تمثيل التوتر $u_L$ والتيار $i$ للوشيعة في اصطلاح مستقبل وتطبيق $u_L = r \\cdot i + L \\frac{di}{dt}$ (و$u_L = L \\frac{di}{dt}$ للوشيعة المثالية) مع معرفة وحدتي $L$ ($\\text{H}$) و$r$ ($\\Omega$) ومعادلة أبعاد $L$.",
+            "تفسير دور الوشيعة في تأخير إقامة وانقطاع التيار وإثبات اتصال شدة التيار $i(t)$ مقابل عدم اتصال التوتر $u_L(t)$ عند القفزات.",
+            "تحديد المقاومة الداخلية $r$ في النظام الدائم المستمر ($U_{L,\\text{perm}} = r I_0$) ومعامل التحريض $L$ باستغلال تيار مثلثي $i(t)$ وعتبات $u_L(t)$ المربعة أو المائلة."
+          ]
         },
         {
           "id": "p07-ax2",
           "num": "المحور 02",
           "titleAr": "المعادلة التفاضلية لإقامة وانقطاع التيار، الحل، ثابتة الزمن $\\tau = \\frac{L}{R+r}$، والطاقة المغنطيسية $E_m = \\frac{1}{2}Li^2$",
-          "titleFr": "Établissement et rupture du courant dans un dipôle RL"
+          "titleFr": "Établissement et rupture du courant dans un dipôle RL",
+          "status": "completed",
+          "requirements": [
+            "إثبات المعادلتين التفاضليتين لإقامة وانقطاع التيار في ثنائي القطب $RL$ ($\\frac{L}{R_T}\\frac{di}{dt}+i=\\frac{E}{R_T}$ و$\\frac{L}{R_T}\\frac{di}{dt}+i=0$) وتعيين حلول $i(t), u_R(t), u_L(t)$ وبيان دور الصمام الثنائي الحر.",
+            "التحقق من بُعد $\\tau = \\frac{L}{R+r}$ ($[T]$) وتحديدها مبيانياً ($0.63I_0$, $0.37I_0$, المماس عند $t=0$) وتحديد نظامي التشغيل ($5\\tau$) وأثر $R, L, E$.",
+            "حساب واستغلال الطاقة المغنطيسية المخزنة $E_m = \\frac{1}{2}Li^2$ واتصالها وتجنب فخ تربيع النسبة عند $t=\\tau$ وتغير المقاومة المكافئة $R'$ أثناء الانقطاع."
+          ]
         }
       ]
     },
