@@ -354,7 +354,7 @@ window.EulerAcademy.registerSubject({
       "num": "08",
       "unit": "الجزء 3: الكهرباء (Électricité)",
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
+      "progressText": "3 من 3 محاور مكتملة (100% من المحاور)",
       "titleAr": "الذبذبات الحرة في دارة RLC متوالية",
       "titleFr": "Oscillations libres dans un circuit RLC série",
       "summary": "أنظمة التذبذب الثلاثة، المعادلة التفاضلية للدارة المثالية LC وللدارة RLC، الدور الخاص $T_0 = 2\\pi\\sqrt{LC}$، الدراسات الطاقية، وصيانة الذبذبات.",
@@ -387,7 +387,13 @@ window.EulerAcademy.registerSubject({
           "id": "p08-ax3",
           "num": "المحور 03",
           "titleAr": "تبدد الطاقة بمفعول جول في دارة RLC متوالية وصيانة الذبذبات بواسطة مولد يزود الدارة بتوتر $u_G = k \\cdot i$",
-          "titleFr": "Bilan énergétique et entretien des oscillations"
+          "titleFr": "Bilan énergétique et entretien des oscillations",
+          "status": "completed",
+          "requirements": [
+            "إثبات تناقص الطاقة الكلية في دارة $RLC$ بمفعول جول ($\\frac{dE_T}{dt} = -R_T i^2 \\le 0$)، تفسير المظهر السُّلّمي لمنحنى $E_T(t)$ عند قمم التوتر ($i = 0$)، وحساب الطاقة المبددة $E_J = |\\Delta E_T|$ بدقة.",
+            "تطبيق قانون إضافية التوترات عند ربط جهاز صيانة يزوّد الدارة بتوتر $u_G = k\\cdot i$ لإثبات المعادلة التفاضلية $\\frac{d^2 u_C}{dt^2} + \\frac{R_T - k}{L}\\frac{du_C}{dt} + \\frac{1}{LC}u_C = 0$ واستخلاص شرط الصيانة الجيبية $k = R_T = R + r$.",
+            "استثمار شرط الصيانة لحساب المقاومة الداخلية للوشيعة $r = k - R$، والربط الطاقي لتعويض المولد لمفعول جول آنياً ($\\mathcal{P}_G = k i^2 = R_T i^2 = \\mathcal{P}_J$)."
+          ]
         }
       ]
     },
