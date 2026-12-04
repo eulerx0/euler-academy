@@ -1681,6 +1681,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open phys-08 to verify p08-ax1 + p08-ax2 SVGs, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-08`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(200);
+      const phys8Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardRLCRegimesAndSetup')
+          && document.getElementById('svgCardIdealLCWavesAndEnergy')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!phys8Open) issues.push(`[${vp.name}] phys-08: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const phys8Stats = await inspectDom('lesson-phys-08');
+      if (phys8Stats.katexCount < 340) issues.push(`[${vp.name}] phys-08 expected >=340 KaTeX nodes, got ${phys8Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys8Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!phys8Collapsed) issues.push(`[${vp.name}] phys-08: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);

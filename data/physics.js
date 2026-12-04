@@ -353,7 +353,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-08",
       "num": "08",
       "unit": "الجزء 3: الكهرباء (Électricité)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة (67% من المحاور)",
       "titleAr": "الذبذبات الحرة في دارة RLC متوالية",
       "titleFr": "Oscillations libres dans un circuit RLC série",
       "summary": "أنظمة التذبذب الثلاثة، المعادلة التفاضلية للدارة المثالية LC وللدارة RLC، الدور الخاص $T_0 = 2\\pi\\sqrt{LC}$، الدراسات الطاقية، وصيانة الذبذبات.",
@@ -362,13 +363,25 @@ window.EulerAcademy.registerSubject({
           "id": "p08-ax1",
           "num": "المحور 01",
           "titleAr": "التفريغ التذبذبي وأنظمة التذبذب الثلاثة (شبه الدوري، اللادوري، والحرج) وتأثير المقاومة الكلية",
-          "titleFr": "Régimes d’oscillations libres dans un circuit RLC série"
+          "titleFr": "Régimes d’oscillations libres dans un circuit RLC série",
+          "status": "completed",
+          "requirements": [
+            "معرفة أنظمة التذبذب الحرة الثلاثة (شبه الدوري $R_t < R_c$، الحرج $R_t = R_c = 2\\sqrt{\\frac{L}{C}}$، اللادوري $R_t > R_c$) وتفسير تأثير المقاومة الكلية $R_t = R + r$ وتجنب فخ نسيان مقاومة الوشيعة $r$.",
+            "إثبات المعادلة التفاضلية بدلالة $u_C(t)$ أو $q(t)$ في دارة $RLC$ متوالية ($\\frac{d^2 u_C}{dt^2} + \\frac{R_t}{L}\\frac{du_C}{dt} + \\frac{1}{LC}u_C = 0$) وتفسير دور حد الخمود في تناقص الوسع.",
+            "استثمار المنحنيات التجريبية عبر راسم التذبذب أو وسيط معلوماتي لقياس شبه الدور $T$ (واعتبار $T \\approx T_0$ عند الخمود الضعيف لاستنتاج $L$ أو $C$)."
+          ]
         },
         {
           "id": "p08-ax2",
           "num": "المحور 02",
           "titleAr": "الدراسة التحليلية والطاقية للدارة المثالية LC والدور الخاص $T_0 = 2\\pi\\sqrt{LC}$",
-          "titleFr": "Étude analytique et énergétique du circuit LC idéal"
+          "titleFr": "Étude analytique et énergétique du circuit LC idéal",
+          "status": "completed",
+          "requirements": [
+            "إثبات المعادلة التفاضلية للدارة المثالية $LC$ ($\\frac{d^2 u_C}{dt^2} + \\frac{1}{LC}u_C = 0$) والتحقق من بُعد الدور الخاص $T_0 = 2\\pi\\sqrt{LC}$ ($[T_0] = \\mathrm{T}$) وتأثير $L$ و$C$ على $T_0$ و$f_0$.",
+            "كتابة وحل التعابير الجيبية لـ $u_C(t)$ و$q(t)$ و$i(t) = \\frac{dq}{dt}$ وتحديد $U_m$ و$I_m = C\\omega_0 U_m$ والطور $\\varphi_0$ انطلاقاً من الشروط البدئية (شحن أولي محض أو $(u_C(0), i(0)) \\ne (0,0)$).",
+            "إثبات انحفاظ الطاقة الكلية $E_T = E_e + E_m = \\frac{1}{2}CU_m^2 = \\frac{1}{2}LI_m^2 = \\text{cte}$ في الدارة المثالية واستثمار المنحنيات الطاقية ($T_E = \\frac{T_0}{2}$) دون الوقوع في فخ جمع القيم القصوى أو دور الطاقة."
+          ]
         },
         {
           "id": "p08-ax3",
