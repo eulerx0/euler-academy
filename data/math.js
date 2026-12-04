@@ -412,10 +412,17 @@ window.EulerAcademy.registerSubject({
       "num": "08",
       "semester": 2,
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة (100% من المحاور — بانتظار الختام)",
+      "progressText": "مكتمل (100% — المعجم والمختبر البصري والفرض 20/20)",
       "titleAr": "الأعداد العقدية (الجزء الثاني)",
       "titleFr": "Nombres complexes — Partie 2",
       "summary": "الترميز الأسي $r e^{i\\theta}$، صيغتا موافر وأويلر (الإخطاط)، حل معادلات الدرجة الثانية في $\\mathbb{C}$ بمعاملات حقيقية، والتحويلات الاعتيادية (الإزاحة، التحاكي، الدوران).",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°8 (20/20)",
+      "simulator": {
+        "navLabel": "🧭 مختبر الترميز الأسي والتحويلات (4 أنماط)",
+        "script": "./simulators/math-08.js"
+      },
       "axes": [
         {
           "id": "m08-ax1",

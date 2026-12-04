@@ -1622,31 +1622,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-08 to verify m08-ax1..m08-ax3, SVGs, KaTeX & toggleAll
+      // Cold deep-link open math-08 to verify m08-ax1..m08-ax3, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-08`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const math8Open = await page.evaluate(() => {
+        const sol = document.getElementById('math8-master-solution');
+        const tr = document.querySelector('[onclick*="math8-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardEulerCircleAndFactoring')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardEulerCircleAndFactoring')
           && document.getElementById('svgCardQuadraticRootsSymmetry')
           && document.getElementById('svgCardComplexTransforms')
+          && document.getElementById('svgCardExamMath8Square')
+          && document.getElementById('svgCardExamMath8Geom')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!math8Open) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!math8Open) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not expand #math8-master-solution and all 3 axis <details> or SVG cards missing`);
       const math8Stats = await inspectDom('lesson-math-08');
-      if (math8Stats.katexCount < 350) issues.push(`[${vp.name}] math-08 expected >=350 KaTeX nodes, got ${math8Stats.katexCount}`);
+      if (math8Stats.katexCount < 600) issues.push(`[${vp.name}] math-08 expected >=600 KaTeX nodes, got ${math8Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math8Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math8-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length === 3 && axDetails.every((d) => !d.open);
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!math8Collapsed) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
+      if (!math8Collapsed) issues.push(`[${vp.name}] math-08: #btnToggleAllSolutions did not collapse #math8-master-solution and axis <details>`);
+      for (const m8Mode of ['euler-half', 'moivre-lin', 'roots-eq', 'transforms']) {
+        await page.click(`[data-m8-mode="${m8Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math8-sim-${m8Mode}`);
+        if (m8Mode === 'euler-half') {
+          await page.click('[data-m8-eul="minus"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math8-sim-eul-minus');
+          await page.click('[data-m8-eul="plus"]');
+        } else if (m8Mode === 'moivre-lin') {
+          await page.click('[data-m8-trig="cs23"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math8-sim-trig-cs23');
+          await page.click('[data-m8-trig="cos3"]');
+        } else if (m8Mode === 'roots-eq') {
+          await page.click('[data-m8-eq="param"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math8-sim-eq-param');
+          await page.click('[data-m8-eq="conj"]');
+        } else if (m8Mode === 'transforms') {
+          await page.click('[data-m8-tr="hom"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math8-sim-tr-hom');
+          await page.click('[data-m8-tr="rot"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
