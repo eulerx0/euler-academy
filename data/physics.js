@@ -354,10 +354,17 @@ window.EulerAcademy.registerSubject({
       "num": "08",
       "unit": "الجزء 3: الكهرباء (Électricité)",
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم ومختبر RLC والفرض 20/20)",
       "titleAr": "الذبذبات الحرة في دارة RLC متوالية",
       "titleFr": "Oscillations libres dans un circuit RLC série",
       "summary": "أنظمة التذبذب الثلاثة، المعادلة التفاضلية للدارة المثالية LC وللدارة RLC، الدور الخاص $T_0 = 2\\pi\\sqrt{LC}$، الدراسات الطاقية، وصيانة الذبذبات.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°8 (20/20)",
+      "simulator": {
+        "navLabel": "⚡ مختبر الذبذبات الحرة RLC (4 أنماط)",
+        "script": "./simulators/phys-08.js"
+      },
       "axes": [
         {
           "id": "p08-ax1",

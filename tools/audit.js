@@ -1681,31 +1681,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-08 to verify p08-ax1..ax3 SVGs, KaTeX & details toggleAll
+      // Cold deep-link open phys-08 to verify p08-ax1..ax3, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-08`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const phys8Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys8-master-solution');
+        const tr = document.querySelector('[onclick*="phys8-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardRLCRegimesAndSetup')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardRLCRegimesAndSetup')
           && document.getElementById('svgCardIdealLCWavesAndEnergy')
           && document.getElementById('svgCardRLCEnergyAndMaintenance')
+          && document.getElementById('svgCardExamPhys8Circuit')
+          && document.getElementById('svgCardExamPhys8Curves')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys8Open) issues.push(`[${vp.name}] phys-08: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!phys8Open) issues.push(`[${vp.name}] phys-08: #btnToggleAllSolutions did not expand #phys8-master-solution and all 3 axis <details> or SVG cards missing`);
       const phys8Stats = await inspectDom('lesson-phys-08');
-      if (phys8Stats.katexCount < 510) issues.push(`[${vp.name}] phys-08 expected >=510 KaTeX nodes, got ${phys8Stats.katexCount}`);
+      if (phys8Stats.katexCount < 780) issues.push(`[${vp.name}] phys-08 expected >=780 KaTeX nodes, got ${phys8Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys8Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys8-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 3 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!phys8Collapsed) issues.push(`[${vp.name}] phys-08: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
+      if (!phys8Collapsed) issues.push(`[${vp.name}] phys-08: #btnToggleAllSolutions did not collapse #phys8-master-solution and axis <details>`);
+      for (const p8Mode of ['regimes-rlc', 'ideal-lc', 'energy-rlc', 'entretien']) {
+        await page.click(`[data-p8-mode="${p8Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys8-sim-${p8Mode}`);
+        if (p8Mode === 'regimes-rlc') {
+          await page.click('[data-p8-rt="200"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys8-sim-crit');
+          await page.click('[data-p8-rt="45"]');
+        } else if (p8Mode === 'ideal-lc') {
+          await page.click('[data-p8-ic="pure"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys8-sim-ic-pure');
+          await page.click('[data-p8-ic="nonzero"]');
+        } else if (p8Mode === 'energy-rlc') {
+          await page.click('[data-p8-enkind="lc"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys8-sim-en-lc');
+          await page.click('[data-p8-enkind="rlc"]');
+        } else if (p8Mode === 'entretien') {
+          await page.click('[data-p8-k="62"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys8-sim-ent-sat');
+          await page.click('[data-p8-k="50"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
