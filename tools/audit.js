@@ -1740,30 +1740,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open chem-08 to verify c08-ax1 + c08-ax2 SVGs, KaTeX & details toggleAll
+      // Cold deep-link open chem-08 to verify c08-ax1 + c08-ax2, lexique, simulator, master exam, SVGs, KaTeX & toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/chem-08`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const chem8Open = await page.evaluate(() => {
+        const sol = document.getElementById('chem8-master-solution');
+        const tr = document.querySelector('[onclick*="chem8-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardElectrolyzerPolarityAndFlow')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardElectrolyzerPolarityAndFlow')
           && document.getElementById('svgCardElectrolysisQuantitativeApps')
+          && document.getElementById('svgCardExamChem8Cell')
+          && document.getElementById('svgCardExamChem8Graph')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!chem8Open) issues.push(`[${vp.name}] chem-08: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!chem8Open) issues.push(`[${vp.name}] chem-08: #btnToggleAllSolutions did not expand #chem8-master-solution and both axis <details> or SVG cards missing`);
       const chem8Stats = await inspectDom('lesson-chem-08');
-      if (chem8Stats.katexCount < 250) issues.push(`[${vp.name}] chem-08 expected >=250 KaTeX nodes, got ${chem8Stats.katexCount}`);
+      if (chem8Stats.katexCount < 440) issues.push(`[${vp.name}] chem-08 expected >=440 KaTeX nodes, got ${chem8Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const chem8Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('chem8-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!chem8Collapsed) issues.push(`[${vp.name}] chem-08: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!chem8Collapsed) issues.push(`[${vp.name}] chem-08: #btnToggleAllSolutions did not collapse #chem8-master-solution and axis <details>`);
+      for (const c8Mode of ['cell-electrolyzer', 'galvano', 'water-gas', 'accumulator']) {
+        await page.click(`[data-c8-mode="${c8Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`chem8-sim-${c8Mode}`);
+        if (c8Mode === 'cell-electrolyzer') {
+          await page.click('[data-c8-sol="nacl"]');
+          await page.click('[data-c8-pol="flip"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem8-sim-nacl-flip');
+          await page.click('[data-c8-sol="cubr2"]');
+        } else if (c8Mode === 'galvano') {
+          await page.click('[data-c8-metal="cu"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem8-sim-galv-cu');
+          await page.click('[data-c8-metal="ag"]');
+        } else if (c8Mode === 'water-gas') {
+          await page.click('[data-c8-wdt="5000"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem8-sim-water-5k');
+          await page.click('[data-c8-wdt="2500"]');
+        } else if (c8Mode === 'accumulator') {
+          await page.click('[data-c8-acc="discharge"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem8-sim-acc-dis');
+          await page.click('[data-c8-acc="recharge"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

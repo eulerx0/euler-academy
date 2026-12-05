@@ -305,10 +305,17 @@ window.EulerAcademy.registerSubject({
       "num": "08",
       "unit": "الجزء 3: منحى تطور مجموعة كيميائية",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم ومختبر التحليل والفرض 20/20)",
       "titleAr": "التحولات القسرية (التحليل الكهربائي)",
       "titleFr": "Transformations forcées — Électrolyse",
       "summary": "مبدأ التحول القسري، تحديد الأنود والكاثود في التحليل الكهربائي، التفاعلات المحتملة عند الإلكترودين، والحصيلة الكمية وتطبيقاته الصناعية.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°8 (20/20)",
+      "simulator": {
+        "navLabel": "⚗️ مختبر التحليل الكهربائي (4 أنماط)",
+        "script": "./simulators/chem-08.js"
+      },
       "axes": [
         {
           "id": "c08-ax1",
