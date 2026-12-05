@@ -466,7 +466,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-09",
       "num": "09",
       "semester": 2,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
       "titleAr": "المعادلات التفاضلية",
       "titleFr": "Équations différentielles",
       "summary": "حل المعادلات التفاضلية الخطية من الرتبة الأولى $y' = ay + b$ ومن الرتبة الثانية $y'' + ay' + by = 0$ وتحديد الحل الخاص بشروط بدئية.",
@@ -475,13 +476,25 @@ window.EulerAcademy.registerSubject({
           "id": "m09-ax1",
           "num": "المحور 01",
           "titleAr": "حل المعادلة التفاضلية $y' = ay + b$ وتحديد الحل الخاص الذي يحقق شرطاً بدئياً",
-          "titleFr": "Équation différentielle y’ = ay + b"
+          "titleFr": "Équation différentielle y’ = ay + b",
+          "status": "completed",
+          "requirements": [
+            "إتقان الحل العام للمعادلة المتجانسة $y' = ay$ ($y = k e^{ax}$) والمعادلة غير المتجانسة $y' = ay + b$ ($y = k e^{ax} - \\frac{b}{a}$ عندما $a \\neq 0$، و$bx + c$ عند $a = 0$).",
+            "توحيد معادلات غير معزولة مثل $\\alpha y' + \\beta y = \\gamma$ وتحديد الثابتة $k$ انطلاقاً من شرط بدئي $y(x_0) = y_0$ أو شرط على المشتقة $y'(x_0) = y'_0$.",
+            "إرجاع معادلات بطرف ثانٍ خطي أو دالة معطاة عبر دالة مساعدة $z = y - u$ إلى صيغة الرتبة الأولى."
+          ]
         },
         {
           "id": "m09-ax2",
           "num": "المحور 02",
           "titleAr": "حل المعادلة التفاضلية $y'' + ay' + by = 0$ باستعمال المعادلة المميزة $r^2 + ar + b = 0$ في الحالات الثلاث لـ $\\Delta$، والمعادلات التفاضلية التي تؤول إلى الصيغتين",
-          "titleFr": "Équation différentielle y’’ + ay’ + by = 0"
+          "titleFr": "Équation différentielle y’’ + ay’ + by = 0",
+          "status": "completed",
+          "requirements": [
+            "كتابة المعادلة المميزة $r^2 + ar + b = 0$ (بعد القسمة على معامل $y''$) واستنتاج الحل العام بدقة في الحالات الثلاث ($\\Delta > 0$، $\\Delta = 0$ بعامل $x$، و$\\Delta < 0$ بـ $e^{px}(\\alpha\\cos(qx)+\\beta\\sin(qx))$).",
+            "استعمال الشرطين البدئيين $(y(x_0), y'(x_0))$ مع إتقان اشتقاق الجداء لتعيين الثابتتين $(\\alpha, \\beta)$.",
+            "حل معادلات تؤول إلى الصيغتين (طرف ثانٍ عبر تغيير دالة $z = y - u$ أو اختزال الرتبة بوضع $z = y'$)."
+          ]
         }
       ]
     },

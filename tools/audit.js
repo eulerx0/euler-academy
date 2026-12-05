@@ -1799,6 +1799,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open math-09 to verify m09-ax1 + m09-ax2 SVGs, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/math-09`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(200);
+      const math9Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardFirstOrderODEFamily')
+          && document.getElementById('svgCardSecondOrderODERegimes')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!math9Open) issues.push(`[${vp.name}] math-09: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const math9Stats = await inspectDom('lesson-math-09');
+      if (math9Stats.katexCount < 290) issues.push(`[${vp.name}] math-09 expected >=290 KaTeX nodes, got ${math9Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const math9Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!math9Collapsed) issues.push(`[${vp.name}] math-09: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
