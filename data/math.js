@@ -467,10 +467,17 @@ window.EulerAcademy.registerSubject({
       "num": "09",
       "semester": 2,
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم والمختبر التفاضلي والفرض 20/20)",
       "titleAr": "المعادلات التفاضلية",
       "titleFr": "Équations différentielles",
       "summary": "حل المعادلات التفاضلية الخطية من الرتبة الأولى $y' = ay + b$ ومن الرتبة الثانية $y'' + ay' + by = 0$ وتحديد الحل الخاص بشروط بدئية.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°9 (20/20)",
+      "simulator": {
+        "navLabel": "📈 مختبر المعادلات التفاضلية (4 أنماط)",
+        "script": "./simulators/math-09.js"
+      },
       "axes": [
         {
           "id": "m09-ax1",

@@ -1799,30 +1799,67 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-09 to verify m09-ax1 + m09-ax2 SVGs, KaTeX & details toggleAll
+      // Cold deep-link open math-09 to verify m09-ax1 + m09-ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-09`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const math9Open = await page.evaluate(() => {
+        const sol = document.getElementById('math9-master-solution');
+        const tr = document.querySelector('[onclick*="math9-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardFirstOrderODEFamily')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardFirstOrderODEFamily')
           && document.getElementById('svgCardSecondOrderODERegimes')
+          && document.getElementById('svgCardExamMath9Order1')
+          && document.getElementById('svgCardExamMath9Regimes')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!math9Open) issues.push(`[${vp.name}] math-09: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!math9Open) issues.push(`[${vp.name}] math-09: #btnToggleAllSolutions did not expand #math9-master-solution and both axis <details> or SVG cards missing`);
       const math9Stats = await inspectDom('lesson-math-09');
-      if (math9Stats.katexCount < 290) issues.push(`[${vp.name}] math-09 expected >=290 KaTeX nodes, got ${math9Stats.katexCount}`);
+      if (math9Stats.katexCount < 560) issues.push(`[${vp.name}] math-09 expected >=560 KaTeX nodes, got ${math9Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math9Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math9-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!math9Collapsed) issues.push(`[${vp.name}] math-09: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!math9Collapsed) issues.push(`[${vp.name}] math-09: #btnToggleAllSolutions did not collapse #math9-master-solution and axis <details>`);
+      for (const m9Mode of ['order1', 'char-delta', 'ivp-2nd', 'reducible']) {
+        await page.click(`[data-m9-mode="${m9Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math9-sim-${m9Mode}`);
+        if (m9Mode === 'order1') {
+          await page.click('[data-m9-o1="two"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math9-sim-o1-two');
+          await page.click('[data-m9-o1="neg"]');
+        } else if (m9Mode === 'char-delta') {
+          await page.click('[data-m9-d="zero"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math9-sim-d-zero');
+          await page.click('[data-m9-d="pure"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math9-sim-d-pure');
+          await page.click('[data-m9-d="neg"]');
+        } else if (m9Mode === 'ivp-2nd') {
+          await page.click('[data-m9-ivp="undamped"]');
+          await page.click('[data-m9-y0="-1"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math9-sim-ivp-undamped');
+          await page.click('[data-m9-ivp="damped"]');
+        } else if (m9Mode === 'reducible') {
+          await page.click('[data-m9-red="deriv"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math9-sim-red-deriv');
+          await page.click('[data-m9-red="affine"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
