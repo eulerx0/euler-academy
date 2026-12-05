@@ -304,7 +304,8 @@ window.EulerAcademy.registerSubject({
       "id": "chem-08",
       "num": "08",
       "unit": "الجزء 3: منحى تطور مجموعة كيميائية",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
       "titleAr": "التحولات القسرية (التحليل الكهربائي)",
       "titleFr": "Transformations forcées — Électrolyse",
       "summary": "مبدأ التحول القسري، تحديد الأنود والكاثود في التحليل الكهربائي، التفاعلات المحتملة عند الإلكترودين، والحصيلة الكمية وتطبيقاته الصناعية.",
@@ -313,13 +314,25 @@ window.EulerAcademy.registerSubject({
           "id": "c08-ax1",
           "num": "المحور 01",
           "titleAr": "مبدأ التحول القسري وتحديد تفاعل الأكسدة بجوار الأنود (المرتبط بالقطب الموجب للمولد) وتفاعل الاختزال بجوار الكاثود",
-          "titleFr": "Principe de l’électrolyse et réactions aux électrodes"
+          "titleFr": "Principe de l’électrolyse et réactions aux électrodes",
+          "status": "completed",
+          "requirements": [
+            "التمييز بين التحول التلقائي والتحول القسري ($Q_r$ يبتعد عن $K$ بفعل مولد توتر مستمر) وضبط قطبية الأنود ($\\oplus$، أكسدة) والكاثود ($\\ominus$، اختزال) ومنحى $e^-$ والأيونات.",
+            "جرد الأنواع المحتملة (أيونات المحلول، الماء المذيب $\\text{H}_2\\text{O}$ كمختزل ومؤكسد، ومعدن الإلكترود القابل للتآكل) لاختيار نصفي المعادلة الصحيحين وفق المؤشرات التجريبية.",
+            "كتابة نصفي المعادلة بسهمين ($\\rightleftharpoons$) والمعادلة الحصيلة للتحليل الكهربائي بسهم وحيد ($\\longrightarrow$)."
+          ]
         },
         {
           "id": "c08-ax2",
           "num": "المحور 02",
           "titleAr": "الدراسة الكمية للتحليل الكهربائي وتطبيقاته (طلاء الفلزات وشحن المركمات)",
-          "titleFr": "Bilan quantitatif et applications de l’électrolyse"
+          "titleFr": "Bilan quantitatif et applications de l’électrolyse",
+          "status": "completed",
+          "requirements": [
+            "استغلال $Q = I\\cdot\\Delta t = n(e^-)\\cdot F$ انطلاقاً من نصف معادلة إلكترود واحد ($n(e^-) = z\\,x$) لحساب الكتلة المتوضعة $\\Delta m$ وسُّمك الطلاء $e = \\frac{\\Delta m}{\\rho S}$.",
+            "حساب حجوم الغازات المتصاعدة $V(\\text{gaz}) = n(\\text{gaz})\\cdot V_m$ وضبط نسبة غازي الماء ($V(\\text{H}_2) = 2V(\\text{O}_2)$ لكون $z_{\\text{H}_2}=2$ مقابل $z_{\\text{O}_2}=4$).",
+            "تفسير وتكميم التطبيقات الصناعية: الطلاء الكهربائي (القطعة دوماً بالكاثود $\\ominus$)، تنقية النحاس بالأنود القابل للتآكل، وشحن المركمات."
+          ]
         }
       ]
     },
