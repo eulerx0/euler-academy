@@ -347,7 +347,8 @@ window.EulerAcademy.registerSubject({
       "id": "chem-09",
       "num": "09",
       "unit": "الجزء 4: التحكم في تطور المجموعات الكيميائية",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
       "titleAr": "تفاعلات الأسترة والحلمأة",
       "titleFr": "Réactions d’estérification et d’hydrolyse",
       "summary": "تسمية الكحولات والأحماض الكربوكسيلية والإسترات، مميزات تفاعلي الأسترة والحلمأة (بطيئان، محدودان، لا حراريان)، والتوازن أسترة-حلمأة.",
@@ -356,13 +357,25 @@ window.EulerAcademy.registerSubject({
           "id": "c09-ax1",
           "num": "المحور 01",
           "titleAr": "المجموعات المميزة والتسمية النظامية للكحولات والأحماض الكربوكسيلية والإسترات (حتى 5 ذرات كربون)",
-          "titleFr": "Groupes caractéristiques et nomenclature des composés oxygénés"
+          "titleFr": "Groupes caractéristiques et nomenclature des composés oxygénés",
+          "status": "completed",
+          "requirements": [
+            "التعرف على المجموعات المميزة الأربعة ($-\\text{OH}$, $-\\text{COOH}$, $-\\text{COO}-$, $-\\text{CO}-\\text{O}-\\text{CO}-$) والتمييز بين أصناف الكحولات ($1^\\circ$, $2^\\circ$, $3^\\circ$).",
+            "تطبيق قواعد التسمية النظامية IUPAC للكحولات والأحماض الكربوكسيلية والإسترات (حتى 5 ذرات كربون على الأكثر في المقرر الرسمي 2BAC PC) مع ضبط الترقيم $1$ و$1'$.",
+            "تفكيك إستر $\\text{R}-\\text{COO}-\\text{R}'$ (بما فيها الصيغ المكتوبة مقلوبة $\\text{R}'-\\text{O}-\\text{CO}-\\text{R}$) لاستنتاج الحمض والكحول الموافقين دون خطأ."
+          ]
         },
         {
           "id": "c09-ax2",
           "num": "المحور 02",
           "titleAr": "معادلتا الأسترة والحلمأة، مميزاتهما التجريبية، وثابتة التوازن والسرعة الحجمية",
-          "titleFr": "Étude expérimentale et équilibre d’estérification-hydrolyse"
+          "titleFr": "Étude expérimentale et équilibre d’estérification-hydrolyse",
+          "status": "completed",
+          "requirements": [
+            "كتابة معادلتي الأسترة والحلمأة بسهمين ($\\rightleftharpoons$) وتحديد مميزاتهما المشتركة (بطيء، محدود، لا حراري $\\Delta H \\approx 0$) ومعنى $K \\approx 4$ لكحول أولي ($r \\approx 67\\%$).",
+            "إدراج الماء $\\text{H}_2\\text{O}$ إجبارياً في تعبير $Q_r$ و$K = \\frac{n_{\\text{ester, éq}}\\cdot n_{\\text{H}_2\\text{O, éq}}}{n_{\\text{acide, éq}}\\cdot n_{\\text{alcool, éq}}}$ واستغلال معطيات المعايرة في أنابيب التقسيط (مع معامل التوزيع والسرعة الحجمية $v = \\frac{1}{V}\\frac{dx}{dt}$).",
+            "التمييز بين عوامل تسريع التفاعل (الحفاز $\\text{H}_3\\text{O}^+$ ودرجة الحرارة دون تغيير $K$ أو $r$) وعوامل رفع المردود $r = \\frac{x_f}{x_{\\max}}$ (وفرة متفاعل أو إزالة ناتج بإزاحة التوازن $Q_r \\lt K$)."
+          ]
         }
       ]
     },
