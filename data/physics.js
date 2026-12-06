@@ -408,7 +408,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-09",
       "num": "09",
       "unit": "الجزء 3: الكهرباء (Électricité)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
       "titleAr": "الموجات الكهرمغنطيسية وتضمين الوسع",
       "titleFr": "Ondes électromagnétiques et modulation d’amplitude",
       "summary": "نقل المعلومات بالموجات الكهرمغنطيسية، تضمين الوسع، نسبة التضمين $m = U_m/U_0$، شروط التضمين الجيد، ومراحل إزالة التضمين.",
@@ -417,13 +418,25 @@ window.EulerAcademy.registerSubject({
           "id": "p09-ax1",
           "num": "المحور 01",
           "titleAr": "تضمين الوسع، تعبير التوتر المضمَّن، ونسبة التضمين $m$ وشروط التضمين الجيد ($m < 1$ و $F_P \\gg f_s$)",
-          "titleFr": "Modulation d’amplitude et conditions d’une bonne modulation"
+          "titleFr": "Modulation d’amplitude et conditions d’une bonne modulation",
+          "status": "completed",
+          "requirements": [
+            "معرفة خواص الموجات الكهرومغناطيسية ونقل المعلومات ($c \\approx 3 \\times 10^8\\text{ m/s}$ وتكافؤ تردد الهوائي الباعث والمستقبل) وتعبير التوتر المضمَّن عبر الدارة الضاربة $u_s(t) = A[1 + m\\cos(2\\pi f_s t)]\\cos(2\\pi F_p t)$.",
+            "حساب نسبة التضمين $m = \\frac{S_m}{U_0} = \\frac{U_{\\max} - U_{\\min}}{U_{\\max} + U_{\\min}}$ مبيانياً أو بطريقة شبه المنحرف $m = \\frac{B - b}{B + b}$ ($B=2U_{\\max}, b=2U_{\\min}$) وتجنب فخ قراءة $2U_{\\max}$.",
+            "التحقق من شرطي التضمين الجيد ($m \\lt 1$ و$F_p \\gg f_s$ أي $F_p \\ge 10f_s$) واستغلال طيف الترددات ($F_p - f_s,\\; F_p,\\; F_p + f_s$)."
+          ]
         },
         {
           "id": "p09-ax2",
           "num": "المحور 02",
           "titleAr": "مراحل إزالة التضمين وشرط كشف الغلاف الجيد $T_P \\ll \\tau < T_s$ ودور دارة الانتقاء LC",
-          "titleFr": "Démodulation d’amplitude et détection d’enveloppe"
+          "titleFr": "Démodulation d’amplitude et détection d’enveloppe",
+          "status": "completed",
+          "requirements": [
+            "التعرف على الطوابق الثلاثة لمستقبِل راديو $AM$ وأدوار مرشحاتها: الدارة السدادة $LC$ توازي (مرشح ممرر للمنطقة لاختيار $F_p = f_0 = \\frac{1}{2\\pi\\sqrt{LC}}$)، كاشف الغلاف ($D + R_2//C_2$ ممرر للترددات المنخفضة)، ومرشح إزالة المركبة المستمرة ($R_3 C_3$ ممرر للترددات العالية).",
+            "تطبيق وتفسير شرط كشف الغلاف الجيد $T_p \\ll \\tau = R_2 C_2 \\lt T_s$ (أي $\\frac{1}{F_p} \\ll R_2 C_2 \\lt \\frac{1}{f_s}$) دون قلب المتراجحات والتمييز بين $\\tau \\le T_p$ و$\\tau \\ge T_s$.",
+            "إثبات البُعد الزمني لثابتة الزمن $[RC] = \\mathrm{T}$ واختيار القيمة التجريبية الأنسب لـ $R$ أو $C$ لانتقاء المحطة وكشف غلافها بدقة."
+          ]
         }
       ]
     },

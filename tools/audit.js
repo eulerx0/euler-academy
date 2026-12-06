@@ -1861,6 +1861,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open phys-09 to verify p09-ax1 + p09-ax2 SVGs, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-09`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(200);
+      const phys9Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardAMModulationAndTrapezoid')
+          && document.getElementById('svgCardAMDemodulationChain')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!phys9Open) issues.push(`[${vp.name}] phys-09: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const phys9Stats = await inspectDom('lesson-phys-09');
+      if (phys9Stats.katexCount < 275) issues.push(`[${vp.name}] phys-09 expected >=275 KaTeX nodes, got ${phys9Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys9Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!phys9Collapsed) issues.push(`[${vp.name}] phys-09: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
