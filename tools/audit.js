@@ -114,6 +114,20 @@ function checkTextIntegrity(label, text, errors) {
       errors.push(`${label}: toggleCollapsible('${targetId}') target ID must end with '-solution' or '-master-solution' (or include data-solution-panel) so #btnToggleAllSolutions controls it`);
     }
   }
+  if (!label.startsWith('data/')) {
+    const svgMatches = text.match(/<svg\b[^>]*>/g) || [];
+    for (const tag of svgMatches) {
+      if (!/direction/i.test(tag)) {
+        errors.push(`${label}: inline <svg> missing explicit direction="ltr" attribute (RTL safety): ${tag.slice(0, 75)}`);
+      }
+    }
+    const toggleBtnMatches = text.match(/<button\b[^>]*toggleCollapsible[^>]*>/gs) || [];
+    for (const btnTag of toggleBtnMatches) {
+      if (!/aria-expanded\s*=\s*["']false["']/.test(btnTag)) {
+        errors.push(`${label}: collapsible <button> missing aria-expanded="false"`);
+      }
+    }
+  }
 }
 
 function runStaticAudit() {
@@ -206,7 +220,17 @@ function runStaticAudit() {
         } else {
           vm.runInContext(fs.readFileSync(lexFile, 'utf8'), sandbox, { filename: lexFile });
           const lex = api.getLexique(lesson.id);
-          if (!lex || lex.length === 0) errors.push(`Lexique not registered for ${lesson.id}`);
+          if (!lex || lex.length === 0) {
+            errors.push(`Lexique not registered for ${lesson.id}`);
+          } else {
+            for (const item of lex) {
+              if (!item || !item.ar || !item.fr) errors.push(`${lesson.id}/lexique.js: empty ar/fr field`);
+              if (String(item?.ar || '').includes('$') || String(item?.fr || '').includes('$')) {
+                errors.push(`${lesson.id}/lexique.js: raw $ delimiter found in "${item.ar}"`);
+              }
+            }
+            checkTextIntegrity(`${lesson.id}/lexique.js`, JSON.stringify(lex), errors);
+          }
         }
       }
 

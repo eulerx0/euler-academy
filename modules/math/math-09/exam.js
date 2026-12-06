@@ -50,7 +50,7 @@ window.EulerAcademy.registerExam('math-09', `
                 <!-- Inline SVG Card 1: Order 1 curve f, asymptote y=2, and tangents at x=0 and x0=(2/3)ln 2 -->
                 <div id="svgCardExamMath9Order1" class="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#050811] p-3">
                   <div class="text-[11px] font-bold text-cyan-300 mb-1.5 text-center">تبيان هندسي لـ $(\\mathcal{C}_f)$ والمماسين $(T_0)$ و $(T_{x_0})$</div>
-                  <svg viewBox="0 0 360 190" class="w-full h-auto block" role="img" aria-label="First order ODE solution curve and asymptote">
+                  <svg direction="ltr" style="direction: ltr;" viewBox="0 0 360 190" class="w-full h-auto block" role="img" aria-label="First order ODE solution curve and asymptote">
                     <rect x="0" y="0" width="360" height="190" rx="10" fill="#050811" />
                     <!-- Grid & Axes -->
                     <line x1="20" y1="152" x2="340" y2="152" stroke="#475569" stroke-width="1.2" />
@@ -74,7 +74,7 @@ window.EulerAcademy.registerExam('math-09', `
 
                     <!-- Tangents at (0,0) and (x0, 1) -->
                     <line x1="34.4" y1="175.8" x2="119.7" y2="81.8" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4,3" />
-                    <text x="64" y="122" fill="#6ee7b7" font-size="9.5" font-family="monospace">T₀ (m=3)</text>
+                    <text x="58" y="97" fill="#6ee7b7" font-size="9.5" font-family="monospace">T₀ (m=3)</text>
 
                     <line x1="47.4" y1="145.7" x2="174.8" y2="75.5" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="4,3" />
                     <text x="178" y="72" fill="#d8b4fe" font-size="9.5" font-family="monospace">T(x₀): m=3/2</text>
@@ -82,7 +82,7 @@ window.EulerAcademy.registerExam('math-09', `
                     <circle cx="56" cy="152" r="4" fill="#f43f5e" stroke="#ffffff" stroke-width="1.2" />
                     <circle cx="101.3" cy="116" r="4" fill="#c084fc" stroke="#ffffff" stroke-width="1.2" />
                     <text x="63" y="166" fill="#fda4af" font-size="9.5" font-family="monospace">O(0,0)</text>
-                    <text x="106" y="129" fill="#e9d5ff" font-size="9.5" font-family="monospace">(x₀, 1)</text>
+                    <text x="110" y="132" fill="#e9d5ff" font-size="9.5" font-family="monospace">(x₀, 1)</text>
                   </svg>
                 </div>
               </div>
@@ -123,7 +123,7 @@ window.EulerAcademy.registerExam('math-09', `
                 <!-- Inline SVG Card 2: Comparison of m=3, m=4, m=8 with y(0)=1, y'(0)=0 -->
                 <div id="svgCardExamMath9Regimes" class="lg:col-span-5 rounded-2xl border border-slate-800 bg-[#050811] p-3">
                   <div class="text-[11px] font-bold text-emerald-300 mb-1.5 text-center">مقارنة الأنظمة الثلاثة لـ $(F_m)$ مع $y(0)=1,\\; y'(0)=0$</div>
-                  <svg viewBox="0 0 360 190" class="w-full h-auto block" role="img" aria-label="Comparison of Δ > 0, Δ = 0, and Δ < 0 ODE solutions">
+                  <svg direction="ltr" style="direction: ltr;" viewBox="0 0 360 190" class="w-full h-auto block" role="img" aria-label="Comparison of Δ > 0, Δ = 0, and Δ < 0 ODE solutions">
                     <rect x="0" y="0" width="360" height="190" rx="10" fill="#050811" />
                     <line x1="20" y1="148" x2="342" y2="148" stroke="#475569" stroke-width="1.2" />
                     <line x1="52" y1="18" x2="52" y2="176" stroke="#475569" stroke-width="1.2" />

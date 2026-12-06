@@ -164,7 +164,7 @@ window.EulerAcademy.registerExam('chem-04', `
 
             <!-- Master Solution Toggle Button -->
             <div class="mt-8 text-center">
-              <button type="button" onclick="window.EulerAcademy.toggleCollapsible('chem4-master-solution', this);"
+              <button type="button" aria-expanded="false" onclick="window.EulerAcademy.toggleCollapsible('chem4-master-solution', this);"
                       class="w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-black text-sm shadow-lg shadow-amber-500/20 hover:opacity-95 transition">
                 🔓 إظهار التصحيح النموذجي الكامل وسلم التنقيط (20.00 / 20)
               </button>

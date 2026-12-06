@@ -19,7 +19,7 @@
         <summary class="cursor-pointer px-5 py-3.5 text-xs sm:text-sm font-bold text-cyan-300 hover:text-cyan-200 flex items-center justify-between select-none bg-slate-950/70">
           <div class="flex items-center gap-2">
             <span>📖 المعجم الأكاديمي الثنائي للمصطلحات الرسمية (Lexique Bilingue 2BAC PC)</span>
-            <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-mono">${items.length} مصطلحات أساسية</span>
+            <span class="text-[11px] px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-mono">${items.length} ${items.length >= 11 ? 'مصطلحاً أساسياً' : 'مصطلحات أساسية'}</span>
           </div>
           <span class="transform transition group-open:rotate-180">▼</span>
         </summary>
@@ -189,7 +189,7 @@
           ` : ''}
         </div>
         <div class="flex items-center gap-2">
-          <button type="button" id="btnToggleAllSolutions" data-expanded="false" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300 transition">
+          <button type="button" id="btnToggleAllSolutions" data-expanded="false" aria-expanded="false" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-cyan-300 transition">
             👁️ إظهار كل الحلول
           </button>
           <button type="button" id="btnPrintLesson" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-[11px] font-bold text-slate-200 transition">
@@ -212,6 +212,7 @@
       toggleAllBtn.addEventListener('click', () => {
         const nextOpen = toggleAllBtn.dataset.expanded !== 'true';
         toggleAllBtn.dataset.expanded = String(nextOpen);
+        toggleAllBtn.setAttribute('aria-expanded', String(nextOpen));
         toggleAllBtn.textContent = nextOpen ? '🙈 طي كل الحلول' : '👁️ إظهار كل الحلول';
 
         const lessonRoot = document.getElementById('lessonView');

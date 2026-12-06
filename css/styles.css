@@ -46,6 +46,7 @@ body {
 /* KaTeX RTL & mobile scroll compatibility */
 .katex {
   direction: ltr;
+  unicode-bidi: isolate;
   display: inline-block;
   max-width: 100%;
   overflow-x: auto;
@@ -57,6 +58,7 @@ body {
 
 .katex-display {
   direction: ltr;
+  unicode-bidi: isolate;
   max-width: 100%;
   margin: 0.75em 0;
   overflow-x: auto;
