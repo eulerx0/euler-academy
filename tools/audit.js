@@ -1861,30 +1861,63 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-09 to verify p09-ax1 + p09-ax2 SVGs, KaTeX & details toggleAll
+      // Cold deep-link open phys-09 to verify p09-ax1 + p09-ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-09`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const phys9Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys9-master-solution');
+        const tr = document.querySelector('[onclick*="phys9-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardAMModulationAndTrapezoid')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardAMModulationAndTrapezoid')
           && document.getElementById('svgCardAMDemodulationChain')
+          && document.getElementById('svgCardExamPhys9Waveform')
+          && document.getElementById('svgCardExamPhys9Receiver')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys9Open) issues.push(`[${vp.name}] phys-09: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!phys9Open) issues.push(`[${vp.name}] phys-09: #btnToggleAllSolutions did not expand #phys9-master-solution and both axis <details> or SVG cards missing`);
       const phys9Stats = await inspectDom('lesson-phys-09');
-      if (phys9Stats.katexCount < 275) issues.push(`[${vp.name}] phys-09 expected >=275 KaTeX nodes, got ${phys9Stats.katexCount}`);
+      if (phys9Stats.katexCount < 470) issues.push(`[${vp.name}] phys-09 expected >=470 KaTeX nodes, got ${phys9Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys9Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys9-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!phys9Collapsed) issues.push(`[${vp.name}] phys-09: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!phys9Collapsed) issues.push(`[${vp.name}] phys-09: #btnToggleAllSolutions did not collapse #phys9-master-solution and axis <details>`);
+      for (const p9Mode of ['am-wave', 'trapezoid', 'demod-rc', 'radio-stages']) {
+        await page.click(`[data-p9-mode="${p9Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys9-sim-${p9Mode}`);
+        if (p9Mode === 'am-wave') {
+          await page.click('[data-p9-am="over"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys9-sim-am-over');
+          await page.click('[data-p9-am="good"]');
+        } else if (p9Mode === 'trapezoid') {
+          await page.click('[data-p9-view="spec"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys9-sim-spec');
+          await page.click('[data-p9-view="trap"]');
+        } else if (p9Mode === 'demod-rc') {
+          await page.click('[data-p9-tau="slow"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys9-sim-tau-slow');
+          await page.click('[data-p9-tau="good"]');
+        } else if (p9Mode === 'radio-stages') {
+          await page.click('[data-p9-stage="hp"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys9-sim-stage-hp');
+          await page.click('[data-p9-stage="lc"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

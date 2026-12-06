@@ -409,10 +409,17 @@ window.EulerAcademy.registerSubject({
       "num": "09",
       "unit": "الجزء 3: الكهرباء (Électricité)",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم ومختبر AM والفرض 20/20)",
       "titleAr": "الموجات الكهرمغنطيسية وتضمين الوسع",
       "titleFr": "Ondes électromagnétiques et modulation d’amplitude",
       "summary": "نقل المعلومات بالموجات الكهرمغنطيسية، تضمين الوسع، نسبة التضمين $m = U_m/U_0$، شروط التضمين الجيد، ومراحل إزالة التضمين.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°9 (20/20)",
+      "simulator": {
+        "navLabel": "📡 مختبر التضمين وإزالة التضمين AM (4 أنماط)",
+        "script": "./simulators/phys-09.js"
+      },
       "axes": [
         {
           "id": "p09-ax1",
