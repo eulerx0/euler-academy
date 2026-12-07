@@ -510,7 +510,7 @@ window.EulerAcademy.registerSubject({
       "num": "10",
       "semester": 2,
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
+      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "الحساب التكاملي",
       "titleFr": "Calcul intégral",
       "summary": "تكامل دالة متصلة على قطعة، خاصيات التكامل (الخطانية، علاقة شال، الترتيب، القيمة المتوسطة)، المكاملة بالأجزاء، وحساب المساحات والحجوم.",
@@ -543,7 +543,13 @@ window.EulerAcademy.registerSubject({
           "id": "m10-ax3",
           "num": "المحور 03",
           "titleAr": "حساب مساحة حيز مستوٍ محصور بين منحنيين وحجم مجسم مولد بدوران منحنى حول محور الأفاصيل",
-          "titleFr": "Calcul d’aires et de volumes par intégrale"
+          "titleFr": "Calcul d’aires et de volumes par intégrale",
+          "status": "completed",
+          "requirements": [
+            "حساب المساحة بين منحنيين $\\mathcal{A} = (\\int_a^b |f(x)-g(x)|\\,dx)\\cdot\\text{u.a}$ عبر دراسة الوضع النسبي وتقسيم المجال بعلاقة شال عند نقطة التقاطع.",
+            "التحويل الصارم بوحدة المساحة $\\text{u.a} = \\|\\vec{i}\\|\\times\\|\\vec{j}\\|$ ووحدة الحجم $\\text{u.v} = \\|\\vec{i}\\|\\times\\|\\vec{j}\\|\\times\\|\\vec{k}\\|$ (خصوصاً عندما تختلف الوحدة عن $1\\text{ cm}$ أو في معلم غير ممنظم).",
+            "تطبيق صيغة حجم مجسم الدوران حول محور الأفاصيل $(Ox)$: $V = (\\pi\\int_a^b [f(x)]^2\\,dx)\\cdot\\text{u.v}$ باستعمال الإخطاط أو تبسيط الجذر المربع أو المكاملة بالأجزاء."
+          ]
         }
       ]
     },

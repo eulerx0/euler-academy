@@ -1998,7 +1998,7 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-10 to verify m10-ax1 + m10-ax2, SVGs, KaTeX & details toggleAll
+      // Cold deep-link open math-10 to verify m10-ax1..m10-ax3, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-10`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
@@ -2009,19 +2009,20 @@ async function runBrowserAudit() {
         return Boolean(
           document.getElementById('svgCardIntegralSignedAreaAndMeanValue')
           && document.getElementById('svgCardIPPAlpeStrategyTree')
-          && axDetails.length === 2 && axDetails.every((d) => d.open)
+          && document.getElementById('svgCardAreaBetweenCurvesAndSolidRevolution')
+          && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!math10Open) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!math10Open) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
       const math10Stats = await inspectDom('lesson-math-10');
-      if (math10Stats.katexCount < 270) issues.push(`[${vp.name}] math-10 expected >=270 KaTeX nodes, got ${math10Stats.katexCount}`);
+      if (math10Stats.katexCount < 450) issues.push(`[${vp.name}] math-10 expected >=450 KaTeX nodes, got ${math10Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math10Collapsed = await page.evaluate(() => {
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!math10Collapsed) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!math10Collapsed) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
