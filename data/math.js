@@ -510,10 +510,17 @@ window.EulerAcademy.registerSubject({
       "num": "10",
       "semester": 2,
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر التكامل والفرض 20/20)",
       "titleAr": "الحساب التكاملي",
       "titleFr": "Calcul intégral",
       "summary": "تكامل دالة متصلة على قطعة، خاصيات التكامل (الخطانية، علاقة شال، الترتيب، القيمة المتوسطة)، المكاملة بالأجزاء، وحساب المساحات والحجوم.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°10 (20/20)",
+      "simulator": {
+        "navLabel": "📐 مختبر الحساب التكاملي (4 أنماط)",
+        "script": "./simulators/math-10.js"
+      },
       "axes": [
         {
           "id": "m10-ax1",

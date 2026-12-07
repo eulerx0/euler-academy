@@ -1998,31 +1998,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-10 to verify m10-ax1..m10-ax3, SVGs, KaTeX & details toggleAll
+      // Cold deep-link open math-10 to verify m10-ax1..m10-ax3, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-10`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const math10Open = await page.evaluate(() => {
+        const sol = document.getElementById('math10-master-solution');
+        const tr = document.querySelector('[onclick*="math10-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardIntegralSignedAreaAndMeanValue')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardIntegralSignedAreaAndMeanValue')
           && document.getElementById('svgCardIPPAlpeStrategyTree')
           && document.getElementById('svgCardAreaBetweenCurvesAndSolidRevolution')
+          && document.getElementById('svgCardExamMath10IPP')
+          && document.getElementById('svgCardExamMath10AreaVol')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!math10Open) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!math10Open) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not expand #math10-master-solution and all 3 axis <details> or SVG cards missing`);
       const math10Stats = await inspectDom('lesson-math-10');
-      if (math10Stats.katexCount < 450) issues.push(`[${vp.name}] math-10 expected >=450 KaTeX nodes, got ${math10Stats.katexCount}`);
+      if (math10Stats.katexCount < 660) issues.push(`[${vp.name}] math-10 expected >=660 KaTeX nodes, got ${math10Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math10Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math10-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 3 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!math10Collapsed) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
+      if (!math10Collapsed) issues.push(`[${vp.name}] math-10: #btnToggleAllSolutions did not collapse #math10-master-solution and axis <details>`);
+      for (const m10Mode of ['signed-area', 'mean-value', 'between-curves', 'revolution']) {
+        await page.click(`[data-m10-mode="${m10Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math10-sim-${m10Mode}`);
+        if (m10Mode === 'signed-area') {
+          await page.click('[data-m10-f="poly"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math10-sim-poly');
+          await page.click('[data-m10-f="sin"]');
+        } else if (m10Mode === 'mean-value') {
+          await page.click('[data-m10-mv="log"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math10-sim-mv-log');
+          await page.click('[data-m10-mv="wave"]');
+        } else if (m10Mode === 'between-curves') {
+          await page.click('[data-m10-uv="trig"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math10-sim-uv-trig');
+          await page.click('[data-m10-uv="xexp"]');
+        } else if (m10Mode === 'revolution') {
+          await page.click('[data-m10-rev="root"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math10-sim-rev-root');
+          await page.click('[data-m10-rev="cone"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
