@@ -509,7 +509,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-10",
       "num": "10",
       "semester": 2,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
       "titleAr": "الحساب التكاملي",
       "titleFr": "Calcul intégral",
       "summary": "تكامل دالة متصلة على قطعة، خاصيات التكامل (الخطانية، علاقة شال، الترتيب، القيمة المتوسطة)، المكاملة بالأجزاء، وحساب المساحات والحجوم.",
@@ -518,13 +519,25 @@ window.EulerAcademy.registerSubject({
           "id": "m10-ax1",
           "num": "المحور 01",
           "titleAr": "حساب تكامل دالة متصلة باستعمال الدوال الأصلية، علاقة شال، الخطانية، والتكامل والترتيب",
-          "titleFr": "Définition de l’intégrale et propriétés fondamentales"
+          "titleFr": "Définition de l’intégrale et propriétés fondamentales",
+          "status": "completed",
+          "requirements": [
+            "حساب $\\int_a^b f(x)\\,dx = [F(x)]_a^b$ باستعمال الدوال الأصلية الاعتيادية والمركبة ($u'u^r$, $\\frac{u'}{u}$, $u'e^u$, $\\frac{u'}{\\sqrt{u}}$ وإخطاط $\\cos^2 x, \\sin^2 x$).",
+            "تطبيق الخطانية وعلاقة شال لفصل تكامل القيم المطلقة $|u(x)|$ والدوال المعرفة بأجزاء، مع التفكيك الكسري البسيط دون تغيير المتغير (الخاص بـ SM).",
+            "استعمال خاصيات الإيجابية والترتيب (بشرط $a \\le b$) لحصر التكامل ودراسة رتابة وتقارب المتتاليات التكاملية $I_n$، وحساب القيمة المتوسطة $\\mu$."
+          ]
         },
         {
           "id": "m10-ax2",
           "num": "المحور 02",
           "titleAr": "تقنية المكاملة بالأجزاء (Intégration par parties)",
-          "titleFr": "Technique d’intégration par parties"
+          "titleFr": "Technique d’intégration par parties",
+          "status": "completed",
+          "requirements": [
+            "التمكن من صيغة $\\int_a^b u(x)v'(x)\\,dx = [u(x)v(x)]_a^b - \\int_a^b u'(x)v(x)\\,dx$ مع التصريح باختيار $u, v'$ وحساب $u', v$ المتصلتين على $[a,b]$.",
+            "إتقان سُلم أولويات الاختيار ALPES (اللوغاريتم $\\ln$ دائماً في $u$، ثم كثير الحدود، ثم الأسية والمثلثية) واستخدام حيلة $v(x)=x+c$ في $\\ln(x+c)$.",
+            "تنفيذ مكاملة مزدوجة بالأجزاء لخفض درجة كثير حدود أو إغلاق حلقة $\\int e^{ax}\\sin(bx)\\,dx$، واستنتاج علاقات الترجع التكاملية $(I_n)$."
+          ]
         },
         {
           "id": "m10-ax3",
