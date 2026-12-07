@@ -1943,30 +1943,60 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open chem-09 to verify c09-ax1 + c09-ax2 SVGs, KaTeX & details toggleAll
+      // Cold deep-link open chem-09 to verify c09-ax1 + c09-ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/chem-09`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
-      await page.waitForTimeout(200);
+      await page.waitForTimeout(250);
       const chem9Open = await page.evaluate(() => {
+        const sol = document.getElementById('chem9-master-solution');
+        const tr = document.querySelector('[onclick*="chem9-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardOrganicGroupsAndEsterNomenclature')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardOrganicGroupsAndEsterNomenclature')
           && document.getElementById('svgCardEsterificationKineticsAndEquilibrium')
+          && document.getElementById('svgCardExamChem9Flasks')
+          && document.getElementById('svgCardExamChem9Curve')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!chem9Open) issues.push(`[${vp.name}] chem-09: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!chem9Open) issues.push(`[${vp.name}] chem-09: #btnToggleAllSolutions did not expand #chem9-master-solution and both axis <details> or SVG cards missing`);
       const chem9Stats = await inspectDom('lesson-chem-09');
-      if (chem9Stats.katexCount < 220) issues.push(`[${vp.name}] chem-09 expected >=220 KaTeX nodes, got ${chem9Stats.katexCount}`);
+      if (chem9Stats.katexCount < 410) issues.push(`[${vp.name}] chem-09 expected >=410 KaTeX nodes, got ${chem9Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const chem9Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('chem9-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!chem9Collapsed) issues.push(`[${vp.name}] chem-09: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!chem9Collapsed) issues.push(`[${vp.name}] chem-09: #btnToggleAllSolutions did not collapse #chem9-master-solution and axis <details>`);
+      for (const c9Mode of ['kinetics', 'yield-shift', 'alcohol-class', 'qri-mixture']) {
+        await page.click(`[data-c9-mode="${c9Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`chem9-sim-${c9Mode}`);
+        if (c9Mode === 'kinetics') {
+          await page.click('[data-c9-cond="std"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem9-sim-cond-std');
+          await page.click('[data-c9-cond="cat"]');
+        } else if (c9Mode === 'yield-shift') {
+          await page.click('[data-c9-shift="water"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem9-sim-shift-water');
+          await page.click('[data-c9-shift="alcohol"]');
+        } else if (c9Mode === 'alcohol-class') {
+          await page.click('[data-c9-cls="3"]');
+          await page.click('[data-c9-dir="hyd"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem9-sim-cls3-hyd');
+          await page.click('[data-c9-cls="1"]');
+          await page.click('[data-c9-dir="est"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

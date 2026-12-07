@@ -348,10 +348,17 @@ window.EulerAcademy.registerSubject({
       "num": "09",
       "unit": "الجزء 4: التحكم في تطور المجموعات الكيميائية",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة (100% من المحاور)",
+      "progressText": "مكتمل (100% — المعجم ومختبر الأسترة والفرض 20/20)",
       "titleAr": "تفاعلات الأسترة والحلمأة",
       "titleFr": "Réactions d’estérification et d’hydrolyse",
       "summary": "تسمية الكحولات والأحماض الكربوكسيلية والإسترات، مميزات تفاعلي الأسترة والحلمأة (بطيئان، محدودان، لا حراريان)، والتوازن أسترة-حلمأة.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°9 (20/20)",
+      "simulator": {
+        "navLabel": "⚗️ مختبر الأسترة والحلمأة (4 أنماط)",
+        "script": "./simulators/chem-09.js"
+      },
       "axes": [
         {
           "id": "c09-ax1",
