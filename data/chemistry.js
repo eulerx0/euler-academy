@@ -391,10 +391,17 @@ window.EulerAcademy.registerSubject({
       "num": "10",
       "unit": "الجزء 4: التحكم في تطور المجموعات الكيميائية",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر التطور والتصبن والفرض 20/20)",
       "titleAr": "التحكم في تطور المجموعات الكيميائية",
       "titleFr": "Contrôle de l’évolution des systèmes chimiques",
       "summary": "مردود التحول $r = n_{\\text{exp}}/n_{\\text{th}}$، المعدات التجريبية، تحسين مردود تصنيع إستر باستعمال أنهيدريد الحمض أو إزالة أحد النواتج، انتقائية الحفاز، وتفاعل التصبن وخصائص الصابون.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°10 (20/20)",
+      "simulator": {
+        "navLabel": "⚗️ مختبر الأنهيدريد والتصبن (4 أنماط)",
+        "script": "./simulators/chem-10.js"
+      },
       "axes": [
         {
           "id": "c10-ax1",

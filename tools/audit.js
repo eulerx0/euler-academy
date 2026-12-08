@@ -2115,30 +2115,63 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open chem-10 to verify c10-ax1 + c10-ax2, SVG cards, KaTeX & details toggleAll
+      // Cold deep-link open chem-10 to verify c10-ax1 + c10-ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/chem-10`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const chem10Open = await page.evaluate(() => {
+        const sol = document.getElementById('chem10-master-solution');
+        const tr = document.querySelector('[onclick*="chem10-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardRefluxVsAnhydrideReaction')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardRefluxVsAnhydrideReaction')
           && document.getElementById('svgCardSaponificationAndSoapMicelle')
+          && document.getElementById('svgCardExamChem10DistillationSetup')
+          && document.getElementById('svgCardExamChem10CondGraph')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!chem10Open) issues.push(`[${vp.name}] chem-10: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!chem10Open) issues.push(`[${vp.name}] chem-10: #btnToggleAllSolutions did not expand #chem10-master-solution and both axis <details> or SVG cards missing`);
       const chem10Stats = await inspectDom('lesson-chem-10');
-      if (chem10Stats.katexCount < 245) issues.push(`[${vp.name}] chem-10 expected >=245 KaTeX nodes, got ${chem10Stats.katexCount}`);
+      if (chem10Stats.katexCount < 415) issues.push(`[${vp.name}] chem-10 expected >=415 KaTeX nodes, got ${chem10Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const chem10Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('chem10-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!chem10Collapsed) issues.push(`[${vp.name}] chem-10: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!chem10Collapsed) issues.push(`[${vp.name}] chem-10: #btnToggleAllSolutions did not collapse #chem10-master-solution and axis <details>`);
+      for (const c10Mode of ['anhydride', 'yield-calc', 'saponification', 'micelle']) {
+        await page.click(`[data-c10-mode="${c10Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`chem10-sim-${c10Mode}`);
+        if (c10Mode === 'anhydride') {
+          await page.click('[data-c10-cond="std-acid"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem10-sim-cond-std');
+          await page.click('[data-c10-cond="anhydride"]');
+        } else if (c10Mode === 'yield-calc') {
+          await page.click('[data-c10-mix="stoech"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem10-sim-mix-stoech');
+          await page.click('[data-c10-mix="alc-lim"]');
+        } else if (c10Mode === 'saponification') {
+          await page.click('[data-c10-sap="cond"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem10-sim-sap-cond');
+          await page.click('[data-c10-sap="triester"]');
+        } else if (c10Mode === 'micelle') {
+          await page.click('[data-c10-med="eau-dure"]');
+          await page.waitForTimeout(100);
+          await inspectDom('chem10-sim-med-dure');
+          await page.click('[data-c10-med="eau-pure"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
