@@ -2115,6 +2115,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open chem-10 to verify c10-ax1 + c10-ax2, SVG cards, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/chem-10`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const chem10Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardRefluxVsAnhydrideReaction')
+          && document.getElementById('svgCardSaponificationAndSoapMicelle')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!chem10Open) issues.push(`[${vp.name}] chem-10: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const chem10Stats = await inspectDom('lesson-chem-10');
+      if (chem10Stats.katexCount < 245) issues.push(`[${vp.name}] chem-10 expected >=245 KaTeX nodes, got ${chem10Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const chem10Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!chem10Collapsed) issues.push(`[${vp.name}] chem-10: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
