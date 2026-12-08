@@ -451,7 +451,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-10",
       "num": "10",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "قوانين نيوتن",
       "titleFr": "Les lois de Newton",
       "summary": "متجهة الموضع والسرعة والتسارع في معلم ديكارتي وأساس فريني، القانون الثاني لنيوتن $\\sum \\vec{F}_{ext} = m \\vec{a}_G$، والحركة المستقيمية على مستوى أفقي ومائل.",
@@ -460,13 +461,25 @@ window.EulerAcademy.registerSubject({
           "id": "p10-ax1",
           "num": "المحور 01",
           "titleAr": "متجهة السرعة اللحظية ومتجهة التسارع في معلم ديكارتي وفي أساس فريني $(\\vec{u}, \\vec{n})$",
-          "titleFr": "Vecteurs vitesse et accélération (Repère cartésien et base de Frenet)"
+          "titleFr": "Vecteurs vitesse et accélération (Repère cartésien et base de Frenet)",
+          "status": "completed",
+          "requirements": [
+            "استخراج تعبيري $\\vec{v}_G(\\dot{x},\\dot{y},\\dot{z})$ و $\\vec{a}_G(\\ddot{x},\\ddot{y},\\ddot{z})$ ومنظميهما في معلم ديكارتي، وحساب السرعة والتسارع تجريبياً بالتأطير ($2\\tau$) مع إقصاء الزمن لاستنتاج معادلة المسار.",
+            "توظيف أساس فريني $\\vec{a}_G = a_T\\vec{u} + a_N\\vec{n}$ ($a_T = \\frac{dv}{dt}$ و $a_N = \\frac{v^2}{\\rho}$) وحساب شعاع الانحناء $\\rho$ ومنظم التسارع الكلي $a_G = \\sqrt{a_T^2 + a_N^2}$.",
+            "تحديد طبيعة الحركة (متسارعة، متباطئة، منتظمة) بدقة باستعمال إشارة الجداء السلمي $\\vec{a}_G \\cdot \\vec{v}_G$."
+          ]
         },
         {
           "id": "p10-ax2",
           "num": "المحور 02",
           "titleAr": "القانون الثاني لنيوتن وتطبيقه على حركة مركز قصور جسم صلب على مستوى أفقي أو مائل مع أو بدون احتكاك",
-          "titleFr": "Deuxième loi de Newton et mouvements rectilignes"
+          "titleFr": "Deuxième loi de Newton et mouvements rectilignes",
+          "status": "completed",
+          "requirements": [
+            "صياغة القانون الثاني لنيوتن $\\sum\\vec{F}_{ext} = m\\vec{a}_G$ في معلم أرضي غاليلي مع جرد القوى الخارجية ومعادلة الأبعاد $[F] = \\mathrm{M}\\mathrm{L}\\mathrm{T}^{-2}$.",
+            "إسقاط القوى ($\\vec{P}, \\vec{R}_N, \\vec{f}, \\vec{T}$) على مستوى أفقي أو مائل بزاوية $\\alpha$ (صعوداً ونزولاً) لتحديد التسارع $a_G$ والمعادلات الزمنية والعلاقة $v_B^2 - v_A^2 = 2a_x(x_B-x_A)$.",
+            "حساب المقادير التحريكية: $f$، $R_N$، شدة رد الفعل الكلي $R = \\sqrt{R_N^2 + f^2}$، وزاوية ومعامل الاحتكاك $\\tan\\varphi = \\frac{f}{R_N}$ واستغلال مخطط السرعة $v(t)$."
+          ]
         }
       ]
     },

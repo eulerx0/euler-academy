@@ -2057,6 +2057,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open phys-10 to verify p10-ax1 + p10-ax2, SVGs, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-10`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const phys10Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardCartesianVsFrenetKinematics')
+          && document.getElementById('svgCardInclinedPlaneForcesProjection')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!phys10Open) issues.push(`[${vp.name}] phys-10: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const phys10Stats = await inspectDom('lesson-phys-10');
+      if (phys10Stats.katexCount < 290) issues.push(`[${vp.name}] phys-10 expected >=290 KaTeX nodes, got ${phys10Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys10Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!phys10Collapsed) issues.push(`[${vp.name}] phys-10: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
