@@ -452,10 +452,17 @@ window.EulerAcademy.registerSubject({
       "num": "10",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر نيوتن والفرض 20/20)",
       "titleAr": "قوانين نيوتن",
       "titleFr": "Les lois de Newton",
       "summary": "متجهة الموضع والسرعة والتسارع في معلم ديكارتي وأساس فريني، القانون الثاني لنيوتن $\\sum \\vec{F}_{ext} = m \\vec{a}_G$، والحركة المستقيمية على مستوى أفقي ومائل.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°10 (20/20)",
+      "simulator": {
+        "navLabel": "⚖️ مختبر قوانين نيوتن (4 أنماط)",
+        "script": "./simulators/phys-10.js"
+      },
       "axes": [
         {
           "id": "p10-ax1",

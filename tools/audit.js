@@ -2057,30 +2057,63 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-10 to verify p10-ax1 + p10-ax2, SVGs, KaTeX & details toggleAll
+      // Cold deep-link open phys-10 to verify p10-ax1 + p10-ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-10`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const phys10Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys10-master-solution');
+        const tr = document.querySelector('[onclick*="phys10-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardCartesianVsFrenetKinematics')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardCartesianVsFrenetKinematics')
           && document.getElementById('svgCardInclinedPlaneForcesProjection')
+          && document.getElementById('svgCardExamPhys10TwoStage')
+          && document.getElementById('svgCardExamPhys10VtGraph')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys10Open) issues.push(`[${vp.name}] phys-10: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!phys10Open) issues.push(`[${vp.name}] phys-10: #btnToggleAllSolutions did not expand #phys10-master-solution and both axis <details> or SVG cards missing`);
       const phys10Stats = await inspectDom('lesson-phys-10');
-      if (phys10Stats.katexCount < 290) issues.push(`[${vp.name}] phys-10 expected >=290 KaTeX nodes, got ${phys10Stats.katexCount}`);
+      if (phys10Stats.katexCount < 485) issues.push(`[${vp.name}] phys-10 expected >=485 KaTeX nodes, got ${phys10Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys10Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys10-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!phys10Collapsed) issues.push(`[${vp.name}] phys-10: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!phys10Collapsed) issues.push(`[${vp.name}] phys-10: #btnToggleAllSolutions did not collapse #phys10-master-solution and axis <details>`);
+      for (const p10Mode of ['frenet-motion', 'dot-sign', 'inclined-plane', 'pulley-couple']) {
+        await page.click(`[data-p10-mode="${p10Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys10-sim-${p10Mode}`);
+        if (p10Mode === 'frenet-motion') {
+          await page.click('[data-p10-fr="circ-uni"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys10-sim-fr-uni');
+          await page.click('[data-p10-fr="circ-acc"]');
+        } else if (p10Mode === 'dot-sign') {
+          await page.click('[data-p10-dot="brake"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys10-sim-dot-brake');
+          await page.click('[data-p10-dot="bounce"]');
+        } else if (p10Mode === 'inclined-plane') {
+          await page.click('[data-p10-inc="up"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys10-sim-inc-up');
+          await page.click('[data-p10-inc="down"]');
+        } else if (p10Mode === 'pulley-couple') {
+          await page.click('[data-p10-sys="heavy"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys10-sim-sys-heavy');
+          await page.click('[data-p10-sys="std"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
