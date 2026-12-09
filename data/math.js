@@ -565,7 +565,7 @@ window.EulerAcademy.registerSubject({
       "num": "11",
       "semester": 2,
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
+      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "الهندسة الفضائية (الجداء السلمي والفلكة والجداء المتجهي)",
       "titleFr": "Géométrie dans l’espace (Produit scalaire, Sphère et Produit vectoriel)",
       "summary": "الجداء السلمي في الفضاء، المعادلة الديكارتية لمستوى، مسافة نقطة عن مستوى، الدراسة التحليلية للفلكة، والجداء المتجهي وتطبيقاته.",
@@ -598,7 +598,13 @@ window.EulerAcademy.registerSubject({
           "id": "m11-ax3",
           "num": "المحور 03",
           "titleAr": "الجداء المتجهي $\\vec{u} \\wedge \\vec{v}$، استقامية متجهتين، مساحة مثلث $S = \\frac{1}{2}\\|\\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\|$، ومسافة نقطة عن مستقيم",
-          "titleFr": "Produit vectoriel, aire d’un triangle et distance point-droite"
+          "titleFr": "Produit vectoriel, aire d’un triangle et distance point-droite",
+          "status": "completed",
+          "requirements": [
+            "حساب إحداثيات الجداء المتجهي $\\vec{u}\\wedge\\vec{v}$ في أساس متعامد ممنظم مباشر بالمحددات الصغرى (مع إشارة الناقص أمام $\\vec{j}$) وتوظيف التخالفية ومنظمه $\\|\\vec{u}\\wedge\\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\,|\\sin(\\vec{u},\\vec{v})|$.",
+            "التحقق من استقامية أو عدم استقامية نقط ($\\overrightarrow{AB}\\wedge\\overrightarrow{AC} \\neq \\vec{0}$)، استنتاج المتجهة المنظمية $\\vec{n} = \\overrightarrow{AB}\\wedge\\overrightarrow{AC}$ على $(ABC)$، وحساب مساحة المثلث $\\frac{1}{2}\\|\\overrightarrow{AB}\\wedge\\overrightarrow{AC}\\|$ ومتوازي الأضلاع.",
+            "تطبيق صيغة مسافة نقطة عن مستقيم $d(\\Omega,(D)) = \\frac{\\|\\overrightarrow{A\\Omega}\\wedge\\vec{u}\\|}{\\|\\vec{u}\\|}$ لدراسة تقاطع مستقيم وفلكة في أمثلة عددية."
+          ]
         }
       ]
     },
