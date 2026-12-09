@@ -494,7 +494,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-11",
       "num": "11",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "تطبيقات: السقوط الرأسي لجسم صلب",
       "titleFr": "Applications : Chute verticale d’un solide",
       "summary": "السقوط الرأسي باحتكاك في مائع (دافعة أرخميدس وقوة الاحتكاك $f = kv^n$)، المعادلة التفاضلية، السرعة الحدية $v_{lim}$، طريقة أويلر، والسقوط الرأسي الحر.",
@@ -503,13 +504,25 @@ window.EulerAcademy.registerSubject({
           "id": "p11-ax1",
           "num": "المحور 01",
           "titleAr": "السقوط الرأسي باحتكاك في مائع: المعادلة التفاضلية، التسارع البدئي $a_0$، السرعة الحدية $v_{lim}$، الزمن المميز $\\tau$، وطريقة أويلر",
-          "titleFr": "Chute verticale avec frottement fluide et méthode d’Euler"
+          "titleFr": "Chute verticale avec frottement fluide et méthode d’Euler",
+          "status": "completed",
+          "requirements": [
+            "جرد القوى (الوزن $\\vec{P}$، دافعة أرخميدس $\\vec{F}_A$، وقوة الاحتكاك المائع $\\vec{f} = -kv^n\\vec{k}$) وإثبات المعادلة التفاضلية $\\frac{dv_G}{dt} = A - Bv_G^n$ بتطبيق القانون الثاني لنيوتن.",
+            "استغلال منحنى $v_G(t)$ للتمييز بين النظام البدئي والنظام الدائم وتعيين $a_0 = A$، السرعة الحدية $v_\\ell = (A/B)^{1/n}$، الزمن المميز $\\tau = v_\\ell/a_0$، ووحدة معامل الاحتكاك $k$ بالتحليل البعدي.",
+            "تطبيق طريقة أويلر التكرارية ($a_i = A - Bv_i^n$ و $v_{i+1} = v_i + a_i\\Delta t$) لحساب السرعة والتسارع رقمياً بخطوة زمنية $\\Delta t$."
+          ]
         },
         {
           "id": "p11-ax2",
           "num": "المحور 02",
           "titleAr": "السقوط الرأسي الحر والمعادلات الزمنية للحركة $v_z(t)$ و $z(t)$",
-          "titleFr": "Chute verticale libre d’un solide"
+          "titleFr": "Chute verticale libre d’un solide",
+          "status": "completed",
+          "requirements": [
+            "تعريف السقوط الحر ($\\vec{P}$ فقط $\\implies \\vec{a}_G = \\vec{g}$ مستقل عن الكتلة) وكتابة المعادلتين التفاضليتين والزمنيتين $v_z(t) = \\pm gt + v_{0z}$ و $z(t) = \\pm\\frac{1}{2}gt^2 + v_{0z}t + z_0$ حسب توجيه $(Oz)$.",
+            "تحديد إحداثيات الذروة $S$ ($v_S=0$ مع بقاء $a_S=-g \\neq 0$) عند القذف الصاعد وحل معادلة الاصطدام والتمكن من العلاقة المستقلة عن الزمن $v_B^2 - v_A^2 = 2a_z(z_B-z_A)$.",
+            "تفسير تزامن السقوط الحر لأجسام مختلفة الكتل وتوظيف الشروط البدئية في المسائل التطبيقية."
+          ]
         }
       ]
     },
