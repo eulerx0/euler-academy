@@ -2173,31 +2173,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-11 to verify m11-ax1..ax3, SVG cards, KaTeX & details toggleAll
+      // Cold deep-link open math-11 to verify m11-ax1..ax3, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-11`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const math11Open = await page.evaluate(() => {
+        const sol = document.getElementById('math11-master-solution');
+        const tr = document.querySelector('[onclick*="math11-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardDotProductPlaneAndDistance')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardDotProductPlaneAndDistance')
           && document.getElementById('svgCardSpherePlaneLinePositions')
           && document.getElementById('svgCardCrossProductAreaAndPointLineDist')
+          && document.getElementById('svgCardExamMath11SphereCross')
+          && document.getElementById('svgCardExamMath11Pyramid')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!math11Open) issues.push(`[${vp.name}] math-11: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!math11Open) issues.push(`[${vp.name}] math-11: #btnToggleAllSolutions did not expand #math11-master-solution and all 3 axis <details> or SVG cards missing`);
       const math11Stats = await inspectDom('lesson-math-11');
-      if (math11Stats.katexCount < 505) issues.push(`[${vp.name}] math-11 expected >=505 KaTeX nodes, got ${math11Stats.katexCount}`);
+      if (math11Stats.katexCount < 740) issues.push(`[${vp.name}] math-11 expected >=740 KaTeX nodes, got ${math11Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math11Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math11-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 3 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!math11Collapsed) issues.push(`[${vp.name}] math-11: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
+      if (!math11Collapsed) issues.push(`[${vp.name}] math-11: #btnToggleAllSolutions did not collapse #math11-master-solution and axis <details>`);
+      for (const m11Mode of ['plane-dist', 'sphere-plane', 'cross-area', 'line-sphere']) {
+        await page.click(`[data-m11-mode="${m11Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math11-sim-${m11Mode}`);
+        if (m11Mode === 'plane-dist') {
+          await page.click('[data-m11-om="org"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math11-sim-om-org');
+          await page.click('[data-m11-om="std"]');
+        } else if (m11Mode === 'sphere-plane') {
+          await page.click('[data-m11-rad="3"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math11-sim-rad-3');
+          await page.click('[data-m11-rad="5"]');
+        } else if (m11Mode === 'cross-area') {
+          await page.click('[data-m11-cr="med"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math11-sim-cr-med');
+          await page.click('[data-m11-cr="pvec"]');
+        } else if (m11Mode === 'line-sphere') {
+          await page.click('[data-m11-lsr="2"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math11-sim-lsr-2');
+          await page.click('[data-m11-lsr="3"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

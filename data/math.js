@@ -565,10 +565,17 @@ window.EulerAcademy.registerSubject({
       "num": "11",
       "semester": 2,
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر الهندسة الفضائية والفرض 20/20)",
       "titleAr": "الهندسة الفضائية (الجداء السلمي والفلكة والجداء المتجهي)",
       "titleFr": "Géométrie dans l’espace (Produit scalaire, Sphère et Produit vectoriel)",
       "summary": "الجداء السلمي في الفضاء، المعادلة الديكارتية لمستوى، مسافة نقطة عن مستوى، الدراسة التحليلية للفلكة، والجداء المتجهي وتطبيقاته.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°11 (20/20)",
+      "simulator": {
+        "navLabel": "🌌 مختبر الهندسة الفضائية (4 أنماط)",
+        "script": "./simulators/math-11.js"
+      },
       "axes": [
         {
           "id": "m11-ax1",
