@@ -2173,6 +2173,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open math-11 to verify m11-ax1 + m11-ax2, SVG cards, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/math-11`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const math11Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardDotProductPlaneAndDistance')
+          && document.getElementById('svgCardSpherePlaneLinePositions')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!math11Open) issues.push(`[${vp.name}] math-11: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const math11Stats = await inspectDom('lesson-math-11');
+      if (math11Stats.katexCount < 355) issues.push(`[${vp.name}] math-11 expected >=355 KaTeX nodes, got ${math11Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const math11Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!math11Collapsed) issues.push(`[${vp.name}] math-11: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);

@@ -564,7 +564,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-11",
       "num": "11",
       "semester": 2,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
       "titleAr": "الهندسة الفضائية (الجداء السلمي والفلكة والجداء المتجهي)",
       "titleFr": "Géométrie dans l’espace (Produit scalaire, Sphère et Produit vectoriel)",
       "summary": "الجداء السلمي في الفضاء، المعادلة الديكارتية لمستوى، مسافة نقطة عن مستوى، الدراسة التحليلية للفلكة، والجداء المتجهي وتطبيقاته.",
@@ -573,13 +574,25 @@ window.EulerAcademy.registerSubject({
           "id": "m11-ax1",
           "num": "المحور 01",
           "titleAr": "الجداء السلمي في الفضاء، المعادلة الديكارتية لمستوى معرف بنقطة ومتجهة منظمية، ومسافة نقطة عن مستوى $d(\\Omega, (P))$",
-          "titleFr": "Produit scalaire, équation d’un plan et distance point-plan"
+          "titleFr": "Produit scalaire, équation d’un plan et distance point-plan",
+          "status": "completed",
+          "requirements": [
+            "التعبير التحليلي للجداء السلمي $\\vec{u}\\cdot\\vec{v} = xx'+yy'+zz'$ والمنظم والمسافة $AB$ وشرط التعامد $\\vec{u}\\cdot\\vec{v} = 0$ وحساب $\\cos(\\vec{u},\\vec{v})$.",
+            "تحديد المعادلة الديكارتية لمستوى $(P): ax+by+cz+d=0$ بنقطة ومتجهة منظمية $\\vec{n}(a,b,c)$ ودراسة التوازي والتعامد بين مستويين أو مستقيم ومستوى وتحديد مجموعة النقط $\\vec{u}\\cdot\\overrightarrow{AM} = k$.",
+            "حساب مسافة نقطة عن مستوى $d(\\Omega,(P)) = \\frac{|ax_0+by_0+cz_0+d|}{\\sqrt{a^2+b^2+c^2}}$ وكتابة التمثيل البارامتري للعمودي وتعيين المسقط العمودي $H$."
+          ]
         },
         {
           "id": "m11-ax2",
           "num": "المحور 02",
           "titleAr": "معادلة الفلكة $(S)$ والتمثيل البارامتري لفلكة، المستوى المماس لفلكة، والأوضاع النسبية لفلكة ومستوى ولفلكة ومستقيم (في أمثلة عددية)",
-          "titleFr": "Étude analytique de la sphère et positions relatives"
+          "titleFr": "Étude analytique de la sphère et positions relatives",
+          "status": "completed",
+          "requirements": [
+            "تحديد المعادلة الديكارتية لفلكة بمركز وشعاع أو بقطر $[AB]$ ($\\overrightarrow{MA}\\cdot\\overrightarrow{MB}=0$) والتمثيل البارامتري للفلكة ودراسة $x^2+y^2+z^2+ax+by+cz+d=0$ عبر $\\Delta$.",
+            "استنتاج معادلة المستوى المماس $(T)$ في نقطة $A \\in (S)$ عبر $\\overrightarrow{\\Omega A}\\cdot\\overrightarrow{AM}=0$ ودراسة الوضع النسبي لفلكة ومستوى بمقارنة $d(\\Omega,(P))$ مع $R$ (وحساب $r=\\sqrt{R^2-d^2}$ وتحديد المركز $H$).",
+            "دراسة الوضع النسبي لفلكة ومستقيم في أمثلة عددية فقط (بتعويض التمثيل البارامتري للمستقيم في معادلة الفلكة) وفق توجيهات المقرر الرسمي 2BAC PC."
+          ]
         },
         {
           "id": "m11-ax3",
