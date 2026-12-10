@@ -2232,30 +2232,63 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-11 to verify p11-ax1 + p11-ax2, SVG cards, KaTeX & details toggleAll
+      // Cold deep-link open phys-11 to verify p11-ax1 + p11-ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-11`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const phys11Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys11-master-solution');
+        const tr = document.querySelector('[onclick*="phys11-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardFluidFallForcesAndVtEuler')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardFluidFallForcesAndVtEuler')
           && document.getElementById('svgCardVerticalFreeFallUpVsDown')
+          && document.getElementById('svgCardExamPhys11FluidVt')
+          && document.getElementById('svgCardExamPhys11FreeFallPz')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys11Open) issues.push(`[${vp.name}] phys-11: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      if (!phys11Open) issues.push(`[${vp.name}] phys-11: #btnToggleAllSolutions did not expand #phys11-master-solution and both axis <details> or SVG cards missing`);
       const phys11Stats = await inspectDom('lesson-phys-11');
-      if (phys11Stats.katexCount < 305) issues.push(`[${vp.name}] phys-11 expected >=305 KaTeX nodes, got ${phys11Stats.katexCount}`);
+      if (phys11Stats.katexCount < 580) issues.push(`[${vp.name}] phys-11 expected >=580 KaTeX nodes, got ${phys11Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys11Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys11-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!phys11Collapsed) issues.push(`[${vp.name}] phys-11: #btnToggleAllSolutions did not collapse both axis <details>`);
+      if (!phys11Collapsed) issues.push(`[${vp.name}] phys-11: #btnToggleAllSolutions did not collapse #phys11-master-solution and axis <details>`);
+      for (const p11Mode of ['fluid-fall', 'n1-vs-n2', 'euler-step', 'free-fall']) {
+        await page.click(`[data-p11-mode="${p11Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys11-sim-${p11Mode}`);
+        if (p11Mode === 'fluid-fall') {
+          await page.click('[data-p11-fluid="water"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys11-sim-fluid-water');
+          await page.click('[data-p11-fluid="oil"]');
+        } else if (p11Mode === 'n1-vs-n2') {
+          await page.click('[data-p11-mod="lin"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys11-sim-mod-lin');
+          await page.click('[data-p11-mod="both"]');
+        } else if (p11Mode === 'euler-step') {
+          await page.click('[data-p11-dt="coarse"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys11-sim-dt-coarse');
+          await page.click('[data-p11-dt="med"]');
+        } else if (p11Mode === 'free-fall') {
+          await page.click('[data-p11-ff="up0"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys11-sim-ff-up0');
+          await page.click('[data-p11-ff="vac"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

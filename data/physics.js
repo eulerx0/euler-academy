@@ -495,10 +495,17 @@ window.EulerAcademy.registerSubject({
       "num": "11",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر السقوط الرأسي والفرض 20/20)",
       "titleAr": "تطبيقات: السقوط الرأسي لجسم صلب",
       "titleFr": "Applications : Chute verticale d’un solide",
       "summary": "السقوط الرأسي باحتكاك في مائع (دافعة أرخميدس وقوة الاحتكاك $f = kv^n$)، المعادلة التفاضلية، السرعة الحدية $v_{lim}$، طريقة أويلر، والسقوط الرأسي الحر.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°11 (20/20)",
+      "simulator": {
+        "navLabel": "🪂 مختبر السقوط الرأسي (4 أنماط)",
+        "script": "./simulators/phys-11.js"
+      },
       "axes": [
         {
           "id": "p11-ax1",
