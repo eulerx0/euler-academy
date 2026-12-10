@@ -2290,31 +2290,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open math-12 to verify m12-ax1..ax3, SVG cards, KaTeX & details toggleAll
+      // Cold deep-link open math-12 to verify m12-ax1..ax3, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/math-12`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const math12Open = await page.evaluate(() => {
+        const sol = document.getElementById('math12-master-solution');
+        const tr = document.querySelector('[onclick*="math12-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardCombinatoricsThreeTirages')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardCombinatoricsThreeTirages')
           && document.getElementById('svgCardConditionalTreeAndIndependence')
           && document.getElementById('svgCardRandomVariableAndBinomial')
+          && document.getElementById('svgCardExamMath12Tree')
+          && document.getElementById('svgCardExamMath12VarBar')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!math12Open) issues.push(`[${vp.name}] math-12: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!math12Open) issues.push(`[${vp.name}] math-12: #btnToggleAllSolutions did not expand #math12-master-solution and all 3 axis <details> or SVG cards missing`);
       const math12Stats = await inspectDom('lesson-math-12');
-      if (math12Stats.katexCount < 420) issues.push(`[${vp.name}] math-12 expected >=420 KaTeX nodes, got ${math12Stats.katexCount}`);
+      if (math12Stats.katexCount < 620) issues.push(`[${vp.name}] math-12 expected >=620 KaTeX nodes, got ${math12Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const math12Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('math12-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 3 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!math12Collapsed) issues.push(`[${vp.name}] math-12: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
+      if (!math12Collapsed) issues.push(`[${vp.name}] math-12: #btnToggleAllSolutions did not collapse #math12-master-solution and axis <details>`);
+      for (const m12Mode of ['tirages', 'cond-tree', 'va-stats', 'binomial']) {
+        await page.click(`[data-m12-mode="${m12Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`math12-sim-${m12Mode}`);
+        if (m12Mode === 'tirages') {
+          await page.click('[data-m12-draw="sans"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math12-sim-draw-sans');
+          await page.click('[data-m12-draw="sim"]');
+        } else if (m12Mode === 'cond-tree') {
+          await page.click('[data-m12-tree="diag"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math12-sim-tree-diag');
+          await page.click('[data-m12-tree="urns"]');
+        } else if (m12Mode === 'va-stats') {
+          await page.click('[data-m12-law="dice"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math12-sim-law-dice');
+          await page.click('[data-m12-law="urn"]');
+        } else if (m12Mode === 'binomial') {
+          await page.click('[data-m12-n="six"]');
+          await page.waitForTimeout(100);
+          await inspectDom('math12-sim-n-six');
+          await page.click('[data-m12-n="four"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);

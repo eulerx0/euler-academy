@@ -620,10 +620,17 @@ window.EulerAcademy.registerSubject({
       "num": "12",
       "semester": 2,
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر الاحتمالات والفرض 20/20)",
       "titleAr": "حساب الاحتمالات",
       "titleFr": "Calcul des probabilités",
       "summary": "التعداد، احتمال حدث، فرضية تساوي الاحتمالات، الاحتمال الشرطي، استقلالية الأحداث، المتغير العشوائي، والأمل الرياضي والمغايرة والحدانية.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°12 (20/20)",
+      "simulator": {
+        "navLabel": "🎲 مختبر الاحتمالات والحدانية (4 أنماط)",
+        "script": "./simulators/math-12.js"
+      },
       "axes": [
         {
           "id": "m12-ax1",
