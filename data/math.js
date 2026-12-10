@@ -619,7 +619,8 @@ window.EulerAcademy.registerSubject({
       "id": "math-12",
       "num": "12",
       "semester": 2,
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
       "titleAr": "حساب الاحتمالات",
       "titleFr": "Calcul des probabilités",
       "summary": "التعداد، احتمال حدث، فرضية تساوي الاحتمالات، الاحتمال الشرطي، استقلالية الأحداث، المتغير العشوائي، والأمل الرياضي والمغايرة والحدانية.",
@@ -628,13 +629,25 @@ window.EulerAcademy.registerSubject({
           "id": "m12-ax1",
           "num": "المحور 01",
           "titleAr": "التعداد (السحب بالتتابع وبإحلال $n^p$، بالتتابع وبدون إحلال $A_n^p$، وفي آن واحد $C_n^p$) وحساب احتمال حدث",
-          "titleFr": "Dénombrement et calcul de probabilités"
+          "titleFr": "Dénombrement et calcul de probabilités",
+          "status": "completed",
+          "requirements": [
+            "توظيف المبدأ الأساسي للتعداد والتمييز الصارم بين نماذج السحب الثلاثة: التزامني $C_n^p$، بالتتابع وبدون إحلال $A_n^p$، وبإحلال $n^p$ مع تطبيق معامل الترتيب $\\frac{p!}{p_1!p_2!\\cdots}$ عند الحاجة.",
+            "حساب احتمال حدث في وضعية تساوي الاحتمالات $P(A)=\\frac{\\text{Card}(A)}{\\text{Card}(\\Omega)}$ والتحقق من الألوان والأرقام والمجموع والجداء.",
+            "استعمال الحدث المضاد $P(\\bar{A})=1-P(A)$ لعبارات «على الأقل واحد» وعلاقة الاتحاد $P(A\\cup B)=P(A)+P(B)-P(A\\cap B)$."
+          ]
         },
         {
           "id": "m12-ax2",
           "num": "المحور 02",
           "titleAr": "الاحتمال الشرطي $P_A(B) = \\frac{P(A \\cap B)}{P(A)}$، شجرة الاحتمالات، واستقلالية حدثين",
-          "titleFr": "Probabilité conditionnelle et indépendance"
+          "titleFr": "Probabilité conditionnelle et indépendance",
+          "status": "completed",
+          "requirements": [
+            "حساب الاحتمال الشرطي $P_A(B)=\\frac{P(A\\cap B)}{P(A)}$ وصيغة الاحتمالات المركبة $P(A\\cap B)=P(A)\\,P_A(B)$ وعكس الشرط $P_B(A)$.",
+            "بناء شجرة الاحتمالات المرجحة وتطبيق صيغة الاحتمالات الكلية $P(B)=P(A)P_A(B)+P(\\bar{A})P_{\\bar{A}}(B)$.",
+            "البرهان العددي على استقلالية حدثين ($P(A\\cap B)=P(A)\\,P(B)$) والتمييز بينها وبين عدم الانسجام ($A\\cap B=\\emptyset$)، وحساب احتمال اختبارين مستقلين."
+          ]
         },
         {
           "id": "m12-ax3",

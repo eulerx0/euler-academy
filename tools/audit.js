@@ -2290,6 +2290,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open math-12 to verify m12-ax1 + m12-ax2, SVG cards, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/math-12`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const math12Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardCombinatoricsThreeTirages')
+          && document.getElementById('svgCardConditionalTreeAndIndependence')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!math12Open) issues.push(`[${vp.name}] math-12: #btnToggleAllSolutions did not expand both axis <details> or SVG cards missing`);
+      const math12Stats = await inspectDom('lesson-math-12');
+      if (math12Stats.katexCount < 280) issues.push(`[${vp.name}] math-12 expected >=280 KaTeX nodes, got ${math12Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const math12Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(axDetails.length === 2 && axDetails.every((d) => !d.open));
+      });
+      if (!math12Collapsed) issues.push(`[${vp.name}] math-12: #btnToggleAllSolutions did not collapse both axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
