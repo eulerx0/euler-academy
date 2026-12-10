@@ -620,7 +620,7 @@ window.EulerAcademy.registerSubject({
       "num": "12",
       "semester": 2,
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
+      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "حساب الاحتمالات",
       "titleFr": "Calcul des probabilités",
       "summary": "التعداد، احتمال حدث، فرضية تساوي الاحتمالات، الاحتمال الشرطي، استقلالية الأحداث، المتغير العشوائي، والأمل الرياضي والمغايرة والحدانية.",
@@ -653,7 +653,13 @@ window.EulerAcademy.registerSubject({
           "id": "m12-ax3",
           "num": "المحور 03",
           "titleAr": "المتغير العشوائي $X$، قانون الاحتمال، الأمل الرياضي $E(X)$، المغايرة $V(X)$، والانحراف الطرازي، والتوزيع الحداني $B(n,p)$",
-          "titleFr": "Variable aléatoire, espérance, variance et loi binomiale"
+          "titleFr": "Variable aléatoire, espérance, variance et loi binomiale",
+          "status": "completed",
+          "requirements": [
+            "تحديد مجموعة القيم $X(\\Omega)$ وقانون احتمال متغير عشوائي $X$ والتحقق من شرط $\\sum P(X=x_i) = 1$.",
+            "حساب الأمل الرياضي $E(X) = \\sum x_i P(X=x_i)$ والمغايرة $V(X) = E(X^2) - (E(X))^2$ والانحراف الطرازي $\\sigma(X) = \\sqrt{V(X)}$.",
+            "التعرف على التوزيع الحداني $\\mathcal{B}(n, p)$ في اختبارات مستقلة وتطبيق $P(Y=k) = C_n^k p^k(1-p)^{n-k}$ و $E(Y)=np$ و $V(Y)=np(1-p)$."
+          ]
         }
       ]
     }
