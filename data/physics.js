@@ -538,7 +538,7 @@ window.EulerAcademy.registerSubject({
       "num": "12",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
+      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "تطبيقات: الحركات المستوية (القذيفة، المجال المغناطيسي $\\vec{B}$، والأقمار الاصطناعية)",
       "titleFr": "Applications : Mouvements plans (Projectile, champ B et satellites)",
       "summary": "حركة قذيفة في مجال الثقالة المنتظم (المعادلات الزمنية، المسار، القمة $S$، المدى $P$)، حركة دقيقة مشحونة في مجال مغناطيسي منتظم $\\vec{B}$ والانحراف المغناطيسي $D_m$، وحركة الكواكب والأقمار الاصطناعية وقوانين كيبلر.",
@@ -571,7 +571,13 @@ window.EulerAcademy.registerSubject({
           "id": "p12-ax3",
           "num": "المحور 03",
           "titleAr": "حركة دقيقة مشحونة في مجال مغناطيسي منتظم $\\vec{B}$: قوة لورنتز، المسار الدائري ($R = \\frac{mv_0}{|q|B}$)، والانحراف المغناطيسي $D_m$",
-          "titleFr": "Particule chargée dans un champ magnétique uniforme B et déflexion magnétique"
+          "titleFr": "Particule chargée dans un champ magnétique uniforme B et déflexion magnétique",
+          "status": "completed",
+          "requirements": [
+            "تحديد مميزات قوة لورنتز $\\vec{F} = q(\\vec{v} \\wedge \\vec{B})$ وتعيين منحاها بقاعدة اليد اليمنى مع الانتباه لإشارة الشحنة $q$.",
+            "إثبات أن حركة الدقيقة في مجال مغناطيسي منتظم ($\\vec{B} \\perp \\vec{v}_0$) مستوية ودائرية ومنتظمة في أساس فريني ($v=v_0=\\text{Cte}$, $R=\\frac{mv_0}{|q|B}$, $T=\\frac{2\\pi m}{|q|B}$).",
+            "حساب الانحراف المغناطيسي $D_m \\approx \\frac{\\ell \\cdot L}{R} = \\frac{|q|B\\ell L}{mv_0}$ عند الزوايا الصغيرة والتطبيق في فرز النظائر."
+          ]
         }
       ]
     },
