@@ -537,7 +537,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-12",
       "num": "12",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
       "titleAr": "تطبيقات: الحركات المستوية (القذيفة، المجال المغناطيسي $\\vec{B}$، والأقمار الاصطناعية)",
       "titleFr": "Applications : Mouvements plans (Projectile, champ B et satellites)",
       "summary": "حركة قذيفة في مجال الثقالة المنتظم (المعادلات الزمنية، المسار، القمة $S$، المدى $P$)، حركة دقيقة مشحونة في مجال مغناطيسي منتظم $\\vec{B}$ والانحراف المغناطيسي $D_m$، وحركة الكواكب والأقمار الاصطناعية وقوانين كيبلر.",
@@ -546,13 +547,25 @@ window.EulerAcademy.registerSubject({
           "id": "p12-ax1",
           "num": "المحور 01",
           "titleAr": "حركة قذيفة في مجال الثقالة المنتظم: المعادلات الزمنية، معادلة المسار $y(x)$، إحداثيات قمة المسار $S$، والمدى $P$",
-          "titleFr": "Mouvement d’un projectile dans un champ de pesanteur uniforme"
+          "titleFr": "Mouvement d’un projectile dans un champ de pesanteur uniforme",
+          "status": "completed",
+          "requirements": [
+            "تطبيق القانون الثاني لنيوتن في مجال ثقالة منتظم لإثبات $a_x=0$ و $a_y=-g$ واستخراج المعادلتين الزمنيتين $x(t)$ و $y(t)$ ومعادلة المسار الشلجمية $y(x)$.",
+            "تحديد إحداثيات قمة المسار $S$ ($v_y=0$ مع بقاء $v_S=v_0\\cos\\alpha \\neq 0$) والمدى الأفقي $P$ عند $y=y_0$ أو حل معادلة السقوط للأرض عند $y_0 \\gt 0$.",
+            "توظيف معادلة المسار والشروط البدئية لحل مسائل اجتياز الحواجز أو القذف الأفقي ($\\alpha=0$)."
+          ]
         },
         {
           "id": "p12-ax2",
           "num": "المحور 02",
           "titleAr": "قوانين كيبلر الثلاثة وتطبيق القانون الثاني لنيوتن على الحركة الدائرية المنتظمة لكوكب أو قمر اصطناعي ($v$, $T$, والمدار الجيوساكن)",
-          "titleFr": "Mouvement des planètes et des satellites artificiels"
+          "titleFr": "Mouvement des planètes et des satellites artificiels",
+          "status": "completed",
+          "requirements": [
+            "صياغة قوانين كيبلر الثلاثة وتوظيف المرجع المركزي الأرضي أو الشمسي والتجاذب الكوني الجاذب مركزياً.",
+            "إثبات دائرية وانتظام الحركة في أساس فريني، وإثبات تعبيري السرعة المدارية $v = \\sqrt{\\frac{GM_T}{r}}$ والدور المداري وإثبات القانون الثالث لكيبلر $\\frac{T^2}{r^3} = \\frac{4\\pi^2}{GM_T}$ (وعلاقته بـ $g_0 R_T^2$).",
+            "التحقق من الشروط الثلاثة للقمر الساكن بالنسبة للأرض (مستوى خط الاستواء، نفس منحى الدوران، و$T \\approx 24\\text{ h}$)."
+          ]
         },
         {
           "id": "p12-ax3",
