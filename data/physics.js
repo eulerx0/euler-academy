@@ -538,10 +538,17 @@ window.EulerAcademy.registerSubject({
       "num": "12",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر الحركات المستوية والفرض 20/20)",
       "titleAr": "تطبيقات: الحركات المستوية (القذيفة، المجال المغناطيسي $\\vec{B}$، والأقمار الاصطناعية)",
       "titleFr": "Applications : Mouvements plans (Projectile, champ B et satellites)",
       "summary": "حركة قذيفة في مجال الثقالة المنتظم (المعادلات الزمنية، المسار، القمة $S$، المدى $P$)، حركة دقيقة مشحونة في مجال مغناطيسي منتظم $\\vec{B}$ والانحراف المغناطيسي $D_m$، وحركة الكواكب والأقمار الاصطناعية وقوانين كيبلر.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°12 (20/20)",
+      "simulator": {
+        "navLabel": "🚀 مختبر الحركات المستوية (4 أنماط)",
+        "script": "./simulators/phys-12.js"
+      },
       "axes": [
         {
           "id": "p12-ax1",

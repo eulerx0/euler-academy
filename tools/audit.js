@@ -2349,31 +2349,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-12 to verify p12-ax1..ax3, SVG cards, KaTeX & details toggleAll
+      // Cold deep-link open phys-12 to verify p12-ax1..ax3, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-12`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const phys12Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys12-master-solution');
+        const tr = document.querySelector('[onclick*="phys12-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardProjectileTrajectoryAndApex')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardProjectileTrajectoryAndApex')
           && document.getElementById('svgCardKeplerAndCircularSatellite')
           && document.getElementById('svgCardLorentzCircularAndDeflection')
+          && document.getElementById('svgCardExamPhys12Proj')
+          && document.getElementById('svgCardExamPhys12Lorentz')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys12Open) issues.push(`[${vp.name}] phys-12: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!phys12Open) issues.push(`[${vp.name}] phys-12: #btnToggleAllSolutions did not expand #phys12-master-solution and all 3 axis <details> or SVG cards missing`);
       const phys12Stats = await inspectDom('lesson-phys-12');
-      if (phys12Stats.katexCount < 445) issues.push(`[${vp.name}] phys-12 expected >=445 KaTeX nodes, got ${phys12Stats.katexCount}`);
+      if (phys12Stats.katexCount < 630) issues.push(`[${vp.name}] phys-12 expected >=630 KaTeX nodes, got ${phys12Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys12Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys12-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return Boolean(axDetails.length === 3 && axDetails.every((d) => !d.open));
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!phys12Collapsed) issues.push(`[${vp.name}] phys-12: #btnToggleAllSolutions did not collapse all 3 axis <details>`);
+      if (!phys12Collapsed) issues.push(`[${vp.name}] phys-12: #btnToggleAllSolutions did not collapse #phys12-master-solution and axis <details>`);
+      for (const p12Mode of ['projectile', 'kepler-orbit', 'lorentz-circle', 'mag-deflect']) {
+        await page.click(`[data-p12-mode="${p12Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys12-sim-${p12Mode}`);
+        if (p12Mode === 'projectile') {
+          await page.click('[data-p12-proj="vlow"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys12-sim-proj-vlow');
+          await page.click('[data-p12-proj="vmid"]');
+        } else if (p12Mode === 'kepler-orbit') {
+          await page.click('[data-p12-orb="leo"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys12-sim-orb-leo');
+          await page.click('[data-p12-orb="geo"]');
+        } else if (p12Mode === 'lorentz-circle') {
+          await page.click('[data-p12-part="elec"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys12-sim-part-elec');
+          await page.click('[data-p12-part="prot"]');
+        } else if (p12Mode === 'mag-deflect') {
+          await page.click('[data-p12-iso="li"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys12-sim-iso-li');
+          await page.click('[data-p12-iso="cl"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
