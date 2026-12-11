@@ -592,7 +592,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-13",
       "num": "13",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "دوران جسم صلب حول محور ثابت",
       "titleFr": "Rotation d’un solide autour d’un axe fixe",
       "summary": "الأفصول الزاوي $\\theta$، السرعة الزاوية $\\omega = \\dot{\\theta}$، التسارع الزاوي $\\ddot{\\theta}$، والعلاقة الأساسية للديناميك في حالة الدوران $\\sum \\mathcal{M}_{\\Delta}(\\vec{F}_{ext}) = J_{\\Delta} \\cdot \\ddot{\\theta}$.",
@@ -601,13 +602,25 @@ window.EulerAcademy.registerSubject({
           "id": "p13-ax1",
           "num": "المحور 01",
           "titleAr": "معادلات الحركة الدورانية والعلاقة بين المقادير الخطية والمقادير الزاوية ($s = r\\theta$, $v = r\\dot{\\theta}$, $a_T = r\\ddot{\\theta}$)",
-          "titleFr": "Repérage angulaire et cinématique de rotation"
+          "titleFr": "Repérage angulaire et cinématique de rotation",
+          "status": "completed",
+          "requirements": [
+            "معلمة نقطة من جسم في دوران بالأفصول الزاوي $\\theta(t)$ والسرعة الزاوية $\\dot{\\theta}(t)$ والتسارع الزاوي $\\ddot{\\theta}(t)$.",
+            "استغلال العلاقات الخطية–الزاوية في أساس فريني: $s = r\\theta$، $v = r|\\dot{\\theta}|$، $a_T = r\\ddot{\\theta}$ و $a_N = r\\dot{\\theta}^2$.",
+            "كتابة واستثمار المعادلات الزمنية للدوران المتغير بانتظام والعلاقة المستقلة عن الزمن $\\dot{\\theta}_B^2 - \\dot{\\theta}_A^2 = 2\\ddot{\\theta}(\\theta_B - \\theta_A)$."
+          ]
         },
         {
           "id": "p13-ax2",
           "num": "المحور 02",
           "titleAr": "العلاقة الأساسية للديناميك في حالة الدوران $\\sum \\mathcal{M}_{\\Delta} = J_{\\Delta} \\cdot \\ddot{\\theta}$ وتطبيقها على مجموعة ميكانيكية (بكرة + جسم معلق)",
-          "titleFr": "Relation fondamentale de la dynamique en rotation"
+          "titleFr": "Relation fondamentale de la dynamique en rotation",
+          "status": "completed",
+          "requirements": [
+            "تطبيق العلاقة الأساسية للتحريك في الدوران $\\sum \\mathcal{M}_{\\Delta}(\\vec{F}_{\\text{ext}}) = J_{\\Delta}\\ddot{\\theta}$ لتعيين التسارع الزاوي أو عزم القصور $J_{\\Delta}$.",
+            "دراسة مجموعة ميكانيكية مقترنة (جسم في إزاحة + بكرة في دوران) باستعمال شروط الربط $a = r\\ddot{\\theta}$ و $T = T'$ على نفس مقطع الخيط.",
+            "التمييز الصارم لحالة كتلتين على طرفي بكرة ذات عزم قصور $J_{\\Delta} \\neq 0$ حيث $T_1 \\neq T_2$ مع تعليل انعدام عزوم القوى القاطعة للمحور."
+          ]
         }
       ]
     },
