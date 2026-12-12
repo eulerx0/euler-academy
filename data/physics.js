@@ -593,10 +593,17 @@ window.EulerAcademy.registerSubject({
       "num": "13",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر الدوران والفرض 20/20)",
       "titleAr": "دوران جسم صلب حول محور ثابت",
       "titleFr": "Rotation d’un solide autour d’un axe fixe",
       "summary": "الأفصول الزاوي $\\theta$، السرعة الزاوية $\\omega = \\dot{\\theta}$، التسارع الزاوي $\\ddot{\\theta}$، والعلاقة الأساسية للديناميك في حالة الدوران $\\sum \\mathcal{M}_{\\Delta}(\\vec{F}_{ext}) = J_{\\Delta} \\cdot \\ddot{\\theta}$.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°13 (20/20)",
+      "simulator": {
+        "navLabel": "🌀 مختبر دوران جسم صلب (4 أنماط)",
+        "script": "./simulators/phys-13.js"
+      },
       "axes": [
         {
           "id": "p13-ax1",

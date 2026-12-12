@@ -2408,30 +2408,63 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-13 to verify p13-ax1..ax2, SVGs, KaTeX & details toggleAll
+      // Cold deep-link open phys-13 to verify p13-ax1..ax2, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-13`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const phys13Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys13-master-solution');
+        const tr = document.querySelector('[onclick*="phys13-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardP13Ax1Kinematics')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardP13Ax1Kinematics')
           && document.getElementById('svgCardP13Ax2CoupledRFD')
+          && document.getElementById('svgCardExamPhys13ThetaDotGraph')
+          && document.getElementById('svgCardExamPhys13InclinedPulley')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys13Open) issues.push(`[${vp.name}] phys-13: #btnToggleAllSolutions did not expand all 2 axis <details> or SVG cards missing`);
+      if (!phys13Open) issues.push(`[${vp.name}] phys-13: #btnToggleAllSolutions did not expand #phys13-master-solution and all 2 axis <details> or SVG cards missing`);
       const phys13Stats = await inspectDom('lesson-phys-13');
-      if (phys13Stats.katexCount < 380) issues.push(`[${vp.name}] phys-13 expected >=380 KaTeX nodes, got ${phys13Stats.katexCount}`);
+      if (phys13Stats.katexCount < 600) issues.push(`[${vp.name}] phys-13 expected >=600 KaTeX nodes, got ${phys13Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys13Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys13-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length === 2 && axDetails.every((d) => !d.open);
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!phys13Collapsed) issues.push(`[${vp.name}] phys-13: #btnToggleAllSolutions did not collapse axis <details>`);
+      if (!phys13Collapsed) issues.push(`[${vp.name}] phys-13: #btnToggleAllSolutions did not collapse #phys13-master-solution and axis <details>`);
+      for (const p13Mode of ['frenet-kin', 'rfd-torque', 'coupled-drop', 'atwood-real']) {
+        await page.click(`[data-p13-mode="${p13Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys13-sim-${p13Mode}`);
+        if (p13Mode === 'frenet-kin') {
+          await page.click('[data-p13-kin="brake"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys13-sim-kin-brake');
+          await page.click('[data-p13-kin="accel"]');
+        } else if (p13Mode === 'rfd-torque') {
+          await page.click('[data-p13-inert="heavy"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys13-sim-inert-heavy');
+          await page.click('[data-p13-inert="med"]');
+        } else if (p13Mode === 'coupled-drop') {
+          await page.click('[data-p13-pul="fly"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys13-sim-pul-fly');
+          await page.click('[data-p13-pul="std"]');
+        } else if (p13Mode === 'atwood-real') {
+          await page.click('[data-p13-atw="ideal"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys13-sim-atw-ideal');
+          await page.click('[data-p13-atw="real"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
