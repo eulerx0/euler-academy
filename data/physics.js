@@ -635,7 +635,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-14",
       "num": "14",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 3 محاور مكتملة — 67% من المحاور",
       "titleAr": "المجموعات الميكانيكية المتذبذبة",
       "titleFr": "Systèmes mécaniques oscillants",
       "summary": "النواس المرن، نواس اللي، النواس الوازن، والنواس البسيط، المعادلات التفاضلية، الدور الخاص $T_0$، وظاهرة الخمود والرنين الميكانيكي.",
@@ -644,13 +645,25 @@ window.EulerAcademy.registerSubject({
           "id": "p14-ax1",
           "num": "المحور 01",
           "titleAr": "النواس المرن (الأفقي، المائل، والرأسي): قوة الارتداد $\\vec{T} = -kx\\vec{i}$، المعادلة التفاضلية، الحل الجيبي، والدور الخاص $T_0 = 2\\pi\\sqrt{\\frac{m}{k}}$",
-          "titleFr": "Le pendule élastique"
+          "titleFr": "Le pendule élastique",
+          "status": "completed",
+          "requirements": [
+            "كتابة مميزات قوة الارتداد المطبقة من طرف نابض ($\\vec{T} = -K\\Delta\\ell\\,\\vec{i}$) واستثمار شرط التوازن $mg\\sin\\alpha = K\\Delta\\ell_0$ في الوضعين المائل والرأسي لإثبات $\\ddot{x} + \\frac{K}{m}x = 0$.",
+            "استغلال المعادلات الزمنية $x(t) = X_m\\cos\\left(\\frac{2\\pi}{T_0}t + \\varphi_0\\right)$ و $\\dot{x}(t)$ و $\\ddot{x}(t)$ وتحديد $X_m$ و $\\varphi_0$ من الشروط البدئية.",
+            "إثبات واستغلال الدور الخاص $T_0 = 2\\pi\\sqrt{\\frac{m}{K}}$ (وكذلك للمجموعة المركبة: جسم + بكرة + نابض) ومعرفة استقلاليته عن $X_m$ و $\\alpha$ و $g$."
+          ]
         },
         {
           "id": "p14-ax2",
           "num": "المحور 02",
           "titleAr": "نواس اللي ($T_0 = 2\\pi\\sqrt{\\frac{J_{\\Delta}}{C}}$)، النواس الوازن ($T_0 = 2\\pi\\sqrt{\\frac{J_{\\Delta}}{m \\cdot g \\cdot d}}$)، والنواس البسيط في حالة الذبذبات الصغيرة",
-          "titleFr": "Pendule de torsion, pendule pesant et pendule simple"
+          "titleFr": "Pendule de torsion, pendule pesant et pendule simple",
+          "status": "completed",
+          "requirements": [
+            "تطبيق RFD على نواس اللي ($\\mathcal{M}_C = -C\\theta$) لإثبات $\\ddot{\\theta} + \\frac{C}{J_{\\Delta}}\\theta = 0$ واستغلال دوره الخاص $T_0 = 2\\pi\\sqrt{\\frac{J_{\\Delta}}{C}}$ المستقل عن $g$.",
+            "تطبيق RFD على النواس الوازن في حالة الذبذبات الصغيرة ($\\sin\\theta \\approx \\theta$ بالراديان) لإثبات $\\ddot{\\theta} + \\frac{mgd}{J_{\\Delta}}\\theta = 0$ واستنتاج $T_0 = 2\\pi\\sqrt{\\frac{J_{\\Delta}}{mgd}}$.",
+            "تعريف النواس البسيط المواقت للنواس الوازن ($T_0 = 2\\pi\\sqrt{\\frac{\\ell}{g}}$) وتحديد طوله المواقت $\\ell = \\frac{J_{\\Delta}}{m\\,d}$."
+          ]
         },
         {
           "id": "p14-ax3",

@@ -2466,6 +2466,31 @@ async function runBrowserAudit() {
         }
       }
 
+      // Cold deep-link open phys-14 to verify p14-ax1..ax2, SVGs, KaTeX & details toggleAll
+      await page.goto('about:blank');
+      await page.goto(`${url}#/lesson/phys-14`, { waitUntil: 'networkidle' });
+      await page.waitForTimeout(700);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(250);
+      const phys14Open = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return Boolean(
+          document.getElementById('svgCardP14Ax1ElasticPendulum')
+          && document.getElementById('svgCardP14Ax2TorsionAndPesant')
+          && axDetails.length === 2 && axDetails.every((d) => d.open)
+        );
+      });
+      if (!phys14Open) issues.push(`[${vp.name}] phys-14: #btnToggleAllSolutions did not expand all 2 axis <details> or SVG cards missing`);
+      const phys14Stats = await inspectDom('lesson-phys-14');
+      if (phys14Stats.katexCount < 320) issues.push(`[${vp.name}] phys-14 expected >=320 KaTeX nodes, got ${phys14Stats.katexCount}`);
+      await page.click('#btnToggleAllSolutions');
+      await page.waitForTimeout(100);
+      const phys14Collapsed = await page.evaluate(() => {
+        const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
+        return axDetails.length === 2 && axDetails.every((d) => !d.open);
+      });
+      if (!phys14Collapsed) issues.push(`[${vp.name}] phys-14: #btnToggleAllSolutions did not collapse axis <details>`);
+
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
