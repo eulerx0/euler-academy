@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('math-12', 'm12-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRandomVariableAndBinomial">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 تمثيل قانون احتمال $X$ (مؤشرات التمركز والتشتت) وصيغ القانون الحداني $\\mathcal{B}(n, p)$</span>
-                      <span class="text-[11px] font-mono text-purple-400">E(X)=sum xi*pi | V(X)=E(X^2)-E(X)^2 | Y~B(n,p): E=np, V=np(1-p)</span>
+                      <span class="text-[11px] text-purple-400" dir="ltr">$E(X)=\\sum xi \\cdot \\pi \\;\\mid\\; V(X)=E(X^{2})-E(X)^{2} \\;\\mid\\; Y~B(n,p): E=np, V=np(1-p)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,47 +47,47 @@ window.EulerAcademy.registerAxis('math-12', 'm12-ax3', `
                         <!-- Axes for distribution bars -->
                         <line x1="48" y1="184" x2="322" y2="184" stroke="#64748b" stroke-width="1.4"/>
                         <line x1="56" y1="46" x2="56" y2="192" stroke="#64748b" stroke-width="1.4"/>
-                        <text x="50" y="54" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="end">P(X)</text>
+                        <foreignObject x="0" y="43.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.68px;" data-svg-math="P(X)"></div></foreignObject>
                         <text x="326" y="196" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="end">xi</text>
 
                         <!-- Three bars representing P(0)=0.3, P(1)=0.6, P(2)=0.1 -->
                         <rect x="86" y="116" width="38" height="68" rx="4" fill="rgba(34,211,238,0.28)" stroke="#22d3ee" stroke-width="1.4"/>
                         <text x="105" y="109" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">0.30</text>
-                        <text x="105" y="198" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">x1=0</text>
+                        <foreignObject x="65" y="187.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="x_{1}=0"></div></foreignObject>
 
                         <rect x="164" y="64" width="38" height="120" rx="4" fill="rgba(192,132,252,0.32)" stroke="#c084fc" stroke-width="1.5"/>
                         <text x="183" y="57" fill="#e9d5ff" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">0.60</text>
-                        <text x="183" y="198" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">x2=1</text>
+                        <foreignObject x="143" y="187.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="x_{2}=1"></div></foreignObject>
 
                         <rect x="242" y="156" width="38" height="28" rx="4" fill="rgba(52,211,153,0.28)" stroke="#34d399" stroke-width="1.4"/>
                         <text x="261" y="149" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">0.10</text>
-                        <text x="261" y="198" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">x3=2</text>
+                        <foreignObject x="221" y="187.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="x_{3}=2"></div></foreignObject>
 
                         <!-- Mean marker E(X) = 0.80 at x = 167 -->
                         <line x1="156" y1="48" x2="156" y2="184" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"/>
-                        <text x="150" y="54" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">E(X)=0.8</text>
+                        <foreignObject x="79" y="43.1" width="71.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="E(X)=0.8"></div></foreignObject>
 
-                        <text x="178" y="220" fill="#fde68a" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">Verif: sum(pi) = 1 | V(X) = E(X^2) - [E(X)]^2 &gt;= 0</text>
+                        <foreignObject x="34" y="207.8" width="288.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:6.84px;font-weight:700;" data-svg-math="\\text{Verif}: \\sum (\\pi ) = 1 \\;\\mid\\; V(X) = E(X^{2}) - [E(X)]^{2} \\ge 0"></div></foreignObject>
 
                         <!-- Right Panel: Binomial Law Rules B(n, p) (x: 356..668) -->
                         <rect x="356" y="12" width="312" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="512" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Loi Binomiale B(n, p) — 2BAC PC</text>
+                        <foreignObject x="400" y="18.4" width="224.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.83px;font-weight:700;" data-svg-math="Loi \\text{Binomiale} B(n, p) - 2BAC PC"></div></foreignObject>
 
                         <rect x="370" y="42" width="284" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
                         <text x="512" y="57" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">1. Cadre obligatoire:</text>
-                        <text x="512" y="72" fill="#e2e8f0" font-size="7.4" font-family="monospace" text-anchor="middle">n epreuves identiques &amp; INDEPENDANTES (proba p)</text>
+                        <foreignObject x="378.5" y="62.5" width="267.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.1px;" data-svg-math="n \\text{epreuves identiques} \\&amp; \\text{INDEPENDANTES} (\\text{proba} p)"></div></foreignObject>
 
                         <rect x="370" y="88" width="284" height="38" rx="7" fill="#0f172a" stroke="#c084fc" stroke-width="0.9"/>
-                        <text x="512" y="103" fill="#e9d5ff" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">2. Formule de probabilite (0 &lt;= k &lt;= n):</text>
-                        <text x="512" y="118" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">P(Y = k) = C(n, k) * p^k * (1 - p)^(n - k)</text>
+                        <foreignObject x="385.5" y="92.1" width="253.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:7.87px;font-weight:700;" data-svg-math="2. \\text{Formule de probabilite} (0 \\le k \\le n):"></div></foreignObject>
+                        <foreignObject x="388.5" y="108.5" width="247.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="P(Y = k) = C(n, k) \\cdot p^k \\cdot (1 - p)^(n - k)"></div></foreignObject>
 
                         <rect x="370" y="134" width="284" height="40" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
                         <text x="512" y="149" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">3. Esperance &amp; Variance:</text>
-                        <text x="512" y="164" fill="#e2e8f0" font-size="7.5" font-family="monospace" text-anchor="middle">E(Y) = n*p  |  V(Y) = n*p*(1-p)  |  sigma = sqrt(V)</text>
+                        <foreignObject x="367" y="151.8" width="290.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.75px;" data-svg-math="E(Y) = n \\cdot p \\;\\mid\\; V(Y) = n \\cdot p \\cdot (1-p) \\;\\mid\\; \\sigma = \\sqrt{V}"></div></foreignObject>
 
                         <rect x="370" y="182" width="284" height="38" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="512" y="197" fill="#fda4af" font-size="8.0" font-weight="bold" font-family="monospace" text-anchor="middle">4. "Au moins 1 succes" en B(n, p):</text>
-                        <text x="512" y="212" fill="#cbd5e1" font-size="7.6" font-family="monospace" text-anchor="middle">P(Y &gt;= 1) = 1 - P(Y = 0) = 1 - (1 - p)^n</text>
+                        <foreignObject x="404.5" y="186.8" width="215.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="4. &quot;Au \\text{moins} 1 \\text{succes}&quot; \\text{en} B(n, p):"></div></foreignObject>
+                        <foreignObject x="393.5" y="202.5" width="237.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.3px;" data-svg-math="P(Y \\ge 1) = 1 - P(Y = 0) = 1 - (1 - p)^n"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

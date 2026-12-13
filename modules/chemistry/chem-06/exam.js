@@ -116,25 +116,25 @@ window.EulerAcademy.registerExam('chem-06', `
                     <line x1="40" y1="162" x2="202" y2="162" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExC6)"/>
                     <line x1="48" y1="170" x2="48" y2="24" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExC6)"/>
                     <text x="200" y="178" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">t(min)</text>
-                    <text x="42" y="30" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
+                    <foreignObject x="-8" y="19.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
 
                     <line x1="48" y1="62" x2="194" y2="62" stroke="#fbbf24" stroke-dasharray="4,2" stroke-width="1.2"/>
                     <text x="44" y="65" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">3.0</text>
                     <path d="M 48 162 C 74 96, 114 66, 160 62 L 194 62" fill="none" stroke="#34d399" stroke-width="2.4"/>
-                    <text x="122" y="48" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">x_eq = 3.0 mmol</text>
+                    <foreignObject x="63.5" y="37.1" width="117.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="x_{\\text{éq}} = 3.0 \\text{mmol}"></div></foreignObject>
 
                     <!-- Right graph: Qr(t) -->
                     <rect x="224" y="10" width="206" height="175" rx="8" fill="#0f172a" stroke="#1e293b"/>
                     <line x1="254" y1="162" x2="420" y2="162" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExC6)"/>
                     <line x1="264" y1="170" x2="264" y2="24" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExC6)"/>
                     <text x="418" y="178" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">t(min)</text>
-                    <text x="256" y="30" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">Qr</text>
+                    <foreignObject x="206" y="19.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="Q_r"></div></foreignObject>
 
                     <line x1="264" y1="54" x2="410" y2="54" stroke="#fbbf24" stroke-dasharray="4,2" stroke-width="1.2"/>
                     <text x="258" y="57" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">2.2</text>
                     <text x="258" y="114" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">1.0</text>
                     <path d="M 264 111 C 294 74, 332 57, 376 54 L 410 54" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
-                    <text x="344" y="42" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Qr -&gt; K = 2.20</text>
+                    <foreignObject x="288.5" y="31.1" width="111.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="Q_r \\to K = 2.20"></div></foreignObject>
                   </svg>
                 </div>
               </div>

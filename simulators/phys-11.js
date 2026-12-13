@@ -215,7 +215,7 @@
         `;
         legend.innerHTML = `
           <span>تطور القوى $\\vec{P}, \\vec{F}_A, \\vec{f}(t)$ ومنحنى السرعة $v_G(t)$ نحو النظام الدائم</span>
-          <span class="font-mono text-amber-300" dir="ltr">t in [0, 3.0 s]</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$t \\in [0,\\; 3.0\\text{ s}]$</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t$ (ثانية):';
         metricsGrid.innerHTML = [
@@ -242,7 +242,7 @@
         `;
         legend.innerHTML = `
           <span>مقارنة النموذج الخطي ($n=1$) والتربيعي ($n=2$) بنفس $a_0$ و $v_\\ell$ عند اللحظة $t = \\tau$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">0.63 v_lim vs 0.76 v_lim at tau</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$0.63\\,v_{\\text{lim}}$ vs $0.76\\,v_{\\text{lim}}$ at $\\tau$</span>
         `;
         sliderLabel.innerHTML = 'السرعة الحدية المستهدفة $v_\\ell$ ($\\text{m}\\cdot\\text{s}^{-1}$):';
         metricsGrid.innerHTML = [
@@ -269,7 +269,7 @@
         `;
         legend.innerHTML = `
           <span>التقريب التكراري لأولير ($v_{i+1} = v_i + a_i\\Delta t$) مقابل الحل التحليلي المضبوط ($v_\\ell = 8.0\\text{ m/s}$)</span>
-          <span class="font-mono text-emerald-300" dir="ltr">a_i = 10 - 1.25 * v_i</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$a_i = 10 - 1.25\\,v_i$</span>
         `;
         sliderLabel.innerHTML = 'عدد خطوات الحساب التكرارية المنجزة ($i$):';
         metricsGrid.innerHTML = [
@@ -297,7 +297,7 @@
         `;
         legend.innerHTML = `
           <span>حركة جسم خاضع لوزنه فقط ($a_z = \\pm g$) ومراقبة الذروة $S$ ($v_S=0,\\; a_S=-g \\neq 0$)</span>
-          <span class="font-mono text-purple-300" dir="ltr">Chute Libre : aG = g (cst)</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">Chute Libre : $a_G = g$ (cst)</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t$ (ثانية):';
         metricsGrid.innerHTML = [
@@ -341,7 +341,7 @@
         ctx.lineWidth = 1.4;
         ctx.fillRect(36, 40, 160, 310);
         ctx.strokeRect(36, 40, 160, 310);
-        c.drawLabel(ctx, state.fluidKey === 'air' ? 'Air (FA ~ 0)' : 'Fluide visqueux', 62, 30, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, state.fluidKey === 'air' ? 'Air ($F_A \\approx 0$)' : 'Fluide visqueux', 116, 30, { color: '#67e8f9', font: 'bold 10.5px monospace', align: 'center' });
 
         // Sphere vertical travel y in [80..295]
         const fracY = Math.min(1, t / 3.0);
@@ -359,19 +359,19 @@
         // Force arrows proportional to g=10 -> scale 5.5 px per (m/s^2)
         const scF = 5.2;
         drawArrow2d(ctx, sx, sy, sx, sy + 10 * scF, '#22d3ee', 2.6);
-        c.drawLabel(ctx, 'P', sx + 12, sy + 10 * scF, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\vec{P}$', sx + 12, sy + 10 * scF, { color: '#67e8f9', font: 'bold 10px monospace' });
 
         if (fl.rhoFrac > 0) {
           const faLen = 10 * fl.rhoFrac * scF;
           drawArrow2d(ctx, sx - 6, sy, sx - 6, sy - faLen, '#34d399', 2.2);
-          c.drawLabel(ctx, 'FA', sx - 32, sy - faLen + 4, { color: '#6ee7b7', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$\\vec{F}_A$', sx - 12, sy - faLen + 4, { color: '#6ee7b7', font: 'bold 9.5px monospace', align: 'right' });
         }
 
         const fAcc = B * vt;
         if (fAcc > 0.1) {
           const fLen = fAcc * scF;
           drawArrow2d(ctx, sx + 6, sy, sx + 6, sy - fLen, '#fb7185', 2.2);
-          c.drawLabel(ctx, 'f', sx + 14, sy - fLen + 4, { color: '#fda4af', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$\\vec{f}$', sx + 14, sy - fLen + 4, { color: '#fda4af', font: 'bold 9.5px monospace' });
         }
 
         // Right Graph: v(t) on [0..3.0 s] x [0..11 m/s]
@@ -381,23 +381,23 @@
         c.drawLine(ctx, plane, 0, 0, 0, 11.2, { color: '#64748b', lineWidth: 1.5 });
 
         c.drawLine(ctx, plane, 0, vLim, 3.0, vLim, { color: '#10b981', lineWidth: 1.4, dash: [6, 4] });
-        c.drawLabel(ctx, `v_lim = ${vLim.toFixed(2)} m/s`, plane.toPxX(1.6), plane.toPxY(vLim) - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$v_{\\text{lim}} = ${vLim.toFixed(2)}\\text{ m/s}$`, plane.toPxX(1.6), plane.toPxY(vLim) - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
 
         // Tangent at t=0 hitting v_lim at tau
         c.drawLine(ctx, plane, 0, 0, tau, vLim, { color: '#fbbf24', lineWidth: 1.6, dash: [4, 3] });
         c.drawLine(ctx, plane, tau, 0, tau, vLim, { color: '#fbbf24', lineWidth: 1.1, dash: [2, 3] });
-        c.drawLabel(ctx, `tau=${tau.toFixed(2)}s`, plane.toPxX(tau) - 14, plane.toPxY(0) + 16, { color: '#fde68a', font: 'bold 9.5px monospace' });
+        c.drawLabel(ctx, `$\\tau = ${tau.toFixed(2)}\\text{ s}$`, plane.toPxX(tau), plane.toPxY(0) + 16, { color: '#fde68a', font: 'bold 9.5px monospace', align: 'center' });
 
         c.plotCurve(ctx, plane, (u) => vLim * (1 - Math.exp(-u / tau)), 0, 3.0, { color: '#22d3ee', lineWidth: 2.8, step: 0.04 });
         c.drawPoint(ctx, plane, t, vt, { fill: '#f43f5e', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `v=${vt.toFixed(2)} m/s`, Math.min(plane.toPxX(t) + 10, W - 110), plane.toPxY(vt) - 8, { color: '#ffffff', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$v = ${vt.toFixed(2)}\\text{ m/s}$`, Math.min(plane.toPxX(t) + 10, W - 110), plane.toPxY(vt) - 8, { color: '#ffffff', font: 'bold 10px monospace' });
 
-        sliderVal.textContent = `t = ${t.toFixed(2)} s`;
-        statusEq.textContent = `a0=${a0.toFixed(1)} | v_lim=${vLim.toFixed(2)} | a(t)=${at.toFixed(2)} m/s^2`;
-        hostEl.querySelector('#p11Val_a0').textContent = `${a0.toFixed(2)} m/s^2`;
-        hostEl.querySelector('#p11Val_at').textContent = `${at.toFixed(2)} m/s^2`;
-        hostEl.querySelector('#p11Val_vt').textContent = `${vt.toFixed(2)} m/s`;
-        hostEl.querySelector('#p11Val_vlim').textContent = `${vLim.toFixed(2)} m/s`;
+        api.renderTex(sliderVal, `t = ${t.toFixed(2)}\\text{ s}`);
+        api.renderTex(statusEq, `a_0 = ${a0.toFixed(1)} \\;\\mid\\; v_{\\text{lim}} = ${vLim.toFixed(2)} \\;\\mid\\; a(t) = ${at.toFixed(2)}\\text{ m/s}^2`);
+        api.renderTex(hostEl.querySelector('#p11Val_a0'), `${a0.toFixed(2)}\\text{ m/s}^2`);
+        api.renderTex(hostEl.querySelector('#p11Val_at'), `${at.toFixed(2)}\\text{ m/s}^2`);
+        api.renderTex(hostEl.querySelector('#p11Val_vt'), `${vt.toFixed(2)}\\text{ m/s}`);
+        api.renderTex(hostEl.querySelector('#p11Val_vlim'), `${vLim.toFixed(2)}\\text{ m/s}`);
       } else if (state.mode === 'n1-vs-n2') {
         const a0 = 8.0;
         const vLim = state.vLimMod;
@@ -413,30 +413,30 @@
         c.drawLine(ctx, plane, 0, 0, 0, 22.5, { color: '#64748b', lineWidth: 1.5 });
 
         c.drawLine(ctx, plane, 0, vLim, tMax, vLim, { color: '#10b981', lineWidth: 1.5, dash: [6, 4] });
-        c.drawLabel(ctx, `v_lim = ${vLim.toFixed(1)} m/s`, plane.toPxX(tMax * 0.62), plane.toPxY(vLim) - 10, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$v_{\\text{lim}} = ${vLim.toFixed(1)}\\text{ m/s}$`, plane.toPxX(tMax * 0.62), plane.toPxY(vLim) - 10, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         // Common initial tangent at t=0 hitting v_lim at tau
         c.drawLine(ctx, plane, 0, 0, tau, vLim, { color: '#fbbf24', lineWidth: 1.7, dash: [4, 2] });
         c.drawLine(ctx, plane, tau, 0, tau, vLim, { color: '#fbbf24', lineWidth: 1.1, dash: [3, 3] });
-        c.drawLabel(ctx, `tau = ${tau.toFixed(2)} s`, plane.toPxX(tau) - 18, plane.toPxY(0) + 17, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$\\tau = ${tau.toFixed(2)}\\text{ s}$`, plane.toPxX(tau), plane.toPxY(0) + 17, { color: '#fde68a', font: 'bold 10px monospace', align: 'center' });
 
         if (state.modKey !== 'quad') {
           c.plotCurve(ctx, plane, fn1, 0, tMax, { color: '#22d3ee', lineWidth: 2.8, step: 0.05 });
           c.drawPoint(ctx, plane, tau, fn1(tau), { fill: '#22d3ee', radius: 5, stroke: '#ffffff' });
-          c.drawLabel(ctx, 'n=1 (63%)', plane.toPxX(tau) + 10, plane.toPxY(fn1(tau)) + 10, { color: '#67e8f9', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$n=1\\;(63\\%)$', plane.toPxX(tau) + 10, plane.toPxY(fn1(tau)) + 10, { color: '#67e8f9', font: 'bold 10px monospace' });
         }
         if (state.modKey !== 'lin') {
           c.plotCurve(ctx, plane, fn2, 0, tMax, { color: '#c084fc', lineWidth: 2.8, step: 0.05 });
           c.drawPoint(ctx, plane, tau, fn2(tau), { fill: '#c084fc', radius: 5, stroke: '#ffffff' });
-          c.drawLabel(ctx, 'n=2 (76%)', plane.toPxX(tau) + 10, plane.toPxY(fn2(tau)) - 10, { color: '#e9d5ff', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$n=2\\;(76\\%)$', plane.toPxX(tau) + 10, plane.toPxY(fn2(tau)) - 10, { color: '#e9d5ff', font: 'bold 10px monospace' });
         }
 
-        sliderVal.textContent = `v_lim = ${vLim.toFixed(1)} m/s`;
-        statusEq.textContent = `a0 = 8.0 | tau = ${tau.toFixed(2)} s | v1(tau)=${fn1(tau).toFixed(2)} vs v2(tau)=${fn2(tau).toFixed(2)}`;
-        hostEl.querySelector('#p11Val_tau').textContent = `${tau.toFixed(2)} s`;
-        hostEl.querySelector('#p11Val_v1tau').textContent = `${fn1(tau).toFixed(2)} m/s (63.2%)`;
-        hostEl.querySelector('#p11Val_v2tau').textContent = `${fn2(tau).toFixed(2)} m/s (76.2%)`;
-        hostEl.querySelector('#p11Val_kunit').textContent = state.modKey === 'lin' ? 'kg/s (M.T^-1)' : state.modKey === 'quad' ? 'kg/m (M.L^-1)' : 'kg/s | kg/m';
+        api.renderTex(sliderVal, `v_{\\text{lim}} = ${vLim.toFixed(1)}\\text{ m/s}`);
+        api.renderTex(statusEq, `a_0 = 8.0 \\;\\mid\\; \\tau = ${tau.toFixed(2)}\\text{ s} \\;\\mid\\; v_1(\\tau) = ${fn1(tau).toFixed(2)} \\;\\text{vs}\\; v_2(\\tau) = ${fn2(tau).toFixed(2)}`);
+        api.renderTex(hostEl.querySelector('#p11Val_tau'), `${tau.toFixed(2)}\\text{ s}`);
+        api.renderTex(hostEl.querySelector('#p11Val_v1tau'), `${fn1(tau).toFixed(2)}\\text{ m/s}\\;(63.2\\%)`);
+        api.renderTex(hostEl.querySelector('#p11Val_v2tau'), `${fn2(tau).toFixed(2)}\\text{ m/s}\\;(76.2\\%)`);
+        api.setMathHtml(hostEl.querySelector('#p11Val_kunit'), state.modKey === 'lin' ? '$\\text{kg/s}\\; (\\mathrm{M}\\cdot\\mathrm{T}^{-1})$' : state.modKey === 'quad' ? '$\\text{kg/m}\\; (\\mathrm{M}\\cdot\\mathrm{L}^{-1})$' : '$\\text{kg/s} \\;\\mid\\; \\text{kg/m}$');
       } else if (state.mode === 'euler-step') {
         const A = 10.0;
         const B = 1.25;
@@ -462,7 +462,7 @@
         c.drawLine(ctx, plane, 0, 0, 0, 9.8, { color: '#64748b', lineWidth: 1.5 });
 
         c.drawLine(ctx, plane, 0, vLim, tSpan, vLim, { color: '#38bdf8', lineWidth: 1.2, dash: [5, 4] });
-        c.drawLabel(ctx, 'v_lim = 8.0 m/s', plane.toPxX(tSpan * 0.65), plane.toPxY(vLim) - 8, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$v_{\\text{lim}} = 8.0\\text{ m/s}$', plane.toPxX(tSpan * 0.65), plane.toPxY(vLim) - 8, { color: '#67e8f9', font: 'bold 10px monospace' });
 
         // Exact curve
         c.plotCurve(ctx, plane, (t) => vLim * (1 - Math.exp(-B * t)), 0, tSpan, { color: '#22d3ee', lineWidth: 2.2, dash: [4, 3], step: 0.04 });
@@ -484,14 +484,14 @@
         pts.forEach((p) => {
           c.drawPoint(ctx, plane, p.t, p.v, { fill: '#f59e0b', radius: 4.5, stroke: '#ffffff' });
         });
-        c.drawLabel(ctx, `Euler(i=${nSteps}): ${lastP.v.toFixed(2)}`, Math.min(plane.toPxX(lastP.t) + 8, W - 155), plane.toPxY(lastP.v) - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `Euler ($i = ${nSteps}$): $ ${lastP.v.toFixed(2)}$`, Math.min(plane.toPxX(lastP.t) + 8, W - 155), plane.toPxY(lastP.v) - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
 
-        sliderVal.textContent = `${nSteps} خطوات (t = ${lastP.t.toFixed(2)} s)`;
-        statusEq.textContent = `dt=${dt.toFixed(2)}s | v_euler=${lastP.v.toFixed(3)} vs v_exact=${vExLast.toFixed(3)}`;
-        hostEl.querySelector('#p11Val_ti').textContent = `${lastP.t.toFixed(2)} s`;
-        hostEl.querySelector('#p11Val_veul').textContent = `${lastP.v.toFixed(3)} m/s`;
-        hostEl.querySelector('#p11Val_vex').textContent = `${vExLast.toFixed(3)} m/s`;
-        hostEl.querySelector('#p11Val_ai').textContent = `${lastP.a.toFixed(2)} m/s^2`;
+        api.setMathHtml(sliderVal, `$ ${nSteps}$ خطوات ($t = ${lastP.t.toFixed(2)}\\text{ s}$)`);
+        api.renderTex(statusEq, `\\Delta t = ${dt.toFixed(2)}\\text{ s} \\;\\mid\\; v_{\\text{euler}} = ${lastP.v.toFixed(3)} \\;\\text{vs}\\; v_{\\text{exact}} = ${vExLast.toFixed(3)}`);
+        api.renderTex(hostEl.querySelector('#p11Val_ti'), `${lastP.t.toFixed(2)}\\text{ s}`);
+        api.renderTex(hostEl.querySelector('#p11Val_veul'), `${lastP.v.toFixed(3)}\\text{ m/s}`);
+        api.renderTex(hostEl.querySelector('#p11Val_vex'), `${vExLast.toFixed(3)}\\text{ m/s}`);
+        api.renderTex(hostEl.querySelector('#p11Val_ai'), `${lastP.a.toFixed(2)}\\text{ m/s}^2`);
       } else {
         const f = FF_PRESETS[state.ffKey];
         const t = Math.min(state.timeFf, f.tMax);
@@ -531,15 +531,15 @@
 
         // Constant gravity acceleration vector g downward (ALWAYS non-zero!)
         drawArrow2d(ctx, 110, pyBall, 110, pyBall + 42, '#f43f5e', 2.4);
-        c.drawLabel(ctx, 'a=g', 120, pyBall + 38, { color: '#fda4af', font: 'bold 9.5px monospace' });
+        c.drawLabel(ctx, '$\\vec{a} = \\vec{g}$', 120, pyBall + 38, { color: '#fda4af', font: 'bold 9.5px monospace' });
 
         // Velocity vector along vertical axis
         if (Math.abs(vz) > 0.4) {
           const vPx = (f.dir === 'down' ? 1 : -1) * vz * 2.4;
           drawArrow2d(ctx, 94, pyBall, 94, pyBall + vPx, '#22d3ee', 2.2);
-          c.drawLabel(ctx, 'v', 78, pyBall + vPx, { color: '#67e8f9', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$\\vec{v}$', 78, pyBall + vPx, { color: '#67e8f9', font: 'bold 9.5px monospace' });
         } else if (f.dir === 'up') {
-          c.drawLabel(ctx, 'v=0 (S)', 62, pyBall - 12, { color: '#fde68a', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$v = 0\\;(S)$', 62, pyBall - 12, { color: '#fde68a', font: 'bold 9.5px monospace' });
         }
 
         // Right Graph: vz(t) linear curve centered at y_axis
@@ -554,24 +554,24 @@
 
         c.plotCurve(ctx, plane, (u) => f.az * u + f.v0, 0, f.tMax, { color: '#fbbf24', lineWidth: 2.8, step: 0.05 });
         c.drawPoint(ctx, plane, t, vz, { fill: '#22d3ee', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `vz=${vz.toFixed(1)} m/s`, Math.min(plane.toPxX(t) + 10, W - 115), plane.toPxY(vz) - 8, { color: '#ffffff', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$v_z = ${vz.toFixed(1)}\\text{ m/s}$`, Math.min(plane.toPxX(t) + 10, W - 115), plane.toPxY(vz) - 8, { color: '#ffffff', font: 'bold 10px monospace' });
 
         if (f.dir === 'up') {
           const tS = -f.v0 / f.az;
           c.drawPoint(ctx, plane, tS, 0, { fill: '#f43f5e', radius: 4.5, stroke: '#ffffff' });
-          c.drawLabel(ctx, `S (t=${tS.toFixed(1)}s)`, plane.toPxX(tS) - 20, plane.toPxY(0) - 12, { color: '#fda4af', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, `$S\\;(t = ${tS.toFixed(1)}\\text{ s})$`, plane.toPxX(tS), plane.toPxY(0) - 12, { color: '#fda4af', font: 'bold 9.5px monospace', align: 'center' });
         }
 
-        const motionTxt = f.dir === 'down'
+        const motionHtml = f.dir === 'down'
           ? 'نزول متسارع بانتظام'
-          : Math.abs(vz) < 0.35 ? 'الذروة S (v=0, a=-g)' : vz > 0 ? 'صعود متباطئ (a.v < 0)' : 'هبوط متسارع (a.v > 0)';
+          : Math.abs(vz) < 0.35 ? 'الذروة $S$ ($v=0,\\; a=-g$)' : vz > 0 ? 'صعود متباطئ ($\\vec{a}\\cdot\\vec{v} \\lt 0$)' : 'هبوط متسارع ($\\vec{a}\\cdot\\vec{v} \\gt 0$)';
 
-        sliderVal.textContent = `t = ${t.toFixed(2)} s`;
-        statusEq.textContent = `z(t)=${zt.toFixed(2)} m | vz(t)=${vz.toFixed(2)} m/s | az=${f.az.toFixed(0)} m/s^2`;
-        hostEl.querySelector('#p11Val_z').textContent = `${zt.toFixed(2)} m`;
-        hostEl.querySelector('#p11Val_vz').textContent = `${vz.toFixed(2)} m/s`;
-        hostEl.querySelector('#p11Val_az').textContent = `${f.az.toFixed(1)} m/s^2`;
-        hostEl.querySelector('#p11Val_state').textContent = motionTxt;
+        api.renderTex(sliderVal, `t = ${t.toFixed(2)}\\text{ s}`);
+        api.renderTex(statusEq, `z(t) = ${zt.toFixed(2)}\\text{ m} \\;\\mid\\; v_z(t) = ${vz.toFixed(2)}\\text{ m/s} \\;\\mid\\; a_z = ${f.az.toFixed(0)}\\text{ m/s}^2`);
+        api.renderTex(hostEl.querySelector('#p11Val_z'), `${zt.toFixed(2)}\\text{ m}`);
+        api.renderTex(hostEl.querySelector('#p11Val_vz'), `${vz.toFixed(2)}\\text{ m/s}`);
+        api.renderTex(hostEl.querySelector('#p11Val_az'), `${f.az.toFixed(1)}\\text{ m/s}^2`);
+        api.setMathHtml(hostEl.querySelector('#p11Val_state'), motionHtml);
       }
     }
 

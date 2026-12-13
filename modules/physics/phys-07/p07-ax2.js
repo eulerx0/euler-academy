@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRLGrowthDecayAndDiode">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 منحنيي إقامة وانقطاع التيار $i(t)$ في ثنائي القطب $RL$ (تحديد $\\tau$ و$5\\tau$) ودور الصمام الحر</span>
-                      <span class="text-[11px] font-mono text-cyan-400">tau = L/(R+r) | Em = 1/2.L.i^2 | Regime perm t &gt;= 5tau</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\tau = L/(R+r) \\;\\mid\\; Em = 1/2.L.i^{2} \\;\\mid\\; \\text{Regime perm} t \\ge 5tau$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -48,12 +48,12 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax2', `
 
                         <!-- Left Panel: Current Growth i(t) = I0(1 - e^-t/tau) -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="28" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Etablissement: i(t) = I0(1 - e^-t/tau)</text>
+                        <foreignObject x="34.5" y="15.8" width="275.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Etablissement}: i(t) = I_{0}(1 - e^-t/\\tau )"></div></foreignObject>
 
                         <line x1="46" y1="185" x2="314" y2="185" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP7Ax2)"/>
                         <line x1="52" y1="196" x2="52" y2="34" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP7Ax2)"/>
-                        <text x="316" y="198" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
-                        <text x="48" y="42" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">i</text>
+                        <foreignObject x="266" y="186.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="-2" y="30.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="i"></div></foreignObject>
 
                         <!-- Asymptote I0, 0.63I0, tangent, tau & 5tau -->
                         <line x1="52" y1="55" x2="294" y2="55" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
@@ -65,24 +65,24 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax2', `
                         <line x1="52" y1="185" x2="97" y2="55" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3"/>
                         <line x1="97" y1="55" x2="97" y2="185" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <line x1="277" y1="55" x2="277" y2="185" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
-                        <text x="97" y="199" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">tau</text>
+                        <foreignObject x="57" y="187.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
                         <text x="277" y="199" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">5tau</text>
 
                         <polyline points="52.0,185.0 56.5,172.6 61.0,161.4 65.5,151.3 70.0,142.1 74.5,133.8 79.0,126.3 83.5,119.6 88.0,113.4 92.5,107.9 97.0,102.8 101.5,98.3 106.0,94.2 110.5,90.4 115.0,87.1 119.5,84.0 124.0,81.2 128.5,78.7 133.0,76.5 137.5,74.4 142.0,72.6 146.5,70.9 151.0,69.4 155.5,68.0 160.0,66.8 164.5,65.7 169.0,64.7 173.5,63.7 178.0,62.9 182.5,62.2 187.0,61.5 191.5,60.9 196.0,60.3 200.5,59.8 205.0,59.3 209.5,58.9 214.0,58.6 218.5,58.2 223.0,57.9 227.5,57.6 232.0,57.4 236.5,57.2 241.0,56.9 245.5,56.8 250.0,56.6 254.5,56.4 259.0,56.3 263.5,56.2 268.0,56.1 272.5,56.0 277.0,55.9 281.5,55.8 286.0,55.7" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
                         <circle cx="97.0" cy="102.8" r="3.8" fill="#22d3ee"/>
 
                         <!-- Zone labels inside bottom empty space -->
-                        <text x="168" y="138" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">Regime transitoire (t &lt; 5tau)</text>
-                        <text x="230" y="218" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Perm: i = I0 = E/(R+r)</text>
+                        <foreignObject x="69" y="127.1" width="198.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:8.16px;" data-svg-math="\\text{Regime transitoire} (t \\lt 5tau)"></div></foreignObject>
+                        <foreignObject x="151.5" y="207.1" width="157.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Perm}: i = I_{0} = E/(R+r)"></div></foreignObject>
 
                         <!-- Right Panel: Current Decay i(t) = I0.e^-t/tau + Freewheel Diode Note -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="28" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Rupture (Diode D): i(t) = I0.e^-t/tau</text>
+                        <foreignObject x="373.5" y="15.8" width="269.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Rupture} (\\text{Diode} D): i(t) = I_{0}.e^-t/\\tau"></div></foreignObject>
 
                         <line x1="386" y1="185" x2="654" y2="185" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP7Ax2)"/>
                         <line x1="392" y1="196" x2="392" y2="34" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP7Ax2)"/>
-                        <text x="656" y="198" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
-                        <text x="388" y="42" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">i</text>
+                        <foreignObject x="606" y="186.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="338" y="30.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="i"></div></foreignObject>
 
                         <text x="387" y="59" fill="#e2e8f0" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">I0</text>
                         <line x1="392" y1="137.2" x2="437" y2="137.2" stroke="#f43f5e" stroke-width="1" stroke-dasharray="3,3"/>
@@ -91,7 +91,7 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax2', `
                         <line x1="392" y1="55" x2="437" y2="185" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="4,3"/>
                         <line x1="437" y1="137.2" x2="437" y2="185" stroke="#c084fc" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <line x1="617" y1="176" x2="617" y2="185" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
-                        <text x="437" y="199" fill="#d8b4fe" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">tau</text>
+                        <foreignObject x="397" y="187.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:8.64px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
                         <text x="617" y="199" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">5tau</text>
 
                         <polyline points="392.0,55.0 396.5,67.4 401.0,78.6 405.5,88.7 410.0,97.9 414.5,106.2 419.0,113.7 423.5,120.4 428.0,126.6 432.5,132.1 437.0,137.2 441.5,141.7 446.0,145.8 450.5,149.6 455.0,152.9 459.5,156.0 464.0,158.8 468.5,161.3 473.0,163.5 477.5,165.6 482.0,167.4 486.5,169.1 491.0,170.6 495.5,172.0 500.0,173.2 504.5,174.3 509.0,175.3 513.5,176.3 518.0,177.1 522.5,177.8 527.0,178.5 531.5,179.1 536.0,179.7 540.5,180.2 545.0,180.7 549.5,181.1 554.0,181.4 558.5,181.8 563.0,182.1 567.5,182.4 572.0,182.6 576.5,182.8 581.0,183.1 585.5,183.2 590.0,183.4 594.5,183.6 599.0,183.7 603.5,183.8 608.0,183.9 612.5,184.0 617.0,184.1 621.5,184.2 626.0,184.3" fill="none" stroke="#f43f5e" stroke-width="2.6"/>
@@ -99,9 +99,9 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax2', `
 
                         <!-- Energy & Diode info card in clean upper-right quadrant -->
                         <rect x="468" y="54" width="184" height="68" rx="8" fill="rgba(2,6,23,0.9)" stroke="#334155" stroke-width="1"/>
-                        <text x="560" y="72" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Em = 1/2 L.i^2 (continue)</text>
+                        <foreignObject x="468.5" y="60.4" width="183.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="Em = 1/2 L.i^{2} (\\text{continue})"></div></foreignObject>
                         <text x="560" y="90" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">Diode evite la surtension</text>
-                        <text x="560" y="106" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">uL(0+) = -R.I0 &lt; 0</text>
+                        <foreignObject x="493" y="95.1" width="134.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="u_L(0+) = -R.I_{0} \\lt 0"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

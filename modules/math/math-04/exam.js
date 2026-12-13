@@ -126,8 +126,8 @@ window.EulerAcademy.registerExam('math-04', `
                     <polygon points="392,96 402,100 392,104" fill="#475569" />
                     <line x1="160" y1="230" x2="160" y2="20" stroke="#475569" stroke-width="1.8" />
                     <polygon points="156,22 160,12 164,22" fill="#475569" />
-                    <text x="404" y="104" fill="#94a3b8" font-size="11" font-family="monospace">x</text>
-                    <text x="168" y="20" fill="#94a3b8" font-size="11" font-family="monospace">y</text>
+                    <foreignObject x="404" y="89.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.56px;" data-svg-math="x"></div></foreignObject>
+                    <foreignObject x="168" y="5.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.56px;" data-svg-math="y"></div></foreignObject>
 
                     <!-- Curve (Ck): y = 2*(x-1)/(x^2+3); x_px = 160 + 40*x, y_px = 100 - 80*y -->
                     <!-- Points: x=-3.5(-0.59, 147), x=-3(-0.67, 153), x=-2(-0.86, 169), x=-1(-1.0, 180), x=0(-0.67, 153), x=1(0, 100), x=2(0.286, 77), x=3(0.333, 73.3), x=4(0.316, 74.7), x=5(0.286, 77.1) -->
@@ -145,8 +145,8 @@ window.EulerAcademy.registerExam('math-04', `
                     <text x="120" y="92" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">-1</text>
                     <text x="200" y="114" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1</text>
                     <text x="280" y="114" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">3</text>
-                    <text x="120" y="198" fill="#fda4af" font-size="9.5" font-family="monospace" text-anchor="middle">min k(-1)=-1</text>
-                    <text x="280" y="62" fill="#6ee7b7" font-size="9.5" font-family="monospace" text-anchor="middle">max k(3)=1/3</text>
+                    <foreignObject x="66" y="185.8" width="108.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;" data-svg-math="\\min k(-1)=-1"></div></foreignObject>
+                    <foreignObject x="226" y="49.8" width="108.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;" data-svg-math="\\max k(3)=1/3"></div></foreignObject>
                   </svg>
                 </div>
               </div>

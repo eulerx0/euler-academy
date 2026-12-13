@@ -44,7 +44,7 @@ window.EulerAcademy.registerExam('phys-02', `
               <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamPhys2Rope">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>〰️ الشكل (1): مظهر الحبل $y(x)$ عند اللحظة $t_1 = 0.24\\text{ s}$</span>
-                  <span class="text-[11px] font-mono text-cyan-400">x_C1 = 0.70 m  •  x_C4 = 1.90 m  •  x_F = 2.40 m</span>
+                  <span class="text-[11px] text-cyan-400" dir="ltr">$x_{C_{1}} = 0.70 m \\;\\bullet\\; x_{C_{4}} = 1.90 m \\;\\bullet\\; x_F = 2.40 m$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 155" class="w-full h-auto">
@@ -55,15 +55,15 @@ window.EulerAcademy.registerExam('phys-02', `
                     </defs>
                     <line x1="45" y1="95" x2="635" y2="95" stroke="#475569" stroke-width="1.5" marker-end="url(#arrEx2Ax)"/>
                     <line x1="55" y1="138" x2="55" y2="26" stroke="#475569" stroke-width="1.5" marker-end="url(#arrEx2Ax)"/>
-                    <text x="642" y="99" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">x(m)</text>
-                    <text x="34" y="30" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">y</text>
+                    <foreignObject x="642" y="85.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="x(m)"></div></foreignObject>
+                    <foreignObject x="2" y="16.4" width="64.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                     <!-- Scale: x=0 at 55, 1m=220px -> lambda=0.40m=88px. Peaks at x=0.3, 0.7(C1=209), 1.1, 1.5, 1.9(C4=473), 2.3. Front at 2.40 (x=583) -->
                     <path d="M 55 95 C 68 131, 86 131, 99 95 C 112 59, 130 59, 143 95 C 156 131, 174 131, 187 95 C 200 59, 218 59, 231 95 C 244 131, 262 131, 275 95 C 288 59, 306 59, 319 95 C 332 131, 350 131, 363 95 C 376 59, 394 59, 407 95 C 420 131, 438 131, 451 95 C 464 59, 482 59, 495 95 C 508 131, 526 131, 539 95 C 552 59, 570 59, 583 95 L 622 95" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
 
                     <!-- Markers S, C1, C4, F -->
                     <circle cx="55" cy="95" r="3.5" fill="#e2e8f0"/>
-                    <text x="55" y="148" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">S(0)</text>
+                    <foreignObject x="15" y="135.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;" data-svg-math="S(0)"></div></foreignObject>
 
                     <circle cx="209" cy="68" r="4" fill="#fbbf24"/>
                     <line x1="209" y1="36" x2="209" y2="68" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3,2"/>
@@ -74,7 +74,7 @@ window.EulerAcademy.registerExam('phys-02', `
                     <text x="473" y="148" fill="#fbbf24" font-size="10" font-family="monospace" text-anchor="middle">C4(1.90)</text>
 
                     <line x1="209" y1="36" x2="473" y2="36" stroke="#fbbf24" stroke-width="1.4"/>
-                    <text x="341" y="24" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">3 * lambda = 1.20 m</text>
+                    <foreignObject x="258" y="10.4" width="166.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="3 \\cdot \\lambda = 1.20 m"></div></foreignObject>
 
                     <circle cx="583" cy="95" r="4" fill="#34d399"/>
                     <text x="583" y="148" fill="#34d399" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">F(2.40)</text>
@@ -142,11 +142,11 @@ window.EulerAcademy.registerExam('phys-02', `
                     <line x1="300" y1="24" x2="300" y2="144" stroke="#334155" stroke-width="1"/>
                     <line x1="420" y1="24" x2="420" y2="144" stroke="#1e293b" stroke-width="0.8"/>
 
-                    <text x="300" y="16" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">R1 (bleu) &amp; R2 (jaune) en phase | S_h = 5.0 us/div</text>
+                    <foreignObject x="106.5" y="2.4" width="387.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.08px;font-weight:700;" data-svg-math="R_{1} (\\text{bleu}) \\&amp; R_{2} (\\text{jaune}) \\text{en phase} \\;\\mid\\; S_h = 5.0 us/div"></div></foreignObject>
                     <!-- 2 exact periods across 480px (1 period = 240px: crest 120, zero 180, trough 240, zero 300, crest 360, zero 420, trough 480, zero 540) -->
                     <path d="M 60 84 C 80 38, 100 38, 120 38 C 140 38, 160 61, 180 84 C 200 107, 220 130, 240 130 C 260 130, 280 107, 300 84 C 320 61, 340 38, 360 38 C 380 38, 400 61, 420 84 C 440 107, 460 130, 480 130 C 500 130, 520 107, 540 84" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
                     <path d="M 60 84 C 80 52, 100 52, 120 52 C 140 52, 160 68, 180 84 C 200 100, 220 116, 240 116 C 260 116, 280 100, 300 84 C 320 68, 340 52, 360 52 C 380 52, 400 68, 420 84 C 440 100, 460 116, 480 116 C 500 116, 520 100, 540 84" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"/>
-                    <text x="300" y="164" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">10.0 divisions horizontales = 2 T</text>
+                    <foreignObject x="167" y="150.4" width="266.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="10.0 \\text{divisions horizontales} = 2 T"></div></foreignObject>
                   </svg>
                 </div>
               </div>

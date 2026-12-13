@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardPredominanceAndDistribution">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 مخططا الهيمنة والتوزيع المئوي ($pH = pK_A + \\log\\frac{[\\text{A}^-]}{[\\text{HA}]}$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Intersection 50% : pH = pKa</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Intersection} 50\\% : \\mathrm{pH} = \\mathrm{p}K_A$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,19 +50,19 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax1', `
                         <!-- Top Panel: Predominance Strip Diagram -->
                         <rect x="14" y="12" width="652" height="58" rx="8" fill="rgba(15,23,42,0.8)" stroke="#334155" stroke-width="1.2"/>
                         <line x1="40" y1="44" x2="640" y2="44" stroke="#94a3b8" stroke-width="2" marker-end="url(#arrC5D)"/>
-                        <text x="646" y="48" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace">pH</text>
+                        <foreignObject x="646" y="34.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="\\mathrm{pH}"></div></foreignObject>
 
                         <!-- Cutoff pKa at x=340 -->
                         <line x1="340" y1="22" x2="340" y2="62" stroke="#fbbf24" stroke-width="2"/>
-                        <text x="340" y="20" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">pH = pKa ([HA] = [A-])</text>
-                        <text x="190" y="34" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Acide HA predomine ([HA] &gt; [A-])</text>
-                        <text x="490" y="34" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Base A- predomine ([A-] &gt; [HA])</text>
+                        <foreignObject x="246.5" y="6.4" width="187.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\mathrm{pH} = \\mathrm{p}K_A ([HA] = [A-])"></div></foreignObject>
+                        <foreignObject x="61" y="20.4" width="258.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Acide} HA \\text{predomine} ([HA] \\gt [A-])"></div></foreignObject>
+                        <foreignObject x="364.5" y="20.4" width="251.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Base} A- \\text{predomine} ([A-] \\gt [HA])"></div></foreignObject>
 
                         <!-- Bottom Panel: % Distribution Curves -->
                         <rect x="14" y="80" width="652" height="154" rx="8" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <line x1="72" y1="214" x2="628" y2="214" stroke="#475569" stroke-width="1.5" marker-end="url(#arrC5D)"/>
                         <line x1="82" y1="224" x2="82" y2="90" stroke="#475569" stroke-width="1.5" marker-end="url(#arrC5D)"/>
-                        <text x="634" y="218" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace">pH</text>
+                        <foreignObject x="634" y="205.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="\\mathrm{pH}"></div></foreignObject>
                         <text x="72" y="96" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">%</text>
 
                         <!-- Grid lines 100% and 50% -->
@@ -77,12 +77,12 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax1', `
 
                         <!-- Base % Curve (rises from 0% at y=214 through (340,159) up to 100% at y=104) -->
                         <path d="M 96 213 L 220 211 C 275 208, 310 186, 340 159 C 370 132, 405 110, 460 107 L 606 105" fill="none" stroke="#34d399" stroke-width="2.6"/>
-                        <text x="530" y="124" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace">% A-</text>
+                        <foreignObject x="530" y="110.4" width="55.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\% A-"></div></foreignObject>
 
                         <!-- Intersection at (340, 159) -->
                         <line x1="340" y1="92" x2="340" y2="214" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3,3"/>
                         <circle cx="340" cy="159" r="5" fill="#fbbf24"/>
-                        <text x="340" y="229" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">pKa</text>
+                        <foreignObject x="300" y="216.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="\\mathrm{p}K_A"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

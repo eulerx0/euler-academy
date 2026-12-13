@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardAstonCurveAndStability">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🗺️ منحنى أستون ($-\\frac{E_\\ell}{A} = f(A)$): منطقة الاستقرار ($40 \\lesssim A \\lesssim 190$)، الاندماج، والانشطار</span>
-                      <span class="text-[11px] font-mono text-amber-400">Courbe d'Aston : Min en -8.8 MeV/nucl =&gt; Stabilite max</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\text{Courbe} d'Aston : Min \\text{en} -8.8 MeV/nucl \\implies \\text{Stabilite} \\max$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -58,27 +58,27 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax1', `
                         <!-- Top X-axis (y=40, negative downward) & Y-axis (x=72) -->
                         <line x1="62" y1="40" x2="396" y2="40" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP5Ast)"/>
                         <line x1="72" y1="24" x2="72" y2="216" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP5Ast)"/>
-                        <text x="404" y="44" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace">A</text>
-                        <text x="64" y="218" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">-El/A</text>
+                        <foreignObject x="404" y="30.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="A"></div></foreignObject>
+                        <foreignObject x="6" y="205.8" width="58.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="-El/A"></div></foreignObject>
                         <text x="64" y="44" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="end">0</text>
                         <text x="64" y="182" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">-8.8</text>
 
                         <!-- Stability Valley Highlight (40 <= A <= 190: approx x=122 to x=310) -->
                         <rect x="122" y="138" width="188" height="62" rx="6" fill="rgba(52,211,153,0.09)" stroke="#34d399" stroke-width="1" stroke-dasharray="3,3"/>
-                        <text x="216" y="194" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Zone stable (40 &lt;= A &lt;= 190)</text>
+                        <foreignObject x="110.5" y="181.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Zone stable} (40 \\le A \\le 190)"></div></foreignObject>
 
                         <!-- Aston Curve Path -->
                         <path d="M 78 58 Q 86 116, 102 156 Q 112 178, 138 176 C 175 174, 240 162, 310 144 Q 354 134, 386 122" fill="none" stroke="#cbd5e1" stroke-width="2.6"/>
 
                         <!-- Key Nucleus Dots: H-2 (x=79,y=62), He-4 (x=84,y=142 spike), Fe-56 (x=140,y=176 min), U-235 (x=378,y=124) -->
                         <circle cx="80" cy="64" r="4" fill="#22d3ee"/>
-                        <text x="89" y="64" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace">H-2, H-3</text>
+                        <foreignObject x="89" y="51.8" width="78.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="H-2, H-3"></div></foreignObject>
 
                         <circle cx="140" cy="176" r="4.5" fill="#34d399"/>
-                        <text x="148" y="164" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">Fe-56 (Max stab.)</text>
+                        <foreignObject x="148" y="151.8" width="136.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="Fe-56 (Max \\text{stab}.)"></div></foreignObject>
 
                         <circle cx="378" cy="124" r="4.5" fill="#fbbf24"/>
-                        <text x="372" y="114" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">U-235</text>
+                        <foreignObject x="314" y="101.8" width="58.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="U-235"></div></foreignObject>
 
                         <!-- Fusion Arrow (A < 40 -> right-down toward valley) -->
                         <line x1="90" y1="84" x2="128" y2="132" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP5Cya)"/>
@@ -90,15 +90,15 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax1', `
 
                         <!-- Right Panel: Core Equations Summary -->
                         <rect x="430" y="12" width="238" height="220" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
-                        <text x="549" y="36" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Cles Masse - Energie</text>
+                        <foreignObject x="459" y="21.7" width="180.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Cles Masse} - \\text{Energie}"></div></foreignObject>
                         <line x1="444" y1="48" x2="654" y2="48" stroke="#334155" stroke-width="1"/>
-                        <text x="549" y="72" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Dm = Z mp + (A-Z) mn - m(X)</text>
-                        <text x="549" y="96" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">El = Dm * c^2 &gt; 0 (MeV)</text>
-                        <text x="549" y="120" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">xi = El / A (MeV/nucleon)</text>
+                        <foreignObject x="442" y="59.1" width="214.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="Dm = Z mp + (A-Z) mn - m(X)"></div></foreignObject>
+                        <foreignObject x="456" y="83.1" width="186.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="El = Dm \\cdot c^{2} \\gt 0 (MeV)"></div></foreignObject>
+                        <foreignObject x="449" y="107.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="xi = El / A (MeV/nucleon)"></div></foreignObject>
                         <line x1="444" y1="138" x2="654" y2="138" stroke="#334155" stroke-width="1"/>
-                        <text x="549" y="162" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1 u.c^2 = 931.5 MeV</text>
-                        <text x="549" y="186" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1 MeV = 1.6 x 10^-13 J</text>
-                        <text x="549" y="214" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Plus bas = Plus stable !</text>
+                        <foreignObject x="469.5" y="149.1" width="159.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="1 u.c^{2} = 931.5 MeV"></div></foreignObject>
+                        <foreignObject x="459" y="173.1" width="180.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="1 MeV = 1.6 x 10^{-13} J"></div></foreignObject>
+                        <foreignObject x="456.5" y="201.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Plus} bas = \\text{Plus stable} !"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

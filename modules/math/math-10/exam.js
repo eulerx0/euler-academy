@@ -70,8 +70,8 @@ window.EulerAcademy.registerExam('math-10', `
                     <rect x="0" y="0" width="360" height="190" rx="10" fill="#050811" />
                     <line x1="38" y1="112" x2="346" y2="112" stroke="#475569" stroke-width="1.3" />
                     <line x1="48" y1="18" x2="48" y2="162" stroke="#475569" stroke-width="1.3" />
-                    <text x="350" y="106" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="end">x</text>
-                    <text x="54" y="25" fill="#67e8f9" font-size="9.5" font-family="monospace" text-anchor="start">u(x)</text>
+                    <foreignObject x="300" y="93.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:9.12px;" data-svg-math="x"></div></foreignObject>
+                    <foreignObject x="54" y="12.8" width="52.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;" data-svg-math="u(x)"></div></foreignObject>
 
                     <!-- Shaded lobes -->
                     <polygon points="48.0,112.0 48.0,54.0 54.8,56.4 61.6,59.0 68.4,61.9 75.2,64.9 82.0,68.0 88.8,71.2 95.6,74.4 102.4,77.7 109.2,81.0 116.0,84.3 122.8,87.5 129.6,90.7 136.4,93.8 143.2,96.8 150.0,99.7 156.8,102.4 163.6,105.1 170.4,107.5 177.2,109.8 184.0,112.0" fill="rgba(34,211,238,0.22)" />
@@ -83,10 +83,10 @@ window.EulerAcademy.registerExam('math-10', `
                     <circle cx="48" cy="54" r="3" fill="#22d3ee" />
                     <circle cx="184" cy="112" r="3" fill="#fbbf24" />
                     <text x="38" y="57" fill="#67e8f9" font-size="8.5" font-family="monospace" text-anchor="end">1</text>
-                    <text x="184" y="128" fill="#fde68a" font-size="8.5" font-family="monospace" text-anchor="middle">pi/4</text>
-                    <text x="320" y="140" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">pi/2</text>
-                    <text x="98" y="100" fill="#a5f3fc" font-size="8.5" font-weight="bold" font-family="monospace">+A1</text>
-                    <text x="256" y="142" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">-A2</text>
+                    <foreignObject x="144" y="117.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;" data-svg-math="\\pi /4"></div></foreignObject>
+                    <foreignObject x="282" y="129.1" width="76.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="\\pi /2"></div></foreignObject>
+                    <foreignObject x="98" y="89.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#a5f3fc;font-size:8.16px;font-weight:700;" data-svg-math="+A1"></div></foreignObject>
+                    <foreignObject x="216" y="131.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="-A2"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -139,8 +139,8 @@ window.EulerAcademy.registerExam('math-10', `
                     <rect x="0" y="0" width="360" height="190" rx="10" fill="#050811" />
                     <line x1="38" y1="136" x2="346" y2="136" stroke="#475569" stroke-width="1.3" />
                     <line x1="48" y1="18" x2="48" y2="180" stroke="#475569" stroke-width="1.3" />
-                    <text x="350" y="130" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="end">x</text>
-                    <text x="54" y="25" fill="#67e8f9" font-size="9.5" font-family="monospace" text-anchor="start">y</text>
+                    <foreignObject x="300" y="117.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:9.12px;" data-svg-math="x"></div></foreignObject>
+                    <foreignObject x="54" y="12.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;" data-svg-math="y"></div></foreignObject>
 
                     <!-- Shaded regions -->
                     <polygon points="48.0,136.0 54.8,134.0 61.6,132.0 68.4,130.0 75.2,128.0 82.0,126.0 88.8,124.0 95.6,122.0 102.4,120.0 109.2,118.0 116.0,116.0 122.8,114.0 129.6,112.0 136.4,110.0 143.2,108.0 150.0,106.0 156.8,104.0 163.6,102.0 170.4,100.0 177.2,98.0 184.0,96.0 184.0,96.0 177.2,99.5 170.4,103.1 163.6,106.7 156.8,110.5 150.0,114.3 143.2,118.1 136.4,122.1 129.6,126.0 122.8,130.1 116.0,134.2 109.2,138.3 102.4,142.5 95.6,146.7 88.8,151.0 82.0,155.2 75.2,159.4 68.4,163.7 61.6,167.8 54.8,172.0 48.0,176.0" fill="rgba(244,63,94,0.22)" />
@@ -154,7 +154,7 @@ window.EulerAcademy.registerExam('math-10', `
                     <circle cx="184" cy="96" r="3.4" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5" />
 
                     <text x="276" y="34" fill="#67e8f9" font-size="8.6" font-weight="bold" font-family="monospace">Cf</text>
-                    <text x="275" y="88" fill="#fde68a" font-size="8.4" font-weight="bold" font-family="monospace">(D): y=x</text>
+                    <foreignObject x="275" y="77.1" width="72.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.06px;font-weight:700;" data-svg-math="(D): y=x"></div></foreignObject>
                     <text x="39" y="150" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="end">0</text>
                     <text x="184" y="150" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">1</text>
                     <text x="320" y="150" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">2</text>

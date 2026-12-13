@@ -35,7 +35,7 @@ window.EulerAcademy.registerExam('chem-04', `
                 <div class="my-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem4QrCurve">
                   <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                     <span>📈 تقارب $Q_r(t)$ للمحلولين $(S_1)$ و $(S_2)$ نحو نفس ثابتة التوازن $K$</span>
-                    <span class="text-[11px] font-mono text-cyan-400">25 °C — Qr,eq(S1) = Qr,eq(S2) = K</span>
+                    <span class="text-[11px] font-mono text-cyan-400">$25^\\circ\\text{C} \\;—\\; Q_{r,\\text{éq}}(S_1) = Q_{r,\\text{éq}}(S_2) = K$</span>
                   </div>
                   <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                     <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 205" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,20 +47,20 @@ window.EulerAcademy.registerExam('chem-04', `
                       <line x1="62" y1="170" x2="616" y2="170" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC4_1)"/>
                       <line x1="72" y1="180" x2="72" y2="24" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC4_1)"/>
                       <text x="668" y="174" fill="#94a3b8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">t (s)</text>
-                      <text x="62" y="28" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">Qr</text>
+                      <foreignObject x="12" y="13.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="Q_r"></div></foreignObject>
 
                       <!-- Horizontal asymptote K -->
                       <line x1="72" y1="62" x2="600" y2="62" stroke="#fbbf24" stroke-width="2" stroke-dasharray="6,4"/>
-                      <text x="62" y="66" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">K</text>
-                      <text x="470" y="50" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace">Meme limite K(25 C)</text>
+                      <foreignObject x="12" y="51.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="K"></div></foreignObject>
+                      <foreignObject x="470" y="35.7" width="168.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Meme limite} K(25 C)"></div></foreignObject>
 
                       <!-- Curve S1 -->
                       <path d="M 72 170 C 130 92, 220 66, 350 62 L 600 62" fill="none" stroke="#22d3ee" stroke-width="2.8"/>
-                      <text x="155" y="88" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace">Essai (S1) : C1 = 2.0e-2</text>
+                      <foreignObject x="155" y="74.4" width="197.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Essai} (S1) : C_{1} = 2.0e-2"></div></foreignObject>
 
                       <!-- Curve S2 -->
                       <path d="M 72 170 C 165 136, 280 78, 430 62 L 600 62" fill="none" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5,3"/>
-                      <text x="275" y="136" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace">Essai (S2) : C2 = 2.0e-3</text>
+                      <foreignObject x="275" y="122.4" width="197.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Essai} (S2) : C_{2} = 2.0e-3"></div></foreignObject>
                     </svg>
                   </div>
                 </div>
@@ -121,7 +121,7 @@ window.EulerAcademy.registerExam('chem-04', `
                 <div class="my-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem4Compare">
                   <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                     <span>📊 مقارنة تطور نسبة التقدم $\\tau(C)$ لحمض البنزويك ($K_1$) وحمض الإيثانويك ($K_2$)</span>
-                    <span class="text-[11px] font-mono text-purple-400">K1 = 6.30e-5  &gt;  K2 = 1.80e-5</span>
+                    <span class="text-[11px] text-purple-400" dir="ltr">$K_{1} = 6.30e-5 \\gt K_{2} = 1.80e-5$</span>
                   </div>
                   <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                     <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 205" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -132,22 +132,22 @@ window.EulerAcademy.registerExam('chem-04', `
                       </defs>
                       <line x1="62" y1="172" x2="598" y2="172" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC4_2)"/>
                       <line x1="72" y1="184" x2="72" y2="24" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC4_2)"/>
-                      <text x="668" y="176" fill="#94a3b8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">C (mol/L)</text>
-                      <text x="62" y="28" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">tau (%)</text>
+                      <foreignObject x="575" y="161.7" width="93.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.56px;font-weight:700;" data-svg-math="C (mol/L)"></div></foreignObject>
+                      <foreignObject x="2" y="13.7" width="60.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="\\tau (\\%)"></div></foreignObject>
 
                       <!-- Curve 1: Benzoic (higher tau) -->
                       <path d="M 92 40 Q 170 86 300 116 T 590 140" fill="none" stroke="#22d3ee" stroke-width="2.8"/>
-                      <text x="380" y="102" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace">C6H5COOH (K1 = 6.3e-5)</text>
+                      <foreignObject x="380" y="87.7" width="191.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="\\mathrm{C_6H_5COOH} (K_{1} = 6.3e-5)"></div></foreignObject>
 
                       <!-- Curve 2: Ethanoic (lower tau) -->
                       <path d="M 92 84 Q 180 132 315 150 T 590 162" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="5,3"/>
-                      <text x="380" y="144" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace">CH3COOH (K2 = 1.8e-5)</text>
+                      <foreignObject x="380" y="129.7" width="183.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\mathrm{CH_3COOH} (K_{2} = 1.8e-5)"></div></foreignObject>
 
                       <!-- Reference slice C = 0.010 mol/L -->
                       <line x1="220" y1="36" x2="220" y2="172" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"/>
                       <circle cx="220" cy="96" r="4.5" fill="#22d3ee"/>
                       <circle cx="220" cy="136" r="4.5" fill="#fbbf24"/>
-                      <text x="220" y="190" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">C = 1.00e-2 mol/L</text>
+                      <foreignObject x="144.5" y="176.4" width="151.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="C = 1.00e-2 mol/L"></div></foreignObject>
                     </svg>
                   </div>
                 </div>

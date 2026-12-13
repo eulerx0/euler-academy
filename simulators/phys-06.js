@@ -186,7 +186,7 @@
         `;
         legend.innerHTML = `
           <span>التوتر $u_C(t)$ دالة <b>متصلة</b> عند $t=0$، بينما تقفز شدة التيار $i(t)$ فجأة</span>
-          <span class="font-mono text-cyan-300" dir="ltr">R = 500 Ohm | C = 50 uF | E = 10 V</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$R = 500\\;\\Omega \\;\\mid\\; C = 50\\;\\mu\\text{F} \\;\\mid\\; E = 10\\text{ V}$</span>
         `;
         sliderLabel.innerHTML = 'الزمن النسبي $t / \\tau$:';
         metricsGrid.innerHTML = [
@@ -219,7 +219,7 @@
         `;
         legend.innerHTML = `
           <span>قارن المنحنى الأصفر المتحرك مع المرجع الرمادي ($R_0=500\\;\\Omega, C_0=50\\;\\mu\\text{F}, \\tau_0=25\\text{ ms}$)</span>
-          <span class="font-mono text-amber-300" dir="ltr">[tau] = [R][C] = [T]</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$[\\tau] = [R][C] = [T]$</span>
         `;
         sliderLabel.innerHTML = 'المقاومة الكلية للدارة $R$ ($\\Omega$):';
         metricsGrid.innerHTML = [
@@ -248,7 +248,7 @@
         if (state.assocKind === 'ideal') {
           legend.innerHTML = `
             <span>شحن بتيار مستمر ثابت $I_0 = 0.50\\text{ mA}$ لمكثف $C = 50\\;\\mu\\text{F}$: ميل المستقيم $k = I_0/C$</span>
-            <span class="font-mono text-emerald-300" dir="ltr">uC(t) = (I0/C)*t</span>
+            <span class="text-emerald-300 font-semibold" dir="ltr">$u_C(t) = \\frac{I_0}{C}\\,t$</span>
           `;
           sliderLabel.innerHTML = 'الزمن (بالثانية، نسبةً إلى مرجع المقياس):';
           metricsGrid.innerHTML = [
@@ -269,7 +269,7 @@
         } else {
           legend.innerHTML = `
             <span>$C_1 = 40\\;\\mu\\text{F}$ ثابت وتغيير $C_2$ تحت توتر مطبق $U = 18.0\\text{ V}$ (حد التحمل الفردي $U_{\\max}=12.0\\text{ V}$)</span>
-            <span class="font-mono text-emerald-300" dir="ltr">${state.assocKind === 'parallel' ? 'C_eq = C1 + C2' : '1/C_eq = 1/C1 + 1/C2'}</span>
+            <span class="text-emerald-300 font-semibold" dir="ltr">$ ${state.assocKind === 'parallel' ? 'C_{\\text{éq}} = C_1 + C_2' : '\\frac{1}{C_{\\text{éq}}} = \\frac{1}{C_1} + \\frac{1}{C_2}'}$</span>
           `;
           sliderLabel.innerHTML = 'سعة المكثف المضاف $C_2$ ($\\mu\\text{F}$):';
           metricsGrid.innerHTML = [
@@ -297,7 +297,7 @@
         `;
         legend.innerHTML = `
           <span>تتبع الطاقة المخزونة $E_e(t)$ والطاقة المبددة بمفعول جول $E_J(t)$ ($C = 50\\;\\mu\\text{F}, E = 10\\text{ V} \\implies E_{\\max} = 2.50\\text{ mJ}$)</span>
-          <span class="font-mono text-purple-300" dir="ltr">Emax = 1/2 C.E^2 = 2.50 mJ</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$E_{\\max} = \\frac{1}{2}C E^2 = 2.50\\text{ mJ}$</span>
         `;
         sliderLabel.innerHTML = 'الزمن النسبي $t / \\tau$:';
         metricsGrid.innerHTML = [
@@ -317,12 +317,7 @@
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -340,8 +335,8 @@
         const imA = ((uInf - u0) / R) * 1000 * Math.exp(-curTr);
         const uR = state.stepType === 'discharge' ? -uc : (E - uc);
 
-        sliderVal.textContent = `t = ${(curTr * tau).toFixed(1)} ms (${curTr.toFixed(2)} tau)`;
-        statusEq.textContent = `uC = ${uc.toFixed(2)} V | i = ${imA.toFixed(2)} mA | tau = ${tau.toFixed(1)} ms`;
+        api.renderTex(sliderVal, `t = ${(curTr * tau).toFixed(1)}\\text{ ms}\\; (${curTr.toFixed(2)}\\,\\tau)`);
+        api.renderTex(statusEq, `u_C = ${uc.toFixed(2)}\\text{ V} \\;\\mid\\; i = ${imA.toFixed(2)}\\text{ mA} \\;\\mid\\; \\tau = ${tau.toFixed(1)}\\text{ ms}`);
 
         const plane = c.createPlane(W, H, { originX: 72, originY: 292, scaleX: 88, scaleY: 18 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 6, xStep: 1, yMin: -4, yMax: 12, yStep: 2 });
@@ -349,7 +344,7 @@
 
         // 5tau boundary & asymptote
         c.drawLine(ctx, plane, 5.0, -3, 5.0, 11.5, { color: 'rgba(168,85,247,0.45)', dash: [5, 3] });
-        c.drawLabel(ctx, '5*tau (Permanent)', plane.toPxX(4.15), plane.toPxY(11.6), { color: '#d8b4fe', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$5\\tau$ (Permanent)', plane.toPxX(4.15), plane.toPxY(11.6), { color: '#d8b4fe', font: 'bold 10px monospace' });
         if (uInf > 0) c.drawLine(ctx, plane, 0, E, 5.8, E, { color: 'rgba(148,163,184,0.45)', dash: [4, 3] });
 
         // Curve uC(t)
@@ -360,7 +355,7 @@
           c.plotCurve(ctx, plane, (x) => 0.5 * ((uInf - u0) / R) * 1000 * Math.exp(-x), 0.001, 5.8, { color: '#34d399', lineWidth: 2, dash: [5, 3] });
           c.drawPoint(ctx, plane, 0, 0, { fill: '#475569', radius: 4 });
           c.drawPoint(ctx, plane, 0, 0.5 * ((uInf - u0) / R) * 1000, { fill: '#34d399', radius: 4.5 });
-          c.drawLabel(ctx, 'i(t) (x0.5 mA)', plane.toPxX(0.18), plane.toPxY(state.stepType === 'discharge' ? -7.5 : 8.5), { color: '#6ee7b7', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$i(t)\\;(\\times 0.5\\text{ mA})$', plane.toPxX(0.18), plane.toPxY(state.stepType === 'discharge' ? -7.5 : 8.5), { color: '#6ee7b7', font: 'bold 10px monospace' });
         }
 
         c.drawProjections(ctx, plane, curTr, uc, { color: 'rgba(251,191,36,0.45)', dash: [3, 3] });
@@ -372,30 +367,30 @@
         ctx.fillRect(514, 18, 150, 96);
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(514, 18, 150, 96);
-        c.drawLabel(ctx, 'Charge Condensateur', 524, 36, { color: '#cbd5e1', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, 'Charge Condensateur', 589, 36, { color: '#cbd5e1', font: 'bold 10px monospace', align: 'center' });
         const fillRatio = Math.max(0, Math.min(1, uc / E));
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(530, 50, 118, 22);
         ctx.fillStyle = '#22d3ee';
         ctx.fillRect(530, 50, 118 * fillRatio, 22);
-        c.drawLabel(ctx, `uC/E = ${(fillRatio * 100).toFixed(0)}%`, 546, 94, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$u_C/E = ${(fillRatio * 100).toFixed(0)}\\%$`, 589, 94, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
         ctx.restore();
 
-        c.drawLabel(ctx, 'uC (V)', 12, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't / tau', W - 62, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$u_C\\;(\\text{V})$', 12, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t / \\tau$', W - 18, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#p6Val_uC').textContent = `${uc.toFixed(2)} V`;
-        hostEl.querySelector('#p6Val_i').textContent = `${imA.toFixed(2)} mA`;
-        hostEl.querySelector('#p6Val_uR').textContent = `${uR.toFixed(2)} V`;
-        hostEl.querySelector('#p6Val_reg').textContent = curTr < 5 ? 'انتقالي (t < 5tau)' : 'دائم (t >= 5tau)';
+        api.renderTex(hostEl.querySelector('#p6Val_uC'), `${uc.toFixed(2)}\\text{ V}`);
+        api.renderTex(hostEl.querySelector('#p6Val_i'), `${imA.toFixed(2)}\\text{ mA}`);
+        api.renderTex(hostEl.querySelector('#p6Val_uR'), `${uR.toFixed(2)}\\text{ V}`);
+        api.setMathHtml(hostEl.querySelector('#p6Val_reg'), curTr < 5 ? 'انتقالي ($t \\lt 5\\tau$)' : 'دائم ($t \\ge 5\\tau$)');
       } else if (state.mode === 'tau-dim') {
         const tauMs = state.R_ohm * state.C_uF * 1e-3;
         const E = state.E_volt;
         const I0_mA = (E / state.R_ohm) * 1000;
         const isCh = state.tauType === 'charge';
 
-        sliderVal.textContent = `R = ${state.R_ohm.toFixed(0)} Ohm  |  C = ${state.C_uF} uF`;
-        statusEq.textContent = `tau = RC = ${tauMs.toFixed(1)} ms | 5tau = ${(5 * tauMs).toFixed(0)} ms`;
+        api.renderTex(sliderVal, `R = ${state.R_ohm.toFixed(0)}\\;\\Omega \\;\\mid\\; C = ${state.C_uF}\\;\\mu\\text{F}`);
+        api.renderTex(statusEq, `\\tau = RC = ${tauMs.toFixed(1)}\\text{ ms} \\;\\mid\\; 5\\tau = ${(5 * tauMs).toFixed(0)}\\text{ ms}`);
 
         const plane = c.createPlane(W, H, { originX: 68, originY: 325, scaleX: 3.4, scaleY: 18 }); // x in ms [0..170], y in V [0..16]
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 170, xStep: 25, yMin: 0, yMax: 16, yStep: 2 });
@@ -413,18 +408,18 @@
           const yTau = isCh ? 0.63212 * E : 0.36788 * E;
           c.drawProjections(ctx, plane, tauMs, yTau, { color: '#22d3ee', dash: [3, 3] });
           c.drawPoint(ctx, plane, tauMs, yTau, { fill: '#22d3ee', radius: 6 });
-          c.drawLabel(ctx, `tau=${tauMs.toFixed(1)}ms`, Math.min(W - 95, plane.toPxX(tauMs) + 6), plane.toPxY(yTau) - 8, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$\\tau = ${tauMs.toFixed(1)}\\text{ ms}$`, Math.min(W - 95, plane.toPxX(tauMs) + 6), plane.toPxY(yTau) - 8, { color: '#67e8f9', font: 'bold 10.5px monospace' });
         }
 
         c.drawLine(ctx, plane, 0, E, 165, E, { color: 'rgba(52,211,153,0.45)', dash: [4, 3] });
-        c.drawLabel(ctx, `E = ${E.toFixed(0)} V`, plane.toPxX(5), plane.toPxY(E) - 6, { color: '#6ee7b7', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'uC (V)', 10, 24, { color: '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (ms)', W - 56, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$E = ${E.toFixed(0)}\\text{ V}$`, plane.toPxX(5), plane.toPxY(E) - 6, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$u_C\\;(\\text{V})$', 10, 24, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\text{ms})$', W - 18, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#p6Val_tau').textContent = `${tauMs.toFixed(1)} ms`;
-        hostEl.querySelector('#p6Val_5tau').textContent = `${(5 * tauMs).toFixed(0)} ms`;
-        hostEl.querySelector('#p6Val_utau').textContent = `${(isCh ? 0.632 * E : 0.368 * E).toFixed(2)} V`;
-        hostEl.querySelector('#p6Val_i0').textContent = `${I0_mA.toFixed(1)} mA`;
+        api.renderTex(hostEl.querySelector('#p6Val_tau'), `${tauMs.toFixed(1)}\\text{ ms}`);
+        api.renderTex(hostEl.querySelector('#p6Val_5tau'), `${(5 * tauMs).toFixed(0)}\\text{ ms}`);
+        api.renderTex(hostEl.querySelector('#p6Val_utau'), `${(isCh ? 0.632 * E : 0.368 * E).toFixed(2)}\\text{ V}`);
+        api.renderTex(hostEl.querySelector('#p6Val_i0'), `${I0_mA.toFixed(1)}\\text{ mA}`);
       } else if (state.mode === 'ideal-assoc') {
         if (state.assocKind === 'ideal') {
           const I0 = 0.50e-3, Cval = 50e-6; // slope k = 10 V/s
@@ -433,8 +428,8 @@
           const q_mC = I0 * tSec * 1e3;
           const Ee_mJ = 0.5 * Cval * uC * uC * 1e3;
 
-          sliderVal.textContent = `t = ${tSec.toFixed(2)} s`;
-          statusEq.textContent = `uC(t) = ${(I0 / Cval).toFixed(1)} * t = ${uC.toFixed(2)} V | q = ${q_mC.toFixed(2)} mC`;
+          api.renderTex(sliderVal, `t = ${tSec.toFixed(2)}\\text{ s}`);
+          api.renderTex(statusEq, `u_C(t) = ${(I0 / Cval).toFixed(1)}\\,t = ${uC.toFixed(2)}\\text{ V} \\;\\mid\\; q = ${q_mC.toFixed(2)}\\text{ mC}`);
 
           const plane = c.createPlane(W, H, { originX: 72, originY: 326, scaleX: 360, scaleY: 18 });
           c.drawGrid(ctx, plane, { xMin: 0, xMax: 1.5, xStep: 0.25, yMin: 0, yMax: 16, yStep: 2 });
@@ -444,14 +439,14 @@
           // Shade energy triangle on uC vs t visually? Note Ee = area of q vs uC, draw slope triangle cleanly
           c.drawProjections(ctx, plane, tSec, uC, { color: 'rgba(34,211,238,0.45)', dash: [3, 3] });
           c.drawPoint(ctx, plane, tSec, uC, { fill: '#22d3ee', radius: 6.5 });
-          c.drawLabel(ctx, 'uC(t) = (I0/C).t (lineaire!)', plane.toPxX(0.42), plane.toPxY(11.5), { color: '#6ee7b7', font: 'bold 11px monospace' });
-          c.drawLabel(ctx, 't (s)', W - 54, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, 'uC (V)', 10, 24, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$u_C(t) = \\frac{I_0}{C}\\,t$ (linéaire !)', plane.toPxX(0.42), plane.toPxY(11.5), { color: '#6ee7b7', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, '$t\\;(\\text{s})$', W - 18, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
+          c.drawLabel(ctx, '$u_C\\;(\\text{V})$', 10, 24, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
-          hostEl.querySelector('#p6Val_slope').textContent = `${(I0 / Cval).toFixed(1)} V/s`;
-          hostEl.querySelector('#p6Val_linU').textContent = `${uC.toFixed(2)} V`;
-          hostEl.querySelector('#p6Val_q').textContent = `${q_mC.toFixed(2)} mC`;
-          hostEl.querySelector('#p6Val_elin').textContent = `${Ee_mJ.toFixed(2)} mJ`;
+          api.renderTex(hostEl.querySelector('#p6Val_slope'), `${(I0 / Cval).toFixed(1)}\\text{ V/s}`);
+          api.renderTex(hostEl.querySelector('#p6Val_linU'), `${uC.toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p6Val_q'), `${q_mC.toFixed(2)}\\text{ mC}`);
+          api.renderTex(hostEl.querySelector('#p6Val_elin'), `${Ee_mJ.toFixed(2)}\\text{ mJ}`);
         } else {
           const C1 = 40.0, C2 = state.C2_uF, U = 18.0, Umax = 12.0;
           const isPar = state.assocKind === 'parallel';
@@ -460,8 +455,8 @@
           const u2 = isPar ? U : (Ceq * U) / C2;
           const Etot_mJ = 0.5 * Ceq * 1e-6 * U * U * 1e3;
 
-          sliderVal.textContent = `C2 = ${C2.toFixed(0)} uF (C1 = ${C1} uF)`;
-          statusEq.textContent = `Ceq = ${Ceq.toFixed(1)} uF | u1 = ${u1.toFixed(1)} V | u2 = ${u2.toFixed(1)} V`;
+          api.renderTex(sliderVal, `C_2 = ${C2.toFixed(0)}\\;\\mu\\text{F} \\;\\mid\\; C_1 = ${C1}\\;\\mu\\text{F}`);
+          api.renderTex(statusEq, `C_{\\text{éq}} = ${Ceq.toFixed(1)}\\;\\mu\\text{F} \\;\\mid\\; u_1 = ${u1.toFixed(1)}\\text{ V} \\;\\mid\\; u_2 = ${u2.toFixed(1)}\\text{ V}`);
 
           ctx.save();
           ctx.fillStyle = '#0f172a';
@@ -469,12 +464,12 @@
           ctx.strokeStyle = '#334155';
           ctx.strokeRect(24, 24, 632, 342);
 
-          c.drawLabel(ctx, isPar ? 'ASSOCIATION PARALLELE (u = 18 V sur chacun)' : 'ASSOCIATION SERIE (u1 + u2 = 18 V, Umax = 12 V)', 46, 56, { color: '#fde68a', font: 'bold 12px monospace' });
+          c.drawLabel(ctx, isPar ? 'ASSOCIATION PARALLÈLE ($u = 18\\text{ V}$ sur chacun)' : 'ASSOCIATION SÉRIE ($u_1 + u_2 = 18\\text{ V},\\; U_{\\max} = 12\\text{ V}$)', 46, 56, { color: '#fde68a', font: 'bold 12px monospace' });
 
           // Bar gauges for u1, u2 relative to Umax = 12V danger threshold
-          const drawGauge = (label, val, yPos) => {
+          const drawGauge = (labelTex, val, yPos) => {
             const safe = val <= Umax;
-            c.drawLabel(ctx, `${label} = ${val.toFixed(1)} V ${safe ? '(SUR)' : '(CLAQUAGE > 12V!)'}`, 48, yPos - 10, { color: safe ? '#6ee7b7' : '#fda4af', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, `$ ${labelTex} = ${val.toFixed(1)}\\text{ V}$ ${safe ? '(SÛR)' : '(CLAQUAGE $\\gt 12\\text{ V}$ !)'}`, 48, yPos - 10, { color: safe ? '#6ee7b7' : '#fda4af', font: 'bold 11px monospace' });
             ctx.fillStyle = '#020617';
             ctx.fillRect(48, yPos, 540, 34);
             ctx.fillStyle = safe ? '#34d399' : '#f43f5e';
@@ -485,17 +480,17 @@
             ctx.lineWidth = 2.5;
             ctx.beginPath(); ctx.moveTo(xMax, yPos - 6); ctx.lineTo(xMax, yPos + 40); ctx.stroke();
           };
-          drawGauge('u1 (C1=40uF)', u1, 118);
-          drawGauge(`u2 (C2=${C2.toFixed(0)}uF)`, u2, 204);
+          drawGauge('u_1\\; (C_1 = 40\\;\\mu\\text{F})', u1, 118);
+          drawGauge(`u_2\\; (C_2 = ${C2.toFixed(0)}\\;\\mu\\text{F})`, u2, 204);
 
-          c.drawLabel(ctx, 'Seuil Umax = 12 V', 48 + (Umax / 20.0) * 540 - 45, 272, { color: '#fde68a', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, `Capacite equivalente C_eq = ${Ceq.toFixed(1)} uF  |  Energie = ${Etot_mJ.toFixed(2)} mJ`, 48, 326, { color: '#67e8f9', font: 'bold 12px monospace' });
+          c.drawLabel(ctx, 'Seuil $U_{\\max} = 12\\text{ V}$', 48 + (Umax / 20.0) * 540, 272, { color: '#fde68a', font: 'bold 10.5px monospace', align: 'center' });
+          c.drawLabel(ctx, `Capacité équivalente $C_{\\text{éq}} = ${Ceq.toFixed(1)}\\;\\mu\\text{F}$  $\\mid$  Énergie $= ${Etot_mJ.toFixed(2)}\\text{ mJ}$`, 48, 326, { color: '#67e8f9', font: 'bold 12px monospace' });
           ctx.restore();
 
-          hostEl.querySelector('#p6Val_ceq').textContent = `${Ceq.toFixed(1)} uF`;
-          hostEl.querySelector('#p6Val_u1').textContent = `${u1.toFixed(1)} V`;
-          hostEl.querySelector('#p6Val_u2').textContent = `${u2.toFixed(1)} V`;
-          hostEl.querySelector('#p6Val_etot').textContent = `${Etot_mJ.toFixed(2)} mJ`;
+          api.renderTex(hostEl.querySelector('#p6Val_ceq'), `${Ceq.toFixed(1)}\\;\\mu\\text{F}`);
+          api.renderTex(hostEl.querySelector('#p6Val_u1'), `${u1.toFixed(1)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p6Val_u2'), `${u2.toFixed(1)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p6Val_etot'), `${Etot_mJ.toFixed(2)}\\text{ mJ}`);
         }
       } else {
         const Emax = 2.50; // mJ for 50 uF & 10 V
@@ -515,41 +510,41 @@
           rho = 0;
         }
 
-        sliderVal.textContent = `t = ${tr.toFixed(2)} tau`;
-        statusEq.textContent = isCh
-          ? `Ee = ${Ee.toFixed(2)} mJ | EJ = ${Ej.toFixed(2)} mJ | rho = ${rho.toFixed(1)}%`
-          : `Ee = ${Ee.toFixed(2)} mJ | EJ = ${Ej.toFixed(2)} mJ (100% -> Joule)`;
+        api.renderTex(sliderVal, `t = ${tr.toFixed(2)}\\,\\tau`);
+        api.renderTex(statusEq, isCh
+          ? `E_e = ${Ee.toFixed(2)}\\text{ mJ} \\;\\mid\\; E_J = ${Ej.toFixed(2)}\\text{ mJ} \\;\\mid\\; \\rho = ${rho.toFixed(1)}\\%`
+          : `E_e = ${Ee.toFixed(2)}\\text{ mJ} \\;\\mid\\; E_J = ${Ej.toFixed(2)}\\text{ mJ}\\; (100\\% \\to \\text{Joule})`);
 
         const plane = c.createPlane(W, H, { originX: 72, originY: 320, scaleX: 90, scaleY: 94 }); // x: t/tau [0..5.5], y: Ee (mJ) [0..3.0]
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 5.5, xStep: 1, yMin: 0, yMax: 2.8, yStep: 0.5 });
         c.drawAxes(ctx, plane);
 
         c.drawLine(ctx, plane, 0, Emax, 5.4, Emax, { color: 'rgba(148,163,184,0.45)', dash: [4, 3] });
-        c.drawLabel(ctx, 'Emax = 2.50 mJ', plane.toPxX(0.15), plane.toPxY(Emax) - 8, { color: '#cbd5e1', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$E_{\\max} = 2.50\\text{ mJ}$', plane.toPxX(0.15), plane.toPxY(Emax) - 8, { color: '#cbd5e1', font: 'bold 10px monospace' });
 
         if (isCh) {
           c.plotCurve(ctx, plane, (x) => Emax * Math.pow(1 - Math.exp(-x), 2), 0, 5.4, { color: '#22d3ee', lineWidth: 3 });
           c.plotCurve(ctx, plane, (x) => 2 * Emax * (1 - Math.exp(-x)) - Emax * Math.pow(1 - Math.exp(-x), 2), 0, 5.4, { color: '#f43f5e', lineWidth: 2.4, dash: [5, 3] });
           c.drawPoint(ctx, plane, 1.0, Emax * Math.pow(1 - Math.exp(-1), 2), { fill: '#a855f7', radius: 4.5 });
-          c.drawLabel(ctx, 'Ee(tau) = 0.40 Emax', plane.toPxX(1.1), plane.toPxY(1.0) + 14, { color: '#d8b4fe', font: 'bold 10px monospace' });
-          c.drawLabel(ctx, 'E_J(t) dissipee', plane.toPxX(3.2), plane.toPxY(2.25), { color: '#fda4af', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$E_e(\\tau) = 0.40\\,E_{\\max}$', plane.toPxX(1.1), plane.toPxY(1.0) + 14, { color: '#d8b4fe', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$E_J(t)$ dissipée', plane.toPxX(3.2), plane.toPxY(2.25), { color: '#fda4af', font: 'bold 10px monospace' });
         } else {
           c.plotCurve(ctx, plane, (x) => Emax * Math.exp(-2 * x), 0, 5.4, { color: '#f43f5e', lineWidth: 3 });
           // Tangent at t = 0 hitting axis at 0.5 tau
           c.drawLine(ctx, plane, 0, Emax, 0.5, 0, { color: '#fbbf24', lineWidth: 2, dash: [5, 3] });
           c.drawPoint(ctx, plane, 0.5, 0, { fill: '#fbbf24', radius: 5 });
-          c.drawLabel(ctx, 'Tangente -> tau/2 !', plane.toPxX(0.55), plane.toPxY(0.15) - 6, { color: '#fde68a', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, 'Tangente $\\to \\tau/2$ !', plane.toPxX(0.55), plane.toPxY(0.15) - 6, { color: '#fde68a', font: 'bold 10.5px monospace' });
         }
 
         c.drawProjections(ctx, plane, tr, Ee, { color: 'rgba(168,85,247,0.5)', dash: [3, 3] });
         c.drawPoint(ctx, plane, tr, Ee, { fill: '#22d3ee', radius: 6.5 });
-        c.drawLabel(ctx, 'Ee (mJ)', 10, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't / tau', W - 60, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$E_e\\;(\\text{mJ})$', 10, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t / \\tau$', W - 18, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#p6Val_ee').textContent = `${Ee.toFixed(2)} mJ`;
-        hostEl.querySelector('#p6Val_ej').textContent = `${Ej.toFixed(2)} mJ`;
-        hostEl.querySelector('#p6Val_egen').textContent = isCh ? `${Egen.toFixed(2)} mJ` : '0.00 mJ';
-        hostEl.querySelector('#p6Val_rho').textContent = isCh ? `${rho.toFixed(1)} %` : '—';
+        api.renderTex(hostEl.querySelector('#p6Val_ee'), `${Ee.toFixed(2)}\\text{ mJ}`);
+        api.renderTex(hostEl.querySelector('#p6Val_ej'), `${Ej.toFixed(2)}\\text{ mJ}`);
+        api.renderTex(hostEl.querySelector('#p6Val_egen'), isCh ? `${Egen.toFixed(2)}\\text{ mJ}` : '0.00\\text{ mJ}');
+        api.renderTex(hostEl.querySelector('#p6Val_rho'), isCh ? `${rho.toFixed(1)}\\,\\%` : '\\text{—}');
       }
     }
 

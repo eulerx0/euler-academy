@@ -96,13 +96,13 @@
                   <button type="button" id="c9PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="c9ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c9StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">K = 4.00 | x_eq = 0.333 mol (r = 66.7%)</span>
+                <span id="c9StatusEq" class="text-xs font-bold text-emerald-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c9SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c9SliderVal" class="font-mono text-cyan-300 font-bold" dir="ltr"></span>
+                  <span id="c9SliderVal" class="text-cyan-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c9Slider" min="0" max="90" step="1" value="18" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -194,25 +194,25 @@
     function syncChrome() {
       if (state.mode === 'kinetics') {
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">شروط التجربة ($n_0 = 0.50\\text{ mol}$):</span>
-          <button type="button" data-c9-cond="std" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'std' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">عادي $25^\\circ\\text{C}$ (بطيء جداً)</button>
-          <button type="button" data-c9-cond="heat" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'heat' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">تسخين $80^\\circ\\text{C}$</button>
-          <button type="button" data-c9-cond="cat" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'cat' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حفاز $\\text{H}_3\\text{O}^+$ + تسخين</button>
+          <span class="text-xs text-slate-400 font-semibold px-1">شروط التجربة ($n_0 = 0.50\\,\\mathrm{mol}$):</span>
+          <button type="button" data-c9-cond="std" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'std' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">عادي $25^\\circ\\mathrm{C}$ (بطيء جداً)</button>
+          <button type="button" data-c9-cond="heat" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'heat' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">تسخين $80^\\circ\\mathrm{C}$</button>
+          <button type="button" data-c9-cond="cat" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'cat' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حفاز $\\mathrm{H_3O^+}$ + تسخين</button>
         `;
         legend.innerHTML = `
-          <span>تطور كمية الإستر $x(t)$ والحمض المتبقي <bdi class="math-inline" dir="ltr">$n_0 - x(t)$</bdi> مع المماس عند $t$ (حجم الخليط $V = 60.0\\text{ mL}$)</span>
-          <span class="font-mono text-emerald-300" dir="ltr">t in [0, 90 min]</span>
+          <span>تطور كمية الإستر $x(t)$ والحمض المتبقي <bdi class="math-inline" dir="ltr">$n_0 - x(t)$</bdi> مع المماس عند $t$ (حجم الخليط $V = 60.0\\,\\mathrm{mL}$)</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$t \\in [0,\\; 90\\,\\mathrm{min}]$</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t$ (دقيقة):';
         metricsGrid.innerHTML = [
-          metricCard('تقدم التفاعل $x(t)$:', 'c9Val_x', '0.289 mol', 'text-cyan-300'),
-          metricCard('الحمض المتبقي <bdi class="math-inline" dir="ltr">$n_0 - x(t)$</bdi>:', 'c9Val_nrem', '0.211 mol', 'text-rose-300'),
-          metricCard('السرعة الحجمية $v(t)$:', 'c9Val_rate', '0.111 mol/(L.min)', 'text-amber-300'),
-          metricCard('المردود النهائي الثابت $r$:', 'c9Val_y', '66.7%', 'text-emerald-300')
+          metricCard('تقدم التفاعل $x(t)$:', 'c9Val_x', '$0.289\\,\\mathrm{mol}$', 'text-cyan-300'),
+          metricCard('الحمض المتبقي <bdi class="math-inline" dir="ltr">$n_0 - x(t)$</bdi>:', 'c9Val_nrem', '$0.211\\,\\mathrm{mol}$', 'text-rose-300'),
+          metricCard('السرعة الحجمية $v(t)$:', 'c9Val_rate', '$0.111\\,\\mathrm{mol/(L\\cdot min)}$', 'text-amber-300'),
+          metricCard('المردود النهائي الثابت $r$:', 'c9Val_y', '$66.7\\%$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
-            <span>⚡</span> <span>لاحظ أن التسخين والحفاز يسرّعان التفاعل ($v(t)$ ترتفع!)، لكن الخط المقارب $x_{\\text{éq}} = 0.333\\text{ mol}$ ($r=66.7\\%$) يبقى <b>ثابتاً لا يتغيّر</b>!</span>
+            <span>⚡</span> <span>لاحظ أن التسخين والحفاز يسرّعان التفاعل ($v(t)$ ترتفع!)، لكن الخط المقارب $x_{\\text{éq}} = 0.333\\,\\mathrm{mol}$ ($r=66.7\\%$) يبقى <b>ثابتاً لا يتغيّر</b>!</span>
           </div>
         `;
         ruleBox.innerHTML = `
@@ -223,26 +223,26 @@
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">استراتيجية رفع المردود $r$:</span>
           <button type="button" data-c9-shift="alcohol" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.shiftKind === 'alcohol' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">1. وفرة الكحول <bdi class="math-inline" dir="ltr">$n_2 \\gg n_1$</bdi></button>
-          <button type="button" data-c9-shift="water" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.shiftKind === 'water' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">2. حجز/إزالة الماء $\\text{H}_2\\text{O}$</button>
+          <button type="button" data-c9-shift="water" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.shiftKind === 'water' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">2. حجز/إزالة الماء $\\mathrm{H_2O}$</button>
         `;
         legend.innerHTML = state.shiftKind === 'alcohol'
-          ? `<span>تثبيت الحمض عند <bdi class="math-inline" dir="ltr">$n_1 = 0.50\\text{ mol}$</bdi> مع كحول أولي ($K=4.0$) وتغيير كمية الكحول البدئية $n_2$</span><span class="font-mono text-cyan-300" dir="ltr">x_max = min(0.50, n2)</span>`
-          : `<span>حجز جزء من الماء المتكوّن في خليط متساوي المولات (<bdi class="math-inline" dir="ltr">$0.50, 0.50\\text{ mol}$</bdi>) لخفض <bdi class="math-inline" dir="ltr">$Q_r \\lt K$</bdi></span><span class="font-mono text-emerald-300" dir="ltr">Elimination de H2O</span>`;
-        sliderLabel.innerHTML = state.shiftKind === 'alcohol' ? 'كمية الكحول البدئية $n_2$ ($\\text{mol}$):' : 'نسبة الماء المحجوز المزال:';
+          ? `<span>تثبيت الحمض عند <bdi class="math-inline" dir="ltr">$n_1 = 0.50\\,\\mathrm{mol}$</bdi> مع كحول أولي ($K=4.0$) وتغيير كمية الكحول البدئية $n_2$</span><span class="text-cyan-300 font-semibold" dir="ltr">$x_{\\max} = \\min(0.50,\\; n_2)$</span>`
+          : `<span>حجز جزء من الماء المتكوّن في خليط متساوي المولات (<bdi class="math-inline" dir="ltr">$0.50,\\; 0.50\\,\\mathrm{mol}$</bdi>) لخفض <bdi class="math-inline" dir="ltr">$Q_r \\lt K$</bdi></span><span class="text-emerald-300 font-semibold">حجز $\\mathrm{H_2O}$</span>`;
+        sliderLabel.innerHTML = state.shiftKind === 'alcohol' ? 'كمية الكحول البدئية $n_2$ ($\\mathrm{mol}$):' : 'نسبة الماء المحجوز المزال:';
         metricsGrid.innerHTML = [
-          metricCard('المتفاعل المحد <bdi class="math-inline" dir="ltr">$x_{\\max}$</bdi>:', 'c9Val_xmax', '0.500 mol', 'text-amber-300'),
-          metricCard('التقدم النهائي <bdi class="math-inline" dir="ltr">$x_{\\text{éq}}$</bdi>:', 'c9Val_xeq', '0.333 mol', 'text-cyan-300'),
-          metricCard('المردود الحقيقي <bdi class="math-inline" dir="ltr">$r = \\frac{x_{\\text{éq}}}{x_{\\max}}$</bdi>:', 'c9Val_rmax', '66.7%', 'text-emerald-300'),
-          metricCard('ثابتة التوازن $K$:', 'c9Val_kcheck', '4.00 (ثابت)', 'text-purple-300')
+          metricCard('المتفاعل المحد <bdi class="math-inline" dir="ltr">$x_{\\max}$</bdi>:', 'c9Val_xmax', '$0.500\\,\\mathrm{mol}$', 'text-amber-300'),
+          metricCard('التقدم النهائي <bdi class="math-inline" dir="ltr">$x_{\\text{éq}}$</bdi>:', 'c9Val_xeq', '$0.333\\,\\mathrm{mol}$', 'text-cyan-300'),
+          metricCard('المردود الحقيقي <bdi class="math-inline" dir="ltr">$r = \\frac{x_{\\text{éq}}}{x_{\\max}}$</bdi>:', 'c9Val_rmax', '$66.7\\%$', 'text-emerald-300'),
+          metricCard('ثابتة التوازن $K$:', 'c9Val_kcheck', '$4.00$ (ثابت)', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>🧪</span> <span>لا تنسَ: المردود يُحسب نسبةً إلى <b>المتفاعل المحد</b> $x_{\\max} = \\min(n_1, n_2)$؛ ويدخل الماء $\\text{H}_2\\text{O}$ في البسط دائماً!</span>
+            <span>🧪</span> <span>لا تنسَ: المردود يُحسب نسبةً إلى <b>المتفاعل المحد</b> $x_{\\max} = \\min(n_1, n_2)$؛ ويدخل الماء $\\mathrm{H_2O}$ في البسط دائماً!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>قانون فعل الكتلة عند التوازن:</b><br/>
-          <bdi class="math-inline" dir="ltr">$K = \\frac{n_{\\text{ester, éq}}\\cdot n_{\\text{H}_2\\text{O, éq}}}{n_{\\text{acide, éq}}\\cdot n_{\\text{alcool, éq}}} = 4.0$</bdi>. زيادة $n_2$ أو سحب $\\text{H}_2\\text{O}$ ترفع $x_{\\text{éq}}$ ونسبة المردود $r$ مع ثبات $K$!
+          <bdi class="math-inline" dir="ltr">$K = \\frac{n_{\\mathrm{ester, éq}}\\cdot n_{\\mathrm{H_2O, éq}}}{n_{\\mathrm{acide, éq}}\\cdot n_{\\mathrm{alcool, éq}}} = 4.0$</bdi>. زيادة $n_2$ أو سحب $\\mathrm{H_2O}$ ترفع $x_{\\text{éq}}$ ونسبة المردود $r$ مع ثبات $K$!
         `;
       } else if (state.mode === 'alcohol-class') {
         subBar.innerHTML = `
@@ -255,15 +255,15 @@
           <button type="button" data-c9-dir="hyd" class="px-2 py-1 rounded-lg text-xs font-bold ${state.dirKey === 'hyd' ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">الحلمأة ($n_0 \\to n_{\\text{éq}}$)</button>
         `;
         legend.innerHTML = `
-          <span>التقاء منحنى الأسترة ومنحنى الحلمأة عند نفس كمية الإستر التوازنية (<bdi class="math-inline" dir="ltr">$n_0 = 1.00\\text{ mol}$</bdi>)</span>
-          <span class="font-mono text-amber-300" dir="ltr">Equilibre dynamique</span>
+          <span>التقاء منحنى الأسترة ومنحنى الحلمأة عند نفس كمية الإستر التوازنية (<bdi class="math-inline" dir="ltr">$n_0 = 1.00\\,\\mathrm{mol}$</bdi>)</span>
+          <span class="text-amber-300 font-semibold">توازن ديناميكي</span>
         `;
         sliderLabel.innerHTML = 'الزمن $t$ (دقيقة):';
         metricsGrid.innerHTML = [
-          metricCard('ثابتة التوازن ($K_{\\text{est}} / K_{\\text{hyd}}$):', 'c9Val_ck', '4.00 / 0.25', 'text-amber-300'),
-          metricCard('الإستر عند التوازن:', 'c9Val_cneq', '0.667 mol', 'text-cyan-300'),
-          metricCard('المردود $r$ ($r_{\\text{est}} / r_{\\text{hyd}}$):', 'c9Val_cr', '66.7% / 33.3%', 'text-emerald-300'),
-          metricCard('الإستر الحالي $n_{\\text{ester}}(t)$:', 'c9Val_cnnow', '0.580 mol', 'text-purple-300')
+          metricCard('ثابتة التوازن ($K_{\\mathrm{est}} / K_{\\mathrm{hyd}}$):', 'c9Val_ck', '$4.00 / 0.25$', 'text-amber-300'),
+          metricCard('الإستر عند التوازن:', 'c9Val_cneq', '$0.667\\,\\mathrm{mol}$', 'text-cyan-300'),
+          metricCard('المردود $r$ ($r_{\\mathrm{est}} / r_{\\mathrm{hyd}}$):', 'c9Val_cr', '$66.7\\% / 33.3\\%$', 'text-emerald-300'),
+          metricCard('الإستر الحالي $n_{\\mathrm{ester}}(t)$:', 'c9Val_cnnow', '$0.580\\,\\mathrm{mol}$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
@@ -277,22 +277,22 @@
       } else {
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">خليط بدئي:</span>
-          <span class="text-xs text-slate-200 font-mono" dir="ltr">n(Ac)=0.50, n(Alc)=0.50 | n(Est)=n(H2O)=n_p0</span>
+          <span class="text-xs text-slate-200 font-semibold" dir="ltr">$n(\\mathrm{Ac})=0.50,\\; n(\\mathrm{Alc})=0.50 \\;\\mid\\; n(\\mathrm{Est})=n(\\mathrm{H_2O})=n_{p0}$</span>
         `;
         legend.innerHTML = `
           <span>حساب خارج التفاعل البدئي <bdi class="math-inline" dir="ltr">$Q_{r,i} = \\frac{n_{p0}^2}{0.25}$</bdi> ومقارنته مع $K = 4.0$ لتحديد منحى التطور وتعيين $x_{\\text{éq}}$</span>
-          <span class="font-mono text-purple-300" dir="ltr">Criteres: Qr,i vs K</span>
+          <span class="text-purple-300 font-semibold">معيار: $Q_{r,i}$ مقابل $K$</span>
         `;
-        sliderLabel.innerHTML = 'الكمية البدئية المتساوية للإستر والماء $n_{p0}$ ($\\text{mol}$):';
+        sliderLabel.innerHTML = 'الكمية البدئية المتساوية للإستر والماء $n_{p0}$ ($\\mathrm{mol}$):';
         metricsGrid.innerHTML = [
-          metricCard('خارج التفاعل البدئي $Q_{r,i}$:', 'c9Val_qri', '0.09', 'text-amber-300'),
-          metricCard('منحى التطور التلقائي:', 'c9Val_qdir', 'أسترة (مباشر ->)', 'text-emerald-300'),
-          metricCard('التقدم النهائي <bdi class="math-inline" dir="ltr">$x_{\\text{éq}}$</bdi>:', 'c9Val_qx', '+0.283 mol', 'text-cyan-300'),
-          metricCard('مولات الإستر النهائية:', 'c9Val_qend', '0.433 mol', 'text-purple-300')
+          metricCard('خارج التفاعل البدئي $Q_{r,i}$:', 'c9Val_qri', '$0.09$', 'text-amber-300'),
+          metricCard('منحى التطور التلقائي:', 'c9Val_qdir', 'أسترة (مباشر $\\to$)', 'text-emerald-300'),
+          metricCard('التقدم النهائي <bdi class="math-inline" dir="ltr">$x_{\\text{éq}}$</bdi>:', 'c9Val_qx', '$+0.283\\,\\mathrm{mol}$', 'text-cyan-300'),
+          metricCard('مولات الإستر النهائية:', 'c9Val_qend', '$0.433\\,\\mathrm{mol}$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
-            <span>🧭</span> <span>عندما يتساوى $Q_{r,i}$ مع $K = 4.0$ (عند $n_{p0} = 1.00\\text{ mol}$ هنا!) تصبح المجموعة في <b>توازن فوري</b> ($x_{\\text{éq}} = 0$)!</span>
+            <span>🧭</span> <span>عندما يتساوى $Q_{r,i}$ مع $K = 4.0$ (عند $n_{p0} = 1.00\\,\\mathrm{mol}$ هنا!) تصبح المجموعة في <b>توازن فوري</b> ($x_{\\text{éq}} = 0$)!</span>
           </div>
         `;
         ruleBox.innerHTML = `
@@ -329,7 +329,7 @@
 
         // Equilibrium line x_eq = 0.333
         c.drawLine(ctx, plane, 0, xEq, 90, xEq, { color: '#fbbf24', lineWidth: 1.6, dash: [6, 4] });
-        c.drawLabel(ctx, 'x_eq = 0.333 mol (66.7%)', plane.toPxX(48), plane.toPxY(xEq) - 9, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$x_{\\text{éq}} = 0.333\\,\\mathrm{mol}\\;(66.7\\%)$', plane.toPxX(46), plane.toPxY(xEq) - 9, { color: '#fde68a', font: 'bold 10px monospace' });
 
         // Acid & Ester curves
         c.plotCurve(ctx, plane, fnAcid, 0, 90, { color: '#f43f5e', lineWidth: 2.2, step: 0.8 });
@@ -346,16 +346,18 @@
           dash: [4, 3]
         });
         c.drawPoint(ctx, plane, t0, x0, { fill: '#f59e0b', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, 'Acide n(t)', plane.toPxX(6), plane.toPxY(n0) - 8, { color: '#fda4af', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'Ester x(t)', plane.toPxX(t0) + 10, plane.toPxY(x0) + 14, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, 'حمض $n(t)$', plane.toPxX(6), plane.toPxY(n0) - 8, { color: '#fda4af', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, 'إستر $x(t)$', Math.min(W - 90, plane.toPxX(t0) + 10), plane.toPxY(x0) + 14, { color: '#67e8f9', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, '$n\\;(\\mathrm{mol})$', 12, 24, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
         const vRate = slope / V;
-        sliderVal.textContent = `t = ${t0.toFixed(0)} min`;
-        statusEq.textContent = `K = 4.00 | x(t) = ${x0.toFixed(3)} mol | v = ${vRate.toFixed(3)} mol/(L.min)`;
-        hostEl.querySelector('#c9Val_x').textContent = `${x0.toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_nrem').textContent = `${(n0 - x0).toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_rate').textContent = `${vRate.toFixed(3)} mol/(L.min)`;
-        hostEl.querySelector('#c9Val_y').textContent = '66.7%';
+        api.renderTex(sliderVal, `t = ${t0.toFixed(0)}\\,\\mathrm{min}`);
+        api.renderTex(statusEq, `K = 4.00 \\;\\mid\\; x(t) = ${x0.toFixed(3)}\\,\\mathrm{mol} \\;\\mid\\; v = ${vRate.toFixed(3)}\\,\\mathrm{mol/(L\\cdot min)}`);
+        api.renderTex(hostEl.querySelector('#c9Val_x'), `${x0.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_nrem'), `${(n0 - x0).toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_rate'), `${vRate.toFixed(3)}\\,\\mathrm{mol/(L\\cdot min)}`);
+        api.renderTex(hostEl.querySelector('#c9Val_y'), '66.7\\%');
       } else if (state.mode === 'yield-shift') {
         const n1 = 0.50;
         const n2 = state.shiftKind === 'alcohol' ? state.n2Alcohol : 0.50;
@@ -371,10 +373,10 @@
 
         // 4 species vertical bars in left zone x in [0.15 .. 1.25]
         const species = [
-          { lbl: 'Acide', val: n1 - xEq, col: '#f43f5e' },
-          { lbl: 'Alcool', val: n2 - xEq, col: '#fbbf24' },
-          { lbl: 'Ester', val: xEq, col: '#22d3ee' },
-          { lbl: 'H2O(res)', val: xEq * waterKeep, col: '#34d399' }
+          { lbl: 'حمض', val: n1 - xEq, col: '#f43f5e' },
+          { lbl: 'كحول', val: n2 - xEq, col: '#fbbf24' },
+          { lbl: 'إستر', val: xEq, col: '#22d3ee' },
+          { lbl: '$\\mathrm{H_2O}$', val: xEq * waterKeep, col: '#34d399' }
         ];
         species.forEach((sp, idx) => {
           const bx = 0.14 + idx * 0.28;
@@ -385,16 +387,16 @@
           ctx.globalAlpha = 0.72;
           ctx.fillRect(plane.toPxX(bx), topY, bw * 190, botY - topY);
           ctx.globalAlpha = 1;
-          c.drawLabel(ctx, sp.lbl, plane.toPxX(bx), botY + 16, { color: sp.col, font: 'bold 9.5px monospace' });
-          c.drawLabel(ctx, sp.val.toFixed(2), plane.toPxX(bx), topY - 6, { color: sp.col, font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, sp.lbl, plane.toPxX(bx + bw / 2), botY + 18, { color: sp.col, font: 'bold 10px Cairo, sans-serif', align: 'center' });
+          c.drawLabel(ctx, sp.val.toFixed(2), plane.toPxX(bx + bw / 2), topY - 6, { color: sp.col, font: 'bold 9.5px monospace', align: 'center' });
         });
 
         // Right zone: Yield progression gauge (scaled 0..100% -> y 0..1.5)
         c.drawLine(ctx, plane, 1.48, 0, 2.82, 0, { color: '#64748b', lineWidth: 1.4 });
         c.drawLine(ctx, plane, 1.48, 0, 1.48, 1.55, { color: '#64748b', lineWidth: 1.4 });
         c.drawLine(ctx, plane, 1.48, 1.0, 2.82, 1.0, { color: '#fbbf24', lineWidth: 1.2, dash: [4, 4] });
-        c.drawLabel(ctx, '66.7%', plane.toPxX(1.30), plane.toPxY(1.0) + 3, { color: '#fde68a', font: 'bold 9px monospace' });
-        c.drawLabel(ctx, '100%', plane.toPxX(1.30), plane.toPxY(1.5) + 3, { color: '#6ee7b7', font: 'bold 9px monospace' });
+        c.drawLabel(ctx, '$66.7\\%$', plane.toPxX(1.44), plane.toPxY(1.0) + 3, { color: '#fde68a', font: 'bold 9px monospace', align: 'right' });
+        c.drawLabel(ctx, '$100\\%$', plane.toPxX(1.44), plane.toPxY(1.5) + 3, { color: '#6ee7b7', font: 'bold 9px monospace', align: 'right' });
 
         c.plotCurve(ctx, plane, (u) => {
           const pFrac = (u - 1.50) / 1.30; // 0..1
@@ -408,20 +410,25 @@
         const currFrac = state.shiftKind === 'alcohol' ? (n2 - 0.25) / 2.25 : state.waterFrac / 0.90;
         const currX = 1.50 + currFrac * 1.30;
         c.drawPoint(ctx, plane, currX, (rPct / 100) * 1.5, { fill: '#f59e0b', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `r = ${rPct.toFixed(1)}%`, plane.toPxX(currX) - 24, plane.toPxY((rPct / 100) * 1.5) - 10, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$r = ${rPct.toFixed(1)}\\%$`, Math.min(W - 50, plane.toPxX(currX)), plane.toPxY((rPct / 100) * 1.5) - 10, { color: '#6ee7b7', font: 'bold 10.5px monospace', align: 'center' });
 
-        sliderVal.textContent = state.shiftKind === 'alcohol' ? `n2 = ${n2.toFixed(2)} mol` : `Elimination H2O = ${Math.round(state.waterFrac * 100)}%`;
-        statusEq.textContent = `x_max=${xMax.toFixed(2)} | x_eq=${xEq.toFixed(3)} | r = ${rPct.toFixed(1)}% (K=4.00)`;
-        hostEl.querySelector('#c9Val_xmax').textContent = `${xMax.toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_xeq').textContent = `${xEq.toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_rmax').textContent = `${rPct.toFixed(1)}%`;
+        api.setMathHtml(
+          sliderVal,
+          state.shiftKind === 'alcohol'
+            ? `$n_2 = ${n2.toFixed(2)}\\,\\mathrm{mol}$`
+            : `إزالة $\\mathrm{H_2O} = ${Math.round(state.waterFrac * 100)}\\%$`
+        );
+        api.renderTex(statusEq, `x_{\\max}=${xMax.toFixed(2)} \\;\\mid\\; x_{\\text{éq}}=${xEq.toFixed(3)} \\;\\mid\\; r = ${rPct.toFixed(1)}\\%\\;(K=4.00)`);
+        api.renderTex(hostEl.querySelector('#c9Val_xmax'), `${xMax.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_xeq'), `${xEq.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_rmax'), `${rPct.toFixed(1)}\\%`);
         hostEl.querySelector('#c9Val_kcheck').textContent = '4.00 (ثابت)';
       } else if (state.mode === 'alcohol-class') {
         const meta = state.clsKey === '1'
-          ? { K: 4.0, r: 2 / 3, lbl: 'Alcool 1° (67%)' }
+          ? { K: 4.0, r: 2 / 3, lbl: 'كحول $1^\\circ$ ($67\\%$)' }
           : state.clsKey === '2'
-            ? { K: 2.25, r: 0.60, lbl: 'Alcool 2° (60%)' }
-            : { K: 0.00756, r: 0.08, lbl: 'Alcool 3° (8%)' };
+            ? { K: 2.25, r: 0.60, lbl: 'كحول $2^\\circ$ ($60\\%$)' }
+            : { K: 0.00756, r: 0.08, lbl: 'كحول $3^\\circ$ ($8\\%$)' };
         const n0 = 1.00;
         const nEq = meta.r * n0;
         const kRate = 0.075;
@@ -440,16 +447,18 @@
         const tNow = state.clsTime;
         const yNow = state.dirKey === 'est' ? fnEst(tNow) : fnHyd(tNow);
         c.drawPoint(ctx, plane, tNow, yNow, { fill: '#f59e0b', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `Esterification (${meta.lbl})`, plane.toPxX(4), plane.toPxY(0.14), { color: '#67e8f9', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'Hydrolyse (de 1.0 mol)', plane.toPxX(4), plane.toPxY(0.98), { color: '#d8b4fe', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, `n_eq = ${nEq.toFixed(2)} mol`, plane.toPxX(55), plane.toPxY(nEq) - 8, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `الأسترة (${meta.lbl})`, plane.toPxX(4), plane.toPxY(0.14), { color: '#67e8f9', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, 'الحلمأة (من $1.0\\,\\mathrm{mol}$)', plane.toPxX(4), plane.toPxY(0.98), { color: '#d8b4fe', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, `$n_{\\text{éq}} = ${nEq.toFixed(2)}\\,\\mathrm{mol}$`, plane.toPxX(55), plane.toPxY(nEq) - 8, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$n\\;(\\mathrm{mol})$', 12, 24, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        sliderVal.textContent = `t = ${tNow.toFixed(0)} min`;
-        statusEq.textContent = `K_est=${meta.K.toFixed(2)} | K_hyd=${(1 / meta.K).toFixed(2)} | n_eq=${nEq.toFixed(3)}`;
-        hostEl.querySelector('#c9Val_ck').textContent = `${meta.K.toFixed(2)} / ${(1 / meta.K).toFixed(2)}`;
-        hostEl.querySelector('#c9Val_cneq').textContent = `${nEq.toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_cr').textContent = `${(meta.r * 100).toFixed(1)}% / ${((1 - meta.r) * 100).toFixed(1)}%`;
-        hostEl.querySelector('#c9Val_cnnow').textContent = `${yNow.toFixed(3)} mol`;
+        api.renderTex(sliderVal, `t = ${tNow.toFixed(0)}\\,\\mathrm{min}`);
+        api.renderTex(statusEq, `K_{\\mathrm{est}}=${meta.K.toFixed(2)} \\;\\mid\\; K_{\\mathrm{hyd}}=${(1 / meta.K).toFixed(2)} \\;\\mid\\; n_{\\text{éq}}=${nEq.toFixed(3)}`);
+        api.renderTex(hostEl.querySelector('#c9Val_ck'), `${meta.K.toFixed(2)} \\;/\\; ${(1 / meta.K).toFixed(2)}`);
+        api.renderTex(hostEl.querySelector('#c9Val_cneq'), `${nEq.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_cr'), `${(meta.r * 100).toFixed(1)}\\% \\;/\\; ${((1 - meta.r) * 100).toFixed(1)}\\%`);
+        api.renderTex(hostEl.querySelector('#c9Val_cnnow'), `${yNow.toFixed(3)}\\,\\mathrm{mol}`);
       } else {
         const np0 = state.qriProd0;
         const na0 = 0.50;
@@ -464,10 +473,10 @@
 
         // Left: Bar comparison (Initial vs Equilibrium for Acid & Ester)
         const bars = [
-          { lbl: 'Ac(i)', val: na0, col: 'rgba(244,63,94,0.4)' },
-          { lbl: 'Ac(eq)', val: na0 - xEq, col: '#f43f5e' },
-          { lbl: 'Est(i)', val: np0, col: 'rgba(34,211,238,0.4)' },
-          { lbl: 'Est(eq)', val: np0 + xEq, col: '#22d3ee' }
+          { lbl: '$\\mathrm{Ac}_i$', val: na0, col: 'rgba(244,63,94,0.4)' },
+          { lbl: '$\\mathrm{Ac}_{\\text{éq}}$', val: na0 - xEq, col: '#f43f5e' },
+          { lbl: '$\\mathrm{Est}_i$', val: np0, col: 'rgba(34,211,238,0.4)' },
+          { lbl: '$\\mathrm{Est}_{\\text{éq}}$', val: np0 + xEq, col: '#22d3ee' }
         ];
         bars.forEach((b, idx) => {
           const bx = 0.14 + idx * 0.28;
@@ -476,29 +485,29 @@
           const botY = plane.toPxY(0);
           ctx.fillStyle = b.col;
           ctx.fillRect(plane.toPxX(bx), topY, bw * 190, botY - topY);
-          c.drawLabel(ctx, b.lbl, plane.toPxX(bx), botY + 16, { color: '#cbd5e1', font: 'bold 9.5px monospace' });
-          c.drawLabel(ctx, b.val.toFixed(2), plane.toPxX(bx), topY - 6, { color: '#f8fafc', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, b.lbl, plane.toPxX(bx + bw / 2), botY + 18, { color: '#cbd5e1', font: 'bold 10px monospace', align: 'center' });
+          c.drawLabel(ctx, b.val.toFixed(2), plane.toPxX(bx + bw / 2), topY - 6, { color: '#f8fafc', font: 'bold 9.5px monospace', align: 'center' });
         });
 
         // Right gauge: Qr,i = np0^2 / 0.25 from 0 to 4.5+ against K = 4.0 threshold
         c.drawLine(ctx, plane, 1.50, 0, 2.82, 0, { color: '#64748b', lineWidth: 1.4 });
         const kHeight = (4.0 / 5.0) * 1.4;
         c.drawLine(ctx, plane, 1.48, kHeight, 2.82, kHeight, { color: '#fbbf24', lineWidth: 2, dash: [5, 4] });
-        c.drawLabel(ctx, 'K = 4.00', plane.toPxX(2.45), plane.toPxY(kHeight) - 8, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$K = 4.00$', plane.toPxX(2.45), plane.toPxY(kHeight) - 8, { color: '#fde68a', font: 'bold 10px monospace' });
 
         const qH = Math.min(1.52, (Qri / 5.0) * 1.4);
         const qCol = Math.abs(Qri - K) < 0.05 ? '#fbbf24' : Qri < K ? '#34d399' : '#c084fc';
         ctx.fillStyle = qCol;
         ctx.fillRect(plane.toPxX(1.92), plane.toPxY(qH), 72, plane.toPxY(0) - plane.toPxY(qH));
-        c.drawLabel(ctx, `Qr,i = ${Qri.toFixed(2)}`, plane.toPxX(1.88), plane.toPxY(qH) - 8, { color: qCol, font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$Q_{r,i} = ${Qri.toFixed(2)}$`, plane.toPxX(1.92) + 36, plane.toPxY(qH) - 8, { color: qCol, font: 'bold 10.5px monospace', align: 'center' });
 
-        sliderVal.textContent = `np0 = ${np0.toFixed(2)} mol`;
-        const dirTxt = Math.abs(xEq) < 0.002 ? 'توازن فوري!' : xEq > 0 ? 'أسترة (مباشر ->)' : 'حلمأة (عكسي <-)';
-        statusEq.textContent = `Qr,i = ${Qri.toFixed(2)} ${Qri < K ? '<' : Qri > K ? '>' : '='} 4.00 | x_eq = ${xEq >= 0 ? '+' : ''}${xEq.toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_qri').textContent = Qri.toFixed(2);
-        hostEl.querySelector('#c9Val_qdir').textContent = dirTxt;
-        hostEl.querySelector('#c9Val_qx').textContent = `${xEq >= 0 ? '+' : ''}${xEq.toFixed(3)} mol`;
-        hostEl.querySelector('#c9Val_qend').textContent = `${(np0 + xEq).toFixed(3)} mol`;
+        api.renderTex(sliderVal, `n_{p0} = ${np0.toFixed(2)}\\,\\mathrm{mol}`);
+        const dirTxt = Math.abs(xEq) < 0.002 ? 'توازن فوري!' : xEq > 0 ? 'أسترة (مباشر $\\to$)' : 'حلمأة (عكسي $\\leftarrow$)';
+        api.renderTex(statusEq, `Q_{r,i} = ${Qri.toFixed(2)} ${Qri < K ? '\\lt' : Qri > K ? '\\gt' : '='} 4.00 \\;\\mid\\; x_{\\text{éq}} = ${xEq >= 0 ? '+' : ''}${xEq.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_qri'), Qri.toFixed(2));
+        api.setMathHtml(hostEl.querySelector('#c9Val_qdir'), dirTxt);
+        api.renderTex(hostEl.querySelector('#c9Val_qx'), `${xEq >= 0 ? '+' : ''}${xEq.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c9Val_qend'), `${(np0 + xEq).toFixed(3)}\\,\\mathrm{mol}`);
       }
     }
 

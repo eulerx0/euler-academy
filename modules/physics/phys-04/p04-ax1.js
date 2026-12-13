@@ -72,7 +72,7 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSegreDiagram">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🗺️ مخطط سيغري $(N, Z)$: منطقة الاستقرار، مسار $N = Z$، ومتجهات الانتقال لكل نشاط إشعاعي</span>
-                      <span class="text-[11px] font-mono text-amber-400">alpha: (-2,-2) | beta-: (+1,-1) | beta+: (-1,+1)</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\alpha : (-2,-2) \\;\\mid\\; \\beta -: (+1,-1) \\;\\mid\\; \\beta +: (-1,+1)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 265" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -106,17 +106,17 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax1', `
                         <!-- Axes -->
                         <line x1="56" y1="230" x2="434" y2="230" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrP4Seg)"/>
                         <line x1="70" y1="244" x2="70" y2="18" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrP4Seg)"/>
-                        <text x="436" y="248" fill="#cbd5e1" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="end">Z (protons)</text>
-                        <text x="58" y="20" fill="#cbd5e1" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="end">N</text>
+                        <foreignObject x="324" y="233" width="112.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:11.04px;font-weight:700;" data-svg-math="Z (\\text{protons})"></div></foreignObject>
+                        <foreignObject x="8" y="5" width="50.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:11.04px;font-weight:700;" data-svg-math="N"></div></foreignObject>
                         <text x="58" y="244" fill="#64748b" font-size="10" font-family="monospace" text-anchor="end">0</text>
 
                         <!-- Z = 20 marker -->
                         <line x1="150" y1="168" x2="150" y2="230" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
-                        <text x="150" y="246" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Z=20</text>
+                        <foreignObject x="110" y="233.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="Z=20"></div></foreignObject>
 
                         <!-- Bisector N = Z -->
                         <line x1="70" y1="230" x2="315" y2="55" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
-                        <text x="320" y="60" fill="#94a3b8" font-size="10" font-family="monospace">N = Z</text>
+                        <foreignObject x="320" y="47.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:9.6px;" data-svg-math="N = Z"></div></foreignObject>
 
                         <!-- Stability Valley Ribbon (curved upward past Z=20) -->
                         <path d="M 70 230 Q 150 172 240 105 Q 315 50 382 28" fill="none" stroke="rgba(251,191,36,0.28)" stroke-width="18" stroke-linecap="round"/>
@@ -126,29 +126,29 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax1', `
                         <!-- beta- zone (above valley: N surplus) -->
                         <circle cx="176" cy="94" r="5" fill="#22d3ee"/>
                         <line x1="176" y1="94" x2="210" y2="118" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP4Cya)"/>
-                        <text x="160" y="84" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">beta- (exces n)</text>
+                        <foreignObject x="27" y="70.4" width="133.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\beta - (\\text{exces} n)"></div></foreignObject>
 
                         <!-- beta+ zone (below valley: Z surplus) -->
                         <circle cx="288" cy="142" r="5" fill="#34d399"/>
                         <line x1="288" y1="142" x2="254" y2="116" stroke="#34d399" stroke-width="2" marker-end="url(#arrP4Eme)"/>
-                        <text x="294" y="158" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace">beta+ (exces p)</text>
+                        <foreignObject x="294" y="144.4" width="133.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\beta + (\\text{exces} p)"></div></foreignObject>
 
                         <!-- alpha zone (heavy nuclei top right A > 200) -->
                         <circle cx="404" cy="36" r="5.5" fill="#f43f5e"/>
                         <line x1="404" y1="36" x2="368" y2="62" stroke="#f43f5e" stroke-width="2.2" marker-end="url(#arrP4Ros)"/>
-                        <text x="434" y="76" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">alpha (A&gt;200)</text>
+                        <foreignObject x="315" y="62.4" width="119.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="\\alpha (A \\gt 200)"></div></foreignObject>
 
                         <!-- Right Legend / Vector Box -->
                         <rect x="462" y="22" width="204" height="218" rx="10" fill="rgba(15,23,42,0.86)" stroke="#334155" stroke-width="1.3"/>
-                        <text x="564" y="46" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Deplacements (Z, N)</text>
+                        <foreignObject x="478" y="31.7" width="172.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Deplacements} (Z, N)"></div></foreignObject>
                         <line x1="476" y1="58" x2="652" y2="58" stroke="#334155" stroke-width="1"/>
-                        <text x="564" y="84" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">alpha : Z-2, N-2</text>
-                        <text x="564" y="102" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">(noyaux lourds A &gt; 200)</text>
-                        <text x="564" y="132" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">beta- : Z+1, N-1</text>
-                        <text x="564" y="150" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">(1 n -&gt; 1 p + electron)</text>
-                        <text x="564" y="180" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">beta+ : Z-1, N+1</text>
-                        <text x="564" y="198" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">(1 p -&gt; 1 n + positon)</text>
-                        <text x="564" y="224" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">gamma : Z, N inchanges</text>
+                        <foreignObject x="492" y="70.4" width="144.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="\\alpha : Z-2, N-2"></div></foreignObject>
+                        <foreignObject x="474.5" y="89.8" width="179.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="(\\text{noyaux lourds} A \\gt 200)"></div></foreignObject>
+                        <foreignObject x="492" y="118.4" width="144.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\beta - : Z+1, N-1"></div></foreignObject>
+                        <foreignObject x="474.5" y="137.8" width="179.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="(1 \\cap \\to 1 p + \\text{electron})"></div></foreignObject>
+                        <foreignObject x="492" y="166.4" width="144.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\beta + : Z-1, N+1"></div></foreignObject>
+                        <foreignObject x="478" y="185.8" width="172.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="(1 p \\to 1 \\cap + \\text{positon})"></div></foreignObject>
+                        <foreignObject x="474" y="211.1" width="180.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="\\gamma : Z, N \\text{inchanges}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

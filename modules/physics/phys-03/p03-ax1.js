@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardOpticalDiffraction">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔦 تبيانة التركيب التجريبي لحيود الضوء (ليزر + شق $a$ + شاشة على مسافة $D$) ومنحنى المعايرة $\\theta = f(1/a)$</span>
-                      <span class="text-[11px] font-mono text-amber-400">theta = lambda / a = L / (2D)</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\theta = \\lambda / a = L / (2D)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 260" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax1', `
                         <!-- Laser Box -->
                         <rect x="20" y="96" width="84" height="48" rx="8" fill="rgba(244,63,94,0.16)" stroke="#fb7185" stroke-width="1.8"/>
                         <text x="62" y="124" fill="#fecdd3" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">Laser</text>
-                        <text x="62" y="84" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">lambda</text>
+                        <foreignObject x="22" y="71.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;" data-svg-math="\\lambda"></div></foreignObject>
 
                         <!-- Incident beam -->
                         <line x1="104" y1="120" x2="168" y2="120" stroke="#f43f5e" stroke-width="2.6"/>
@@ -62,8 +62,8 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax1', `
                         <!-- Vertical slit of width a -->
                         <rect x="168" y="42" width="7" height="68" fill="#cbd5e1"/>
                         <rect x="168" y="130" width="7" height="68" fill="#cbd5e1"/>
-                        <text x="171" y="31" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Fente (a)</text>
-                        <text x="150" y="124" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">a</text>
+                        <foreignObject x="122.5" y="16.7" width="97.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Fente} (a)"></div></foreignObject>
+                        <foreignObject x="110" y="109.7" width="80.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="a"></div></foreignObject>
 
                         <!-- Optical axis dashed -->
                         <line x1="175" y1="120" x2="405" y2="120" stroke="#64748b" stroke-width="1.4" stroke-dasharray="5,4"/>
@@ -74,7 +74,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax1', `
 
                         <!-- Angular arc theta -->
                         <path d="M 248 120 A 73 73 0 0 0 246 106" fill="none" stroke="#fbbf24" stroke-width="1.8"/>
-                        <text x="275" y="109" fill="#fde68a" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="start">theta</text>
+                        <foreignObject x="275" y="94" width="65.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:11.04px;font-weight:700;" data-svg-math="\\theta"></div></foreignObject>
 
                         <!-- Screen & spots -->
                         <line x1="405" y1="26" x2="405" y2="210" stroke="#94a3b8" stroke-width="3"/>
@@ -89,9 +89,9 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax1', `
                         <line x1="422" y1="76" x2="422" y2="164" stroke="#22d3ee" stroke-width="1.8"/>
                         <line x1="416" y1="76" x2="428" y2="76" stroke="#22d3ee" stroke-width="1.5"/>
                         <line x1="416" y1="164" x2="428" y2="164" stroke="#22d3ee" stroke-width="1.5"/>
-                        <text x="435" y="124" fill="#67e8f9" font-size="12" font-weight="bold" font-family="monospace" text-anchor="start">L</text>
+                        <foreignObject x="435" y="108.4" width="50.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:11.52px;font-weight:700;" data-svg-math="L"></div></foreignObject>
                         <line x1="422" y1="45" x2="422" y2="67" stroke="#94a3b8" stroke-width="1.4"/>
-                        <text x="435" y="60" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">L/2</text>
+                        <foreignObject x="435" y="46.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="L/2"></div></foreignObject>
 
                         <!-- Distance D -->
                         <line x1="175" y1="224" x2="401" y2="224" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrP3Amb)"/>
@@ -105,9 +105,9 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax1', `
                         <line x1="518" y1="184" x2="646" y2="184" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrP3Opt)"/>
                         <line x1="518" y1="196" x2="518" y2="72" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrP3Opt)"/>
                         <line x1="518" y1="184" x2="634" y2="82" stroke="#22d3ee" stroke-width="2.4"/>
-                        <text x="518" y="66" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">theta (rad)</text>
-                        <text x="644" y="202" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">1/a (m^-1)</text>
-                        <text x="594" y="156" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">pente = lambda</text>
+                        <foreignObject x="463.5" y="52.4" width="109.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\theta (rad)"></div></foreignObject>
+                        <foreignObject x="547" y="188.4" width="97.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="1/a (m^{-1})"></div></foreignObject>
+                        <foreignObject x="529" y="142.4" width="130.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\text{pente} = \\lambda"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

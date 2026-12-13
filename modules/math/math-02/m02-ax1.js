@@ -88,7 +88,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardHalfTangents">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🖼️ خريطة التأويلات الهندسية الأربعة في النقطة $A(x_0, f(x_0))$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Oblique &bull; Anguleux &bull; Vertical Up/Down</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Oblique} \\;\\bullet\\; \\text{Anguleux} \\;\\bullet\\; \\text{Vertical} Up/Down$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -115,11 +115,11 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax1', `
 
                         <!-- Panel 1: Oblique Tangent -->
                         <rect x="14" y="16" width="152" height="178" rx="10" fill="rgba(34,211,238,0.05)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="90" y="36" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">1. Tangente f'(x0)</text>
+                        <foreignObject x="7.5" y="21.7" width="165.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="1. \\text{Tangente} f'(x_{0})"></div></foreignObject>
                         <path d="M 30 148 Q 90 128 148 56" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
                         <line x1="38" y1="154" x2="142" y2="70" stroke="#22d3ee" stroke-width="2"/>
                         <circle cx="90" cy="112" r="4" fill="#22d3ee"/>
-                        <text x="90" y="176" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">fd'(x0) = fg'(x0)</text>
+                        <foreignObject x="14.5" y="162.4" width="151.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="fd'(x_{0}) = fg'(x_{0})"></div></foreignObject>
 
                         <!-- Panel 2: Point anguleux -->
                         <rect x="180" y="16" width="152" height="178" rx="10" fill="rgba(251,191,36,0.05)" stroke="#1e293b" stroke-width="1.2"/>
@@ -129,7 +129,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax1', `
                         <line x1="256" y1="84" x2="212" y2="128" stroke="#fbbf24" stroke-width="2"/>
                         <line x1="256" y1="84" x2="300" y2="124" stroke="#f59e0b" stroke-width="2"/>
                         <circle cx="256" cy="84" r="4" fill="#fbbf24"/>
-                        <text x="256" y="176" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">fd'(x0) != fg'(x0)</text>
+                        <foreignObject x="176.5" y="162.4" width="159.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="fd'(x_{0}) \\neq fg'(x_{0})"></div></foreignObject>
 
                         <!-- Panel 3: Vertical Half-Tangent UP -->
                         <rect x="346" y="16" width="152" height="178" rx="10" fill="rgba(52,211,153,0.05)" stroke="#1e293b" stroke-width="1.2"/>
@@ -138,7 +138,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax1', `
                         <path d="M 386 134 C 386 92, 424 72, 476 62" fill="none" stroke="#94a3b8" stroke-width="2.4"/>
                         <line x1="386" y1="134" x2="386" y2="66" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrTangentEm)"/>
                         <circle cx="386" cy="134" r="4" fill="#34d399"/>
-                        <text x="422" y="176" fill="#6ee7b7" font-size="10.5" font-family="monospace" text-anchor="middle">x0+ (+inf) / x0- (-inf)</text>
+                        <foreignObject x="325" y="162.4" width="194.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;" data-svg-math="x_{0}+ (+\\infty ) / x_{0}- (-\\infty )"></div></foreignObject>
 
                         <!-- Panel 4: Vertical Half-Tangent DOWN -->
                         <rect x="512" y="16" width="154" height="178" rx="10" fill="rgba(251,113,133,0.05)" stroke="#1e293b" stroke-width="1.2"/>
@@ -147,7 +147,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax1', `
                         <path d="M 552 68 C 552 110, 594 128, 646 138" fill="none" stroke="#94a3b8" stroke-width="2.4"/>
                         <line x1="552" y1="68" x2="552" y2="136" stroke="#fb7185" stroke-width="2.4" marker-end="url(#arrTangentRose)"/>
                         <circle cx="552" cy="68" r="4" fill="#fb7185"/>
-                        <text x="589" y="176" fill="#fda4af" font-size="10.5" font-family="monospace" text-anchor="middle">x0+ (-inf) / x0- (+inf)</text>
+                        <foreignObject x="500" y="162.4" width="178.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.08px;" data-svg-math="x_{0}+ (-\\infty ) / x_{0}- (+\\infty )"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

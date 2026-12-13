@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('math-12', 'm12-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardConditionalTreeAndIndependence">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 شجرة الاحتمالات المرجحة، صيغة الاحتمالات الكلية، ومعيار الاستقلالية</span>
-                      <span class="text-[11px] font-mono text-emerald-400">P(A n B) = P(A)*PA(B) | Indep: P(A n B) = P(A)*P(B)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$P(A \\cap B) = P(A) \\cdot PA(B) \\;\\mid\\; \\text{Indep}: P(A \\cap B) = P(A) \\cdot P(B)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -46,56 +46,56 @@ window.EulerAcademy.registerAxis('math-12', 'm12-ax2', `
 
                         <!-- Root Omega -->
                         <circle cx="38" cy="126" r="4" fill="#fbbf24"/>
-                        <text x="30" y="129" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">O</text>
+                        <foreignObject x="-20" y="118.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="O"></div></foreignObject>
 
                         <!-- Main branches to A & A' -->
                         <line x1="42" y1="124" x2="132" y2="74" stroke="#22d3ee" stroke-width="1.8"/>
                         <line x1="42" y1="128" x2="132" y2="178" stroke="#94a3b8" stroke-width="1.8"/>
-                        <text x="84" y="88" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">P(A)</text>
+                        <foreignObject x="34" y="77.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="P(A)"></div></foreignObject>
                         <text x="84" y="170" fill="#cbd5e1" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">P(A')</text>
 
                         <circle cx="136" cy="74" r="3.5" fill="#22d3ee"/>
-                        <text x="136" y="64" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+                        <foreignObject x="96" y="52.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                         <circle cx="136" cy="178" r="3.5" fill="#94a3b8"/>
-                        <text x="136" y="194" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">A'</text>
+                        <foreignObject x="96" y="182.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="A'"></div></foreignObject>
 
                         <!-- Sub-branches from A -->
                         <line x1="140" y1="72" x2="236" y2="50" stroke="#34d399" stroke-width="1.6"/>
                         <line x1="140" y1="76" x2="236" y2="100" stroke="#fb7185" stroke-width="1.4"/>
-                        <text x="188" y="53" fill="#6ee7b7" font-size="7.8" font-family="monospace" text-anchor="middle">PA(B)</text>
+                        <foreignObject x="148" y="42.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.49px;" data-svg-math="PA(B)"></div></foreignObject>
                         <text x="188" y="102" fill="#fda4af" font-size="7.8" font-family="monospace" text-anchor="middle">PA(B')</text>
-                        <text x="244" y="53" fill="#34d399" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">B =&gt; P(A n B)</text>
-                        <text x="244" y="103" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">B'=&gt; P(A n B')</text>
+                        <foreignObject x="244" y="42.1" width="98.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#34d399;font-size:7.87px;font-weight:700;" data-svg-math="B \\implies P(A \\cap B)"></div></foreignObject>
+                        <foreignObject x="244" y="92.1" width="104.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="B' \\implies P(A \\cap B')"></div></foreignObject>
 
                         <!-- Sub-branches from A' -->
                         <line x1="140" y1="176" x2="236" y2="152" stroke="#34d399" stroke-width="1.6"/>
                         <line x1="140" y1="180" x2="236" y2="202" stroke="#fb7185" stroke-width="1.4"/>
-                        <text x="188" y="156" fill="#6ee7b7" font-size="7.8" font-family="monospace" text-anchor="middle">PA'(B)</text>
+                        <foreignObject x="148" y="145.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.49px;" data-svg-math="PA'(B)"></div></foreignObject>
                         <text x="188" y="204" fill="#fda4af" font-size="7.8" font-family="monospace" text-anchor="middle">PA'(B')</text>
-                        <text x="244" y="155" fill="#34d399" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">B =&gt; P(A'n B)</text>
-                        <text x="244" y="205" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">B'=&gt; P(A'n B')</text>
+                        <foreignObject x="244" y="144.1" width="98.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#34d399;font-size:7.87px;font-weight:700;" data-svg-math="B \\implies P(A'n B)"></div></foreignObject>
+                        <foreignObject x="244" y="194.1" width="104.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="B' \\implies P(A'n B')"></div></foreignObject>
 
-                        <text x="185" y="224" fill="#fde68a" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">Somme issue d'un noeud = 1 | A'=non A, B'=non B</text>
+                        <foreignObject x="48.5" y="214.5" width="273.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.3px;font-weight:700;" data-svg-math="\\text{Somme issue} d'un \\text{noeud} = 1 \\;\\mid\\; A'=non A, B'=non B"></div></foreignObject>
 
                         <!-- Right Panel: Formula & Trap Summary (x: 370..668) -->
                         <rect x="370" y="12" width="298" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="519" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Formules Cles (2BAC PC)</text>
+                        <foreignObject x="432" y="18.4" width="174.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Formules Cles} (2BAC PC)"></div></foreignObject>
 
                         <rect x="384" y="42" width="270" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
                         <text x="519" y="57" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">1. Probabilite conditionnelle:</text>
-                        <text x="519" y="72" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">PA(B) = P(A n B) / P(A)  et  PB(A) = P(A n B) / P(B)</text>
+                        <foreignObject x="369.5" y="62.5" width="299.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="PA(B) = P(A \\cap B) / P(A) \\text{et} PB(A) = P(A \\cap B) / P(B)"></div></foreignObject>
 
                         <rect x="384" y="88" width="270" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
                         <text x="519" y="103" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">2. Probabilites totales:</text>
-                        <text x="519" y="118" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">P(B) = P(A)*PA(B) + P(A')*PA'(B)</text>
+                        <foreignObject x="421.5" y="108.5" width="195.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="P(B) = P(A) \\cdot PA(B) + P(A') \\cdot PA'(B)"></div></foreignObject>
 
                         <rect x="384" y="134" width="270" height="38" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
                         <text x="519" y="149" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">3. Test d'independance:</text>
-                        <text x="519" y="164" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">A et B indep. &lt;=&gt; P(A n B) = P(A) * P(B)</text>
+                        <foreignObject x="400.5" y="154.5" width="237.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="A \\text{et} B \\text{indep}. \\iff P(A \\cap B) = P(A) \\cdot P(B)"></div></foreignObject>
 
                         <rect x="384" y="180" width="270" height="40" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="519" y="195" fill="#fda4af" font-size="8.0" font-weight="bold" font-family="monospace" text-anchor="middle">4. Attention (Piege):</text>
-                        <text x="519" y="210" fill="#cbd5e1" font-size="7.4" font-family="monospace" text-anchor="middle">Incompatibles (P(A n B)=0) != Independants</text>
+                        <foreignObject x="447" y="184.8" width="144.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="4. \\text{Attention} (\\text{Piege}):"></div></foreignObject>
+                        <foreignObject x="398.5" y="200.5" width="241.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.1px;" data-svg-math="\\text{Incompatibles} (P(A \\cap B)=0) \\neq \\text{Independants}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

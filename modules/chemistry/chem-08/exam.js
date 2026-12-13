@@ -57,14 +57,14 @@ window.EulerAcademy.registerExam('chem-08', `
                     <rect width="420" height="205" rx="12" fill="#020617"/>
                     <polyline points="118,112 118,36 188,36" fill="none" stroke="#94a3b8" stroke-width="2"/>
                     <circle cx="210" cy="36" r="20" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
-                    <text x="210" y="42" fill="#6ee7b7" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
+                    <foreignObject x="170" y="25" width="80.0" height="25" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:12.48px;font-weight:700;" data-svg-math="G"></div></foreignObject>
                     <polyline points="232,36 302,36 302,112" fill="none" stroke="#94a3b8" stroke-width="2"/>
 
                     <!-- I arrows without +/- printed on G -->
                     <line x1="118" y1="62" x2="118" y2="92" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrExC8I)"/>
-                    <text x="104" y="80" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">I</text>
+                    <foreignObject x="54" y="67.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="I"></div></foreignObject>
                     <line x1="302" y1="92" x2="302" y2="62" stroke="#f43f5e" stroke-width="2" marker-end="url(#arrExC8I)"/>
-                    <text x="316" y="80" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="start">I</text>
+                    <foreignObject x="316" y="67.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="I"></div></foreignObject>
 
                     <!-- Beaker -->
                     <rect x="64" y="110" width="292" height="82" rx="6" fill="rgba(14,165,233,0.12)" stroke="#475569" stroke-width="1.6"/>
@@ -72,7 +72,7 @@ window.EulerAcademy.registerExam('chem-08', `
                     <rect x="295" y="102" width="14" height="72" rx="2" fill="#475569" stroke="#cbd5e1"/>
                     <text x="86" y="102" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">E1</text>
                     <text x="334" y="102" fill="#f472b6" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">E2</text>
-                    <text x="210" y="156" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">(K+ + I-) + Phenolph.</text>
+                    <foreignObject x="127" y="143.8" width="166.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="(K+ + \\mathrm{I^-}) + \\text{Phenolph}."></div></foreignObject>
                   </svg>
                 </div>
               </div>

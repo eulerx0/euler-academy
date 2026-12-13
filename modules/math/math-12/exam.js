@@ -133,16 +133,16 @@ window.EulerAcademy.registerExam('math-12', `
 
                     <!-- Dashed E(X) = 2/3 line at x = 165 -->
                     <line x1="165" y1="32" x2="165" y2="148" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3" />
-                    <text x="158" y="28" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">E(X)=2/3</text>
+                    <foreignObject x="87" y="17.1" width="71.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="E(X)=2/3"></div></foreignObject>
 
-                    <text x="104" y="68" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">12/30</text>
-                    <text x="196" y="44" fill="#e9d5ff" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">16/30</text>
-                    <text x="288" y="126" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2/30</text>
+                    <foreignObject x="64" y="57.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="12/30"></div></foreignObject>
+                    <foreignObject x="156" y="33.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:7.68px;font-weight:700;" data-svg-math="16/30"></div></foreignObject>
+                    <foreignObject x="248" y="115.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="2/30"></div></foreignObject>
 
-                    <text x="104" y="164" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">X=0</text>
-                    <text x="196" y="164" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">X=1</text>
-                    <text x="288" y="164" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">X=2</text>
-                    <text x="196" y="182" fill="#94a3b8" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">V(X)=16/45 | sigma=4*sqrt(5)/15</text>
+                    <foreignObject x="64" y="153.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.87px;" data-svg-math="X=0"></div></foreignObject>
+                    <foreignObject x="156" y="153.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.87px;" data-svg-math="X=1"></div></foreignObject>
+                    <foreignObject x="248" y="153.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.87px;" data-svg-math="X=2"></div></foreignObject>
+                    <foreignObject x="101" y="169.8" width="190.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:6.84px;font-weight:700;" data-svg-math="V(X)=16/45 \\;\\mid\\; \\sigma =4 \\cdot \\sqrt{5}/15"></div></foreignObject>
                   </svg>
                 </div>
               </div>

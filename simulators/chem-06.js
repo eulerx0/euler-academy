@@ -12,8 +12,8 @@
   const MODES_META = [
     { id: 'criterion', label: '1. محور $Q_{r,i}$ مقابل $K$', activeCls: 'bg-emerald-500 text-slate-950 shadow' },
     { id: 'acid-base', label: '2. التطور حمض-قاعدة ($x_{\\text{éq}}$)', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
-    { id: 'dilution-solid', label: '3. فخ التخفيف وغياب $\\text{Ag}(s)$', activeCls: 'bg-amber-500 text-slate-950 shadow' },
-    { id: 'mix-eq', label: '4. الموصلية $\\sigma(t)$ وتقدم $\\text{Sn/Pb}$', activeCls: 'bg-purple-500 text-slate-950 shadow' }
+    { id: 'dilution-solid', label: '3. فخ التخفيف وغياب $\\mathrm{Ag}(s)$', activeCls: 'bg-amber-500 text-slate-950 shadow' },
+    { id: 'mix-eq', label: '4. الموصلية $\\sigma(t)$ وتقدم $\\mathrm{Sn/Pb}$', activeCls: 'bg-purple-500 text-slate-950 shadow' }
   ];
 
   function metricCard(labelHtml, valId, initVal, valueCls = 'text-cyan-300') {
@@ -94,13 +94,13 @@
                   <button type="button" id="c6PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل التطور</button>
                   <button type="button" id="c6ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c6StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">Qr,i < K -> Sens direct</span>
+                <span id="c6StatusEq" class="text-xs font-bold text-emerald-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c6SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c6SliderVal" class="font-mono text-amber-300 font-bold" dir="ltr"></span>
+                  <span id="c6SliderVal" class="text-amber-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c6Slider" min="-2" max="2" step="0.1" value="-1.3" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -193,14 +193,14 @@
         `;
         legend.innerHTML = `
           <span>حركة النقطة الحية $Q_r(t)$ على المحور اللوغاريتمي دائماً نحو جدار التوازن $K$</span>
-          <span class="font-mono text-emerald-300" dir="ltr">Qr,i &lt; K =&gt; Sens Direct | Qr,i &gt; K =&gt; Sens Inverse</span>
+          <span class="text-emerald-300 font-semibold">$Q_{r,i} \\lt K \\implies$ مباشر $\\mid Q_{r,i} \\gt K \\implies$ معاكس</span>
         `;
         sliderLabel.innerHTML = 'نسبة الحالة البدئية $\\log_{10}(Q_{r,i} / K)$:';
         metricsGrid.innerHTML = [
-          metricCard('خارج التفاعل البدئي $Q_{r,i}$:', 'c6Val_qri', '0.50', 'text-amber-300'),
-          metricCard('ثابتة التوازن $K$:', 'c6Val_K', '10.0', 'text-emerald-300'),
+          metricCard('خارج التفاعل البدئي $Q_{r,i}$:', 'c6Val_qri', '$0.50$', 'text-amber-300'),
+          metricCard('ثابتة التوازن $K$:', 'c6Val_K', '$10.0$', 'text-emerald-300'),
           metricCard('منحى التطور التلقائي:', 'c6Val_dir', 'المنحى المباشر', 'text-cyan-300'),
-          metricCard('قيمة $Q_r$ الآن:', 'c6Val_now', '10.0', 'text-purple-300')
+          metricCard('قيمة $Q_r$ الآن:', 'c6Val_now', '$10.0$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
@@ -215,74 +215,74 @@
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">أمثلة الخليط ($K = 0.100$):</span>
-          <button type="button" data-c6-ab="inverse" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.abPreset === 'inverse' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">معاكس ($n_3 = 2.0\\text{ mmol}$)</button>
-          <button type="button" data-c6-ab="eq" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.abPreset === 'eq' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">توازن ($n_3 = 0.40\\text{ mmol}$)</button>
-          <button type="button" data-c6-ab="direct" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.abPreset === 'direct' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">مباشر ($n_3 = 0.20\\text{ mmol}$)</button>
+          <button type="button" data-c6-ab="inverse" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.abPreset === 'inverse' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">معاكس ($n_3 = 2.0\\,\\mathrm{mmol}$)</button>
+          <button type="button" data-c6-ab="eq" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.abPreset === 'eq' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">توازن ($n_3 = 0.40\\,\\mathrm{mmol}$)</button>
+          <button type="button" data-c6-ab="direct" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.abPreset === 'direct' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">مباشر ($n_3 = 0.20\\,\\mathrm{mmol}$)</button>
         `;
         legend.innerHTML = `
-          <span>$\\text{CH}_3\\text{COOH} + \\text{HCOO}^- \\rightleftharpoons \\text{CH}_3\\text{COO}^- + \\text{HCOOH}$ ($n_1=3, n_2=4, n_4=3\\text{ mmol}$)</span>
-          <span class="font-mono text-cyan-300" dir="ltr">K = 10^(pKa2-pKa1) = 0.100</span>
+          <span>$\\mathrm{CH_3COOH} + \\mathrm{HCOO^-} \\rightleftharpoons \\mathrm{CH_3COO^-} + \\mathrm{HCOOH}$ ($n_1=3, n_2=4, n_4=3\\,\\mathrm{mmol}$)</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$K = 10^{\\mathrm{p}K_{A2}-\\mathrm{p}K_{A1}} = 0.100$</span>
         `;
-        sliderLabel.innerHTML = 'الكمية البدئية لـ $\\text{CH}_3\\text{COO}^-$ ($\\text{mmol}$):';
+        sliderLabel.innerHTML = 'الكمية البدئية لـ $\\mathrm{CH_3COO^-}$ ($\\mathrm{mmol}$):';
         metricsGrid.innerHTML = [
-          metricCard('ثابتة التوازن $K$:', 'c6Val_abK', '0.100', 'text-emerald-300'),
-          metricCard('خارج التفاعل $Q_{r,i}$:', 'c6Val_abQri', '0.500', 'text-amber-300'),
-          metricCard('التقدم عند التوازن:', 'c6Val_abX', '-1.00 mmol', 'text-rose-300'),
-          metricCard('$pH_{\\text{éq}}$ النهائي:', 'c6Val_abPH', '4.20', 'text-cyan-300')
+          metricCard('ثابتة التوازن $K$:', 'c6Val_abK', '$0.100$', 'text-emerald-300'),
+          metricCard('خارج التفاعل $Q_{r,i}$:', 'c6Val_abQri', '$0.500$', 'text-amber-300'),
+          metricCard('التقدم عند التوازن:', 'c6Val_abX', '$-1.00\\,\\mathrm{mmol}$', 'text-rose-300'),
+          metricCard('$\\mathrm{pH}_{\\text{éq}}$ النهائي:', 'c6Val_abPH', '$4.20$', 'text-cyan-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>⚗️</span> <span>لاحظ تغير إشارة التقدم ($x_{\\text{éq}} \\lt 0 \\implies$ تطور معاكس) وتطابق $pH_{\\text{éq}}$ على المزدوجتين عند التوازن!</span>
+            <span>⚗️</span> <span>لاحظ تغير إشارة التقدم ($x_{\\text{éq}} \\lt 0 \\implies$ تطور معاكس) وتطابق $\\mathrm{pH}_{\\text{éq}}$ على المزدوجتين عند التوازن!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>ربط مباشر بالدرس 05 (2BAC PC):</b><br/>
-          $K = 10^{pK_{A2}-pK_{A1}} = 10^{3.80-4.80} = 0.100$؛ إذا زاد $n_3$ فاق $Q_{r,i}$ القيمة $0.100$ فتتكون $\\text{CH}_3\\text{COOH}$ و$\\text{HCOO}^-$.
+          $K = 10^{\\mathrm{p}K_{A2}-\\mathrm{p}K_{A1}} = 10^{3.80-4.80} = 0.100$؛ إذا زاد $n_3$ فاق $Q_{r,i}$ القيمة $0.100$ فتتكون $\\mathrm{CH_3COOH}$ و$\\mathrm{HCOO^-}$.
         `;
       } else if (state.mode === 'dilution-solid') {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">شرط الفضة الصلبة $\\text{Ag}(s)$:</span>
-          <button type="button" data-c6-sol="present" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.agPresent ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">✓ سلك الفضة $\\text{Ag}(s)$ مغمور</button>
-          <button type="button" data-c6-sol="absent" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${!state.agPresent ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">✗ بدون سلك الفضة $\\text{Ag}(s)$</button>
+          <span class="text-xs text-slate-400 font-semibold px-1">شرط الفضة الصلبة $\\mathrm{Ag}(s)$:</span>
+          <button type="button" data-c6-sol="present" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.agPresent ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">✓ سلك الفضة $\\mathrm{Ag}(s)$ مغمور</button>
+          <button type="button" data-c6-sol="absent" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${!state.agPresent ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">✗ بدون سلك الفضة $\\mathrm{Ag}(s)$</button>
         `;
         legend.innerHTML = `
-          <span>$\\text{Ag}^+ + \\text{Fe}^{2+} \\rightleftharpoons \\text{Ag}(s) + \\text{Fe}^{3+}$ ($[\\text{Ag}^+]_i = [\\text{Fe}^{2+}]_i = 0.030\\text{ M},\\; K = 3.2$)</span>
-          <span class="font-mono text-amber-300" dir="ltr">Qr = [Fe3+] / ([Ag+][Fe2+])</span>
+          <span>$\\mathrm{Ag^+} + \\mathrm{Fe^{2+}} \\rightleftharpoons \\mathrm{Ag}(s) + \\mathrm{Fe^{3+}}$ ($[\\mathrm{Ag^+}]_i = [\\mathrm{Fe^{2+}}]_i = 0.030\\,\\mathrm{M},\\; K = 3.2$)</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$Q_r = \\frac{[\\mathrm{Fe^{3+}}]}{[\\mathrm{Ag^+}][\\mathrm{Fe^{2+}}]}$</span>
         `;
-        sliderLabel.innerHTML = 'التركيز البدئي الفعلي $[\\text{Fe}^{3+}]_i$ بعد التخفيف ($\\text{mol/L}$):';
+        sliderLabel.innerHTML = 'التركيز البدئي الفعلي $[\\mathrm{Fe^{3+}}]_i$ بعد التخفيف ($\\mathrm{mol/L}$):';
         metricsGrid.innerHTML = [
-          metricCard('خارج التفاعل $Q_{r,i}$:', 'c6Val_dQri', '16.67', 'text-amber-300'),
-          metricCard('العتبة $K$ عند $25^\\circ\\text{C}$:', 'c6Val_dK', '3.20', 'text-emerald-300'),
-          metricCard('حالة الفضة $\\text{Ag}(s)$:', 'c6Val_dSolid', 'حاضر', 'text-cyan-300'),
+          metricCard('خارج التفاعل $Q_{r,i}$:', 'c6Val_dQri', '$16.67$', 'text-amber-300'),
+          metricCard('العتبة $K$ عند $25^\\circ\\mathrm{C}$:', 'c6Val_dK', '$3.20$', 'text-emerald-300'),
+          metricCard('حالة الفضة $\\mathrm{Ag}(s)$:', 'c6Val_dSolid', 'حاضر', 'text-cyan-300'),
           metricCard('السلوك التلقائي الفعلي:', 'c6Val_dAction', 'المنحى المعاكس', 'text-rose-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-            <span>⚠️</span> <span>${!state.agPresent ? 'جرب رفع $[\\text{Fe}^{3+}]_i$ فوق $0.0029\\text{ M}$ بدون $\\text{Ag}(s)$: سيُصبح $Q_{r,i} \\gt K$ لكن التفاعل <b>يتجمد تماماً</b> لانعدام الصلب!' : 'انتبه: إذا غاب $\\text{Ag}(s)$ وحده وكان $Q_{r,i} \\lt K$ فالتفاعل المباشر ينتج $\\text{Ag}(s)$ دون عائق، أما المعاكس فيتوقف!'}</span>
+            <span>⚠️</span> <span>${!state.agPresent ? 'جرب رفع $[\\mathrm{Fe^{3+}}]_i$ فوق $0.0029\\,\\mathrm{M}$ بدون $\\mathrm{Ag}(s)$: سيُصبح $Q_{r,i} \\gt K$ لكن التفاعل <b>يتجمد تماماً</b> لانعدام الصلب!' : 'انتبه: إذا غاب $\\mathrm{Ag}(s)$ وحده وكان $Q_{r,i} \\lt K$ فالتفاعل المباشر ينتج $\\mathrm{Ag}(s)$ دون عائق، أما المعاكس فيتوقف!'}</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>فخا الوطني المزدوجان (د. الرياح):</b><br/>
-          1) أُس المقام هنا أكبر فيُختزل الحجم خطأً إذا نُسِي $V_{\\text{tot}}$. 2) الصلب لا يدخل في $Q_r$ لكن غيابه <b>يُجمّد المنحى المعاكس</b>!
+          1) أُس المقام هنا أكبر فيُختزل الحجم خطأً إذا نُسِي $V_{\\mathrm{tot}}$. 2) الصلب لا يدخل في $Q_r$ لكن غيابه <b>يُجمّد المنحى المعاكس</b>!
         `;
       } else {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">اتجاه تفاعل $\\text{Sn}(s) + \\text{Pb}^{2+} \\rightleftharpoons \\text{Sn}^{2+} + \\text{Pb}(s)$ ($K = 2.20$):</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">اتجاه تفاعل $\\mathrm{Sn}(s) + \\mathrm{Pb^{2+}} \\rightleftharpoons \\mathrm{Sn^{2+}} + \\mathrm{Pb}(s)$ ($K = 2.20$):</span>
           <button type="button" data-c6-sn="direct" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.snDirect ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">$Q_{r,i} = 1.00 \\lt K$ (مباشر)</button>
           <button type="button" data-c6-sn="inverse" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${!state.snDirect ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">$Q_{r,i} = 4.00 \\gt K$ (معاكس)</button>
         `;
         legend.innerHTML = `
           <span>المعاينة اللحظية لتقدم التفاعل $x(t)$ وتغير التراكيز والموصلية $\\sigma(t)$ نحو التوازن</span>
-          <span class="font-mono text-purple-300" dir="ltr">Sn(s) + Pb2+ &lt;=&gt; Sn2+ + Pb(s)</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$\\mathrm{Sn}(s) + \\mathrm{Pb^{2+}} \\rightleftharpoons \\mathrm{Sn^{2+}} + \\mathrm{Pb}(s)$</span>
         `;
-        sliderLabel.innerHTML = 'نسبة التقدم الزمني نحو التوازن ($\%$):';
+        sliderLabel.innerHTML = 'نسبة التقدم الزمني نحو التوازن ($\\%$):';
         metricsGrid.innerHTML = [
-          metricCard('$[\\text{Pb}^{2+}](t)$:', 'c6Val_pb', '0.050 M', 'text-cyan-300'),
-          metricCard('$[\\text{Sn}^{2+}](t)$:', 'c6Val_sn', '0.110 M', 'text-emerald-300'),
-          metricCard('خارج التفاعل $Q_r(t)$:', 'c6Val_mQr', '2.20', 'text-amber-300'),
-          metricCard('الموصلية $\\sigma(t)$:', 'c6Val_sig', '2.21 S/m', 'text-purple-300')
+          metricCard('$[\\mathrm{Pb^{2+}}](t)$:', 'c6Val_pb', '$0.050\\,\\mathrm{M}$', 'text-cyan-300'),
+          metricCard('$[\\mathrm{Sn^{2+}}](t)$:', 'c6Val_sn', '$0.110\\,\\mathrm{M}$', 'text-emerald-300'),
+          metricCard('خارج التفاعل $Q_r(t)$:', 'c6Val_mQr', '$2.20$', 'text-amber-300'),
+          metricCard('الموصلية $\\sigma(t)$:', 'c6Val_sig', '$2.21\\,\\mathrm{S/m}$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
@@ -291,16 +291,11 @@
         `;
         ruleBox.innerHTML = `
           <b>الموصلية والصلب (2BAC PC):</b><br/>
-          $[\\text{Pb}^{2+}] + [\\text{Sn}^{2+}]$ ثابت أثناء التحول؛ وتختلف $\\sigma$ لأن $\\lambda(\\text{Pb}^{2+}) = 14.2 \\neq \\lambda(\\text{Sn}^{2+}) = 10.4\\text{ mS}\\cdot\\text{m}^2/\\text{mol}$ (باعتبار $\\text{NO}_3^-$ متفرجة).
+          $[\\mathrm{Pb^{2+}}] + [\\mathrm{Sn^{2+}}]$ ثابت أثناء التحول؛ وتختلف $\\sigma$ لأن $\\lambda(\\mathrm{Pb^{2+}}) = 14.2 \\neq \\lambda(\\mathrm{Sn^{2+}}) = 10.4\\,\\mathrm{mS\\cdot m^2/mol}$ (باعتبار $\\mathrm{NO_3^-}$ متفرجة).
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -316,8 +311,8 @@
         const QrNow = state.tFrac > 0.96 ? K : K * Math.pow(10, curLog);
         const dirText = Math.abs(logRatio) < 0.05 ? 'توازن (لا تطور)' : logRatio < 0 ? 'المنحى المباشر' : 'المنحى المعاكس';
 
-        sliderVal.textContent = `log10(Qr,i / K) = ${logRatio.toFixed(1)} | Qr,i = ${Qri.toFixed(2)}`;
-        statusEq.textContent = `Qr,i = ${Qri.toFixed(2)} vs K = ${K.toFixed(1)} -> ${dirText}`;
+        api.renderTex(sliderVal, `\\log_{10}\\left(\\frac{Q_{r,i}}{K}\\right) = ${logRatio.toFixed(1)} \\;\\mid\\; Q_{r,i} = ${Qri.toFixed(2)}`);
+        api.setMathHtml(statusEq, `$Q_{r,i} = ${Qri.toFixed(2)}$ مقابل $K = ${K.toFixed(1)} \\implies$ ${dirText}`);
 
         const plane = c.createPlane(W, H, { originX: 340, originY: 165, scaleX: 125, scaleY: 50 }); // x: log(Qr/K) [-2.2 .. +2.2]
         ctx.save();
@@ -330,9 +325,9 @@
 
         c.drawLine(ctx, plane, -2.2, 0, 2.2, 0, { color: '#64748b', lineWidth: 2 });
         c.drawLine(ctx, plane, 0, -2.1, 0, 2.3, { color: '#34d399', lineWidth: 3 });
-        c.drawLabel(ctx, 'K = 10 (Equilibre)', 282, 34, { color: '#6ee7b7', font: 'bold 11.5px monospace' });
-        c.drawLabel(ctx, 'Qr,i < K (Sens Direct ->)', 72, 76, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, '(<- Sens Inverse) Qr,i > K', 428, 76, { color: '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$K = 10$ (التوازن)', 340, 34, { color: '#6ee7b7', font: 'bold 11.5px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, '$Q_{r,i} \\lt K$ (مباشر $\\to$)', 188, 76, { color: '#67e8f9', font: 'bold 11px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, '($\\leftarrow$ معاكس) $Q_{r,i} \\gt K$', 492, 76, { color: '#fda4af', font: 'bold 11px Cairo, sans-serif', align: 'center' });
 
         // Arrow showing shift direction
         if (Math.abs(logRatio) >= 0.05) {
@@ -340,26 +335,26 @@
         }
         c.drawPoint(ctx, plane, logRatio, 0, { fill: '#fbbf24', radius: 5.5 });
         c.drawPoint(ctx, plane, curLog, 0, { fill: '#34d399', radius: 8 });
-        c.drawLabel(ctx, `Qr,i=${Qri.toFixed(2)}`, Math.max(40, Math.min(540, plane.toPxX(logRatio) - 28)), plane.originY + 26, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$Q_{r,i}=${Qri.toFixed(2)}$`, Math.max(70, Math.min(610, plane.toPxX(logRatio))), plane.originY + 26, { color: '#fde68a', font: 'bold 10.5px monospace', align: 'center' });
 
         // Bar chart of Reactants vs Products shifting cleanly below axis
         const prodFrac = QrNow / (1 + QrNow);
         const reactFrac = 1 - prodFrac;
         ctx.save();
-        c.drawLabel(ctx, 'Composition relative (Reactifs vs Produits):', 48, 250, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'التركيب النسبي (المتفاعلات مقابل النواتج):', 632, 250, { color: '#cbd5e1', font: 'bold 11px Cairo, sans-serif', align: 'right' });
         ctx.fillStyle = '#0f172a';
         ctx.fillRect(48, 266, 584, 34);
         ctx.fillStyle = '#22d3ee';
         ctx.fillRect(48, 266, 584 * reactFrac, 34);
         ctx.fillStyle = '#a855f7';
         ctx.fillRect(48 + 584 * reactFrac, 266, 584 * prodFrac, 34);
-        c.drawLabel(ctx, `Reactifs: ${(reactFrac * 100).toFixed(0)}%  |  Produits: ${(prodFrac * 100).toFixed(0)}%`, 200, 326, { color: '#e2e8f0', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `المتفاعلات: $ ${(reactFrac * 100).toFixed(0)}\\%$ | النواتج: $ ${(prodFrac * 100).toFixed(0)}\\%$`, 340, 326, { color: '#e2e8f0', font: 'bold 11px Cairo, sans-serif', align: 'center' });
         ctx.restore();
 
-        hostEl.querySelector('#c6Val_qri').textContent = Qri.toFixed(2);
-        hostEl.querySelector('#c6Val_K').textContent = '10.0';
+        api.renderTex(hostEl.querySelector('#c6Val_qri'), Qri.toFixed(2));
+        api.renderTex(hostEl.querySelector('#c6Val_K'), '10.0');
         hostEl.querySelector('#c6Val_dir').textContent = dirText;
-        hostEl.querySelector('#c6Val_now').textContent = QrNow.toFixed(2);
+        api.renderTex(hostEl.querySelector('#c6Val_now'), QrNow.toFixed(2));
       } else if (state.mode === 'acid-base') {
         const n1 = 3.0, n2 = 4.0, n4 = 3.0;
         const n3 = state.abConcIdx;
@@ -370,62 +365,70 @@
         const ch3m_eq = (n3 + xEq) * 10;
         const pHeq = 4.80 + Math.log10(ch3m_eq / ch3_eq);
 
-        sliderVal.textContent = `n_i(CH3COO-) = ${n3.toFixed(2)} mmol  |  Qr,i = ${Qri.toFixed(3)}`;
-        statusEq.textContent = `Qr,i = ${Qri.toFixed(3)} ${Math.abs(Qri - K) < 0.005 ? '= K' : Qri < K ? '< K (direct)' : '> K (inverse)'} | x_eq = ${xEq.toFixed(2)} mmol`;
+        api.renderTex(sliderVal, `n_i(\\mathrm{CH_3COO^-}) = ${n3.toFixed(2)}\\,\\mathrm{mmol} \\;\\mid\\; Q_{r,i} = ${Qri.toFixed(3)}`);
+        api.renderTex(statusEq, `Q_{r,i} = ${Qri.toFixed(3)} ${Math.abs(Qri - K) < 0.005 ? '= K' : Qri < K ? '\\lt K' : '\\gt K'} \\;\\mid\\; x_{\\text{éq}} = ${xEq.toFixed(2)}\\,\\mathrm{mmol}`);
 
         const plane = c.createPlane(W, H, { originX: 72, originY: 325, scaleX: 90, scaleY: 360 }); // x: t (arbitrary 0..5.5), y: Qr [0..0.75]
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 5.5, xStep: 1, yMin: 0, yMax: 0.75, yStep: 0.1 });
         c.drawAxes(ctx, plane);
 
         c.drawLine(ctx, plane, 0, K, 5.4, K, { color: '#34d399', lineWidth: 2, dash: [5, 3] });
-        c.drawLabel(ctx, 'K = 0.100', plane.toPxX(4.3), plane.toPxY(K) - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$K = 0.100$', plane.toPxX(4.3), plane.toPxY(K) - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         c.plotCurve(ctx, plane, (t) => K + (Qri - K) * Math.exp(-0.9 * t), 0, 5.4, { color: Qri < K ? '#22d3ee' : '#f43f5e', lineWidth: 3 });
         c.drawPoint(ctx, plane, 0, Qri, { fill: '#fbbf24', radius: 6 });
-        c.drawLabel(ctx, `Qr,i = ${Qri.toFixed(3)}`, 84, Math.max(24, plane.toPxY(Qri) - 8), { color: '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'Qr(t)', 12, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'Temps', W - 56, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$Q_{r,i} = ${Qri.toFixed(3)}$`, 84, Math.max(24, plane.toPxY(Qri) - 8), { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$Q_r(t)$', 12, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'الزمن $t$', W - 20, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px Cairo, sans-serif', align: 'right' });
 
-        hostEl.querySelector('#c6Val_abK').textContent = '0.100';
-        hostEl.querySelector('#c6Val_abQri').textContent = Qri.toFixed(3);
-        hostEl.querySelector('#c6Val_abX').textContent = `${xEq.toFixed(2)} mmol`;
-        hostEl.querySelector('#c6Val_abPH').textContent = pHeq.toFixed(2);
+        api.renderTex(hostEl.querySelector('#c6Val_abK'), '0.100');
+        api.renderTex(hostEl.querySelector('#c6Val_abQri'), Qri.toFixed(3));
+        api.renderTex(hostEl.querySelector('#c6Val_abX'), `${xEq.toFixed(2)}\\,\\mathrm{mmol}`);
+        api.renderTex(hostEl.querySelector('#c6Val_abPH'), pHeq.toFixed(2));
       } else if (state.mode === 'dilution-solid') {
         const ag = 0.030, fe2 = 0.030, fe3 = state.fe3Conc, K = 3.2;
         const Qri = fe3 / (ag * fe2); // denom = 9e-4
         const needsInv = Qri > K + 0.05;
         const needsDir = Qri < K - 0.05;
         const blocked = needsInv && !state.agPresent;
-        const statusLabel = blocked ? 'مجمّد (غياب Ag(s)!)' : needsDir ? 'مباشر ->' : needsInv ? 'معاكس <-' : 'توازن';
+        const statusLabel = blocked ? 'مجمّد (غياب $\\mathrm{Ag}(s)$!)' : needsDir ? 'مباشر $\\to$' : needsInv ? 'معاكس $\\leftarrow$' : 'توازن';
 
-        sliderVal.textContent = `[Fe3+]_i = ${fe3.toFixed(3)} M  |  Qr,i = ${Qri.toFixed(2)}`;
-        statusEq.textContent = `Qr,i = ${Qri.toFixed(2)} vs K = ${K.toFixed(1)} | ${blocked ? 'BLOQUE (Pas de Ag)' : needsInv ? 'Sens Inverse' : 'Sens Direct'}`;
+        api.renderTex(sliderVal, `[\\mathrm{Fe^{3+}}]_i = ${fe3.toFixed(3)}\\,\\mathrm{M} \\;\\mid\\; Q_{r,i} = ${Qri.toFixed(2)}`);
+        api.setMathHtml(statusEq, `$Q_{r,i} = ${Qri.toFixed(2)}$ مقابل $K = ${K.toFixed(1)}$ | ${blocked ? 'مجمّد (غياب $\\mathrm{Ag}$)' : needsInv ? 'منحى معاكس' : 'منحى مباشر'}`);
 
         const plane = c.createPlane(W, H, { originX: 72, originY: 325, scaleX: 16500, scaleY: 7.5 }); // x: [Fe3+]_i [0..0.034], y: Qr [0..36]
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 0.034, xStep: 0.005, yMin: 0, yMax: 35, yStep: 5 });
         c.drawAxes(ctx, plane);
 
         c.drawLine(ctx, plane, 0, K, 0.033, K, { color: '#34d399', lineWidth: 2, dash: [5, 3] });
-        c.drawLabel(ctx, 'K = 3.2', plane.toPxX(0.028), plane.toPxY(K) - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$K = 3.2$', plane.toPxX(0.028), plane.toPxY(K) - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
         c.plotCurve(ctx, plane, (x) => x / (ag * fe2), 0.001, 0.032, { color: '#fbbf24', lineWidth: 2.8 });
         c.drawProjections(ctx, plane, fe3, Qri, { color: blocked ? '#f43f5e' : '#22d3ee', dash: [3, 3] });
         c.drawPoint(ctx, plane, fe3, Qri, { fill: blocked ? '#f43f5e' : '#22d3ee', radius: 6.5 });
 
         ctx.save();
         ctx.fillStyle = blocked ? 'rgba(244,63,94,0.16)' : 'rgba(15,23,42,0.88)';
-        ctx.fillRect(96, 32, 340, 56);
+        ctx.fillRect(96, 32, 360, 56);
         ctx.strokeStyle = blocked ? '#f43f5e' : '#334155';
-        ctx.strokeRect(96, 32, 340, 56);
-        c.drawLabel(ctx, blocked ? 'ATTENTION: Qr,i > K mais Ag(s) ABSENT => BLOQUE!' : `Ag(s): ${state.agPresent ? 'PRESENT' : 'ABSENT'} | Regime: ${needsInv ? 'Sens Inverse' : needsDir ? 'Sens Direct' : 'Equilibre'}`, 108, 64, { color: blocked ? '#fda4af' : '#6ee7b7', font: 'bold 11px monospace' });
+        ctx.strokeRect(96, 32, 360, 56);
+        c.drawLabel(
+          ctx,
+          blocked
+            ? 'تنبيه: $Q_{r,i} \\gt K$ لكن $\\mathrm{Ag}(s)$ غائب $\\implies$ مجمّد!'
+            : `$\\mathrm{Ag}(s)$: ${state.agPresent ? 'حاضر' : 'غائب'} | ${needsInv ? 'منحى معاكس' : needsDir ? 'منحى مباشر' : 'توازن'}`,
+          276,
+          64,
+          { color: blocked ? '#fda4af' : '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'center' }
+        );
         ctx.restore();
 
-        c.drawLabel(ctx, 'Qr,i', 12, 24, { color: '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, '[Fe3+]_i (M)', W - 92, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$Q_{r,i}$', 12, 24, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$[\\mathrm{Fe^{3+}}]_i\\;(\\mathrm{mol/L})$', W - 20, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#c6Val_dQri').textContent = Qri.toFixed(2);
-        hostEl.querySelector('#c6Val_dK').textContent = '3.20';
+        api.renderTex(hostEl.querySelector('#c6Val_dQri'), Qri.toFixed(2));
+        api.renderTex(hostEl.querySelector('#c6Val_dK'), '3.20');
         hostEl.querySelector('#c6Val_dSolid').textContent = state.agPresent ? 'مغمور ✓' : 'غائب ✗';
-        hostEl.querySelector('#c6Val_dAction').textContent = statusLabel;
+        api.setMathHtml(hostEl.querySelector('#c6Val_dAction'), statusLabel);
       } else {
         const K = 2.20;
         const p = state.mixProg;
@@ -441,15 +444,15 @@
         // With NO3- spectator = 0.320 M (320 mol/m^3, lam = 7.14), lamPb=14.2, lamSn=10.4 -> sigma in mS/m -> S/m:
         const sigmaSm = (320 * 7.14 + (pb * 1000) * 14.2 + (sn * 1000) * 10.4) * 1e-3;
 
-        sliderVal.textContent = `Avancement = ${(p * 100).toFixed(0)}%  |  Qr(t) = ${QrNow.toFixed(2)}`;
-        statusEq.textContent = `[Pb2+]=${pb.toFixed(3)}M | [Sn2+]=${sn.toFixed(3)}M | Qr=${QrNow.toFixed(2)}`;
+        api.renderTex(sliderVal, `\\tau_{\\mathrm{av}} = ${(p * 100).toFixed(0)}\\% \\;\\mid\\; Q_r(t) = ${QrNow.toFixed(2)}`);
+        api.renderTex(statusEq, `[\\mathrm{Pb^{2+}}]=${pb.toFixed(3)}\\,\\mathrm{M} \\;\\mid\\; [\\mathrm{Sn^{2+}}]=${sn.toFixed(3)}\\,\\mathrm{M} \\;\\mid\\; Q_r=${QrNow.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 72, originY: 325, scaleX: 520, scaleY: 62 }); // x: p [0..1.05], y: Qr [0..4.5]
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 1.0, xStep: 0.2, yMin: 0, yMax: 4.5, yStep: 0.5 });
         c.drawAxes(ctx, plane);
 
         c.drawLine(ctx, plane, 0, K, 1.0, K, { color: '#34d399', lineWidth: 2.2, dash: [5, 3] });
-        c.drawLabel(ctx, 'K = 2.20', plane.toPxX(0.84), plane.toPxY(K) - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$K = 2.20$', plane.toPxX(0.84), plane.toPxY(K) - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         c.plotCurve(ctx, plane, (u) => {
           const f = 1 - Math.exp(-3.4 * u);
@@ -458,13 +461,13 @@
 
         c.drawProjections(ctx, plane, p, QrNow, { color: '#22d3ee', dash: [3, 3] });
         c.drawPoint(ctx, plane, p, QrNow, { fill: '#22d3ee', radius: 6.5 });
-        c.drawLabel(ctx, 'Qr(t)', 12, 24, { color: '#d8b4fe', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'Progression vers equilibre', W - 180, plane.originY + 20, { color: '#94a3b8', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$Q_r(t)$', 12, 24, { color: '#d8b4fe', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'التقدم نحو التوازن', W - 20, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px Cairo, sans-serif', align: 'right' });
 
-        hostEl.querySelector('#c6Val_pb').textContent = `${pb.toFixed(3)} M`;
-        hostEl.querySelector('#c6Val_sn').textContent = `${sn.toFixed(3)} M`;
-        hostEl.querySelector('#c6Val_mQr').textContent = QrNow.toFixed(2);
-        hostEl.querySelector('#c6Val_sig').textContent = `${sigmaSm.toFixed(2)} S/m`;
+        api.renderTex(hostEl.querySelector('#c6Val_pb'), `${pb.toFixed(3)}\\,\\mathrm{M}`);
+        api.renderTex(hostEl.querySelector('#c6Val_sn'), `${sn.toFixed(3)}\\,\\mathrm{M}`);
+        api.renderTex(hostEl.querySelector('#c6Val_mQr'), QrNow.toFixed(2));
+        api.renderTex(hostEl.querySelector('#c6Val_sig'), `${sigmaSm.toFixed(2)}\\,\\mathrm{S/m}`);
       }
     }
 

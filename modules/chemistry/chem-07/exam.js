@@ -70,8 +70,8 @@ window.EulerAcademy.registerExam('chem-07', `
                     <!-- Wire loop -->
                     <polyline points="82,110 82,36 168,36" fill="none" stroke="#94a3b8" stroke-width="2"/>
                     <rect x="168" y="22" width="84" height="28" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
-                    <text x="210" y="40" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">I = -200mA</text>
-                    <text x="160" y="24" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">A</text>
+                    <foreignObject x="162.5" y="27.8" width="95.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="I = -200mA"></div></foreignObject>
+                    <foreignObject x="110" y="13.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                     <text x="260" y="24" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace">COM</text>
                     <polyline points="252,36 338,36 338,110" fill="none" stroke="#94a3b8" stroke-width="2"/>
 
@@ -80,14 +80,14 @@ window.EulerAcademy.registerExam('chem-07', `
                     <rect x="36" y="130" width="106" height="60" fill="rgba(148,163,184,0.12)"/>
                     <rect x="74" y="92" width="16" height="78" fill="#64748b" stroke="#cbd5e1"/>
                     <text x="82" y="84" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Co(s)</text>
-                    <text x="89" y="182" fill="#cbd5e1" font-size="9" font-family="monospace" text-anchor="middle">Co2+(aq)</text>
+                    <foreignObject x="49" y="170.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.64px;" data-svg-math="Co2+(aq)"></div></foreignObject>
 
                     <!-- Beaker Right Cu -->
                     <rect x="276" y="102" width="110" height="90" rx="6" fill="rgba(15,23,42,0.85)" stroke="#475569" stroke-width="1.5"/>
                     <rect x="278" y="130" width="106" height="60" fill="rgba(14,165,233,0.18)"/>
                     <rect x="330" y="92" width="16" height="78" fill="#d97706" stroke="#fde68a"/>
                     <text x="338" y="84" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Cu(s)</text>
-                    <text x="331" y="182" fill="#67e8f9" font-size="9" font-family="monospace" text-anchor="middle">Cu2+(aq)</text>
+                    <foreignObject x="291" y="170.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.64px;" data-svg-math="Cu2+(aq)"></div></foreignObject>
 
                     <!-- Salt Bridge -->
                     <path d="M 118 144 L 118 76 Q 118 66 130 66 L 290 66 Q 302 66 302 76 L 302 144 L 286 144 L 286 80 L 134 80 L 134 144 Z" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.4"/>

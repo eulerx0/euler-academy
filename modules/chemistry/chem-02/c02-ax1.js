@@ -54,13 +54,13 @@ window.EulerAcademy.registerAxis('chem-02', 'c02-ax1', `
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span class="px-3 py-1 rounded-lg bg-cyan-500/15 text-cyan-300 text-xs font-bold">2. الخريطة الذهنية للربط بين جدول التقدم والمقدار الفيزيائي المقاس</span>
-                    <span class="text-xs text-cyan-400 font-mono">Bridge x(t) ↔ (G, σ, P, V, V_E)</span>
+                    <span class="text-xs text-cyan-400 font-mono">$x(t) \\leftrightarrow (G, \\sigma, P, V, V_E)$</span>
                   </div>
 
                   <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardMonitoringBridge">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🧭 استراتيجية استخراج $x(t)$ بالوحدات الدولية الصارمة ($\\text{SI}$)</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Tableau d'avancement -&gt; x(t)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Tableau} d'avancement \\to x(t)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 220" class="w-full h-auto">
@@ -72,8 +72,8 @@ window.EulerAcademy.registerAxis('chem-02', 'c02-ax1', `
 
                         <!-- Center Top Node: Tableau d'avancement x(t) -->
                         <rect x="210" y="14" width="260" height="44" rx="10" fill="rgba(16,185,129,0.14)" stroke="#34d399" stroke-width="1.8"/>
-                        <text x="340" y="34" fill="#6ee7b7" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">Tableau d'avancement : n_i(t)</text>
-                        <text x="340" y="50" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">Pivot universel : x(t) [mol]</text>
+                        <foreignObject x="211.5" y="19" width="257.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:11.04px;font-weight:700;" data-svg-math="\\text{Tableau} d'avancement : n_i(t)"></div></foreignObject>
+                        <foreignObject x="225" y="36.4" width="230.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="\\text{Pivot universel} : x(t) [mol]"></div></foreignObject>
 
                         <!-- Connector branches -->
                         <path d="M 240 58 L 90 98" fill="none" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrCh2)"/>
@@ -84,29 +84,29 @@ window.EulerAcademy.registerAxis('chem-02', 'c02-ax1', `
                         <!-- Card 1: Conductimetry -->
                         <rect x="14" y="102" width="154" height="104" rx="10" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="1.4"/>
                         <text x="91" y="124" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">1) Conductimetrie</text>
-                        <text x="91" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">sigma = sum lam_i [X_i]</text>
-                        <text x="91" y="168" fill="#fbbf24" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">[X_i] en mol/m^3 !</text>
-                        <text x="91" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">1 L = 10^-3 m^3</text>
+                        <foreignObject x="2" y="129.7" width="178.0" height="24" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9px;" data-svg-math="\\sigma = \\sum lam_i [X_i]"></div></foreignObject>
+                        <foreignObject x="15" y="155.1" width="152.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:9.6px;font-weight:700;" data-svg-math="[X_i] \\text{en} mol/m^{3} !"></div></foreignObject>
+                        <foreignObject x="27.5" y="177.8" width="127.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="1 L = 10^{-3} m^{3}"></div></foreignObject>
 
                         <!-- Card 2: Manometry (Pressure) -->
                         <rect x="180" y="102" width="154" height="104" rx="10" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="1.4"/>
-                        <text x="257" y="124" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">2) Manometre P(t)</text>
-                        <text x="257" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">DeltaP = P(t) - P0</text>
-                        <text x="257" y="168" fill="#fb7185" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">V_gaz = V_tot - V_sol</text>
-                        <text x="257" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">P[Pa], V[m^3], T[K]</text>
+                        <foreignObject x="178.5" y="109.7" width="157.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="2) \\text{Manometre} P(t)"></div></foreignObject>
+                        <foreignObject x="181" y="133.1" width="152.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="\\text{DeltaP} = P(t) - P_{0}"></div></foreignObject>
+                        <foreignObject x="170.5" y="155.1" width="173.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fb7185;font-size:9.6px;font-weight:700;" data-svg-math="V_{gaz} = V_{tot} - V_{sol}"></div></foreignObject>
+                        <foreignObject x="180.5" y="177.8" width="153.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="P[Pa], V[m^{3}], T[K]"></div></foreignObject>
 
                         <!-- Card 3: Gas Volume -->
                         <rect x="346" y="102" width="154" height="104" rx="10" fill="rgba(192,132,252,0.08)" stroke="#c084fc" stroke-width="1.4"/>
-                        <text x="423" y="124" fill="#d8b4fe" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">3) Volume gaz V(t)</text>
-                        <text x="423" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">n_gaz(t) = V(t) / V_m</text>
-                        <text x="423" y="168" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">x(t) = V(t)/(c*V_m)</text>
-                        <text x="423" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">ou P_atm * V = n R T</text>
+                        <foreignObject x="340.5" y="109.7" width="165.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.56px;font-weight:700;" data-svg-math="3) \\text{Volume} gaz V(t)"></div></foreignObject>
+                        <foreignObject x="336.5" y="133.1" width="173.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="n_{gaz}(t) = V(t) / V_m"></div></foreignObject>
+                        <foreignObject x="343.5" y="155.1" width="159.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="x(t) = V(t)/(c \\cdot V_m)"></div></foreignObject>
+                        <foreignObject x="343.5" y="177.8" width="159.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="\\text{ou} P_{atm} \\cdot V = \\cap R T"></div></foreignObject>
 
                         <!-- Card 4: Titration + Trempe -->
                         <rect x="512" y="102" width="154" height="104" rx="10" fill="rgba(251,113,133,0.08)" stroke="#fb7185" stroke-width="1.4"/>
-                        <text x="589" y="124" fill="#fda4af" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">4) Titrage + Trempe</text>
-                        <text x="589" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">n_p = f(C_E, V_E)</text>
-                        <text x="589" y="168" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">n_tot = n_p * V_S/V_p</text>
+                        <foreignObject x="503" y="109.7" width="172.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;font-weight:700;" data-svg-math="4) \\text{Titrage} + \\text{Trempe}"></div></foreignObject>
+                        <foreignObject x="516" y="133.1" width="146.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="n_p = f(C_E, V_E)"></div></foreignObject>
+                        <foreignObject x="502.5" y="155.1" width="173.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="n_{tot} = n_p \\cdot V_S/V_p"></div></foreignObject>
                         <text x="589" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Eau glacee 0 C</text>
                       </svg>
                     </div>

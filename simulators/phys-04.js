@@ -307,13 +307,7 @@
           : `<b>قاعدة إزالة الأس:</b> $a(t) = a_0 e^{-\\lambda t} \\iff \\ln\\frac{a_0}{a(t)} = \\lambda t \\iff t = \\frac{t_{1/2}}{\\ln 2}\\ln\\frac{a_0}{a(t)}$.`;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(s1Label);
-      api.renderMath(s2Label);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -369,7 +363,7 @@
         const pxCur = px0 + (px1 - px0) * state.segProgress;
         const pyCur = py0 + (py1 - py0) * state.segProgress;
 
-        c.drawLabel(ctx, 'Zoom Vecteur (Z, N)', ix + 16, iy + 22, { color: '#fde68a' });
+        c.drawLabel(ctx, 'Zoom Vecteur $(Z, N)$', ix + 16, iy + 22, { color: '#fde68a' });
         ctx.save();
         ctx.strokeStyle = '#22d3ee';
         ctx.lineWidth = 2.6;
@@ -382,15 +376,23 @@
         ctx.fillStyle = '#34d399';
         ctx.beginPath(); ctx.arc(px1, py1, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
-        c.drawLabel(ctx, `X(${dp.Z0},${dp.N0})`, px0 - 30, py0 + 18, { color: '#fda4af' });
-        c.drawLabel(ctx, `Y(${dp.Z0 + dp.dZ},${dp.N0 + dp.dN})`, px1 - 30, py1 - 12, { color: '#6ee7b7' });
+        c.drawLabel(ctx, `$X(${dp.Z0},\\,${dp.N0})$`, px0, py0 + 18, { color: '#fda4af', align: 'center' });
+        c.drawLabel(ctx, `$Y(${dp.Z0 + dp.dZ},\\,${dp.N0 + dp.dN})$`, px1, py1 - 12, { color: '#6ee7b7', align: 'center' });
 
-        c.drawLabel(ctx, 'Z (protons)', W - 92, H - 18, { color: '#cbd5e1' });
-        c.drawLabel(ctx, 'N (neutrons)', 14, 20, { color: '#cbd5e1' });
-        c.drawLabel(ctx, 'N = Z', plane.toPxX(64), plane.toPxY(61), { color: '#94a3b8' });
+        c.drawLabel(ctx, '$Z$ (protons)', W - 16, H - 18, { color: '#cbd5e1', align: 'right' });
+        c.drawLabel(ctx, '$N$ (neutrons)', 14, 20, { color: '#cbd5e1' });
+        c.drawLabel(ctx, '$N = Z$', plane.toPxX(64), plane.toPxY(61), { color: '#94a3b8' });
 
-        s1Val.textContent = `${Math.round(state.segProgress * 100)}%`;
-        statusEq.textContent = `X(${dp.Z0},${dp.N0}) -> Y(${dp.Z0 + dp.dZ},${dp.N0 + dp.dN})`;
+        api.renderTex(s1Val, `${Math.round(state.segProgress * 100)}\\%`);
+        api.renderTex(statusEq, `X(${dp.Z0},${dp.N0}) \\longrightarrow Y(${dp.Z0 + dp.dZ},${dp.N0 + dp.dN})`);
+        const e1 = hostEl.querySelector('#p4V1');
+        const e2 = hostEl.querySelector('#p4V2');
+        const e3 = hostEl.querySelector('#p4V3');
+        const e4 = hostEl.querySelector('#p4V4');
+        if (e1) api.renderTex(e1, `(${dp.Z0},\\,${dp.N0})`);
+        if (e2) api.renderTex(e2, `(${dp.Z0 + dp.dZ},\\,${dp.N0 + dp.dN})`);
+        if (e3) api.renderTex(e3, `(${dp.dZ >= 0 ? '+' : ''}${dp.dZ},\\,${dp.dN >= 0 ? '+' : ''}${dp.dN})`);
+        if (e4) api.renderTex(e4, `A = ${dp.Z0 + dp.N0}`);
       } else if (state.mode === 'decay') {
         const tau = state.tHalf / Math.LN2;
         const lam = Math.LN2 / state.tHalf;
@@ -408,14 +410,14 @@
           c.drawProjections(ctx, plane, tau, Math.exp(-1), { color: '#f472b6' });
           c.drawPoint(ctx, plane, tau, 0, { fill: '#fbbf24', radius: 4.5 });
           c.drawPoint(ctx, plane, tau, Math.exp(-1), { fill: '#f472b6', radius: 4.5 });
-          c.drawLabel(ctx, `tau=${tau.toFixed(1)}`, plane.toPxX(tau) - 18, plane.originY + 18, { color: '#fde68a' });
+          c.drawLabel(ctx, `$\\tau = ${tau.toFixed(1)}$`, plane.toPxX(tau), plane.originY + 18, { color: '#fde68a', align: 'center' });
         }
 
         // Half-life crossover
         if (state.tHalf <= 26) {
           c.drawProjections(ctx, plane, state.tHalf, 0.5, { color: '#34d399' });
           c.drawPoint(ctx, plane, state.tHalf, 0.5, { fill: '#34d399', radius: 5 });
-          c.drawLabel(ctx, `t1/2=${state.tHalf.toFixed(1)}`, plane.toPxX(state.tHalf) - 18, plane.originY + 32, { color: '#6ee7b7' });
+          c.drawLabel(ctx, `$t_{1/2} = ${state.tHalf.toFixed(1)}$`, plane.toPxX(state.tHalf), plane.originY + 34, { color: '#6ee7b7', align: 'center' });
         }
 
         // Probe line at tProbe
@@ -425,21 +427,21 @@
         c.drawPoint(ctx, plane, state.tProbe, rem, { fill: '#22d3ee', radius: 5.5 });
         c.drawPoint(ctx, plane, state.tProbe, dec, { fill: '#f43f5e', radius: 5 });
 
-        c.drawLabel(ctx, 'N0', 38, plane.toPxY(1.0) + 4, { color: '#fde68a' });
-        c.drawLabel(ctx, 'N0/2', 26, plane.toPxY(0.5) + 4, { color: '#6ee7b7' });
-        c.drawLabel(ctx, '0.37 N0', 12, plane.toPxY(0.368) + 4, { color: '#f9a8d4' });
+        c.drawLabel(ctx, '$N_0$', plane.originX - 8, plane.toPxY(1.0) + 4, { color: '#fde68a', align: 'right' });
+        c.drawLabel(ctx, '$N_0/2$', plane.originX - 8, plane.toPxY(0.5) + 4, { color: '#6ee7b7', align: 'right' });
+        c.drawLabel(ctx, '$0.37\\,N_0$', plane.originX - 8, plane.toPxY(0.368) + 4, { color: '#f9a8d4', align: 'right' });
 
-        s1Val.textContent = state.tHalf.toFixed(1);
-        s2Val.textContent = state.tProbe.toFixed(1);
-        statusEq.textContent = `tau = ${tau.toFixed(2)} | N(${state.tProbe.toFixed(1)}) = ${(rem * 100).toFixed(1)}% N0`;
+        api.renderTex(s1Val, state.tHalf.toFixed(1));
+        api.renderTex(s2Val, state.tProbe.toFixed(1));
+        api.renderTex(statusEq, `\\tau = ${tau.toFixed(2)} \\;\\mid\\; N(${state.tProbe.toFixed(1)}) = ${(rem * 100).toFixed(1)}\\%\\,N_0`);
         const e1 = hostEl.querySelector('#p4V1');
         const e2 = hostEl.querySelector('#p4V2');
         const e3 = hostEl.querySelector('#p4V3');
         const e4 = hostEl.querySelector('#p4V4');
-        if (e1) e1.textContent = tau.toFixed(2);
-        if (e2) e2.textContent = `${(rem * 100).toFixed(1)}%`;
-        if (e3) e3.textContent = `${(dec * 100).toFixed(1)}%`;
-        if (e4) e4.textContent = (state.tProbe / state.tHalf).toFixed(2);
+        if (e1) api.renderTex(e1, tau.toFixed(2));
+        if (e2) api.renderTex(e2, `${(rem * 100).toFixed(1)}\\%`);
+        if (e3) api.renderTex(e3, `${(dec * 100).toFixed(1)}\\%`);
+        if (e4) api.renderTex(e4, (state.tProbe / state.tHalf).toFixed(2));
       } else if (state.mode === 'isotope') {
         const thA = state.tHalfFast;
         const thB = 10.0;
@@ -465,25 +467,25 @@
         c.drawPoint(ctx, plane, state.sampleAge, aA, { fill: '#f43f5e', radius: 5.5 });
         c.drawPoint(ctx, plane, state.sampleAge, aB, { fill: '#34d399', radius: 5.5 });
 
-        c.drawLabel(ctx, 'Zone de datation fiable (10% - 90%)', plane.originX + 18, yTop + 16, { color: '#6ee7b7' });
-        c.drawLabel(ctx, `Age t=${state.sampleAge.toFixed(1)}`, Math.min(W - 95, plane.toPxX(state.sampleAge) + 6), 24, { color: '#fde68a' });
+        c.drawLabel(ctx, 'Zone de datation fiable ($10\\% - 90\\%$)', plane.originX + 18, yTop + 16, { color: '#6ee7b7' });
+        c.drawLabel(ctx, `Âge $t = ${state.sampleAge.toFixed(1)}$`, Math.min(W - 95, plane.toPxX(state.sampleAge) + 6), 24, { color: '#fde68a' });
 
         const okA = aA >= 0.10 && aA <= 0.90;
         const okB = aB >= 0.10 && aB <= 0.90;
-        const bestTxt = okB && !okA ? 'النظير B ✅' : okA && !okB ? 'النظير A ✅' : okA && okB ? 'كلاهما صالح' : 'غير موثوق ⚠️';
-        const diagA = aA < 0.10 ? 'نفد النشاط (t >> t1/2)' : aA > 0.90 ? 'ثابت تقريباً (t << t1/2)' : 'ضمن النطاق الموثوق';
+        const bestHtml = okB && !okA ? 'النظير $B$ ✅' : okA && !okB ? 'النظير $A$ ✅' : okA && okB ? 'كلاهما صالح' : 'غير موثوق ⚠️';
+        const diagHtml = aA < 0.10 ? 'نفد النشاط ($t \\gg t_{1/2}$)' : aA > 0.90 ? 'ثابت تقريباً ($t \\ll t_{1/2}$)' : 'ضمن النطاق الموثوق';
 
-        s1Val.textContent = thA.toFixed(1);
-        s2Val.textContent = state.sampleAge.toFixed(1);
-        statusEq.textContent = `a_A = ${(aA * 100).toFixed(1)}% | a_B = ${(aB * 100).toFixed(1)}%`;
+        api.renderTex(s1Val, thA.toFixed(1));
+        api.renderTex(s2Val, state.sampleAge.toFixed(1));
+        api.renderTex(statusEq, `a_A = ${(aA * 100).toFixed(1)}\\% \\;\\mid\\; a_B = ${(aB * 100).toFixed(1)}\\%`);
         const e1 = hostEl.querySelector('#p4V1');
         const e2 = hostEl.querySelector('#p4V2');
         const e3 = hostEl.querySelector('#p4V3');
         const e4 = hostEl.querySelector('#p4V4');
-        if (e1) e1.textContent = `${(aA * 100).toFixed(1)}%`;
-        if (e2) e2.textContent = `${(aB * 100).toFixed(1)}%`;
-        if (e3) e3.textContent = bestTxt;
-        if (e4) e4.textContent = diagA;
+        if (e1) api.renderTex(e1, `${(aA * 100).toFixed(1)}\\%`);
+        if (e2) api.renderTex(e2, `${(aB * 100).toFixed(1)}\\%`);
+        if (e3) api.setMathHtml(e3, bestHtml);
+        if (e4) api.setMathHtml(e4, diagHtml);
       } else {
         const isRock = state.datingMode === 'rock';
         if (!isRock) {
@@ -502,20 +504,20 @@
           c.drawProjections(ctx, plane, tk, yVal, { color: '#fbbf24' });
           c.drawPoint(ctx, plane, tk, yVal, { fill: '#fbbf24', radius: 6 });
 
-          c.drawLabel(ctx, 'ln(a0/a)', 18, 22, { color: '#d8b4fe' });
-          c.drawLabel(ctx, 't (10^3 ans)', W - 96, H - 18, { color: '#cbd5e1' });
-          c.drawLabel(ctx, `t = ${Math.round(tAns)} ans`, Math.min(W - 130, plane.toPxX(tk) + 10), Math.max(30, plane.toPxY(yVal) - 8), { color: '#fde68a' });
+          c.drawLabel(ctx, '$\\ln(a_0/a)$', 18, 22, { color: '#d8b4fe' });
+          c.drawLabel(ctx, '$t\\;(10^3\\text{ ans})$', W - 18, H - 18, { color: '#cbd5e1', align: 'right' });
+          c.drawLabel(ctx, `$t = ${Math.round(tAns)}\\text{ ans}$`, Math.min(W - 130, plane.toPxX(tk) + 10), Math.max(30, plane.toPxY(yVal) - 8), { color: '#fde68a' });
 
-          s1Val.textContent = state.actRatio.toFixed(2);
-          statusEq.textContent = `ln(a0/a) = ${yVal.toFixed(3)} => t = ${Math.round(tAns)} ans`;
+          api.renderTex(s1Val, state.actRatio.toFixed(2));
+          api.renderTex(statusEq, `\\ln(a_0/a) = ${yVal.toFixed(3)} \\implies t = ${Math.round(tAns)}\\text{ ans}`);
           const e1 = hostEl.querySelector('#p4V1');
           const e2 = hostEl.querySelector('#p4V2');
           const e3 = hostEl.querySelector('#p4V3');
           const e4 = hostEl.querySelector('#p4V4');
-          if (e1) e1.textContent = state.actRatio.toFixed(2);
-          if (e2) e2.textContent = yVal.toFixed(3);
-          if (e3) e3.textContent = `${Math.round(tAns)} ans`;
-          if (e4) e4.textContent = (tAns / tHalf).toFixed(2);
+          if (e1) api.renderTex(e1, state.actRatio.toFixed(2));
+          if (e2) api.renderTex(e2, yVal.toFixed(3));
+          if (e3) api.renderTex(e3, `${Math.round(tAns)}\\text{ ans}`);
+          if (e4) api.renderTex(e4, (tAns / tHalf).toFixed(2));
         } else {
           // Rock ratio Pb/U = exp(lam * t) - 1 vs t (0..5 Ga)
           const tHalfG = 4.47; // Ga
@@ -530,20 +532,20 @@
           c.drawProjections(ctx, plane, tG, state.rockRatio, { color: '#fbbf24' });
           c.drawPoint(ctx, plane, tG, state.rockRatio, { fill: '#fbbf24', radius: 6 });
 
-          c.drawLabel(ctx, 'N(Pb)/N(U)', 12, 22, { color: '#d8b4fe' });
-          c.drawLabel(ctx, 't (10^9 ans)', W - 98, H - 18, { color: '#cbd5e1' });
-          c.drawLabel(ctx, `t = ${tG.toFixed(2)} Ga`, Math.min(W - 120, plane.toPxX(tG) + 10), Math.max(30, plane.toPxY(state.rockRatio) - 8), { color: '#fde68a' });
+          c.drawLabel(ctx, '$N(\\text{Pb})/N(\\text{U})$', 12, 22, { color: '#d8b4fe' });
+          c.drawLabel(ctx, '$t\\;(10^9\\text{ ans})$', W - 18, H - 18, { color: '#cbd5e1', align: 'right' });
+          c.drawLabel(ctx, `$t = ${tG.toFixed(2)}\\text{ Ga}$`, Math.min(W - 120, plane.toPxX(tG) + 10), Math.max(30, plane.toPxY(state.rockRatio) - 8), { color: '#fde68a' });
 
-          s1Val.textContent = state.rockRatio.toFixed(2);
-          statusEq.textContent = `N(Pb)/N(U) = ${state.rockRatio.toFixed(2)} => t = ${tG.toFixed(2)} Ga`;
+          api.renderTex(s1Val, state.rockRatio.toFixed(2));
+          api.renderTex(statusEq, `\\frac{N(\\text{Pb})}{N(\\text{U})} = ${state.rockRatio.toFixed(2)} \\implies t = ${tG.toFixed(2)}\\text{ Ga}`);
           const e1 = hostEl.querySelector('#p4V1');
           const e2 = hostEl.querySelector('#p4V2');
           const e3 = hostEl.querySelector('#p4V3');
           const e4 = hostEl.querySelector('#p4V4');
-          if (e1) e1.textContent = state.rockRatio.toFixed(2);
-          if (e2) e2.textContent = yVal.toFixed(3);
-          if (e3) e3.textContent = `${tG.toFixed(2)} Ga`;
-          if (e4) e4.textContent = (tG / tHalfG).toFixed(2);
+          if (e1) api.renderTex(e1, state.rockRatio.toFixed(2));
+          if (e2) api.renderTex(e2, yVal.toFixed(3));
+          if (e3) api.renderTex(e3, `${tG.toFixed(2)}\\text{ Ga}`);
+          if (e4) api.renderTex(e4, (tG / tHalfG).toFixed(2));
         }
       }
     }

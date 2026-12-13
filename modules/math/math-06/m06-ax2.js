@@ -41,7 +41,7 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardComplexPlaneGeometryLoci">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🧭 التأويل الهندسي في المستوى العقدي: المسافة، الدائرة، الاستقامية، وتداور 4 نقط</span>
-                      <span class="text-[11px] font-mono text-cyan-400">AB = |zB - zA| | Ratio in R</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$AB = |zB - zA| \\;\\mid\\; \\text{Ratio} \\in \\mathbb{R}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -64,19 +64,19 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax2', `
                         <circle cx="48" cy="168" r="4.5" fill="#cbd5e1"/>
                         <circle cx="146" cy="82" r="4.5" fill="#cbd5e1"/>
                         <circle cx="97" cy="125" r="4" fill="#fbbf24"/>
-                        <text x="44" y="186" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace">A(zA)</text>
-                        <text x="146" y="70" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">B(zB)</text>
-                        <text x="108" y="138" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace">I(zI)</text>
-                        <text x="98" y="216" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">AB = |zB - zA|</text>
+                        <foreignObject x="44" y="173.8" width="58.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="A(zA)"></div></foreignObject>
+                        <foreignObject x="106" y="57.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="B(zB)"></div></foreignObject>
+                        <foreignObject x="108" y="125.8" width="58.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="I(zI)"></div></foreignObject>
+                        <foreignObject x="38" y="203.8" width="120.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="AB = |zB - zA|"></div></foreignObject>
 
                         <!-- Circle (Omega, R) -->
                         <circle cx="246" cy="126" r="44" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="2" stroke-dasharray="5,3"/>
                         <circle cx="246" cy="126" r="4" fill="#34d399"/>
                         <line x1="246" y1="126" x2="278" y2="96" stroke="#6ee7b7" stroke-width="1.6"/>
                         <circle cx="278" cy="96" r="4" fill="#22d3ee"/>
-                        <text x="242" y="144" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">W</text>
-                        <text x="278" y="74" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">R</text>
-                        <text x="246" y="216" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">|z - zW| = R</text>
+                        <foreignObject x="202" y="131.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="W"></div></foreignObject>
+                        <foreignObject x="238" y="61.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="R"></div></foreignObject>
+                        <foreignObject x="192" y="203.8" width="108.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="|z - zW| = R"></div></foreignObject>
 
                         <!-- Right Panel: Alignement & Cocyclicite -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
@@ -88,10 +88,10 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax2', `
                         <circle cx="394" cy="87.5" r="4.5" fill="#22d3ee"/>
                         <circle cx="472" cy="76.7" r="4.5" fill="#22d3ee"/>
                         <circle cx="556" cy="65" r="4.5" fill="#22d3ee"/>
-                        <text x="394" y="106" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
-                        <text x="472" y="96" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
-                        <text x="556" y="84" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">C</text>
-                        <text x="508" y="124" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Alignes &lt;=&gt; (zC-zA)/(zB-zA) in R</text>
+                        <foreignObject x="354" y="93.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="A"></div></foreignObject>
+                        <foreignObject x="432" y="83.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="B"></div></foreignObject>
+                        <foreignObject x="516" y="71.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="C"></div></foreignObject>
+                        <foreignObject x="389.5" y="111.8" width="237.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Alignes} \\iff (zC-zA)/(zB-zA) \\in \\mathbb{R}"></div></foreignObject>
 
                         <line x1="362" y1="136" x2="654" y2="136" stroke="#334155" stroke-width="1"/>
 
@@ -101,14 +101,14 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax2', `
                         <circle cx="430" cy="152" r="4" fill="#34d399"/>
                         <circle cx="454" cy="180" r="4" fill="#34d399"/>
                         <circle cx="418" cy="215" r="4" fill="#34d399"/>
-                        <text x="382" y="170" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">A</text>
-                        <text x="432" y="147" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">B</text>
-                        <text x="462" y="184" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">C</text>
-                        <text x="424" y="227" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">D</text>
+                        <foreignObject x="382" y="157.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A"></div></foreignObject>
+                        <foreignObject x="432" y="134.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="B"></div></foreignObject>
+                        <foreignObject x="462" y="171.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="C"></div></foreignObject>
+                        <foreignObject x="424" y="214.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="D"></div></foreignObject>
 
-                        <text x="564" y="172" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Cocycliques (non alignes)</text>
-                        <text x="564" y="196" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">((zD-zA)/(zD-zB)).((zC-zB)/(zC-zA))</text>
-                        <text x="564" y="216" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">in R*</text>
+                        <foreignObject x="468" y="159.8" width="192.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Cocycliques} (non \\text{alignes})"></div></foreignObject>
+                        <foreignObject x="450" y="184.4" width="228.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="((zD-zA)/(zD-zB)).((zC-zB)/(zC-zA))"></div></foreignObject>
+                        <foreignObject x="524" y="203.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\in \\mathbb{R} \\cdot"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

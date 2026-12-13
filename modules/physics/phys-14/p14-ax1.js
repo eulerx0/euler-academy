@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('phys-14', 'p14-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardP14Ax1ElasticPendulum">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 تمثيل النواس المرن في الوضعين الأفقي والرأسي: الفرق الحاسم بين $\\Delta\\ell_0$ (التوازن) والأفصول $x(t)$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">T = -K*(Delta_l0 + x) | mg = K*Delta_l0 =&gt; x'' + (K/m)*x = 0</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\vec{T} = -K(\\Delta\\ell_0 + x)\\vec{i} \\;\\mid\\; mg = K\\Delta\\ell_0 \\implies \\ddot{x} + \\frac{K}{m}x = 0$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -66,20 +66,30 @@ window.EulerAcademy.registerAxis('phys-14', 'p14-ax1', `
                         <polyline points="28,76 48,76 58,66 72,86 86,66 100,86 114,66 128,86 142,66 156,86 166,76 196,76" fill="none" stroke="#94a3b8" stroke-width="1.7" stroke-linejoin="round"/>
                         <!-- Equilibrium dashed marker at O(160) -->
                         <line x1="160" y1="46" x2="160" y2="107" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
-                        <text x="160" y="116" fill="#cbd5e1" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">O (x=0)</text>
+                        <foreignObject x="120" y="106" width="80" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.6px;font-weight:700;" data-svg-math="O\\;(x=0)"></div>
+                        </foreignObject>
 
                         <!-- Mass block at x=196..236, center 216 (displaced right) -->
                         <rect x="196" y="58" width="40" height="36" rx="4" fill="#1e293b" stroke="#22d3ee" stroke-width="1.6"/>
-                        <text x="216" y="79" fill="#f8fafc" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">G (m)</text>
+                        <foreignObject x="196" y="68" width="40" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f8fafc;font-size:8px;font-weight:700;" data-svg-math="G\\,(m)"></div>
+                        </foreignObject>
                         <line x1="216" y1="96" x2="216" y2="107" stroke="#22d3ee" stroke-width="1" stroke-dasharray="2,2"/>
-                        <text x="216" y="116" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">x &gt; 0</text>
+                        <foreignObject x="186" y="106" width="60" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.6px;font-weight:700;" data-svg-math="x \\gt 0"></div>
+                        </foreignObject>
 
                         <!-- Restoring force T = -Kx pointing left toward O -->
                         <line x1="196" y1="49" x2="142" y2="49" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrP14Ax1Amb)"/>
-                        <text x="136" y="51" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">T = -Kx</text>
+                        <foreignObject x="46" y="40" width="90" height="18" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.8px;font-weight:700;" data-svg-math="\\vec{T} = -Kx\\vec{i}"></div>
+                        </foreignObject>
                         <!-- Horizontal axis Ox arrow -->
                         <line x1="286" y1="81" x2="346" y2="81" stroke="#94a3b8" stroke-width="1.3" marker-end="url(#arrP14Ax1Cyan)"/>
-                        <text x="348" y="71" fill="#cbd5e1" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">x (+)</text>
+                        <foreignObject x="288" y="61" width="60" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.8px;font-weight:700;" data-svg-math="x\\,(+)"></div>
+                        </foreignObject>
 
                         <!-- Divider horizontal -->
                         <line x1="24" y1="122" x2="362" y2="122" stroke="#1e293b" stroke-width="1"/>
@@ -88,43 +98,67 @@ window.EulerAcademy.registerAxis('phys-14', 'p14-ax1', `
                         <line x1="36" y1="132" x2="352" y2="132" stroke="#64748b" stroke-width="1.8"/>
 
                         <!-- Col 1: Unloaded l0 at x=74 -->
-                        <text x="74" y="143" fill="#94a3b8" font-size="7.3" font-family="monospace" text-anchor="middle">1. A vide (l0)</text>
+                        <foreignObject x="24" y="133" width="100" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.1px;" data-svg-math="\\text{1. À vide }(\\ell_0)"></div>
+                        </foreignObject>
                         <polyline points="74,148 74,154 67,158 81,163 67,168 81,173 74,177 74,182" fill="none" stroke="#64748b" stroke-width="1.4"/>
                         <line x1="56" y1="182" x2="346" y2="182" stroke="#334155" stroke-width="0.9" stroke-dasharray="2,2"/>
 
                         <!-- Col 2: Equilibrium l0 + Dl0 at x=188 -->
-                        <text x="188" y="143" fill="#6ee7b7" font-size="7.3" font-weight="bold" font-family="monospace" text-anchor="middle">2. Equilibre (x=0)</text>
+                        <foreignObject x="133" y="133" width="110" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.1px;font-weight:700;" data-svg-math="\\text{2. Équilibre }(x=0)"></div>
+                        </foreignObject>
                         <polyline points="188,148 188,154 181,160 195,167 181,174 195,181 188,187 188,195" fill="none" stroke="#34d399" stroke-width="1.5"/>
                         <rect x="174" y="195" width="28" height="18" rx="3" fill="#1e293b" stroke="#34d399" stroke-width="1.4"/>
-                        <text x="188" y="207" fill="#6ee7b7" font-size="7.4" font-weight="bold" font-family="monospace" text-anchor="middle">m</text>
-                        <text x="210" y="191" fill="#6ee7b7" font-size="7" font-family="monospace" text-anchor="start">Dl0</text>
+                        <foreignObject x="174" y="196" width="28" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.4px;font-weight:700;" data-svg-math="m"></div>
+                        </foreignObject>
+                        <foreignObject x="208" y="182" width="46" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.1px;" data-svg-math="\\Delta\\ell_0"></div>
+                        </foreignObject>
 
                         <!-- Col 3: Oscillation l0 + Dl0 + x at x=304 -->
-                        <text x="304" y="143" fill="#fde68a" font-size="7.3" font-weight="bold" font-family="monospace" text-anchor="middle">3. En mvt (x &gt; 0)</text>
+                        <foreignObject x="249" y="133" width="110" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.1px;font-weight:700;" data-svg-math="\\text{3. En mvt }(x \\gt 0)"></div>
+                        </foreignObject>
                         <polyline points="304,148 304,155 297,163 311,171 297,179 311,188 304,197 304,207" fill="none" stroke="#fbbf24" stroke-width="1.5"/>
                         <rect x="290" y="207" width="28" height="18" rx="3" fill="#1e293b" stroke="#fbbf24" stroke-width="1.4"/>
-                        <text x="304" y="219" fill="#fde68a" font-size="7.4" font-weight="bold" font-family="monospace" text-anchor="middle">m</text>
-                        <text x="278" y="205" fill="#fde68a" font-size="7" font-weight="bold" font-family="monospace" text-anchor="end">Dl0+x</text>
+                        <foreignObject x="290" y="208" width="28" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.4px;font-weight:700;" data-svg-math="m"></div>
+                        </foreignObject>
+                        <foreignObject x="226" y="196" width="54" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7px;font-weight:700;" data-svg-math="\\Delta\\ell_0 + x"></div>
+                        </foreignObject>
 
                         <!-- Right Panel: Key Laws & Summary (x: 386..668) -->
                         <rect x="386" y="12" width="282" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <text x="527" y="30" fill="#6ee7b7" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Equations Cles (2BAC PC)</text>
 
                         <rect x="398" y="42" width="258" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="527" y="57" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Equilibre (Incline / Vertical):</text>
-                        <text x="527" y="71" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">mg sin(a) = K*Dl0 | Vertical: mg = K*Dl0</text>
+                        <text x="527" y="55" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Equilibre (Incline / Vertical):</text>
+                        <foreignObject x="400" y="59" width="254" height="18" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7px;" data-svg-math="mg\\sin\\alpha = K\\Delta\\ell_0 \\;\\mid\\; \\text{Vertical : } mg = K\\Delta\\ell_0"></div>
+                        </foreignObject>
 
                         <rect x="398" y="88" width="258" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="527" y="103" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Equation Diff. &amp; Solution:</text>
-                        <text x="527" y="117" fill="#e2e8f0" font-size="7.2" font-family="monospace" text-anchor="middle">x'' + (K/m)x = 0 =&gt; x = Xm cos(2pi*t/T0 + phi)</text>
+                        <text x="527" y="101" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Equation Diff. &amp; Solution:</text>
+                        <foreignObject x="400" y="104" width="254" height="20" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.6px;" data-svg-math="\\ddot{x} + \\frac{K}{m}x = 0 \\implies x = X_m\\cos\\left(\\frac{2\\pi}{T_0}t + \\varphi_0\\right)"></div>
+                        </foreignObject>
 
                         <rect x="398" y="134" width="258" height="38" rx="7" fill="#0f172a" stroke="#fbbf24" stroke-width="0.9"/>
-                        <text x="527" y="149" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Periode Propre T0 (Isochronisme):</text>
-                        <text x="527" y="163" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">T0 = 2*pi*sqrt(m/K) (independant de Xm et g)</text>
+                        <foreignObject x="400" y="136" width="254" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.6px;font-weight:700;" data-svg-math="\\text{3. Période Propre }T_0\\text{ (Isochronisme) :}"></div>
+                        </foreignObject>
+                        <foreignObject x="400" y="151" width="254" height="19" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.8px;" data-svg-math="T_0 = 2\\pi\\sqrt{\\frac{m}{K}} \\;(\\text{indép. de }X_m\\text{ et }g)"></div>
+                        </foreignObject>
 
                         <rect x="398" y="180" width="258" height="40" rx="7" fill="rgba(167,139,250,0.12)" stroke="#a78bfa" stroke-width="0.9"/>
-                        <text x="527" y="195" fill="#c4b5fd" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Systeme Couple (Masse + Poulie + Ressort):</text>
-                        <text x="527" y="209" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">T0 = 2*pi*sqrt((m + J_Delta/r^2) / K)</text>
+                        <text x="527" y="193" fill="#c4b5fd" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Systeme Couple (Masse + Poulie + Ressort):</text>
+                        <foreignObject x="400" y="196" width="254" height="22" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.6px;" data-svg-math="T_0 = 2\\pi\\sqrt{\\frac{m + J_{\\Delta}/r^2}{K}}"></div>
+                        </foreignObject>
                       </svg>
                     </div>
                   </div>

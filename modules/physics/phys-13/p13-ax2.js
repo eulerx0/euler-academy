@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardP13Ax2CoupledRFD">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التحليل الميكانيكي لمجموعة (جسم $S$ + بكرة $C$): عزل المجموعتين وربط التوتر $T=T'$ بالتسارع $a = r\\ddot{\\theta}$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Solide (S): Sum Fx = m*a | Poulie (C): Sum M_Delta = J_Delta*theta'' | a = r*theta''</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Solide} (S): Sum Fx = m \\cdot a \\;\\mid\\; \\text{Poulie} (C): Sum M_{Delta} = J_\\Delta \\cdot \\ddot{\\theta} \\;\\mid\\; a = r \\cdot \\ddot{\\theta}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -61,7 +61,7 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax2', `
 
                         <!-- Left Panel: Pulley (C) + Hanging Mass (S) FBDs (x: 12..374) -->
                         <rect x="12" y="12" width="362" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="193" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Systeme Couple: Poulie (C) + Solide (S)</text>
+                        <foreignObject x="56" y="18.4" width="274.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Systeme Couple}: \\text{Poulie} (C) + \\text{Solide} (S)"></div></foreignObject>
 
                         <!-- Fixed Ceiling Bracket for Pulley at (140, 82) -->
                         <line x1="112" y1="40" x2="168" y2="40" stroke="#64748b" stroke-width="2"/>
@@ -70,71 +70,71 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax2', `
                         <!-- Pulley Disk centered at (140, 82), radius r=34 -->
                         <circle cx="140" cy="82" r="34" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="2"/>
                         <circle cx="140" cy="82" r="4" fill="#fbbf24"/>
-                        <text x="98" y="85" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">Delta</text>
+                        <foreignObject x="45" y="74.8" width="53.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="\\Delta"></div></foreignObject>
 
                         <!-- Radius r line going left -->
                         <line x1="140" y1="82" x2="106" y2="82" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="2,2"/>
-                        <text x="123" y="77" fill="#cbd5e1" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">r</text>
+                        <foreignObject x="83" y="66.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;font-weight:700;" data-svg-math="r"></div></foreignObject>
 
                         <!-- Forces on Pulley axis: R (upward) & Pc (downward) -->
                         <line x1="136" y1="78" x2="136" y2="46" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrP13Ax2Em)"/>
-                        <text x="129" y="64" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">R</text>
+                        <foreignObject x="79" y="53.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="R"></div></foreignObject>
                         <line x1="140" y1="86" x2="140" y2="112" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrP13Ax2Rose)"/>
                         <text x="148" y="109" fill="#fda4af" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="start">Pc</text>
 
                         <!-- Rotation sense arrow CW on pulley upper-right rim -->
                         <path d="M 156 48 A 38 38 0 0 1 178 70" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrP13Ax2Cyan)"/>
-                        <text x="183" y="57" fill="#c4b5fd" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">(+theta)</text>
+                        <foreignObject x="183" y="46.8" width="70.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#c4b5fd;font-size:7.68px;font-weight:700;" data-svg-math="(+\\theta )"></div></foreignObject>
 
                         <!-- String from right edge of pulley (174, 82) straight down to mass top (174, 162) -->
                         <line x1="174" y1="82" x2="174" y2="162" stroke="#e2e8f0" stroke-width="1.6"/>
 
                         <!-- Force T' on Pulley rim pointing downward along string -->
                         <line x1="174" y1="82" x2="174" y2="116" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrP13Ax2Amb)"/>
-                        <text x="183" y="104" fill="#fde68a" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="start">T' (sur C)</text>
+                        <foreignObject x="183" y="93.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.97px;font-weight:700;" data-svg-math="T' (\\text{sur} C)"></div></foreignObject>
 
                         <!-- Force T on Mass (S) pointing upward along string -->
                         <line x1="174" y1="162" x2="174" y2="128" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrP13Ax2Cyan)"/>
-                        <text x="183" y="142" fill="#67e8f9" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="start">T (sur S)</text>
+                        <foreignObject x="183" y="131.1" width="77.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.97px;font-weight:700;" data-svg-math="T (\\text{sur} S)"></div></foreignObject>
 
                         <!-- Hanging Mass (S) Box: x=156..192, y=162..190 -->
                         <rect x="156" y="162" width="36" height="28" rx="4" fill="#1e293b" stroke="#22d3ee" stroke-width="1.6"/>
-                        <text x="174" y="180" fill="#f8fafc" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">S (m)</text>
+                        <foreignObject x="134" y="169.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f8fafc;font-size:8.16px;font-weight:700;" data-svg-math="S (m)"></div></foreignObject>
 
                         <!-- Weight P = mg downward from center of S -->
                         <line x1="174" y1="190" x2="174" y2="218" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arrP13Ax2Rose)"/>
-                        <text x="183" y="213" fill="#fda4af" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="start">P = m.g</text>
+                        <foreignObject x="183" y="202.1" width="66.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.97px;font-weight:700;" data-svg-math="P = m.g"></div></foreignObject>
 
                         <!-- Downward x-axis & Coupling Annotation Box inside Left Panel -->
                         <line x1="248" y1="78" x2="248" y2="204" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arrP13Ax2Slate)"/>
-                        <text x="248" y="218" fill="#cbd5e1" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="middle">x (+)</text>
+                        <foreignObject x="208" y="207.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.97px;font-weight:700;" data-svg-math="x (+)"></div></foreignObject>
 
                         <rect x="266" y="72" width="98" height="92" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
                         <text x="315" y="90" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">Couplage Fil</text>
-                        <text x="315" y="108" fill="#fde68a" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">T = T'</text>
-                        <text x="315" y="124" fill="#67e8f9" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">a = r * theta''</text>
-                        <text x="315" y="140" fill="#fda4af" font-size="7.4" font-weight="bold" font-family="monospace" text-anchor="middle">T &lt; mg (si a &gt; 0)</text>
-                        <text x="315" y="156" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">M(Pc)=0, M(R)=0</text>
+                        <foreignObject x="275" y="98.5" width="80.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.3px;font-weight:700;" data-svg-math="T = T'"></div></foreignObject>
+                        <foreignObject x="261" y="114.5" width="108.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.3px;font-weight:700;" data-svg-math="a = r \\cdot \\ddot{\\theta}"></div></foreignObject>
+                        <foreignObject x="257" y="130.5" width="116.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.1px;font-weight:700;" data-svg-math="T \\lt mg (\\text{si} a \\gt 0)"></div></foreignObject>
+                        <foreignObject x="264.5" y="146.5" width="101.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.72px;" data-svg-math="M(Pc)=0, M(R)=0"></div></foreignObject>
 
                         <!-- Right Panel: Method & Equations (x: 386..668) -->
                         <rect x="386" y="12" width="282" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="527" y="30" fill="#6ee7b7" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Methode RFD Officielle (2BAC PC)</text>
+                        <foreignObject x="412" y="18.4" width="230.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Methode} RFD \\text{Officielle} (2BAC PC)"></div></foreignObject>
 
                         <rect x="398" y="42" width="258" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="527" y="57" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Solide (S) en translation (2e loi Newton):</text>
-                        <text x="527" y="71" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">Chute: mg - T = m*a  | Plan: mg sin(a)-f-T = ma</text>
+                        <foreignObject x="389.5" y="46.8" width="275.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="1. \\text{Solide} (S) \\text{en translation} (2e loi \\text{Newton}):"></div></foreignObject>
+                        <foreignObject x="395.5" y="61.5" width="263.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="\\text{Chute}: mg - T = m \\cdot a \\;\\mid\\; \\text{Plan}: mg \\sin (a)-f-T = ma"></div></foreignObject>
 
                         <rect x="398" y="88" width="258" height="38" rx="7" fill="#0f172a" stroke="#fbbf24" stroke-width="0.9"/>
-                        <text x="527" y="103" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Poulie (C) en rotation (RFD):</text>
-                        <text x="527" y="117" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">T'*r - |Mf| = J_Delta * theta''</text>
+                        <foreignObject x="425" y="92.8" width="204.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="2. \\text{Poulie} (C) \\text{en rotation} (RFD):"></div></foreignObject>
+                        <foreignObject x="435" y="107.5" width="184.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="T' \\cdot r - |\\mathcal{M}_f| = J_\\Delta \\cdot \\ddot{\\theta}"></div></foreignObject>
 
                         <rect x="398" y="134" width="258" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="527" y="149" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Elimination de T (chute libre sur poulie):</text>
-                        <text x="527" y="163" fill="#e2e8f0" font-size="7.2" font-family="monospace" text-anchor="middle">theta'' = (m*g*r - |Mf|) / (J_Delta + m*r^2)</text>
+                        <foreignObject x="389.5" y="138.8" width="275.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="3. \\text{Elimination de} T (\\text{chute libre sur poulie}):"></div></foreignObject>
+                        <foreignObject x="404.5" y="153.5" width="245.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.91px;" data-svg-math="\\ddot{\\theta} = (m \\cdot g \\cdot r - |\\mathcal{M}_f|) / (J_\\Delta + m \\cdot r^{2})"></div></foreignObject>
 
                         <rect x="398" y="180" width="258" height="40" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="527" y="195" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Si 2 masses (m1, m2) &amp; J_Delta != 0:</text>
-                        <text x="527" y="209" fill="#cbd5e1" font-size="7.1" font-family="monospace" text-anchor="middle">T1 != T2 ! Car (T1 - T2)*r = J_Delta * theta''</text>
+                        <foreignObject x="406" y="184.8" width="242.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="4. \\text{Si} 2 \\text{masses} (m_{1}, m_{2}) \\&amp; J_\\Delta \\neq 0:"></div></foreignObject>
+                        <foreignObject x="401" y="199.5" width="252.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.82px;" data-svg-math="T_{1} \\neq T_{2} ! \\text{Car} (T_{1} - T_{2}) \\cdot r = J_\\Delta \\cdot \\ddot{\\theta}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

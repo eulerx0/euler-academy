@@ -32,60 +32,60 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardIPPAlpeStrategyTree">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🌲 خريطة القرار السريع للمكاملة بالأجزاء في البكالوريا (الأصناف الأربعة القياسية في 2BAC PC)</span>
-                      <span class="text-[11px] font-mono text-purple-400">ALPES Choice: Differentiate u(x), Integrate v'(x)</span>
+                      <span class="text-[11px] text-purple-400" dir="ltr">$\\text{ALPES Choice}: \\text{Differentiate} u(x), \\text{Integrate} v'(x)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 232" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
                         <rect x="16" y="10" width="648" height="34" rx="8" fill="rgba(88,28,135,0.22)" stroke="#a855f7" stroke-width="1.2"/>
-                        <text x="340" y="31" fill="#e9d5ff" font-size="10.2" font-weight="bold" font-family="monospace" text-anchor="middle">Int(a-&gt;b) u(x).v'(x)dx = [u(x).v(x)]_a^b - Int(a-&gt;b) u'(x).v(x)dx</text>
+                        <foreignObject x="99.5" y="14.7" width="481.0" height="24" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:9.18px;font-weight:700;" data-svg-math="\\int_{a }^{b} u(x).v'(x)dx = [u(x).v(x)]_a^b - \\int_{a }^{b} u'(x).v(x)dx"></div></foreignObject>
 
                         <!-- Box 1: P(x) ln(x) -->
                         <rect x="16" y="56" width="153" height="164" rx="10" fill="rgba(15,23,42,0.8)" stroke="#06b6d4" stroke-width="1.3"/>
-                        <text x="92.5" y="76" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">1) P(x).ln(x)</text>
+                        <foreignObject x="35.5" y="63.8" width="114.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="1) P(x).\\ln (x)"></div></foreignObject>
                         <line x1="30" y1="84" x2="155" y2="84" stroke="#1e293b" stroke-width="1"/>
-                        <text x="92.5" y="102" fill="#22d3ee" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">u(x) = ln(x)</text>
-                        <text x="92.5" y="118" fill="#cbd5e1" font-size="8.4" font-family="monospace" text-anchor="middle">u'(x) = 1/x</text>
-                        <text x="92.5" y="140" fill="#6ee7b7" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">v'(x) = P(x)</text>
-                        <text x="92.5" y="156" fill="#cbd5e1" font-size="8.4" font-family="monospace" text-anchor="middle">v(x) = Prim(P)</text>
+                        <foreignObject x="41.5" y="90.4" width="102.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:8.45px;font-weight:700;" data-svg-math="u(x) = \\ln (x)"></div></foreignObject>
+                        <foreignObject x="46" y="107.1" width="93.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.06px;" data-svg-math="u'(x) = 1/x"></div></foreignObject>
+                        <foreignObject x="41.5" y="128.4" width="102.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.45px;font-weight:700;" data-svg-math="v'(x) = P(x)"></div></foreignObject>
+                        <foreignObject x="37.5" y="145.1" width="110.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.06px;" data-svg-math="v(x) = \\text{Prim}(P)"></div></foreignObject>
                         <rect x="26" y="168" width="133" height="42" rx="6" fill="rgba(6,182,212,0.10)"/>
-                        <text x="92.5" y="185" fill="#fde68a" font-size="8.1" font-weight="bold" font-family="monospace" text-anchor="middle">Astuce ln(x+1):</text>
-                        <text x="92.5" y="200" fill="#fde68a" font-size="8.3" font-family="monospace" text-anchor="middle">choisir v(x)=x+1</text>
+                        <foreignObject x="36" y="174.8" width="113.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.78px;font-weight:700;" data-svg-math="\\text{Astuce} \\ln (x+1):"></div></foreignObject>
+                        <foreignObject x="32.5" y="189.1" width="120.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.97px;" data-svg-math="\\text{choisir} v(x)=x+1"></div></foreignObject>
 
                         <!-- Box 2: P(x) exp(ax) -->
                         <rect x="181" y="56" width="153" height="164" rx="10" fill="rgba(15,23,42,0.8)" stroke="#10b981" stroke-width="1.3"/>
-                        <text x="257.5" y="76" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">2) P(x).exp(ax)</text>
+                        <foreignObject x="194" y="63.8" width="127.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="2) P(x).\\exp (ax)"></div></foreignObject>
                         <line x1="195" y1="84" x2="320" y2="84" stroke="#1e293b" stroke-width="1"/>
-                        <text x="257.5" y="102" fill="#34d399" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">u(x) = P(x)</text>
-                        <text x="257.5" y="118" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">deg(u') = deg(P)-1</text>
-                        <text x="257.5" y="140" fill="#67e8f9" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">v'(x) = exp(ax)</text>
-                        <text x="257.5" y="156" fill="#cbd5e1" font-size="8.3" font-family="monospace" text-anchor="middle">v(x) = (1/a)e^(ax)</text>
+                        <foreignObject x="209.5" y="90.4" width="96.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:8.45px;font-weight:700;" data-svg-math="u(x) = P(x)"></div></foreignObject>
+                        <foreignObject x="192.5" y="107.1" width="130.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.87px;" data-svg-math="deg(u') = deg(P)-1"></div></foreignObject>
+                        <foreignObject x="197.5" y="128.4" width="120.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.45px;font-weight:700;" data-svg-math="v'(x) = \\exp (ax)"></div></foreignObject>
+                        <foreignObject x="191.5" y="145.1" width="132.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.97px;" data-svg-math="v(x) = (1/a)e^(ax)"></div></foreignObject>
                         <rect x="191" y="168" width="133" height="42" rx="6" fill="rgba(16,185,129,0.10)"/>
-                        <text x="257.5" y="185" fill="#a7f3d0" font-size="8.1" font-weight="bold" font-family="monospace" text-anchor="middle">Si deg(P) = 2:</text>
+                        <foreignObject x="204" y="174.8" width="107.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.78px;font-weight:700;" data-svg-math="\\text{Si} deg(P) = 2:"></div></foreignObject>
                         <text x="257.5" y="200" fill="#a7f3d0" font-size="8.3" font-family="monospace" text-anchor="middle">2 IPP successives</text>
 
                         <!-- Box 3: P(x) cos/sin(ax) -->
                         <rect x="346" y="56" width="153" height="164" rx="10" fill="rgba(15,23,42,0.8)" stroke="#f59e0b" stroke-width="1.3"/>
-                        <text x="422.5" y="76" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">3) P(x).cos/sin</text>
+                        <foreignObject x="359" y="63.8" width="127.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="3) P(x).\\cos /\\sin"></div></foreignObject>
                         <line x1="360" y1="84" x2="485" y2="84" stroke="#1e293b" stroke-width="1"/>
-                        <text x="422.5" y="102" fill="#fbbf24" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">u(x) = P(x)</text>
+                        <foreignObject x="374.5" y="90.4" width="96.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:8.45px;font-weight:700;" data-svg-math="u(x) = P(x)"></div></foreignObject>
                         <text x="422.5" y="118" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">polynome abaisse</text>
-                        <text x="422.5" y="140" fill="#67e8f9" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">v'(x) = sin/cos(ax)</text>
-                        <text x="422.5" y="156" fill="#cbd5e1" font-size="8.3" font-family="monospace" text-anchor="middle">v = (-cos)/(+sin)/a</text>
+                        <foreignObject x="350.5" y="128.4" width="144.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.45px;font-weight:700;" data-svg-math="v'(x) = \\sin /\\cos (ax)"></div></foreignObject>
+                        <foreignObject x="354" y="145.1" width="137.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.97px;" data-svg-math="v = (-\\cos )/(+\\sin )/a"></div></foreignObject>
                         <rect x="356" y="168" width="133" height="42" rx="6" fill="rgba(245,158,11,0.10)"/>
-                        <text x="422.5" y="185" fill="#fda4af" font-size="8.1" font-weight="bold" font-family="monospace" text-anchor="middle">Piege du double (-):</text>
-                        <text x="422.5" y="200" fill="#fda4af" font-size="8.3" font-family="monospace" text-anchor="middle">- Int u'(-cos) = +</text>
+                        <foreignObject x="352.5" y="174.8" width="140.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.78px;font-weight:700;" data-svg-math="\\text{Piege du double} (-):"></div></foreignObject>
+                        <foreignObject x="356.5" y="189.1" width="132.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.97px;" data-svg-math="- Int u'(-\\cos ) = +"></div></foreignObject>
 
                         <!-- Box 4: exp(ax) sin/cos(bx) -->
                         <rect x="511" y="56" width="153" height="164" rx="10" fill="rgba(15,23,42,0.8)" stroke="#a855f7" stroke-width="1.3"/>
-                        <text x="587.5" y="76" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">4) exp(ax).sin(bx)</text>
+                        <foreignObject x="514.5" y="63.8" width="146.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="4) \\exp (ax).\\sin (bx)"></div></foreignObject>
                         <line x1="525" y1="84" x2="650" y2="84" stroke="#1e293b" stroke-width="1"/>
-                        <text x="587.5" y="102" fill="#c084fc" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">u(x) = sin(bx)</text>
-                        <text x="587.5" y="118" fill="#cbd5e1" font-size="8.3" font-family="monospace" text-anchor="middle">v'(x) = exp(ax)</text>
+                        <foreignObject x="530.5" y="90.4" width="114.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c084fc;font-size:8.45px;font-weight:700;" data-svg-math="u(x) = \\sin (bx)"></div></foreignObject>
+                        <foreignObject x="530" y="107.1" width="115.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.97px;" data-svg-math="v'(x) = \\exp (ax)"></div></foreignObject>
                         <text x="587.5" y="140" fill="#6ee7b7" font-size="8.6" font-weight="bold" font-family="monospace" text-anchor="middle">Faire 2 IPP avec</text>
-                        <text x="587.5" y="156" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">meme choix u=trig</text>
+                        <foreignObject x="525" y="145.1" width="125.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.87px;" data-svg-math="\\text{meme choix} u=trig"></div></foreignObject>
                         <rect x="521" y="168" width="133" height="42" rx="6" fill="rgba(168,85,247,0.12)"/>
                         <text x="587.5" y="185" fill="#e9d5ff" font-size="8.1" font-weight="bold" font-family="monospace" text-anchor="middle">Boucle fermee:</text>
-                        <text x="587.5" y="200" fill="#e9d5ff" font-size="8.3" font-family="monospace" text-anchor="middle">I = C - k.I</text>
+                        <foreignObject x="541.5" y="189.1" width="92.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:7.97px;" data-svg-math="I = C - k.I"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

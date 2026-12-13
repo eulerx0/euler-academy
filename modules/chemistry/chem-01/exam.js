@@ -67,7 +67,7 @@ window.EulerAcademy.registerExam('chem-01', `
               <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChemCurves">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>📊 التتبع الزمني لحجم غاز $\\text{H}_2$ المنطلق في أربع تجارب $(E_1, E_2, E_3, E_4)$</span>
-                  <span class="text-[11px] font-mono text-emerald-400">V(H2) [mL] vs t [min]</span>
+                  <span class="text-[11px] text-emerald-400" dir="ltr">$V(\\mathrm{H_2}) [mL] \\text{vs} t [\\min ]$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 230" class="w-full h-auto">
@@ -78,8 +78,8 @@ window.EulerAcademy.registerExam('chem-01', `
                     </defs>
                     <line x1="90" y1="190" x2="90" y2="24" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrExamChem)"/>
                     <line x1="90" y1="190" x2="640" y2="190" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrExamChem)"/>
-                    <text x="90" y="16" fill="#cbd5e1" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">V(H2) mL</text>
-                    <text x="650" y="194" fill="#cbd5e1" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">t</text>
+                    <foreignObject x="42.5" y="0.4" width="95.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:11.52px;font-weight:700;" data-svg-math="V(\\mathrm{H_2}) mL"></div></foreignObject>
+                    <foreignObject x="622" y="178.4" width="56.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:11.52px;font-weight:700;" data-svg-math="t"></div></foreignObject>
 
                     <!-- Dashed horizontal plateaus -->
                     <line x1="90" y1="54" x2="620" y2="54" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="5,4"/>
@@ -90,7 +90,7 @@ window.EulerAcademy.registerExam('chem-01', `
 
                     <!-- Curve E3 (jumps to 360 mL quickly) -->
                     <path d="M 90 190 C 135 82, 195 56, 285 54 L 615 54" fill="none" stroke="#fb7185" stroke-width="2.6"/>
-                    <text x="275" y="44" fill="#fda4af" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">E3 (360 mL)</text>
+                    <foreignObject x="219" y="29.7" width="112.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;font-weight:700;" data-svg-math="E3 (360 mL)"></div></foreignObject>
 
                     <!-- Curve E4 (powder + 50 C -> fastest to 240 mL) -->
                     <path d="M 90 190 C 110 120, 140 102, 190 100 L 615 100" fill="none" stroke="#fbbf24" stroke-width="2.4"/>

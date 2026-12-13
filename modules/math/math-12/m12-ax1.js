@@ -40,36 +40,36 @@ window.EulerAcademy.registerAxis('math-12', 'm12-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCombinatoricsThreeTirages">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 خطاطة الاختيار السريع لنموذج التعداد وقوانين الأحداث</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Simultane: C(n,p) | Sans remise: A(n,p) | Avec remise: n^p | Ordre: p!/(p1!p2!)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Simultane}: C(n,p) \\;\\mid\\; \\text{Sans remise}: A(n,p) \\;\\mid\\; \\text{Avec remise}: n^p \\;\\mid\\; \\text{Ordre}: p!/(p1!p2!)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
                         <!-- Left Panel: Combinatorics Flowchart (x: 12..364) -->
                         <rect x="12" y="12" width="352" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="188" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Choix du modele (n elements, p tires)</text>
+                        <foreignObject x="57.5" y="18.4" width="261.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Choix du modele} (n \\text{elements}, p \\text{tires})"></div></foreignObject>
 
                         <!-- Root decision -->
                         <rect x="108" y="40" width="160" height="24" rx="6" fill="#0f172a" stroke="#22d3ee" stroke-width="1.1"/>
-                        <text x="188" y="56" fill="#e2e8f0" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">L'ordre compte-t-il ?</text>
+                        <foreignObject x="114.5" y="45.1" width="147.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.87px;font-weight:700;" data-svg-math="L'ordre \\text{compte}-t-il ?"></div></foreignObject>
 
                         <!-- Left branch: YES ordered -->
                         <line x1="142" y1="64" x2="106" y2="88" stroke="#34d399" stroke-width="1.4"/>
                         <text x="106" y="79" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="end">OUI</text>
                         <rect x="24" y="88" width="164" height="24" rx="6" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
-                        <text x="106" y="104" fill="#a7f3d0" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">Avec remise (repetition) ?</text>
+                        <foreignObject x="20.5" y="93.8" width="171.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.68px;font-weight:700;" data-svg-math="\\text{Avec remise} (\\text{repetition}) ?"></div></foreignObject>
 
                         <!-- Sub-left: AVEC remise -->
                         <line x1="68" y1="112" x2="62" y2="132" stroke="#fbbf24" stroke-width="1.3"/>
                         <rect x="22" y="132" width="78" height="58" rx="7" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1"/>
                         <text x="61" y="147" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">OUI</text>
-                        <text x="61" y="164" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">n^p</text>
+                        <foreignObject x="21" y="149.7" width="80.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:10.56px;font-weight:700;" data-svg-math="n^p"></div></foreignObject>
                         <text x="61" y="180" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">avec remise</text>
 
                         <!-- Sub-right: SANS remise -->
                         <line x1="144" y1="112" x2="150" y2="132" stroke="#22d3ee" stroke-width="1.3"/>
                         <rect x="108" y="132" width="84" height="58" rx="7" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1"/>
                         <text x="150" y="147" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">NON</text>
-                        <text x="150" y="164" fill="#22d3ee" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">A(n, p)</text>
+                        <foreignObject x="109" y="149.7" width="82.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:10.56px;font-weight:700;" data-svg-math="A(n, p)"></div></foreignObject>
                         <text x="150" y="180" fill="#cbd5e1" font-size="7" font-family="monospace" text-anchor="middle">sans remise</text>
 
                         <!-- Right branch: NO simultaneous -->
@@ -77,31 +77,31 @@ window.EulerAcademy.registerAxis('math-12', 'm12-ax1', `
                         <text x="276" y="79" fill="#e9d5ff" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="start">NON</text>
                         <rect x="206" y="88" width="146" height="102" rx="8" fill="rgba(192,132,252,0.12)" stroke="#c084fc" stroke-width="1.1"/>
                         <text x="279" y="110" fill="#e9d5ff" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Tirage Simultane</text>
-                        <text x="279" y="136" fill="#c084fc" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">C(n, p)</text>
-                        <text x="279" y="156" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">n! / (p!(n-p)!)</text>
+                        <foreignObject x="235.5" y="120.4" width="87.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c084fc;font-size:11.52px;font-weight:700;" data-svg-math="C(n, p)"></div></foreignObject>
+                        <foreignObject x="227.5" y="146.5" width="103.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.91px;" data-svg-math="n! / (p!(n-p)!)"></div></foreignObject>
                         <text x="279" y="176" fill="#fde68a" font-size="7" font-weight="bold" font-family="monospace" text-anchor="middle">JAMAIS de coeff. d'ordre</text>
 
-                        <text x="188" y="216" fill="#fda4af" font-size="7.4" font-weight="bold" font-family="monospace" text-anchor="middle">Successif multi-couleurs =&gt; Coeff d'ordre = p! / (p1! * p2! ...)</text>
+                        <foreignObject x="12" y="206.5" width="352.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.1px;font-weight:700;" data-svg-math="\\text{Successif multi}-couleurs \\implies \\text{Coeff} d'ordre = p! / (p1! \\cdot p2! ...)"></div></foreignObject>
 
                         <!-- Right Panel: Probability Algebra (x: 376..668) -->
                         <rect x="376" y="12" width="292" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <text x="522" y="30" fill="#6ee7b7" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Equiprobabilite &amp; Operations</text>
 
                         <rect x="390" y="42" width="264" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="522" y="57" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">1. Loi uniforme (boules indiscernables):</text>
-                        <text x="522" y="72" fill="#e2e8f0" font-size="7.8" font-family="monospace" text-anchor="middle">P(A) = Card(A) / Card(Omega)</text>
+                        <foreignObject x="395.5" y="46.1" width="253.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="1. Loi \\text{uniforme} (\\text{boules indiscernables}):"></div></foreignObject>
+                        <foreignObject x="432.5" y="61.8" width="179.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.49px;" data-svg-math="P(A) = \\text{Card}(A) / \\text{Card}(\\Omega )"></div></foreignObject>
 
                         <rect x="390" y="88" width="264" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
                         <text x="522" y="103" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">2. Contraire ("Au moins 1"):</text>
-                        <text x="522" y="118" fill="#e2e8f0" font-size="7.8" font-family="monospace" text-anchor="middle">P(non A) = 1 - P(A)</text>
+                        <foreignObject x="456.5" y="107.8" width="131.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.49px;" data-svg-math="P(non A) = 1 - P(A)"></div></foreignObject>
 
                         <rect x="390" y="134" width="264" height="40" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
                         <text x="522" y="149" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">3. Reunion generale de A et B:</text>
-                        <text x="522" y="164" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">P(A U B) = P(A) + P(B) - P(A n B)</text>
+                        <foreignObject x="421.5" y="154.5" width="201.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="P(A \\cup B) = P(A) + P(B) - P(A \\cap B)"></div></foreignObject>
 
                         <rect x="390" y="182" width="264" height="38" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="522" y="197" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">4. Si A et B incompatibles (A n B = vide):</text>
-                        <text x="522" y="212" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">P(A U B) = P(A) + P(B)</text>
+                        <foreignObject x="390" y="186.1" width="264.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="4. \\text{Si} A \\text{et} B \\text{incompatibles} (A \\cap B = \\text{vide}):"></div></foreignObject>
+                        <foreignObject x="450" y="202.5" width="144.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="P(A \\cup B) = P(A) + P(B)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

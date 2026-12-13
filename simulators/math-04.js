@@ -156,13 +156,13 @@
                     ↺ ضبط افتراضي
                   </button>
                 </div>
-                <span id="m4StatusEq" class="text-[11px] text-cyan-300 font-mono" dir="ltr">k = +0.80</span>
+                <span id="m4StatusEq" class="text-[11px] text-cyan-300 font-mono" dir="ltr">$k = +0.80$</span>
               </div>
 
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
-                  <span id="m4SliderLabel" class="text-slate-300">الثابتة المحدِّدة $k \\in [-2.5, +2.5]$:</span>
-                  <span id="m4SliderVal" class="font-mono text-cyan-300" dir="ltr">0.80</span>
+                  <span id="m4SliderLabel" class="text-slate-300">الثابتة المحدِّدة $k \in [-2.5, +2.5]$:</span>
+                  <span id="m4SliderVal" class="font-mono text-cyan-300" dir="ltr">$0.80$</span>
                 </div>
                 <input id="m4MainSlider" type="range" min="-2.5" max="2.5" step="0.05" value="0.80" class="w-full accent-cyan-400 cursor-pointer" />
               </div>
@@ -291,7 +291,7 @@
           metricCard('ثابتة اليسار $k_1$:', 'm4Val_k1', state.k1.toFixed(2), 'text-amber-300'),
           metricCard('ثابتة اليمين $k_2$:', 'm4Val_k2', state.k2.toFixed(2), 'text-cyan-300'),
           metricCard('فارق الثابتتين:', 'm4Val_kdiff', Math.abs(state.k2 - state.k1).toFixed(2), 'text-rose-300'),
-          metricCard('المشتقة على $\\mathbb{R}^*$:','m4Val_domok', 'دوماً 1/x²', 'text-emerald-300')
+          metricCard('المشتقة دوماً على $\\mathbb{R}^*$:','m4Val_domok', '$\\frac{1}{x^2}$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
@@ -336,12 +336,7 @@
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -379,11 +374,11 @@
         c.drawPoint(ctx, plane, x0, y0, { fill: '#fbbf24', radius: 5.5 });
         c.drawPoint(ctx, plane, 0, state.kVal, { fill: '#34d399', radius: 5 });
 
-        c.drawLabel(ctx, `F_k(0) = k = ${state.kVal.toFixed(2)}`, plane.toPxX(0.15), plane.toPxY(state.kVal) - 8, { color: '#6ee7b7' });
-        c.drawLabel(ctx, `Pente = f(1.2) = ${m0.toFixed(2)}`, plane.toPxX(x0 + 0.25), plane.toPxY(y0) + 16, { color: '#fde68a' });
+        c.drawLabel(ctx, `$F_k(0) = k = ${state.kVal.toFixed(2)}$`, plane.toPxX(0.15), plane.toPxY(state.kVal) - 8, { color: '#6ee7b7' });
+        c.drawLabel(ctx, `الميل $f(1.2) = ${m0.toFixed(2)}$`, plane.toPxX(x0 + 0.25), plane.toPxY(y0) + 16, { color: '#fde68a' });
 
-        sliderVal.textContent = state.kVal.toFixed(2);
-        statusEq.textContent = `k = ${state.kVal >= 0 ? '+' : ''}${state.kVal.toFixed(2)} | F'_k(1.2) = ${m0.toFixed(2)}`;
+        api.renderTex(sliderVal, `k = ${state.kVal.toFixed(2)}`);
+        api.renderTex(statusEq, `k = ${state.kVal >= 0 ? '+' : ''}${state.kVal.toFixed(2)} \\;\\mid\\; F'_k(1.2) = ${m0.toFixed(2)}`);
         const elK = hostEl.querySelector('#m4Val_k');
         const elF0 = hostEl.querySelector('#m4Val_f0');
         const elSl = hostEl.querySelector('#m4Val_slope');
@@ -459,22 +454,22 @@
         c.drawPoint(ctx, planeTop, xp, Fxp, { fill: '#fbbf24', radius: 5 });
         c.drawPoint(ctx, planeBot, xp, fxp, { fill: fxp >= 0 ? '#34d399' : '#f43f5e', radius: 5 });
 
-        c.drawLabel(ctx, 'Courbe (C_F) — Primitive', 16, 20, { color: '#6ee7b7' });
-        c.drawLabel(ctx, "Courbe (C_f) = F'(x) (Signe & Variations)", 16, midY + 20, { color: '#67e8f9' });
+        c.drawLabel(ctx, 'منحنى الأصلية $(C_F)$', 16, 20, { color: '#6ee7b7' });
+        c.drawLabel(ctx, "منحنى المشتقة $(C_f) = F'(x)$", 16, midY + 20, { color: '#67e8f9' });
 
-        const monoTxt = Math.abs(fxp) < 0.06 ? 'منعطف / مطراف' : fxp > 0 ? 'تزايدية (f > 0)' : 'تناقصية (f < 0)';
-        const concTxt = Math.abs(dfxp) < 0.08 ? 'نقطة انعطاف!' : dfxp > 0 ? 'محدب نحو الأعلى ∪ (f\'>0)' : 'مقعر نحو الأسفل ∩ (f\'<0)';
+        const monoTxt = Math.abs(fxp) < 0.06 ? 'منعطف / مطراف' : fxp > 0 ? 'تزايدية ($f \\gt 0$)' : 'تناقصية ($f \\lt 0$)';
+        const concTxt = Math.abs(dfxp) < 0.08 ? 'نقطة انعطاف!' : dfxp > 0 ? "محدب نحو الأعلى $\\cup$ ($f' \\gt 0$)" : "مقعر نحو الأسفل $\\cap$ ($f' \\lt 0$)";
 
-        sliderVal.textContent = xp.toFixed(2);
-        statusEq.textContent = `x_p = ${xp.toFixed(2)} | f = ${fxp.toFixed(2)} | f' = ${dfxp.toFixed(2)}`;
+        api.renderTex(sliderVal, `x_p = ${xp.toFixed(2)}`);
+        api.renderTex(statusEq, `x_p = ${xp.toFixed(2)} \\;\\mid\\; f = ${fxp.toFixed(2)} \\;\\mid\\; f' = ${dfxp.toFixed(2)}`);
         const elXp = hostEl.querySelector('#m4Val_xp');
         const elFxp = hostEl.querySelector('#m4Val_fxp');
         const elMono = hostEl.querySelector('#m4Val_mono');
         const elConc = hostEl.querySelector('#m4Val_conc');
         if (elXp) elXp.textContent = xp.toFixed(2);
         if (elFxp) elFxp.textContent = fxp.toFixed(2);
-        if (elMono) elMono.textContent = monoTxt;
-        if (elConc) elConc.textContent = concTxt;
+        if (elMono) api.setMathHtml(elMono, monoTxt);
+        if (elConc) api.setMathHtml(elConc, concTxt);
       } else if (state.mode === 'domain') {
         const plane = c.createPlane(W, H, { originX: W * 0.5, originY: H * 0.52, scaleX: 82, scaleY: 36 });
         c.drawGrid(ctx, plane, { xMin: -4, xMax: 4, yMin: -5, yMax: 5, color: '#0f172a' });
@@ -500,12 +495,12 @@
         c.drawPoint(ctx, plane, -1, 1 + state.k1, { fill: '#fbbf24', radius: 5 });
         c.drawPoint(ctx, plane, 1, -1 + state.k2, { fill: '#22d3ee', radius: 5 });
 
-        c.drawLabel(ctx, `y = k1 = ${state.k1.toFixed(2)}`, 18, Math.max(20, Math.min(H - 20, plane.toPxY(state.k1) - 6)), { color: '#fde68a' });
-        c.drawLabel(ctx, `y = k2 = ${state.k2.toFixed(2)}`, W - 150, Math.max(20, Math.min(H - 20, plane.toPxY(state.k2) - 6)), { color: '#67e8f9' });
-        c.drawLabel(ctx, 'x = 0 Hors Domaine', plane.originX + 8, 22, { color: '#fda4af' });
+        c.drawLabel(ctx, `$y = k_1 = ${state.k1.toFixed(2)}$`, 18, Math.max(20, Math.min(H - 20, plane.toPxY(state.k1) - 6)), { color: '#fde68a' });
+        c.drawLabel(ctx, `$y = k_2 = ${state.k2.toFixed(2)}$`, W - 18, Math.max(20, Math.min(H - 20, plane.toPxY(state.k2) - 6)), { color: '#67e8f9', align: 'right' });
+        c.drawLabel(ctx, '$x = 0$ خارج المجال', plane.originX + 10, 22, { color: '#fda4af' });
 
-        sliderVal.textContent = state.k2.toFixed(2);
-        statusEq.textContent = `k1 = ${state.k1.toFixed(2)} | k2 = ${state.k2.toFixed(2)} | |k2-k1| = ${Math.abs(state.k2 - state.k1).toFixed(2)}`;
+        api.renderTex(sliderVal, `k_2 = ${state.k2.toFixed(2)}`);
+        api.renderTex(statusEq, `k_1 = ${state.k1.toFixed(2)} \\;\\mid\\; k_2 = ${state.k2.toFixed(2)} \\;\\mid\\; |k_2 - k_1| = ${Math.abs(state.k2 - state.k1).toFixed(2)}`);
         const elK1 = hostEl.querySelector('#m4Val_k1');
         const elK2 = hostEl.querySelector('#m4Val_k2');
         const elDiff = hostEl.querySelector('#m4Val_kdiff');
@@ -531,13 +526,14 @@
         }
         const matched = Math.abs(state.alphaVal - vp.alphaTrue) < 0.03;
 
-        c.drawLabel(ctx, 'Cible: f(x)', 16, 22, { color: '#67e8f9' });
-        c.drawLabel(ctx, matched ? "EXACT: F'_alpha(x) == f(x)" : "Ecart: F'_alpha(x) != f(x)", W - 210, 22, {
-          color: matched ? '#6ee7b7' : '#d8b4fe'
+        c.drawLabel(ctx, 'الهدف: $f(x)$', 16, 22, { color: '#67e8f9' });
+        c.drawLabel(ctx, matched ? "تطابق تام: $F'_\\alpha(x) = f(x)$" : "انحراف: $F'_\\alpha(x) \\neq f(x)$", W - 18, 22, {
+          color: matched ? '#6ee7b7' : '#d8b4fe',
+          align: 'right'
         });
 
-        sliderVal.textContent = state.alphaVal.toFixed(2);
-        statusEq.textContent = `alpha = ${state.alphaVal.toFixed(2)} | alpha* = ${vp.alphaTrue.toFixed(2)}`;
+        api.renderTex(sliderVal, `\\alpha = ${state.alphaVal.toFixed(2)}`);
+        api.renderTex(statusEq, `\\alpha = ${state.alphaVal.toFixed(2)} \\;\\mid\\; \\alpha^* = ${vp.alphaTrue.toFixed(2)}`);
         const elAl = hostEl.querySelector('#m4Val_al');
         const elTrue = hostEl.querySelector('#m4Val_altrue');
         const elErr = hostEl.querySelector('#m4Val_err');

@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardP13Ax1Kinematics">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التحليل الهندسي لحركة نقطة $M$ في أساس فريني $(M, \\vec{u}_T, \\vec{u}_N)$ أثناء الدوران المتسارع</span>
-                      <span class="text-[11px] font-mono text-cyan-400">s = r*theta | v = r*theta' | aT = r*theta'' | aN = r*(theta')^2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$s = r \\cdot \\theta \\;\\mid\\; v = r \\cdot \\dot{\\theta} \\;\\mid\\; a_T = r \\cdot \\ddot{\\theta} \\;\\mid\\; a_N = r \\cdot (\\dot{\\theta})^{2}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -58,7 +58,7 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax1', `
 
                         <!-- Left Panel: Circular Trajectory & Frenet Frame (x: 12..368) -->
                         <rect x="12" y="12" width="356" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="190" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Cinematique d'un Point M (Base de Frenet)</text>
+                        <foreignObject x="47" y="18.4" width="286.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Cinematique} d'un \\text{Point} M (\\text{Base de Frenet})"></div></foreignObject>
 
                         <!-- Rotating Disk & Circular Trajectory of M centered at O(155, 134), radius R_disk=76 -->
                         <circle cx="155" cy="134" r="76" fill="rgba(34,211,238,0.06)" stroke="#334155" stroke-width="1.8" stroke-dasharray="5,3"/>
@@ -66,28 +66,28 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax1', `
 
                         <!-- Reference Horizontal Ray O-M0 -->
                         <line x1="155" y1="134" x2="246" y2="134" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2"/>
-                        <text x="252" y="137" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="start">M0 (t=0)</text>
+                        <foreignObject x="252" y="126.8" width="70.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:7.68px;" data-svg-math="M0 (t=0)"></div></foreignObject>
 
                         <!-- Fixed Axis O(155,134) -->
                         <circle cx="155" cy="134" r="5" fill="#0f172a" stroke="#fbbf24" stroke-width="1.8"/>
                         <circle cx="155" cy="134" r="1.6" fill="#fbbf24"/>
-                        <text x="150" y="152" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">O (Delta)</text>
+                        <foreignObject x="74" y="141.1" width="76.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="O (\\Delta )"></div></foreignObject>
 
                         <!-- Radius OM at angle 48 deg CCW: M = (206, 78) -->
                         <line x1="155" y1="134" x2="206" y2="78" stroke="#94a3b8" stroke-width="1.4"/>
-                        <text x="172" y="125" fill="#cbd5e1" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="end">r</text>
+                        <foreignObject x="122" y="114.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.97px;font-weight:700;" data-svg-math="r"></div></foreignObject>
 
                         <!-- Angle arc theta -->
                         <path d="M 183 134 A 28 28 0 0 0 174 113" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrP13Ax1Amb)"/>
-                        <text x="189" y="128" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">theta</text>
+                        <foreignObject x="189" y="117.1" width="54.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="\\theta"></div></foreignObject>
 
                         <!-- Arc s highlight from M0(231,134) to M(206,78) -->
                         <path d="M 231 134 A 76 76 0 0 0 206 78" fill="none" stroke="#34d399" stroke-width="2.4"/>
-                        <text x="234" y="104" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">s = r.theta</text>
+                        <foreignObject x="234" y="93.1" width="87.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="s = r.\\theta"></div></foreignObject>
 
                         <!-- Vector v / aT along tangent from M(206,78) to (171, 47) -->
                         <line x1="206" y1="78" x2="171" y2="47" stroke="#22d3ee" stroke-width="2.1" marker-end="url(#arrP13Ax1Cyan)"/>
-                        <text x="179" y="48" fill="#67e8f9" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="start">v, aT (uT)</text>
+                        <foreignObject x="179" y="37.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.97px;font-weight:700;" data-svg-math="v, a_T (uT)"></div></foreignObject>
 
                         <!-- Vector aN inward toward O along OM: M(206,78) -> (171, 117) -->
                         <line x1="206" y1="78" x2="171" y2="117" stroke="#fb7185" stroke-width="2.1" marker-end="url(#arrP13Ax1Rose)"/>
@@ -97,36 +97,36 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax1', `
                         <line x1="171" y1="47" x2="136" y2="86" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
                         <line x1="171" y1="117" x2="136" y2="86" stroke="#475569" stroke-width="1" stroke-dasharray="2,2"/>
                         <line x1="206" y1="78" x2="136" y2="86" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrP13Ax1Em)"/>
-                        <text x="128" y="88" fill="#6ee7b7" font-size="8.4" font-weight="bold" font-family="monospace" text-anchor="end">a = aT+aN</text>
+                        <foreignObject x="51" y="77.1" width="77.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.06px;font-weight:700;" data-svg-math="a = a_T+a_N"></div></foreignObject>
 
                         <!-- Positive rotation sense indicator on clean left arc -->
                         <path d="M 72 108 A 87 87 0 0 0 72 160" fill="none" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrP13Ax1Cyan)"/>
-                        <text x="61" y="138" fill="#c4b5fd" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="end">(+)</text>
+                        <foreignObject x="11" y="127.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#c4b5fd;font-size:7.97px;font-weight:700;" data-svg-math="(+)"></div></foreignObject>
 
                         <circle cx="206" cy="78" r="3.8" fill="#ffffff" stroke="#22d3ee" stroke-width="1.4"/>
-                        <text x="215" y="75" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">M</text>
+                        <foreignObject x="215" y="64.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#ffffff;font-size:8.16px;font-weight:700;" data-svg-math="M"></div></foreignObject>
 
-                        <text x="190" y="224" fill="#94a3b8" font-size="7.4" font-weight="bold" font-family="monospace" text-anchor="middle">Toujours centripete: aN = r(theta')^2 &gt;= 0 | aT = r(theta'')</text>
+                        <foreignObject x="24" y="214.5" width="332.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.1px;font-weight:700;" data-svg-math="\\text{Toujours centripete}: a_N = r(\\dot{\\theta})^{2} \\ge 0 \\;\\mid\\; a_T = r(\\ddot{\\theta})"></div></foreignObject>
 
                         <!-- Right Panel: Key Laws & Regimes (x: 380..668) -->
                         <rect x="380" y="12" width="288" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="524" y="30" fill="#6ee7b7" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Correspondance &amp; Regimes (2BAC PC)</text>
+                        <foreignObject x="402.5" y="18.4" width="243.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Correspondance} \\&amp; \\text{Regimes} (2BAC PC)"></div></foreignObject>
 
                         <rect x="392" y="42" width="264" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="524" y="57" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Passage Lineaire &lt;-&gt; Angulaire</text>
-                        <text x="524" y="71" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">s = r*theta | v = r*theta' | aT = r*theta''</text>
+                        <foreignObject x="419" y="46.8" width="210.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="1. \\text{Passage Lineaire} \\leftrightarrow \\text{Angulaire}"></div></foreignObject>
+                        <foreignObject x="402.5" y="61.5" width="243.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="s = r \\cdot \\theta \\;\\mid\\; v = r \\cdot \\dot{\\theta} \\;\\mid\\; a_T = r \\cdot \\ddot{\\theta}"></div></foreignObject>
 
                         <rect x="392" y="88" width="264" height="38" rx="7" fill="#0f172a" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="524" y="103" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Norme de l'acceleration (Frenet)</text>
-                        <text x="524" y="117" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">||a|| = sqrt(aT^2 + aN^2), aN = r*(theta')^2</text>
+                        <foreignObject x="414" y="92.8" width="220.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="2. \\text{Norme de} l'acceleration (\\text{Frenet})"></div></foreignObject>
+                        <foreignObject x="400" y="104.8" width="248.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.57px;" data-svg-math="\\|\\vec{a}\\| = \\sqrt{a_T^{2} + a_N^{2}}, a_N = r \\cdot (\\dot{\\theta})^{2}"></div></foreignObject>
 
                         <rect x="392" y="134" width="264" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="524" y="149" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Rotation Uniformement Variee (MCUV)</text>
-                        <text x="524" y="163" fill="#e2e8f0" font-size="7.2" font-family="monospace" text-anchor="middle">theta = (1/2)theta'' t^2 + theta'0 t + theta0</text>
+                        <foreignObject x="405.5" y="138.8" width="237.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="3. \\text{Rotation Uniformement Variee} (\\text{MCUV})"></div></foreignObject>
+                        <foreignObject x="399" y="153.5" width="250.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.91px;" data-svg-math="\\theta = (1/2)\\ddot{\\theta} t^{2} + \\dot{\\theta}0 t + \\text{theta}0"></div></foreignObject>
 
                         <rect x="392" y="180" width="264" height="40" rx="7" fill="rgba(245,158,11,0.10)" stroke="#fbbf24" stroke-width="0.9"/>
                         <text x="524" y="195" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Relation Independante du Temps &amp; Tours</text>
-                        <text x="524" y="209" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">wB^2 - wA^2 = 2*theta''*(Delta theta), n = |Dtheta|/(2pi)</text>
+                        <foreignObject x="370" y="199.5" width="308.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.91px;" data-svg-math="wB^{2} - wA^{2} = 2 \\cdot \\ddot{\\theta} \\cdot (\\Delta \\theta ), \\cap = |Dtheta|/(2pi)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

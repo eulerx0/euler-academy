@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardKeplerAndCircularSatellite">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 تمثيل مدار دائري حول الأرض $(R_T, h)$ في أساس فريني $(\\vec{u}, \\vec{n})$ وعلاقات كيبلر</span>
-                      <span class="text-[11px] font-mono text-purple-400">r = RT + h | v = sqrt(G*MT/r) | T^2 / r^3 = 4pi^2 / (G*MT)</span>
+                      <span class="text-[11px] text-purple-400" dir="ltr">$r = RT + h \\;\\mid\\; v = \\sqrt{G \\cdot MT/r} \\;\\mid\\; T^{2} / r^{3} = 4pi^{2} / (G \\cdot MT)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -51,54 +51,54 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax2', `
 
                         <!-- Left Panel: Circular Orbit around Planet T (x: 12..344) -->
                         <rect x="12" y="12" width="332" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="178" y="30" fill="#e9d5ff" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Orbite Circulaire &amp; Base de Frenet (u, n)</text>
+                        <foreignObject x="35" y="18.4" width="286.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Orbite Circulaire} \\&amp; \\text{Base de Frenet} (u, n)"></div></foreignObject>
 
                         <!-- Orbit circle (center 178, 134, r=76) -->
                         <circle cx="178" cy="134" r="76" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="5,3"/>
                         <!-- Planet Earth T (r=28) -->
                         <circle cx="178" cy="134" r="28" fill="rgba(34,211,238,0.22)" stroke="#38bdf8" stroke-width="1.6"/>
                         <circle cx="178" cy="134" r="2.8" fill="#fde68a"/>
-                        <text x="178" y="149" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Terre (MT)</text>
+                        <foreignObject x="134" y="138.1" width="88.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Terre} (MT)"></div></foreignObject>
 
                         <!-- Radius RT label + altitude h segment to bottom-right or left -->
                         <line x1="178" y1="134" x2="178" y2="162" stroke="#38bdf8" stroke-width="1.4"/>
                         <line x1="178" y1="134" x2="102" y2="134" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,2"/>
-                        <text x="126" y="128" fill="#cbd5e1" font-size="7.8" font-family="monospace" text-anchor="middle">r = RT + h</text>
+                        <foreignObject x="84.5" y="117.8" width="83.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.49px;" data-svg-math="r = RT + h"></div></foreignObject>
 
                         <!-- Satellite S at top (178, 58) -->
                         <circle cx="178" cy="58" r="5" fill="#fbbf24" stroke="#ffffff" stroke-width="1.2"/>
-                        <text x="164" y="54" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">S(mS)</text>
+                        <foreignObject x="107" y="42.4" width="57.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="S(mS)"></div></foreignObject>
 
                         <!-- Tangent velocity vector v along u (right) -->
                         <line x1="178" y1="58" x2="246" y2="58" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrP12Ax2V)"/>
-                        <text x="252" y="61" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">v // u</text>
+                        <foreignObject x="252" y="50.1" width="61.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="v // u"></div></foreignObject>
 
                         <!-- Centripetal gravitational force vector F along n (downward toward center) -->
                         <line x1="178" y1="58" x2="178" y2="98" stroke="#fb7185" stroke-width="2.2" marker-end="url(#arrP12Ax2F)"/>
                         <polyline points="178,66 186,66 186,58" fill="none" stroke="#94a3b8" stroke-width="1"/>
-                        <text x="188" y="88" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">FT/S // n</text>
+                        <foreignObject x="188" y="77.1" width="76.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="FT/S // n"></div></foreignObject>
 
-                        <text x="178" y="222" fill="#a7f3d0" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">Force centripete perp. a v =&gt; aT=0 =&gt; v=Cte</text>
+                        <foreignObject x="52" y="212.5" width="252.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.3px;font-weight:700;" data-svg-math="\\text{Force centripete perp}. a v \\implies a_T=0 \\implies v=Cte"></div></foreignObject>
 
                         <!-- Right Panel: Satellite & Kepler Formulas (x: 356..668) -->
                         <rect x="356" y="12" width="312" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="512" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Mecanique Orbitale (2BAC PC)</text>
+                        <foreignObject x="409.5" y="18.4" width="205.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Mecanique Orbitale} (2BAC PC)"></div></foreignObject>
 
                         <rect x="370" y="42" width="284" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
                         <text x="512" y="57" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Vitesse orbitale (indep. de mS):</text>
-                        <text x="512" y="71" fill="#e2e8f0" font-size="7.4" font-family="monospace" text-anchor="middle">v = sqrt(G*MT / (RT+h)) = RT*sqrt(g0/(RT+h))</text>
+                        <foreignObject x="386.5" y="61.5" width="251.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.1px;" data-svg-math="v = \\text{sqrt}(G \\cdot MT / (RT+h)) = RT \\cdot \\text{sqrt}(g0/(RT+h))"></div></foreignObject>
 
                         <rect x="370" y="88" width="284" height="38" rx="7" fill="#0f172a" stroke="#c084fc" stroke-width="0.9"/>
                         <text x="512" y="103" fill="#e9d5ff" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. 3e Loi de Kepler:</text>
-                        <text x="512" y="117" fill="#e2e8f0" font-size="7.5" font-family="monospace" text-anchor="middle">T^2 / r^3 = 4 * pi^2 / (G * MT) = Cte</text>
+                        <foreignObject x="402.5" y="107.5" width="219.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.2px;" data-svg-math="T^{2} / r^{3} = 4 \\cdot \\pi ^{2} / (G \\cdot MT) = Cte"></div></foreignObject>
 
                         <rect x="370" y="134" width="284" height="40" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
                         <text x="512" y="149" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Satellite geostationnaire:</text>
-                        <text x="512" y="163" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">Plan equatorial + Meme sens + T = 24h</text>
+                        <foreignObject x="405" y="153.5" width="214.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="\\text{Plan equatorial} + \\text{Meme sens} + T = 24h"></div></foreignObject>
 
                         <rect x="370" y="182" width="284" height="38" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
                         <text x="512" y="197" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Attention altitude h vs rayon r:</text>
-                        <text x="512" y="211" fill="#cbd5e1" font-size="7.4" font-family="monospace" text-anchor="middle">r = RT + h (tout en METRES et SECONDES)</text>
+                        <foreignObject x="399" y="201.5" width="226.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.1px;" data-svg-math="r = RT + h (\\text{tout en METRES et SECONDES})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

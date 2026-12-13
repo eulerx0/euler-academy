@@ -267,7 +267,7 @@
         `;
         legend.innerHTML = `
           <span>نقطة $M$ على مسافة $r$: متجهة السرعة $\\vec{v}$ ومركبتا التسارع $(a_T, a_N)$ في أساس فريني</span>
-          <span class="font-mono text-cyan-300" dir="ltr">aT = r*theta'' | aN = r*(theta')^2</span>
+          <span class="text-cyan-300" dir="ltr">$a_T = r\\ddot{\\theta} \\;\\mid\\; a_N = r\\dot{\\theta}^2$</span>
         `;
         sliderLabel.innerHTML = 'شعاع مسار النقطة $r$ ($\\text{m}$):';
         metricsGrid.innerHTML = [
@@ -294,7 +294,7 @@
         `;
         legend.innerHTML = `
           <span>تطبيق RFD على أسطوانة تخضع لقوة مماسية $\\vec{F}$ واحتكاك محور $\\mathcal{M}_f = -0.40\\text{ N}\\cdot\\text{m}$</span>
-          <span class="font-mono text-purple-300" dir="ltr">theta'' = (F*R - |Mf|) / J_Delta</span>
+          <span class="text-purple-300" dir="ltr">$\\ddot{\\theta} = \\frac{F\\cdot R - |\\mathcal{M}_f|}{J_\\Delta}$</span>
         `;
         sliderLabel.innerHTML = 'شدة القوة المماسية $F$ ($\\text{N}$):';
         metricsGrid.innerHTML = [
@@ -321,7 +321,7 @@
         `;
         legend.innerHTML = `
           <span>حركة جسم معلق $(S)$ يجر بكرة $(C)$ بخيط غير مدود: تساوي $T = T'$ واقتران $a = r\\ddot{\\theta}$</span>
-          <span class="font-mono text-amber-300" dir="ltr">T = m(g - a) &lt; mg | a = mgr^2 / (J + mr^2)</span>
+          <span class="text-amber-300" dir="ltr">$T = m(g - a) \\lt mg \\;\\mid\\; a = \\frac{mgr^2}{J_\\Delta + mr^2}$</span>
         `;
         sliderLabel.innerHTML = 'كتلة الجسم المعلق $m$ ($\\text{kg}$):';
         metricsGrid.innerHTML = [
@@ -348,7 +348,7 @@
         `;
         legend.innerHTML = `
           <span>جسمان على طرفي بكرة: التوترات متساوية فقط إذا أُهملت كتلة البكرة ($J_{\\Delta} = 0$)</span>
-          <span class="font-mono text-emerald-300" dir="ltr">(T1 - T2)*r = J_Delta * theta''</span>
+          <span class="text-emerald-300" dir="ltr">$(T_1 - T_2)\\,r = J_\\Delta\\,\\ddot{\\theta}$</span>
         `;
         sliderLabel.innerHTML = 'الكتلة الأولى $m_1$ ($\\text{kg}$, بينما $m_2 = 0.40\\text{ kg}$):';
         metricsGrid.innerHTML = [
@@ -418,18 +418,18 @@
         // Velocity vector v (cyan)
         const vLen = Math.min(72, v * 28);
         drawArrow2d(ctx, mx, my, mx + utX * vLen, my + utY * vLen, '#22d3ee', 2.4);
-        if (vLen > 12) c.drawLabel(ctx, 'v', mx + utX * vLen + 5, my + utY * vLen, { color: '#67e8f9', font: 'bold 10px monospace' });
+        if (vLen > 12) c.drawLabel(ctx, '$\\vec{v}$', mx + utX * vLen + 5, my + utY * vLen, { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
         // Normal acceleration aN inward (rose)
         const anLen = Math.min(76, Math.sqrt(aN) * 14);
         drawArrow2d(ctx, mx, my, mx + unX * anLen, my + unY * anLen, '#fb7185', 2.4);
-        if (anLen > 12) c.drawLabel(ctx, 'aN', mx + unX * anLen + 4, my + unY * anLen + 10, { color: '#fda4af', font: 'bold 10px monospace' });
+        if (anLen > 12) c.drawLabel(ctx, '$\\vec{a}_N$', mx + unX * anLen + 4, my + unY * anLen + 10, { color: '#fda4af', font: 'bold 10.5px monospace' });
 
         // Tangential acceleration aT (amber)
         const atLen = Math.max(-44, Math.min(44, aT * 38));
         if (Math.abs(atLen) > 4) {
           drawArrow2d(ctx, mx, my, mx + utX * atLen, my + utY * atLen, '#fbbf24', 2.2);
-          c.drawLabel(ctx, 'aT', mx + utX * atLen - 16, my + utY * atLen - 6, { color: '#fde68a', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$\\vec{a}_T$', mx + utX * atLen - 18, my + utY * atLen - 6, { color: '#fde68a', font: 'bold 10.5px monospace' });
         }
 
         // Resultant a = aT + aN (emerald)
@@ -437,7 +437,7 @@
         const ayTot = unY * anLen + utY * atLen;
         if (Math.hypot(axTot, ayTot) > 8) {
           drawArrow2d(ctx, mx, my, mx + axTot, my + ayTot, '#34d399', 2.4);
-          c.drawLabel(ctx, 'a', mx + axTot - 12, my + ayTot, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$\\vec{a}$', mx + axTot - 14, my + ayTot, { color: '#6ee7b7', font: 'bold 11px monospace' });
         }
 
         // Point M dot
@@ -448,33 +448,33 @@
         ctx.strokeStyle = '#22d3ee';
         ctx.lineWidth = 1.6;
         ctx.stroke();
-        c.drawLabel(ctx, 'M', mx + 8, my - 6, { color: '#ffffff', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$M$`, mx + 8, my - 6, { color: '#ffffff', font: 'bold 11px monospace' });
 
         // Right panel: Vector Magnitude Comparison Bars (x: 380..652)
         ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
         ctx.strokeStyle = '#1e293b';
         ctx.fillRect(380, 42, 276, 304);
         ctx.strokeRect(380, 42, 276, 304);
-        c.drawLabel(ctx, `Instant t = ${effT.toFixed(2)} s | r = ${r.toFixed(2)} m`, 396, 66, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$t = ${effT.toFixed(2)}\\text{ s} \\;\\mid\\; r = ${r.toFixed(2)}\\text{ m}$`, 396, 66, { color: '#67e8f9', font: 'bold 11px monospace' });
 
         const maxBar = Math.max(4, aTot * 1.15, 16);
         const bars = [
-          { lbl: '|aT| = r|theta\'\'|', val: Math.abs(aT), col: '#fbbf24', y: 112 },
-          { lbl: 'aN = r(theta\')^2', val: aN, col: '#fb7185', y: 174 },
-          { lbl: '||a|| = sqrt(aT^2+aN^2)', val: aTot, col: '#34d399', y: 236 }
+          { lbl: '|a_T| = r|\\ddot{\\theta}|', val: Math.abs(aT), col: '#fbbf24', y: 112 },
+          { lbl: 'a_N = r\\dot{\\theta}^2', val: aN, col: '#fb7185', y: 174 },
+          { lbl: '\\|\\vec{a}\\| = \\sqrt{a_T^2 + a_N^2}', val: aTot, col: '#34d399', y: 236 }
         ];
         bars.forEach((b) => {
-          c.drawLabel(ctx, `${b.lbl}: ${b.val.toFixed(2)} m/s^2`, 398, b.y, { color: b.col, font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$ ${b.lbl} = ${b.val.toFixed(2)}\\text{ m/s}^2$`, 398, b.y, { color: b.col, font: 'bold 10.5px monospace' });
           ctx.fillStyle = '#0f172a';
           ctx.fillRect(398, b.y + 8, 236, 16);
           const bw = Math.min(236, (b.val / maxBar) * 236);
           ctx.fillStyle = b.col;
           ctx.fillRect(398, b.y + 8, bw, 16);
         });
-        c.drawLabel(ctx, `v = r*|theta'| = ${v.toFixed(2)} m/s`, 398, 308, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$v = r|\\dot{\\theta}| = ${v.toFixed(2)}\\text{ m/s}$`, 398, 308, { color: '#67e8f9', font: 'bold 11px monospace' });
 
-        sliderVal.textContent = `r = ${r.toFixed(2)} m`;
-        statusEq.textContent = `theta''=${ddEff.toFixed(1)} | w=${omega.toFixed(2)} rad/s | ||a||=${aTot.toFixed(2)}`;
+        api.renderTex(sliderVal, `r = ${r.toFixed(2)}\\text{ m}`);
+        api.renderTex(statusEq, `\\ddot{\\theta} = ${ddEff.toFixed(1)} \\;\\mid\\; \\dot{\\theta} = ${omega.toFixed(2)}\\text{ rad/s} \\;\\mid\\; \\|\\vec{a}\\| = ${aTot.toFixed(2)}`);
         hostEl.querySelector('#p13Val_th').textContent = `${theta.toFixed(2)} rad`;
         hostEl.querySelector('#p13Val_om').textContent = `${omega.toFixed(2)} rad/s`;
         hostEl.querySelector('#p13Val_atan').textContent = `${aT.toFixed(2)} / ${aN.toFixed(2)}`;
@@ -493,12 +493,12 @@
         const cx = 175;
         const cy = 190;
         drawWheel(ctx, cx, cy, 82, -theta, '#a78bfa', '#475569');
-        c.drawLabel(ctx, 'R = 0.20 m', cx - 32, cy - 92, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$R = 0.20\\text{ m}$', cx - 32, cy - 92, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
 
         // Tangent downward force F on right rim
         const fLen = 30 + (state.forceN - 2) * 5;
         drawArrow2d(ctx, cx + 82, cy, cx + 82, cy + fLen, '#22d3ee', 2.8);
-        c.drawLabel(ctx, `F=${state.forceN.toFixed(0)}N`, cx + 90, cy + 28, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$F = ${state.forceN.toFixed(0)}\\text{ N}$`, cx + 90, cy + 28, { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
         // Opposing bearing friction arc near center
         ctx.save();
@@ -507,7 +507,7 @@
         ctx.beginPath();
         ctx.arc(cx, cy, 24, 0.2, 2.5);
         ctx.stroke();
-        c.drawLabel(ctx, 'Mf', cx - 36, cy + 26, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\mathcal{M}_f$', cx - 36, cy + 26, { color: '#fda4af', font: 'bold 10px monospace' });
         ctx.restore();
 
         // Right panel: omega(t) live graph (x: 345..655)
@@ -517,11 +517,11 @@
         c.drawLine(ctx, plane, 0, 0, 0, 46, { color: '#64748b', lineWidth: 1.4 });
         c.plotCurve(ctx, plane, (x) => Math.min(45, ddTheta * x), 0, 5.0, { color: '#a78bfa', lineWidth: 2.6, step: 0.1 });
         c.drawPoint(ctx, plane, state.rfdT, Math.min(45, omega), { fill: '#fbbf24', radius: 4.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, 'w(t) (rad/s)', 384, 54, { color: '#c4b5fd', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `t=${state.rfdT.toFixed(1)}s`, Math.min(plane.toPxX(state.rfdT) - 10, 600), 344, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\dot{\\theta}(t)\\;(\\text{rad/s})$', 384, 54, { color: '#c4b5fd', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$t = ${state.rfdT.toFixed(1)}\\text{ s}$`, Math.min(plane.toPxX(state.rfdT) - 10, 600), 344, { color: '#fde68a', font: 'bold 10px monospace' });
 
-        sliderVal.textContent = `F = ${state.forceN.toFixed(1)} N`;
-        statusEq.textContent = `Mnet=${Mnet.toFixed(2)} N.m | theta''=${ddTheta.toFixed(2)} rad/s^2`;
+        api.renderTex(sliderVal, `F = ${state.forceN.toFixed(1)}\\text{ N}`);
+        api.renderTex(statusEq, `\\sum\\mathcal{M} = ${Mnet.toFixed(2)}\\text{ N}\\cdot\\text{m} \\;\\mid\\; \\ddot{\\theta} = ${ddTheta.toFixed(2)}\\text{ rad/s}^2`);
         hostEl.querySelector('#p13Val_mf').textContent = `${MF.toFixed(2)} N.m`;
         hostEl.querySelector('#p13Val_mnet').textContent = `${Mnet.toFixed(2)} N.m`;
         hostEl.querySelector('#p13Val_ddth').textContent = `${ddTheta.toFixed(2)} rad/s^2`;
@@ -551,7 +551,7 @@
         ctx.stroke();
 
         drawWheel(ctx, cx, cy, rPx, -theta, '#fbbf24', '#475569');
-        c.drawLabel(ctx, 'C (r=0.2m)', cx - 32, cy + rPx + 18, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$(C)\\;(r = 0.2\\text{ m})$', cx - 36, cy + rPx + 18, { color: '#fde68a', font: 'bold 10px monospace' });
 
         // String + Hanging block S
         const blockTop = 196 + Math.min(118, xM * 62);
@@ -565,9 +565,9 @@
 
         // T' downward on pulley rim, T upward on block
         drawArrow2d(ctx, sx, cy, sx, cy + 34, '#fbbf24', 2.4);
-        c.drawLabel(ctx, `T'=${T.toFixed(2)}N`, sx + 10, cy + 28, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$T' = ${T.toFixed(2)}\\text{ N}$`, sx + 10, cy + 28, { color: '#fde68a', font: 'bold 10px monospace' });
         drawArrow2d(ctx, sx, blockTop, sx, blockTop - 34, '#22d3ee', 2.4);
-        c.drawLabel(ctx, `T=${T.toFixed(2)}N`, sx + 10, blockTop - 16, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$T = ${T.toFixed(2)}\\text{ N}$`, sx + 10, blockTop - 16, { color: '#67e8f9', font: 'bold 10px monospace' });
 
         // Mass block S
         ctx.fillStyle = '#1e293b';
@@ -575,33 +575,33 @@
         ctx.lineWidth = 1.8;
         ctx.fillRect(sx - 22, blockTop, 44, 32);
         ctx.strokeRect(sx - 22, blockTop, 44, 32);
-        c.drawLabel(ctx, 'S', sx - 4, blockTop + 20, { color: '#ffffff', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$(S)$', sx - 8, blockTop + 20, { color: '#ffffff', font: 'bold 11px monospace' });
 
         // Weight mg downward
         const wLen = Math.min(48, 20 + m * 14);
         drawArrow2d(ctx, sx, blockTop + 32, sx, blockTop + 32 + wLen, '#fb7185', 2.4);
-        c.drawLabel(ctx, `P=${(m * g).toFixed(1)}N`, sx + 10, blockTop + 32 + wLen - 4, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$P = ${(m * g).toFixed(1)}\\text{ N}$`, sx + 10, blockTop + 32 + wLen - 4, { color: '#fda4af', font: 'bold 10px monospace' });
 
         // Right panel: Force balance T vs mg bar chart
         ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
         ctx.strokeStyle = '#1e293b';
         ctx.fillRect(376, 46, 276, 294);
         ctx.strokeRect(376, 46, 276, 294);
-        c.drawLabel(ctx, `m=${m.toFixed(1)}kg | J=${J.toFixed(2)} SI`, 394, 74, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$m = ${m.toFixed(1)}\\text{ kg} \\;\\mid\\; J_\\Delta = ${J.toFixed(2)}\\text{ kg}\\cdot\\text{m}^2$`, 394, 74, { color: '#fde68a', font: 'bold 10.5px monospace' });
         const mg = m * g;
-        c.drawLabel(ctx, `Poids mg = ${mg.toFixed(2)} N`, 394, 120, { color: '#fda4af', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$mg = ${mg.toFixed(2)}\\text{ N}$`, 394, 120, { color: '#fda4af', font: 'bold 10.5px monospace' });
         ctx.fillStyle = '#fb7185';
         ctx.fillRect(394, 128, Math.min(232, (mg / 20) * 232), 18);
 
-        c.drawLabel(ctx, `Tension T = ${T.toFixed(2)} N < mg`, 394, 184, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$T = ${T.toFixed(2)}\\text{ N} \\lt mg$`, 394, 184, { color: '#67e8f9', font: 'bold 10.5px monospace' });
         ctx.fillStyle = '#22d3ee';
         ctx.fillRect(394, 192, Math.min(232, (T / 20) * 232), 18);
 
-        c.drawLabel(ctx, `a = ${(a).toFixed(2)} m/s^2 (< g=${g})`, 394, 250, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `theta'' = a/r = ${ddTheta.toFixed(1)} rad/s^2`, 394, 278, { color: '#c4b5fd', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$a = ${(a).toFixed(2)}\\text{ m/s}^2 \\;(\\lt g=${g})$`, 394, 250, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$\\ddot{\\theta} = \\frac{a}{r} = ${ddTheta.toFixed(1)}\\text{ rad/s}^2$`, 394, 278, { color: '#c4b5fd', font: 'bold 10.5px monospace' });
 
-        sliderVal.textContent = `m = ${m.toFixed(1)} kg`;
-        statusEq.textContent = `a=${a.toFixed(2)} m/s^2 | T=${T.toFixed(2)} N < mg=${mg.toFixed(1)} N`;
+        api.renderTex(sliderVal, `m = ${m.toFixed(1)}\\text{ kg}`);
+        api.renderTex(statusEq, `a = ${a.toFixed(2)}\\text{ m/s}^2 \\;\\mid\\; T = ${T.toFixed(2)}\\text{ N} \\lt mg = ${mg.toFixed(1)}\\text{ N}`);
         hostEl.querySelector('#p13Val_ac').textContent = `${a.toFixed(2)} m/s^2`;
         hostEl.querySelector('#p13Val_thc').textContent = `${ddTheta.toFixed(1)} rad/s^2`;
         hostEl.querySelector('#p13Val_tc').textContent = `${T.toFixed(2)} N`;
@@ -634,7 +634,7 @@
         ctx.stroke();
 
         drawWheel(ctx, cx, cy, rPx, theta, '#34d399', '#475569');
-        c.drawLabel(ctx, `J=${atw.J.toFixed(3)}`, cx - 28, cy + 74, { color: '#6ee7b7', font: 'bold 9.5px monospace' });
+        c.drawLabel(ctx, `$J_\\Delta = ${atw.J.toFixed(3)}$`, cx - 28, cy + 74, { color: '#6ee7b7', font: 'bold 9.5px monospace' });
 
         // Left mass S1 (x = cx - rPx)
         const x1 = cx - rPx;
@@ -646,12 +646,12 @@
         ctx.lineTo(x1, y1);
         ctx.stroke();
         drawArrow2d(ctx, x1, y1, x1, y1 - 32, '#fbbf24', 2.4);
-        c.drawLabel(ctx, `T1=${T1.toFixed(2)}N`, x1 - 72, y1 - 14, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$T_1 = ${T1.toFixed(2)}\\text{ N}$`, x1 - 76, y1 - 14, { color: '#fde68a', font: 'bold 10px monospace' });
         ctx.fillStyle = '#1e293b';
         ctx.strokeStyle = '#fbbf24';
         ctx.fillRect(x1 - 22, y1, 44, 30);
         ctx.strokeRect(x1 - 22, y1, 44, 30);
-        c.drawLabel(ctx, `m1`, x1 - 8, y1 + 19, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$m_1$', x1 - 8, y1 + 19, { color: '#fde68a', font: 'bold 10.5px monospace' });
 
         // Right mass S2 (x = cx + rPx)
         const x2 = cx + rPx;
@@ -663,34 +663,34 @@
         ctx.lineTo(x2, y2);
         ctx.stroke();
         drawArrow2d(ctx, x2, y2, x2, y2 - 32, '#34d399', 2.4);
-        c.drawLabel(ctx, `T2=${T2.toFixed(2)}N`, x2 + 8, y2 - 14, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$T_2 = ${T2.toFixed(2)}\\text{ N}$`, x2 + 8, y2 - 14, { color: '#6ee7b7', font: 'bold 10px monospace' });
         ctx.fillStyle = '#1e293b';
         ctx.strokeStyle = '#34d399';
         ctx.fillRect(x2 - 22, y2, 44, 30);
         ctx.strokeRect(x2 - 22, y2, 44, 30);
-        c.drawLabel(ctx, `m2`, x2 - 8, y2 + 19, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$m_2$', x2 - 8, y2 + 19, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         // Right comparison panel (x: 376..652)
         ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
         ctx.strokeStyle = '#1e293b';
         ctx.fillRect(376, 46, 276, 294);
         ctx.strokeRect(376, 46, 276, 294);
-        c.drawLabel(ctx, `m1=${m1.toFixed(1)}kg vs m2=${m2.toFixed(1)}kg`, 394, 74, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$m_1 = ${m1.toFixed(1)}\\text{ kg} \\;\\text{vs}\\; m_2 = ${m2.toFixed(1)}\\text{ kg}$`, 394, 74, { color: '#cbd5e1', font: 'bold 11px monospace' });
 
-        c.drawLabel(ctx, `T1 = ${T1.toFixed(2)} N`, 394, 120, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$T_1 = ${T1.toFixed(2)}\\text{ N}$`, 394, 120, { color: '#fde68a', font: 'bold 10.5px monospace' });
         ctx.fillStyle = '#fbbf24';
         ctx.fillRect(394, 128, Math.min(232, (T1 / 14) * 232), 18);
 
-        c.drawLabel(ctx, `T2 = ${T2.toFixed(2)} N`, 394, 178, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$T_2 = ${T2.toFixed(2)}\\text{ N}$`, 394, 178, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
         ctx.fillStyle = '#34d399';
         ctx.fillRect(394, 186, Math.min(232, (T2 / 14) * 232), 18);
 
         const diff = T1 - T2;
-        c.drawLabel(ctx, `T1 - T2 = ${diff.toFixed(2)} N`, 394, 244, { color: Math.abs(diff) < 0.01 ? '#67e8f9' : '#fda4af', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `(T1-T2)r = ${(diff * r).toFixed(3)} = J*theta''`, 394, 274, { color: '#cbd5e1', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$T_1 - T_2 = ${diff.toFixed(2)}\\text{ N}$`, 394, 244, { color: Math.abs(diff) < 0.01 ? '#67e8f9' : '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$(T_1 - T_2)r = ${(diff * r).toFixed(3)} = J_\\Delta\\ddot{\\theta}$`, 394, 274, { color: '#cbd5e1', font: 'bold 10px monospace' });
 
-        sliderVal.textContent = `m1 = ${m1.toFixed(1)} kg`;
-        statusEq.textContent = `a=${aMag.toFixed(2)} m/s^2 | T1=${T1.toFixed(2)}N | T2=${T2.toFixed(2)}N`;
+        api.renderTex(sliderVal, `m_1 = ${m1.toFixed(1)}\\text{ kg}`);
+        api.renderTex(statusEq, `a = ${aMag.toFixed(2)}\\text{ m/s}^2 \\;\\mid\\; T_1 = ${T1.toFixed(2)}\\text{ N} \\;\\mid\\; T_2 = ${T2.toFixed(2)}\\text{ N}`);
         hostEl.querySelector('#p13Val_aa').textContent = `${aMag.toFixed(2)} m/s^2`;
         hostEl.querySelector('#p13Val_t1').textContent = `${T1.toFixed(2)} N`;
         hostEl.querySelector('#p13Val_t2').textContent = `${T2.toFixed(2)} N`;

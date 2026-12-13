@@ -123,7 +123,7 @@
                     ↺ إعادة
                   </button>
                 </div>
-                <span id="physProbeLabel" class="text-[11px] text-slate-400">نقطة المراقبة الثابتة: <b class="text-emerald-300 font-mono" dir="ltr">x_M = 3.00 m</b></span>
+                <span id="physProbeLabel" class="text-[11px] text-slate-400">نقطة المراقبة الثابتة: <b class="text-emerald-300 font-bold" dir="ltr">$x_M = 3.00\\text{ m}$</b></span>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -213,7 +213,7 @@
 
     function syncStaticModeChrome() {
       if (state.mode === 'transverse') {
-        probeLabel.innerHTML = 'نقطة المراقبة الثابتة: <b class="text-emerald-300 font-mono" dir="ltr">x_M = 3.00 m</b>';
+        api.setMathHtml(probeLabel, 'نقطة المراقبة الثابتة: <b class="text-emerald-300 font-bold" dir="ltr">$x_M = 3.00\\text{ m}$</b>');
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> الحبل المشدود</span>
@@ -238,12 +238,12 @@
 
         ruleBox.innerHTML = `
           <b>الملاحظة التجريبية الحاسمة (الامتحان الوطني):</b><br/>
-          • قبل وصول الجبهة $F$ إلى $x_M = 3\\text{ m}$ (أي $t < \\tau = \\frac{3}{v}$)، تظل النقطة $M$ في سكون ($y_M = 0$).<br/>
+          • قبل وصول الجبهة $F$ إلى $x_M = 3\\text{ m}$ (أي $t \\lt \\tau = \\frac{3}{v}$)، تظل النقطة $M$ في سكون ($y_M = 0$).<br/>
           • عند مرور الجبهة على $M$، تصعد النقطة عمودياً نحو الأعلى ثم تعود نحو الأسفل لتستقر في موضعها الأصلي دون أي انزياح أفقي!<br/>
           • لاحظ كيف يتطابق سهم حركة $M$ في اللحظة المختارة مع <b>تقنية الإزاحة الزمنية</b> ($t \\to t + \\delta t$).
         `;
       } else if (state.mode === 'longitudinal') {
-        probeLabel.innerHTML = 'اللفة المرجعية: <b class="text-rose-300 font-mono" dir="ltr">x_M = 3.00 m</b>';
+        api.setMathHtml(probeLabel, 'اللفة المرجعية: <b class="text-rose-300 font-bold" dir="ltr">$x_M = 3.00\\text{ m}$</b>');
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> منطقة انضغاط</span>
@@ -272,7 +272,7 @@
           • يُظهر المنحنى السفلي دالة الانزياح الأفقي $u(x,t)$: حيث ينحدر المنحنى تتقارب اللفات (<b>انضغاط</b>)، وحيث يصعد تتباعد اللفات (<b>تمدد</b>).
         `;
       } else if (state.mode === 'superposition') {
-        probeLabel.innerHTML = 'مركز الالتقاء: <b class="text-purple-300 font-mono" dir="ltr">x_M = 3.00 m</b>';
+        api.setMathHtml(probeLabel, 'مركز الالتقاء: <b class="text-purple-300 font-bold" dir="ltr">$x_M = 3.00\\text{ m}$</b>');
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> الموجة 1 ($\\rightarrow$)</span>
@@ -301,7 +301,7 @@
           • جرب وضع <b>بنفس الإشارة</b> لملاحظة تضاعف الوسع ($+4\\text{ cm}$) لحظة الالتقاء.
         `;
       } else if (state.mode === 'tension') {
-        probeLabel.innerHTML = 'لقطة المرجع: <b class="text-cyan-300 font-mono" dir="ltr">t_1 = 0.20 s</b>';
+        api.setMathHtml(probeLabel, 'لقطة المرجع: <b class="text-cyan-300 font-bold" dir="ltr">$t_1 = 0.20\\text{ s}$</b>');
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-4 border-t-2 border-dashed border-cyan-400 inline-block"></span> اللقطة $t_1 = 0.20\\text{ s}$</span>
@@ -332,7 +332,7 @@
         `;
       } else {
         // Mode 5: Temporal Delay τ = SM/v & Spatial y(x) vs Temporal y_M(t)
-        probeLabel.innerHTML = `النقطة المدروسة: <b class="text-emerald-300 font-mono" dir="ltr">x_M = ${state.xM.toFixed(2)} m</b>`;
+        api.setMathHtml(probeLabel, `النقطة المدروسة: <b class="text-emerald-300 font-bold" dir="ltr">$x_M = ${state.xM.toFixed(2)}\\text{ m}$</b>`);
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-4 h-0.5 bg-cyan-400 inline-block"></span> فوق: مظهر الحبل $y(x)$</span>
@@ -362,10 +362,7 @@
         `;
       }
 
-      api.renderMath(legend);
-      api.renderMath(metricsGrid);
-      api.renderMath(statusBanner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -374,11 +371,11 @@
 
       const t = state.t;
       const v = state.v;
-      timeDisplay.textContent = `t = ${t.toFixed(2)} s`;
-      speedDisplay.textContent = `v = ${v.toFixed(1)} m/s`;
-      if (tensionDisplay) tensionDisplay.textContent = `F = ${state.tensionF.toFixed(1)} N`;
-      if (muDisplay) muDisplay.textContent = `μ = ${state.muG} g/m`;
-      if (xmDisplay) xmDisplay.textContent = `x_M = ${state.xM.toFixed(2)} m`;
+      api.renderTex(timeDisplay, `t = ${t.toFixed(2)}\\text{ s}`);
+      api.renderTex(speedDisplay, `v = ${v.toFixed(1)}\\text{ m/s}`);
+      if (tensionDisplay) api.renderTex(tensionDisplay, `F = ${state.tensionF.toFixed(1)}\\text{ N}`);
+      if (muDisplay) api.renderTex(muDisplay, `\\mu = ${state.muG}\\text{ g/m}`);
+      if (xmDisplay) api.renderTex(xmDisplay, `x_M = ${state.xM.toFixed(2)}\\text{ m}`);
 
       if (state.mode === 'transverse') {
         const halfW = 0.65;
@@ -393,22 +390,23 @@
         c.drawAxes(ctx, plane);
 
         for (let i = 0; i <= 6; i++) {
-          c.drawLabel(ctx, `${i}m`, plane.toPxX(i) - 8, plane.originY + 18, { color: '#64748b', font: '11px monospace' });
+          c.drawLabel(ctx, `${i}`, plane.toPxX(i), plane.originY + 18, { color: '#64748b', font: '11px monospace', align: 'center' });
         }
+        c.drawLabel(ctx, '$x\\;(\\text{m})$', plane.toPxX(6) + 22, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
 
         c.drawLine(ctx, plane, xM, -0.8, xM, 2.6, { color: 'rgba(52, 211, 153, 0.35)', dash: [4, 4] });
-        c.drawLabel(ctx, 'M_eq (3.0m)', plane.toPxX(xM) - 34, plane.toPxY(-0.95), { color: '#34d399', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$M_{\\text{eq}}\\; (3.0\\text{ m})$', plane.toPxX(xM), plane.toPxY(-0.95), { color: '#34d399', font: 'bold 11px monospace', align: 'center' });
 
         const fTrans = (x) => amp * pulseShape(x - xCenter, halfW);
         c.plotCurve(ctx, plane, fTrans, 0, 6.0, { color: '#22d3ee', lineWidth: 3.5 });
 
         if (xF >= 0 && xF <= 6.0) {
           c.drawPoint(ctx, plane, xF, 0, { fill: '#fbbf24', radius: 5 });
-          c.drawLabel(ctx, `F(${xF.toFixed(2)}m)`, plane.toPxX(xF) + 6, plane.originY - 8, { color: '#fbbf24' });
+          c.drawLabel(ctx, `$F(${xF.toFixed(2)}\\text{ m})$`, plane.toPxX(xF) + 6, plane.originY - 8, { color: '#fbbf24' });
         }
         if (xQ >= 0 && xQ <= 6.0) {
           c.drawPoint(ctx, plane, xQ, 0, { fill: '#94a3b8', radius: 4.5 });
-          c.drawLabel(ctx, 'Q', plane.toPxX(xQ) - 14, plane.originY - 8, { color: '#94a3b8' });
+          c.drawLabel(ctx, '$Q$', plane.toPxX(xQ) - 14, plane.originY - 8, { color: '#94a3b8' });
         }
 
         const yM = fTrans(xM);
@@ -421,28 +419,28 @@
           c.drawHalfTangentArrow(ctx, plane, xM, yM, xM, yM + arrowDir, arrowCol);
         }
         c.drawPoint(ctx, plane, xM, yM, { fill: '#34d399', radius: 7 });
-        c.drawLabel(ctx, `M(3.0, ${yM.toFixed(2)})`, plane.toPxX(xM) + 10, plane.toPxY(yM) - 8, { color: '#34d399' });
+        c.drawLabel(ctx, `$M(3.0,\\; ${yM.toFixed(2)})$`, plane.toPxX(xM) + 10, plane.toPxY(yM) - 8, { color: '#34d399' });
 
         c.drawHalfTangentArrow(ctx, plane, 4.3, 2.8, 5.5, 2.8, '#fbbf24');
-        c.drawLabel(ctx, `v = ${v.toFixed(1)} m/s`, plane.toPxX(4.45), plane.toPxY(2.96), { color: '#fbbf24' });
+        c.drawLabel(ctx, `$v = ${v.toFixed(1)}\\text{ m/s}$`, plane.toPxX(4.9), plane.toPxY(2.96), { color: '#fbbf24', align: 'center' });
 
         const elT = hostEl.querySelector('#mVal_t');
         const elXf = hostEl.querySelector('#mVal_xf');
         const elYm = hostEl.querySelector('#mVal_ym');
         const elDir = hostEl.querySelector('#mVal_dir');
-        if (elT) elT.textContent = `${t.toFixed(2)} s`;
-        if (elXf) elXf.textContent = `${xF.toFixed(2)} m`;
-        if (elYm) elYm.textContent = `+${yM.toFixed(2)} cm`;
+        if (elT) api.renderTex(elT, `${t.toFixed(2)}\\text{ s}`);
+        if (elXf) api.renderTex(elXf, `${xF.toFixed(2)}\\text{ m}`);
+        if (elYm) api.renderTex(elYm, `+${yM.toFixed(2)}\\text{ cm}`);
         if (elDir) {
           if (vySign > 0.15) {
-            elDir.textContent = 'صاعدة للأعلى ↑';
-            elDir.className = 'font-mono font-bold text-emerald-400 text-sm';
+            elDir.className = 'font-bold text-emerald-400 text-sm';
+            api.setMathHtml(elDir, 'صاعدة للأعلى $\\uparrow$');
           } else if (vySign < -0.15) {
-            elDir.textContent = 'نازلة للأسفل ↓';
-            elDir.className = 'font-mono font-bold text-rose-400 text-sm';
+            elDir.className = 'font-bold text-rose-400 text-sm';
+            api.setMathHtml(elDir, 'نازلة للأسفل $\\downarrow$');
           } else {
-            elDir.textContent = yM > 0.5 ? 'الذروة (سكون لحظي)' : 'في سكون (y=0)';
-            elDir.className = 'font-mono font-bold text-slate-300 text-xs';
+            elDir.className = 'font-bold text-slate-300 text-xs';
+            api.setMathHtml(elDir, yM > 0.5 ? 'الذروة (سكون لحظي)' : 'في سكون ($y=0$)');
           }
         }
       } else if (state.mode === 'longitudinal') {
@@ -458,11 +456,12 @@
         c.drawGrid(ctx, plotPlane, { xMin: 0, xMax: 6, xStep: 0.5, yMin: -0.05, yMax: 0.25, yStep: 0.1 });
         c.drawAxes(ctx, plotPlane);
         for (let i = 0; i <= 6; i++) {
-          c.drawLabel(ctx, `${i}m`, plotPlane.toPxX(i) - 8, plotPlane.originY + 18, { color: '#64748b', font: '11px monospace' });
+          c.drawLabel(ctx, `${i}`, plotPlane.toPxX(i), plotPlane.originY + 18, { color: '#64748b', font: '11px monospace', align: 'center' });
         }
+        c.drawLabel(ctx, '$x\\;(\\text{m})$', plotPlane.toPxX(6) + 22, plotPlane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
 
         c.drawLine(ctx, springPlane, xM, -1.8, xM, 5.0, { color: 'rgba(244, 63, 94, 0.35)', dash: [4, 4] });
-        c.drawLabel(ctx, 'x_M = 3.0m', springPlane.toPxX(xM) - 30, 32, { color: '#fb7185', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$x_M = 3.0\\text{ m}$', springPlane.toPxX(xM), 32, { color: '#fb7185', font: 'bold 11px monospace', align: 'center' });
 
         const nTurns = 44;
         const stepsPerTurn = 16;
@@ -498,7 +497,7 @@
         const uM = uFn(xM);
         c.drawPoint(ctx, springPlane, xM + uM, 0, { fill: '#fb7185', radius: 6 });
 
-        c.drawLabel(ctx, 'u(x, t) [m]', plotPlane.originX + 8, plotPlane.originY - 115, { color: '#94a3b8' });
+        c.drawLabel(ctx, '$u(x, t)\\;[\\text{m}]$', plotPlane.originX + 8, plotPlane.originY - 115, { color: '#94a3b8' });
         c.plotCurve(ctx, plotPlane, uFn, 0, 6.0, { color: '#fbbf24', lineWidth: 3 });
         c.drawPoint(ctx, plotPlane, xM, uM, { fill: '#fb7185', radius: 5.5 });
 
@@ -507,19 +506,19 @@
         const elXf = hostEl.querySelector('#mVal_xf');
         const elYm = hostEl.querySelector('#mVal_ym');
         const elDir = hostEl.querySelector('#mVal_dir');
-        if (elT) elT.textContent = `${t.toFixed(2)} s`;
-        if (elXf) elXf.textContent = `${xF.toFixed(2)} m`;
-        if (elYm) elYm.textContent = `+${(uM * 100).toFixed(1)} cm`;
+        if (elT) api.renderTex(elT, `${t.toFixed(2)}\\text{ s}`);
+        if (elXf) api.renderTex(elXf, `${xF.toFixed(2)}\\text{ m}`);
+        if (elYm) api.renderTex(elYm, `+${(uM * 100).toFixed(1)}\\text{ cm}`);
         if (elDir) {
           if (vuSign > 0.03) {
-            elDir.textContent = 'تنزاح يميناً →';
-            elDir.className = 'font-mono font-bold text-amber-300 text-sm';
+            elDir.className = 'font-bold text-amber-300 text-sm';
+            api.setMathHtml(elDir, 'تنزاح يميناً $\\rightarrow$');
           } else if (vuSign < -0.03) {
-            elDir.textContent = 'تعود يساراً ←';
-            elDir.className = 'font-mono font-bold text-cyan-300 text-sm';
+            elDir.className = 'font-bold text-cyan-300 text-sm';
+            api.setMathHtml(elDir, 'تعود يساراً $\\leftarrow$');
           } else {
-            elDir.textContent = 'في موضعها الأصلي';
-            elDir.className = 'font-mono font-bold text-slate-300 text-xs';
+            elDir.className = 'font-bold text-slate-300 text-xs';
+            api.setMathHtml(elDir, 'في موضعها الأصلي');
           }
         }
       } else if (state.mode === 'superposition') {
@@ -537,8 +536,9 @@
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 6, xStep: 0.5, yMin: -3, yMax: 5, yStep: 1 });
         c.drawAxes(ctx, plane);
         for (let i = 0; i <= 6; i++) {
-          c.drawLabel(ctx, `${i}m`, plane.toPxX(i) - 8, plane.originY + 18, { color: '#64748b', font: '11px monospace' });
+          c.drawLabel(ctx, `${i}`, plane.toPxX(i), plane.originY + 18, { color: '#64748b', font: '11px monospace', align: 'center' });
         }
+        c.drawLabel(ctx, '$x\\;(\\text{m})$', plane.toPxX(6) + 22, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
 
         c.plotCurve(ctx, plane, y1Fn, 0, 6.0, { color: 'rgba(34, 211, 238, 0.55)', lineWidth: 2, dash: [5, 4] });
         c.plotCurve(ctx, plane, y2Fn, 0, 6.0, { color: 'rgba(251, 191, 36, 0.55)', lineWidth: 2, dash: [5, 4] });
@@ -560,10 +560,10 @@
         const elY1 = hostEl.querySelector('#mVal_y1');
         const elY2 = hostEl.querySelector('#mVal_y2');
         const elTot = hostEl.querySelector('#mVal_ytot');
-        if (elT) elT.textContent = `${t.toFixed(2)} s`;
-        if (elY1) elY1.textContent = `${y1M >= 0 ? '+' : ''}${y1M.toFixed(2)} cm`;
-        if (elY2) elY2.textContent = `${y2M >= 0 ? '+' : ''}${y2M.toFixed(2)} cm`;
-        if (elTot) elTot.textContent = `${yTotM >= 0 ? '+' : ''}${yTotM.toFixed(2)} cm`;
+        if (elT) api.renderTex(elT, `${t.toFixed(2)}\\text{ s}`);
+        if (elY1) api.renderTex(elY1, `${y1M >= 0 ? '+' : ''}${y1M.toFixed(2)}\\text{ cm}`);
+        if (elY2) api.renderTex(elY2, `${y2M >= 0 ? '+' : ''}${y2M.toFixed(2)}\\text{ cm}`);
+        if (elTot) api.renderTex(elTot, `${yTotM >= 0 ? '+' : ''}${yTotM.toFixed(2)}\\text{ cm}`);
       } else if (state.mode === 'tension') {
         // Mode 4: String Tension F & Linear Mass Density μ -> v = sqrt(F/μ)
         const muKg = state.muG / 1000.0;
@@ -581,8 +581,9 @@
         c.drawAxes(ctx, plane);
 
         for (let i = 0; i <= 8; i++) {
-          c.drawLabel(ctx, `${i}m`, plane.toPxX(i) - 8, plane.originY + 18, { color: '#64748b', font: '11px monospace' });
+          c.drawLabel(ctx, `${i}`, plane.toPxX(i), plane.originY + 18, { color: '#64748b', font: '11px monospace', align: 'center' });
         }
+        c.drawLabel(ctx, '$x\\;(\\text{m})$', plane.toPxX(8) + 22, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
 
         const fSnap1 = (x) => amp * pulseShape(x - (xF1 - halfW), halfW);
         const fSnap2 = (x) => amp * pulseShape(x - (xF2 - halfW), halfW);
@@ -592,14 +593,14 @@
         c.plotCurve(ctx, plane, fSnap1, 0, 7.6, { color: 'rgba(34, 211, 238, 0.7)', lineWidth: 2.4, dash: [6, 4] });
         if (xF1 <= 7.6) {
           c.drawPoint(ctx, plane, xF1, 0, { fill: '#22d3ee', radius: 4.5 });
-          c.drawLabel(ctx, `F₁(${xF1.toFixed(2)}m)`, plane.toPxX(xF1) - 18, plane.originY + 34, { color: '#22d3ee', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$F_1(${xF1.toFixed(2)}\\text{ m})$`, plane.toPxX(xF1), plane.originY + 34, { color: '#22d3ee', font: 'bold 10px monospace', align: 'center' });
         }
 
         // Current rope wave at t2 = t (width scales dynamically with mu)
         c.plotCurve(ctx, plane, fSnap2, 0, 7.6, { color: '#34d399', lineWidth: ropeThick });
         if (xF2 <= 7.6) {
           c.drawPoint(ctx, plane, xF2, 0, { fill: '#34d399', radius: 5.5 });
-          c.drawLabel(ctx, `F₂(${xF2.toFixed(2)}m)`, plane.toPxX(xF2) - 18, plane.originY - 10, { color: '#34d399', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$F_2(${xF2.toFixed(2)}\\text{ m})$`, plane.toPxX(xF2), plane.originY - 12, { color: '#34d399', font: 'bold 10px monospace', align: 'center' });
         }
 
         // Distance bracket d = xF2 - xF1
@@ -610,22 +611,22 @@
           c.drawLine(ctx, plane, visF2, 0, visF2, 2.7, { color: 'rgba(52,211,153,0.45)', dash: [3, 3] });
           c.drawHalfTangentArrow(ctx, plane, visF1, 2.65, visF2, 2.65, '#fbbf24');
           const midPx = plane.toPxX(0.5 * (visF1 + visF2));
-          c.drawLabel(ctx, `d = ${dDist.toFixed(2)} m`, midPx - 35, plane.toPxY(2.85), { color: '#fbbf24', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, `$d = ${dDist.toFixed(2)}\\text{ m}$`, midPx, plane.toPxY(2.85), { color: '#fbbf24', font: 'bold 11px monospace', align: 'center' });
         }
 
         // Tension force arrow at right extremity of string
         const arrowLen = 0.4 + state.tensionF * 0.25;
         c.drawHalfTangentArrow(ctx, plane, 7.6, 0, 7.6 + arrowLen, 0, '#fbbf24');
-        c.drawLabel(ctx, `F=${state.tensionF.toFixed(1)}N`, plane.toPxX(7.65), plane.originY - 12, { color: '#fbbf24', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$F = ${state.tensionF.toFixed(1)}\\text{ N}$`, plane.toPxX(7.5), plane.originY - 14, { color: '#fbbf24', font: 'bold 10px monospace', align: 'center' });
 
         const elV = hostEl.querySelector('#mVal_v');
         const elMu = hostEl.querySelector('#mVal_mu');
         const elDt = hostEl.querySelector('#mVal_dt');
         const elD = hostEl.querySelector('#mVal_d');
-        if (elV) elV.textContent = `${vCalc.toFixed(2)} m/s`;
-        if (elMu) elMu.textContent = `${muKg.toFixed(3)} kg/m`;
-        if (elDt) elDt.textContent = `${dt.toFixed(2)} s`;
-        if (elD) elD.textContent = `${dDist.toFixed(2)} m`;
+        if (elV) api.renderTex(elV, `${vCalc.toFixed(2)}\\text{ m/s}`);
+        if (elMu) api.renderTex(elMu, `${muKg.toFixed(3)}\\text{ kg/m}`);
+        if (elDt) api.renderTex(elDt, `${dt.toFixed(2)}\\text{ s}`);
+        if (elD) api.renderTex(elD, `${dDist.toFixed(2)}\\text{ m}`);
       } else {
         // Mode 5: Temporal Delay τ = x_M / v & Spatial y(x) vs Temporal y_M(t) = y_S(t - τ)
         const dtS = 0.60;
@@ -640,9 +641,10 @@
         c.drawGrid(ctx, topPlane, { xMin: 0, xMax: 6, xStep: 0.5, yMin: -0.5, yMax: 2.5, yStep: 1 });
         c.drawAxes(ctx, topPlane);
         for (let i = 0; i <= 6; i++) {
-          c.drawLabel(ctx, `${i}m`, topPlane.toPxX(i) - 8, topPlane.originY + 16, { color: '#64748b', font: '10px monospace' });
+          c.drawLabel(ctx, `${i}`, topPlane.toPxX(i), topPlane.originY + 16, { color: '#64748b', font: '10px monospace', align: 'center' });
         }
-        c.drawLabel(ctx, '1) Aspect spatial de la corde y(x) à t', 62, 22, { color: '#22d3ee', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$x\\;(\\text{m})$', topPlane.toPxX(6) + 20, topPlane.originY + 16, { color: '#94a3b8', font: 'bold 10px monospace', align: 'center' });
+        c.drawLabel(ctx, '1) Aspect spatial de la corde $y(x)$ à $t$', 62, 22, { color: '#22d3ee', font: 'bold 11px monospace' });
 
         const yRope = (x) => (x < 0 ? 0 : sourceSignal(t - x / v, isAsym));
         c.plotCurve(ctx, topPlane, yRope, 0, 6.0, { color: '#22d3ee', lineWidth: 3.2 });
@@ -651,15 +653,15 @@
         c.drawLine(ctx, topPlane, xM, -0.4, xM, 2.3, { color: 'rgba(52, 211, 153, 0.45)', dash: [4, 3] });
         const yNow = sourceSignal(t - tau, isAsym);
         c.drawPoint(ctx, topPlane, xM, yNow, { fill: '#34d399', radius: 6 });
-        c.drawLabel(ctx, `M(x_M=${xM.toFixed(2)}m)`, topPlane.toPxX(xM) - 36, topPlane.toPxY(2.35), { color: '#34d399', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$M(x_M = ${xM.toFixed(2)}\\text{ m})$`, topPlane.toPxX(xM), topPlane.toPxY(2.35), { color: '#34d399', font: 'bold 10px monospace', align: 'center' });
 
         if (xF > 0 && xF <= 6.0) {
           c.drawPoint(ctx, topPlane, xF, 0, { fill: '#fbbf24', radius: 4.5 });
-          c.drawLabel(ctx, 'F', topPlane.toPxX(xF) + 4, topPlane.originY - 6, { color: '#fbbf24', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$F$', topPlane.toPxX(xF) + 4, topPlane.originY - 6, { color: '#fbbf24', font: 'bold 10px monospace' });
         }
         if (t > dtS && xQ <= 6.0) {
           c.drawPoint(ctx, topPlane, xQ, 0, { fill: '#94a3b8', radius: 4 });
-          c.drawLabel(ctx, 'Q', topPlane.toPxX(xQ) - 12, topPlane.originY - 6, { color: '#94a3b8', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$Q$', topPlane.toPxX(xQ) - 12, topPlane.originY - 6, { color: '#94a3b8', font: 'bold 10px monospace' });
         }
 
         // Divider between top and bottom plots
@@ -678,25 +680,26 @@
         c.drawAxes(ctx, botPlane);
         for (let k = 0; k <= 7; k++) {
           const tk = k * 0.5;
-          c.drawLabel(ctx, `${tk.toFixed(1)}s`, botPlane.toPxX(tk) - 12, botPlane.originY + 16, { color: '#64748b', font: '10px monospace' });
+          c.drawLabel(ctx, `${tk.toFixed(1)}`, botPlane.toPxX(tk), botPlane.originY + 16, { color: '#64748b', font: '10px monospace', align: 'center' });
         }
-        c.drawLabel(ctx, '2) Élongations temporelles y_S(t) et y_M(t) = y_S(t - τ)', 62, 210, { color: '#fbbf24', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\text{s})$', botPlane.toPxX(3.5) + 18, botPlane.originY + 16, { color: '#94a3b8', font: 'bold 10px monospace', align: 'center' });
+        c.drawLabel(ctx, '2) Élongations temporelles $y_S(t)$ et $y_M(t) = y_S(t - \\tau)$', 62, 210, { color: '#fbbf24', font: 'bold 11px monospace' });
 
         // Source curve y_S(t')
         c.plotCurve(ctx, botPlane, (tp) => sourceSignal(tp, isAsym), 0, 3.5, { color: 'rgba(34, 211, 238, 0.75)', lineWidth: 2.3, dash: [5, 4] });
-        c.drawLabel(ctx, 'y_S(t)', botPlane.toPxX(0.25) - 14, botPlane.toPxY(2.15), { color: '#22d3ee', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$y_S(t)$', botPlane.toPxX(0.25), botPlane.toPxY(2.15), { color: '#22d3ee', font: 'bold 10px monospace', align: 'center' });
 
         // Delayed point M curve y_M(t') = y_S(t' - τ)
         c.plotCurve(ctx, botPlane, (tp) => sourceSignal(tp - tau, isAsym), 0, 3.5, { color: '#fbbf24', lineWidth: 3.2 });
         if (tau + 0.3 <= 3.45) {
-          c.drawLabel(ctx, 'y_M(t)', botPlane.toPxX(tau + 0.25) - 14, botPlane.toPxY(2.15), { color: '#fbbf24', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$y_M(t)$', botPlane.toPxX(tau + 0.25), botPlane.toPxY(2.15), { color: '#fbbf24', font: 'bold 10px monospace', align: 'center' });
         }
 
         // Delay arrow +τ from 0 to τ
         if (tau <= 3.4) {
           c.drawHalfTangentArrow(ctx, botPlane, 0.02, 1.35, tau - 0.02, 1.35, '#c084fc');
           const midT = 0.5 * tau;
-          c.drawLabel(ctx, `+τ = ${tau.toFixed(2)}s`, botPlane.toPxX(midT) - 28, botPlane.toPxY(1.52), { color: '#c084fc', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$+\\tau = ${tau.toFixed(2)}\\text{ s}$`, botPlane.toPxX(midT), botPlane.toPxY(1.52), { color: '#c084fc', font: 'bold 10px monospace', align: 'center' });
         }
 
         // Live time cursor t on bottom temporal graph
@@ -710,10 +713,10 @@
         const elTm = hostEl.querySelector('#mVal_tminus');
         const elYm = hostEl.querySelector('#mVal_ym');
         const tMinus = t - tau;
-        if (elTau) elTau.textContent = `${tau.toFixed(2)} s`;
-        if (elInt) elInt.textContent = `[${tau.toFixed(2)}, ${(tau + dtS).toFixed(2)}] s`;
-        if (elTm) elTm.textContent = `${tMinus >= 0 ? '+' : ''}${tMinus.toFixed(2)} s`;
-        if (elYm) elYm.textContent = `+${yNow.toFixed(2)} cm`;
+        if (elTau) api.renderTex(elTau, `${tau.toFixed(2)}\\text{ s}`);
+        if (elInt) api.renderTex(elInt, `[${tau.toFixed(2)},\\; ${(tau + dtS).toFixed(2)}]\\text{ s}`);
+        if (elTm) api.renderTex(elTm, `${tMinus >= 0 ? '+' : ''}${tMinus.toFixed(2)}\\text{ s}`);
+        if (elYm) api.renderTex(elYm, `+${yNow.toFixed(2)}\\text{ cm}`);
       }
     }
 
@@ -869,7 +872,7 @@
     xmSlider.addEventListener('input', () => {
       state.xM = parseFloat(xmSlider.value);
       if (state.mode === 'delay') {
-        probeLabel.innerHTML = `النقطة المدروسة: <b class="text-emerald-300 font-mono" dir="ltr">x_M = ${state.xM.toFixed(2)} m</b>`;
+        api.setMathHtml(probeLabel, `النقطة المدروسة: <b class="text-emerald-300 font-bold" dir="ltr">$x_M = ${state.xM.toFixed(2)}\\text{ m}$</b>`);
       }
       drawFrame();
     });

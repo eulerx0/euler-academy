@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSpherePlaneLinePositions">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 الأوضاع الهندسية للفلكة $(S(\\Omega,R))$: التقاطع مع مستوى ($r=\\sqrt{R^2-d^2}$)، المستوى المماس $(T)$، والمستقيم</span>
-                      <span class="text-[11px] font-mono text-cyan-400">d &lt; R =&gt; r=sqrt(R^2-d^2) | Tangent: OmegaA . AM = 0</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$d \\lt R \\implies r=\\sqrt{R^{2}-d^{2}} \\;\\mid\\; \\text{Tangent}: \\text{OmegaA} . AM = 0$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -51,7 +51,7 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax2', `
 
                         <!-- Left Panel: Sphere + Cutting Plane Circle + Right Triangle (d, r, R) + Tangent Plane (x: 12..366) -->
                         <rect x="12" y="12" width="354" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="189" y="30" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Intersection (S) et (P) + Tangente en A</text>
+                        <foreignObject x="48" y="17.8" width="282.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Intersection} (S) \\text{et} (P) + \\text{Tangente en} A"></div></foreignObject>
 
                         <!-- Sphere (center 172, 134, radius 74) -->
                         <circle cx="172" cy="134" r="74" fill="url(#sphGradM11)" stroke="#38bdf8" stroke-width="1.8"/>
@@ -66,9 +66,9 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax2', `
 
                         <!-- Right Triangle Omega - H - M (M at right edge of circle: 232, 92) -->
                         <circle cx="172" cy="134" r="3.6" fill="#f43f5e" stroke="#ffffff" stroke-width="1"/>
-                        <text x="152" y="145" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace">Omega</text>
+                        <foreignObject x="152" y="133.4" width="57.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\Omega"></div></foreignObject>
                         <circle cx="172" cy="92" r="3.2" fill="#fbbf24"/>
-                        <text x="160" y="90" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">H</text>
+                        <foreignObject x="160" y="79.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="H"></div></foreignObject>
                         <circle cx="232" cy="92" r="3.2" fill="#34d399"/>
 
                         <line x1="172" y1="134" x2="172" y2="92" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="3,2"/>
@@ -76,16 +76,16 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax2', `
                         <line x1="172" y1="134" x2="232" y2="92" stroke="#f43f5e" stroke-width="1.8"/>
 
                         <polyline points="172,101 181,101 181,92" fill="none" stroke="#fde68a" stroke-width="1.2"/>
-                        <text x="176" y="118" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">d</text>
-                        <text x="200" y="88" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace">r</text>
-                        <text x="207" y="121" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace">R</text>
+                        <foreignObject x="176" y="107.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="d"></div></foreignObject>
+                        <foreignObject x="200" y="77.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="r"></div></foreignObject>
+                        <foreignObject x="207" y="110.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="R"></div></foreignObject>
 
                         <!-- Tangent point A at bottom (172, 208) and Tangent Plane (T) -->
                         <circle cx="172" cy="208" r="3.4" fill="#a855f7" stroke="#ffffff" stroke-width="1"/>
                         <line x1="172" y1="134" x2="172" y2="208" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="3,2"/>
                         <line x1="94" y1="208" x2="250" y2="208" stroke="#c084fc" stroke-width="2"/>
-                        <text x="256" y="211" fill="#e9d5ff" font-size="8.5" font-weight="bold" font-family="monospace">(T) en A</text>
-                        <text x="158" y="222" fill="#cbd5e1" font-size="7.8" font-family="monospace">A in (S): OmegaA . AM = 0</text>
+                        <foreignObject x="256" y="200.1" width="72.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e9d5ff;font-size:8.16px;font-weight:700;" data-svg-math="(T) \\text{en} A"></div></foreignObject>
+                        <foreignObject x="158" y="211.8" width="159.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:7.49px;" data-svg-math="A in (S): \\text{OmegaA} . AM = 0"></div></foreignObject>
 
                         <!-- Right Panel: Case Decision Grid (x: 378..668) -->
                         <rect x="378" y="12" width="290" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
@@ -93,17 +93,17 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax2', `
 
                         <!-- Sphere vs Plane -->
                         <rect x="392" y="42" width="262" height="86" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="523" y="57" fill="#67e8f9" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="middle">Sphere (S) et Plan (P) : comparer d et R</text>
-                        <text x="404" y="75" fill="#fda4af" font-size="7.8" font-weight="bold" font-family="monospace">d &gt; R  =&gt; Vide (aucune intersection)</text>
-                        <text x="404" y="93" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace">d = R  =&gt; Tangent en H (projete Omega)</text>
-                        <text x="404" y="111" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace">d &lt; R  =&gt; Cercle (H, r=sqrt(R^2-d^2))</text>
+                        <foreignObject x="395" y="46.1" width="256.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.97px;font-weight:700;" data-svg-math="\\text{Sphere} (S) \\text{et Plan} (P) : \\text{comparer} d \\text{et} R"></div></foreignObject>
+                        <foreignObject x="404" y="64.8" width="217.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.49px;font-weight:700;" data-svg-math="d \\gt R \\implies \\text{Vide} (\\text{aucune intersection})"></div></foreignObject>
+                        <foreignObject x="404" y="82.8" width="228.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.49px;font-weight:700;" data-svg-math="d = R \\implies \\text{Tangent en} H (\\text{projete} \\Omega )"></div></foreignObject>
+                        <foreignObject x="404" y="98.1" width="222.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.02px;font-weight:700;" data-svg-math="d \\lt R \\implies \\text{Cercle} (H, r=\\sqrt{R^{2}-d^{2}})"></div></foreignObject>
 
                         <!-- Sphere vs Line -->
                         <rect x="392" y="138" width="262" height="83" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
-                        <text x="523" y="153" fill="#fde68a" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="middle">Sphere (S) et Droite (D) : At^2+Bt+C=0</text>
-                        <text x="404" y="171" fill="#fda4af" font-size="7.8" font-weight="bold" font-family="monospace">delta &lt; 0 =&gt; Vide ((D) exterieure)</text>
-                        <text x="404" y="189" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace">delta = 0 =&gt; 1 point (Tangente)</text>
-                        <text x="404" y="207" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace">delta &gt; 0 =&gt; 2 points M(t1), M(t2)</text>
+                        <foreignObject x="401" y="142.1" width="244.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.97px;font-weight:700;" data-svg-math="\\text{Sphere} (S) \\text{et Droite} (D) : At^{2}+Bt+C=0"></div></foreignObject>
+                        <foreignObject x="404" y="160.8" width="206.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.49px;font-weight:700;" data-svg-math="\\delta \\lt 0 \\implies \\text{Vide} ((D) \\text{exterieure})"></div></foreignObject>
+                        <foreignObject x="404" y="178.8" width="190.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.49px;font-weight:700;" data-svg-math="\\delta = 0 \\implies 1 \\text{point} (\\text{Tangente})"></div></foreignObject>
+                        <foreignObject x="404" y="196.8" width="206.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.49px;font-weight:700;" data-svg-math="\\delta \\gt 0 \\implies 2 \\text{points} M(t_{1}), M(t_{2})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

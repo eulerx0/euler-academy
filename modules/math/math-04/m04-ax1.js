@@ -32,7 +32,7 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardPrimitiveFamily">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📐 التأويل الهندسي لعائلة الدوال الأصلية $F(x) + k$ وتعيين الدالة الوحيدة التي تمر من $A(x_0, y_0)$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">F'(x0) = G'(x0) = f(x0)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$F'(x_{0}) = G'(x_{0}) = f(x_{0})$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 230" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -45,8 +45,8 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax1', `
                         <!-- Axes -->
                         <line x1="65" y1="194" x2="386" y2="194" stroke="#475569" stroke-width="1.6" marker-end="url(#arrM4Ax)"/>
                         <line x1="75" y1="204" x2="75" y2="20" stroke="#475569" stroke-width="1.6" marker-end="url(#arrM4Ax)"/>
-                        <text x="394" y="198" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">x</text>
-                        <text x="64" y="22" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="394" y="183.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="14" y="7.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Vertical projection x0 -->
                         <line x1="215" y1="36" x2="215" y2="194" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
@@ -56,7 +56,7 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax1', `
                         <!-- Top curve (k > 0) -->
                         <path d="M 95 92 Q 215 62 348 34" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,4"/>
                         <line x1="175" y1="73" x2="255" y2="55" stroke="#c084fc" stroke-width="1.5"/>
-                        <text x="355" y="38" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace">k &gt; 0</text>
+                        <foreignObject x="355" y="25.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="k \\gt 0"></div></foreignObject>
 
                         <!-- Selected Unique Curve F0 passing through A(x0, y0) -->
                         <path d="M 95 134 Q 215 104 348 76" fill="none" stroke="#34d399" stroke-width="3"/>
@@ -64,23 +64,23 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax1', `
                         <circle cx="215" cy="106" r="5" fill="#fbbf24" stroke="#020617" stroke-width="1.5"/>
                         <line x1="75" y1="106" x2="215" y2="106" stroke="#fbbf24" stroke-width="1.1" stroke-dasharray="3,3"/>
                         <text x="64" y="110" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">y0</text>
-                        <text x="225" y="96" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace">A(x0,y0)</text>
-                        <text x="355" y="80" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace">F0(x)</text>
+                        <foreignObject x="225" y="82.4" width="83.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="A(x_{0},y_{0})"></div></foreignObject>
+                        <foreignObject x="355" y="66.4" width="62.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="F0(x)"></div></foreignObject>
 
                         <!-- Bottom curve (k < 0) -->
                         <path d="M 95 176 Q 215 146 348 118" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="5,4"/>
                         <line x1="175" y1="157" x2="255" y2="139" stroke="#c084fc" stroke-width="1.5"/>
-                        <text x="355" y="122" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace">k &lt; 0</text>
+                        <foreignObject x="355" y="109.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="k \\lt 0"></div></foreignObject>
 
                         <!-- Right Summary Box -->
                         <rect x="444" y="20" width="222" height="186" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.4"/>
-                        <text x="555" y="44" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Famille F(x) + k</text>
+                        <foreignObject x="480" y="29.7" width="150.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Famille} F(x) + k"></div></foreignObject>
                         <line x1="460" y1="58" x2="650" y2="58" stroke="#334155" stroke-width="1"/>
-                        <text x="555" y="84" fill="#67e8f9" font-size="10.5" font-family="monospace" text-anchor="middle">Translation verticale k*j</text>
+                        <foreignObject x="450.5" y="70.4" width="209.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;" data-svg-math="\\text{Translation verticale} k \\cdot j"></div></foreignObject>
                         <text x="555" y="110" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Tangentes paralleles</text>
-                        <text x="555" y="132" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Meme pente f(x0)</text>
+                        <foreignObject x="485.5" y="119.1" width="139.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;" data-svg-math="\\text{Meme pente} f(x_{0})"></div></foreignObject>
                         <line x1="460" y1="152" x2="650" y2="152" stroke="#334155" stroke-width="1"/>
-                        <text x="555" y="178" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Unicite par F0(x0)=y0</text>
+                        <foreignObject x="465" y="164.4" width="180.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Unicite par} F0(x_{0})=y_{0}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

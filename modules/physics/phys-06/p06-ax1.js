@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCapacitorRulesAndAssoc">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚡ اصطلاح المستقبل للمكثف، منحنى المولد المؤمثل للتيار، وتجميعي التوازي والتوالي</span>
-                      <span class="text-[11px] font-mono text-cyan-400">q = C.uC | i = C.(duC/dt)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$q = C.u_C \\;\\mid\\; i = C.(duC/dt)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,22 +53,22 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax1', `
 
                         <!-- Left Panel: Receptor Convention & Linear Charge Graph -->
                         <rect x="12" y="12" width="320" height="210" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="32" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Convention Recepteur &amp; uC(t)</text>
+                        <foreignObject x="57" y="18.4" width="230.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Convention Recepteur} \\&amp; u_C(t)"></div></foreignObject>
                         <line x1="26" y1="42" x2="318" y2="42" stroke="#334155" stroke-width="1"/>
 
                         <!-- Capacitor Symbol with current i and voltage uC -->
                         <line x1="56" y1="74" x2="158" y2="74" stroke="#94a3b8" stroke-width="2"/>
                         <line x1="88" y1="74" x2="108" y2="74" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrP6Cyan)"/>
-                        <text x="96" y="63" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">i</text>
+                        <foreignObject x="56" y="50.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="i"></div></foreignObject>
                         <line x1="158" y1="56" x2="158" y2="92" stroke="#cbd5e1" stroke-width="3"/>
                         <line x1="170" y1="56" x2="170" y2="92" stroke="#cbd5e1" stroke-width="3"/>
                         <line x1="170" y1="74" x2="272" y2="74" stroke="#94a3b8" stroke-width="2"/>
-                        <text x="148" y="96" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">+q</text>
-                        <text x="180" y="96" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="start">-q</text>
+                        <foreignObject x="98" y="83.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="+q"></div></foreignObject>
+                        <foreignObject x="180" y="83.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="-q"></div></foreignObject>
 
                         <!-- Voltage arrow opposite to current -->
                         <line x1="196" y1="112" x2="132" y2="112" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrP6Amber)"/>
-                        <text x="164" y="128" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">uC (oppose a i)</text>
+                        <foreignObject x="98" y="115.1" width="132.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="u_C (\\text{oppose} a i)"></div></foreignObject>
 
                         <!-- Bottom mini graph uC(t) = (I0/C)*t -->
                         <line x1="26" y1="138" x2="318" y2="138" stroke="#334155" stroke-width="1"/>
@@ -77,7 +77,7 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax1', `
                         <line x1="76" y1="204" x2="246" y2="152" stroke="#22d3ee" stroke-width="2.4"/>
                         <text x="296" y="216" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t (s)</text>
                         <text x="66" y="156" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">uC</text>
-                        <text x="252" y="160" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace">uC=(I0/C)t</text>
+                        <foreignObject x="252" y="147.8" width="91.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="u_C=(I_{0}/C)t"></div></foreignObject>
 
                         <!-- Right Panel: Parallel & Series Associations -->
                         <rect x="348" y="12" width="320" height="210" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
@@ -98,8 +98,8 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax1', `
                         <line x1="442" y1="68" x2="442" y2="104" stroke="#94a3b8" stroke-width="1.8"/>
                         <line x1="442" y1="86" x2="460" y2="86" stroke="#94a3b8" stroke-width="1.8"/>
 
-                        <text x="476" y="76" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace">Parallele (u = Cte)</text>
-                        <text x="476" y="102" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace">C_eq = C1 + C2</text>
+                        <foreignObject x="476" y="63.8" width="149.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Parallele} (u = Cte)"></div></foreignObject>
+                        <foreignObject x="476" y="88.4" width="126.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="C_{eq} = C_{1} + C_{2}"></div></foreignObject>
 
                         <line x1="362" y1="130" x2="654" y2="130" stroke="#334155" stroke-width="1"/>
 
@@ -112,8 +112,8 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax1', `
                         <line x1="438" y1="166" x2="438" y2="186" stroke="#fbbf24" stroke-width="2.4"/>
                         <line x1="438" y1="176" x2="462" y2="176" stroke="#94a3b8" stroke-width="1.8"/>
 
-                        <text x="476" y="166" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace">Serie (q = Cte)</text>
-                        <text x="476" y="192" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace">1/C_eq = 1/C1 + 1/C2</text>
+                        <foreignObject x="476" y="153.8" width="123.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Serie} (q = Cte)"></div></foreignObject>
+                        <foreignObject x="476" y="179.1" width="162.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="1/C_{eq} = 1/C_{1} + 1/C_{2}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

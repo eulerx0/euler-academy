@@ -50,7 +50,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardDoublePeriodicity">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>〰️ التمييز المنهجي القاطع بين قراءة الدور $T$ (على محور الزمن) وطول الموجة $\\lambda$ (على محور المسافة)</span>
-                      <span class="text-[11px] font-mono text-amber-400">lambda = v * T = v / N</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\lambda = v \\cdot T = v / N$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -74,39 +74,39 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax1', `
                         </defs>
 
                         <!-- Top panel: Temporal curve y_M(t) -->
-                        <text x="20" y="18" fill="#67e8f9" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="start">1) Oscillogramme y_M(t) -&gt; Mesure de T</text>
+                        <foreignObject x="20" y="3" width="323.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:11.04px;font-weight:700;" data-svg-math="1) \\text{Oscillogramme} y_M(t) \\to \\text{Mesure de} T"></div></foreignObject>
                         <line x1="65" y1="92" x2="455" y2="92" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP2Ax)"/>
                         <line x1="65" y1="126" x2="65" y2="52" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP2Ax)"/>
-                        <text x="466" y="96" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">t (ms)</text>
+                        <foreignObject x="466" y="81.7" width="71.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="t (ms)"></div></foreignObject>
                         <!-- Sine wave period = 120px, peaks at 95, 215, 335 -->
                         <path d="M 65 92 C 75 60, 85 60, 95 60 C 115 60, 135 124, 155 124 C 175 124, 195 60, 215 60 C 235 60, 255 124, 275 124 C 295 124, 315 60, 335 60 C 355 60, 375 124, 395 124 C 410 124, 420 100, 430 92" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
                         <!-- Period T bracket -->
                         <line x1="95" y1="50" x2="95" y2="62" stroke="#22d3ee" stroke-width="1.2"/>
                         <line x1="215" y1="50" x2="215" y2="62" stroke="#22d3ee" stroke-width="1.2"/>
                         <line x1="100" y1="53" x2="210" y2="53" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrCyan2Head)"/>
-                        <text x="155" y="45" fill="#22d3ee" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">T</text>
+                        <foreignObject x="115" y="30.7" width="80.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:10.56px;font-weight:700;" data-svg-math="T"></div></foreignObject>
 
                         <!-- Bottom panel: Spatial curve y(x) -->
-                        <text x="20" y="146" fill="#fde68a" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="start">2) Aspect spatial y(x) -&gt; Mesure de lambda</text>
+                        <foreignObject x="20" y="131" width="354.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:11.04px;font-weight:700;" data-svg-math="2) \\text{Aspect spatial} y(x) \\to \\text{Mesure de} \\lambda"></div></foreignObject>
                         <line x1="65" y1="216" x2="455" y2="216" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP2Ax)"/>
                         <line x1="65" y1="252" x2="65" y2="176" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP2Ax)"/>
-                        <text x="466" y="220" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">x (m)</text>
+                        <foreignObject x="466" y="205.7" width="63.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="x (m)"></div></foreignObject>
                         <path d="M 65 216 C 75 184, 85 184, 95 184 C 115 184, 135 248, 155 248 C 175 248, 195 184, 215 184 C 235 184, 255 248, 275 248 C 295 248, 315 184, 335 184 C 355 184, 375 248, 395 248 C 410 248, 420 224, 430 216" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
                         <!-- 2*lambda precision bracket -->
                         <line x1="95" y1="175" x2="95" y2="186" stroke="#fbbf24" stroke-width="1.2"/>
                         <line x1="335" y1="175" x2="335" y2="186" stroke="#fbbf24" stroke-width="1.2"/>
                         <line x1="100" y1="178" x2="330" y2="178" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#arrAmber2Head)"/>
-                        <text x="215" y="170" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">d = 2 * lambda (3 cretes)</text>
+                        <foreignObject x="106.5" y="155.7" width="217.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:10.56px;font-weight:700;" data-svg-math="d = 2 \\cdot \\lambda (3 \\text{cretes})"></div></foreignObject>
 
                         <!-- Right Summary Box -->
                         <rect x="520" y="42" width="144" height="190" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                         <text x="592" y="70" fill="#34d399" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">Loi Fondamentale</text>
                         <line x1="534" y1="84" x2="650" y2="84" stroke="#334155" stroke-width="1"/>
-                        <text x="592" y="112" fill="#fde68a" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">lambda = v * T</text>
-                        <text x="592" y="138" fill="#67e8f9" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">lambda = v / N</text>
+                        <foreignObject x="520" y="96.4" width="144.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:11.52px;font-weight:700;" data-svg-math="\\lambda = v \\cdot T"></div></foreignObject>
+                        <foreignObject x="520" y="122.4" width="144.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.52px;font-weight:700;" data-svg-math="\\lambda = v / N"></div></foreignObject>
                         <line x1="534" y1="158" x2="650" y2="158" stroke="#334155" stroke-width="1"/>
-                        <text x="592" y="182" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">k cretes =&gt; (k-1)*lam</text>
-                        <text x="592" y="206" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">f = 1/T [Hz]</text>
+                        <foreignObject x="506" y="168.4" width="172.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="k \\text{cretes} \\implies (k-1) \\cdot lam"></div></foreignObject>
+                        <foreignObject x="534" y="192.4" width="116.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="f = 1/T [Hz]"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

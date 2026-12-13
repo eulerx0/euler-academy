@@ -40,7 +40,7 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCapacitorEnergyAndBalance">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 منحنى الطاقة الكهربائية المخزونة $E_e(t)$ في الشحن والتفريغ، والحصيلة الطاقية للمولد والمقاومة</span>
-                      <span class="text-[11px] font-mono text-cyan-400">tau_E = tau/2 | E_e(tau)=0.40Emax | Rendement = 50%</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$tau_E = \\tau /2 \\;\\mid\\; E_e(\\tau )=0.40Emax \\;\\mid\\; \\text{Rendement} = 50\\%$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax3', `
                         <rect x="12" y="12" width="328" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <line x1="48" y1="198" x2="330" y2="198" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP6Ax3)"/>
                         <line x1="58" y1="210" x2="58" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP6Ax3)"/>
-                        <text x="333" y="190" fill="#94a3b8" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="283" y="177.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:9.12px;font-weight:700;" data-svg-math="t"></div></foreignObject>
                         <text x="48" y="30" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">Ee</text>
 
                         <!-- Horizontal guides: Emax, 0.40 Emax, 0.135 Emax -->
@@ -71,30 +71,30 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax3', `
                         <line x1="58" y1="52" x2="83" y2="198" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3"/>
                         <line x1="108" y1="52" x2="108" y2="198" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
                         <line x1="308" y1="52" x2="308" y2="198" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
-                        <text x="83" y="213" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">tau/2</text>
-                        <text x="108" y="213" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">tau</text>
-                        <text x="308" y="213" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">5.tau</text>
+                        <foreignObject x="43" y="202.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="\\tau /2"></div></foreignObject>
+                        <foreignObject x="68" y="201.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
+                        <foreignObject x="268" y="201.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="5.\\tau"></div></foreignObject>
 
                         <!-- Exact scaled Charge curve: Emax*(1-e^-u)^2 -->
                         <path d="M 58.0,198.0 L 63.0,196.7 L 68.0,193.2 L 73.0,188.2 L 78.0,182.1 L 83.0,175.4 L 88.0,168.3 L 93.0,161.0 L 98.0,153.7 L 103.0,146.6 L 108.0,139.7 L 113.0,133.0 L 118.0,126.7 L 123.0,120.7 L 128.0,115.1 L 133.0,109.9 L 138.0,105.0 L 143.0,100.5 L 148.0,96.3 L 153.0,92.4 L 158.0,88.8 L 163.0,85.6 L 168.0,82.6 L 173.0,79.8 L 178.0,77.3 L 183.0,75.0 L 188.0,72.9 L 193.0,71.0 L 198.0,69.2 L 203.0,67.6 L 208.0,66.2 L 213.0,64.9 L 218.0,63.7 L 223.0,62.6 L 228.0,61.6 L 233.0,60.7 L 238.0,59.9 L 243.0,59.1 L 248.0,58.5 L 253.0,57.9 L 258.0,57.3 L 263.0,56.8 L 268.0,56.3 L 273.0,55.9 L 278.0,55.6 L 283.0,55.2 L 288.0,54.9 L 293.0,54.6 L 298.0,54.4 L 303.0,54.2 L 308.0,54.0" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
                         <circle cx="108" cy="139.7" r="3.8" fill="#22d3ee"/>
-                        <text x="155" y="42" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace">Charge: Emax(1-e^-t/tau)^2</text>
+                        <foreignObject x="155" y="30.4" width="185.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Charge}: \\text{Emax}(1-e^-t/\\tau )^{2}"></div></foreignObject>
 
                         <!-- Exact scaled Discharge curve: Emax*e^(-2u) -->
                         <path d="M 58.0,52.0 L 63.0,78.5 L 68.0,100.1 L 73.0,117.9 L 78.0,132.4 L 83.0,144.3 L 88.0,154.0 L 93.0,162.0 L 98.0,168.5 L 103.0,173.9 L 108.0,178.2 L 113.0,181.8 L 118.0,184.8 L 123.0,187.2 L 128.0,189.1 L 133.0,190.7 L 138.0,192.0 L 143.0,193.1 L 148.0,194.0 L 153.0,194.7 L 158.0,195.3 L 163.0,195.8 L 168.0,196.2 L 173.0,196.5 L 178.0,196.8 L 183.0,197.0 L 188.0,197.2 L 193.0,197.3 L 198.0,197.5 L 203.0,197.6 L 208.0,197.6 L 213.0,197.7 L 218.0,197.8 L 223.0,197.8 L 228.0,197.8 L 233.0,197.9 L 238.0,197.9 L 243.0,197.9 L 248.0,197.9 L 253.0,197.9 L 258.0,198.0 L 263.0,198.0 L 268.0,198.0 L 273.0,198.0 L 278.0,198.0 L 283.0,198.0 L 288.0,198.0 L 293.0,198.0 L 298.0,198.0 L 303.0,198.0 L 308.0,198.0" fill="none" stroke="#f43f5e" stroke-width="2.3"/>
                         <circle cx="108" cy="178.2" r="3.8" fill="#f43f5e"/>
-                        <text x="155" y="176" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace">Decharge: Emax.e^-2t/tau</text>
+                        <foreignObject x="155" y="164.4" width="173.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Decharge}: \\text{Emax}.e^{-2t}/\\tau"></div></foreignObject>
 
                         <!-- Right Panel: Energy Balance & Efficiency Breakdown -->
                         <rect x="354" y="12" width="314" height="220" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
-                        <text x="511" y="34" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Bilan d'energie (Echelons E)</text>
+                        <foreignObject x="396" y="20.4" width="230.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Bilan} d'energie (\\text{Echelons} E)"></div></foreignObject>
                         <line x1="368" y1="46" x2="654" y2="46" stroke="#334155" stroke-width="1"/>
 
                         <!-- Generator Supply Bar (100% = CE^2) -->
-                        <text x="372" y="66" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace">Generateur: E_gen = C.E^2 (100%)</text>
+                        <foreignObject x="372" y="53.8" width="233.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Generateur}: E_{gen} = C.E^{2} (100\\%)"></div></foreignObject>
                         <rect x="372" y="74" width="276" height="22" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="1.3"/>
                         <rect x="372" y="74" width="276" height="22" rx="5" fill="rgba(148,163,184,0.18)"/>
-                        <text x="510" y="89" fill="#f1f5f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">E_gen = E.Qmax = C.E^2</text>
+                        <foreignObject x="424" y="76.8" width="172.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f1f5f9;font-size:9.12px;font-weight:700;" data-svg-math="E_{gen} = E.Qmax = C.E^{2}"></div></foreignObject>
 
                         <!-- Split Arrows -->
                         <line x1="440" y1="98" x2="440" y2="116" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrP6Ax3)"/>
@@ -102,17 +102,17 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax3', `
 
                         <!-- Capacitor 50% vs Joule 50% -->
                         <rect x="372" y="122" width="134" height="44" rx="7" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.4"/>
-                        <text x="439" y="140" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Stockee (C): 50%</text>
-                        <text x="439" y="156" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">Emax = 1/2 C.E^2</text>
+                        <foreignObject x="372.5" y="127.8" width="133.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Stockee} (C): 50\\%"></div></foreignObject>
+                        <foreignObject x="375" y="144.4" width="128.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:8.64px;" data-svg-math="\\text{Emax} = 1/2 C.E^{2}"></div></foreignObject>
 
                         <rect x="514" y="122" width="134" height="44" rx="7" fill="rgba(244,63,94,0.12)" stroke="#f43f5e" stroke-width="1.4"/>
-                        <text x="581" y="140" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Effet Joule (R): 50%</text>
-                        <text x="581" y="156" fill="#e2e8f0" font-size="9" font-family="monospace" text-anchor="middle">E_J = 1/2 C.E^2</text>
+                        <foreignObject x="501.5" y="127.8" width="159.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Effet Joule} (R): 50\\%"></div></foreignObject>
+                        <foreignObject x="520" y="144.4" width="122.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:8.64px;" data-svg-math="E_J = 1/2 C.E^{2}"></div></foreignObject>
 
                         <!-- Summary line -->
                         <line x1="368" y1="184" x2="654" y2="184" stroke="#334155" stroke-width="1"/>
-                        <text x="511" y="202" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Rendement rho = Emax / E_gen = 50%</text>
-                        <text x="511" y="218" fill="#cbd5e1" font-size="8.8" font-family="monospace" text-anchor="middle">Decharge: 100% -&gt; Joule | E_J = E_e(t1) - E_e(t2)</text>
+                        <foreignObject x="392" y="190.4" width="238.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Rendement} \\rho = \\text{Emax} / E_{gen} = 50\\%"></div></foreignObject>
+                        <foreignObject x="349.5" y="206.4" width="323.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.45px;" data-svg-math="\\text{Decharge}: 100\\% \\to \\text{Joule} \\;\\mid\\; E_J = E_e(t_{1}) - E_e(t_{2})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

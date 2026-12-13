@@ -47,18 +47,18 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCobwebSuite">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 القراءة الهندسية لتقارب $u_{n+1} = f(u_n)$ عبر تقاطع $(C_f)$ والمستقيم $(\\Delta): y = x$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Position relative Cf vs y = x</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Position relative} \\mathcal{C}_f \\text{vs} y = x$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 230" class="w-full h-auto">
                         <!-- Left Panel: Monotone Cobweb convergence -->
                         <rect x="16" y="16" width="314" height="198" rx="12" fill="rgba(34,211,238,0.04)" stroke="#1e293b" stroke-width="1.3"/>
-                        <text x="173" y="36" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">1. Escalier sur Cf &gt; y = x (Croissante)</text>
+                        <foreignObject x="12" y="21.7" width="322.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="1. \\text{Escalier sur} \\mathcal{C}_f \\gt y = x (\\text{Croissante})"></div></foreignObject>
                         <line x1="42" y1="184" x2="306" y2="184" stroke="#475569" stroke-width="1.3"/>
                         <line x1="56" y1="194" x2="56" y2="50" stroke="#475569" stroke-width="1.3"/>
                         <!-- Line y = x: (56, 184) to (200, 40) -->
                         <line x1="56" y1="184" x2="290" y2="48" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4,3"/>
-                        <text x="275" y="66" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="end">y=x</text>
+                        <foreignObject x="225" y="53.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;" data-svg-math="y=x"></div></foreignObject>
                         <!-- Curve Cf above y=x from x=56..230 intersecting y=x at (230, 83) -->
                         <path d="M 56 142 C 110 100, 175 88, 286 68" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
                         <text x="292" y="84" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">Cf</text>
@@ -68,7 +68,7 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax3', `
                         <line x1="230" y1="83" x2="230" y2="184" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <text x="80" y="200" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">u0</text>
                         <text x="155" y="200" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">u1</text>
-                        <text x="230" y="200" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">l</text>
+                        <foreignObject x="190" y="186.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="l"></div></foreignObject>
 
                         <!-- Right Panel: Two fixed points & Filtering -->
                         <rect x="350" y="16" width="314" height="198" rx="12" fill="rgba(16,185,129,0.04)" stroke="#1e293b" stroke-width="1.3"/>
@@ -85,9 +85,9 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax3', `
                         <circle cx="590" cy="72" r="4.5" fill="#fb7185"/>
                         <line x1="430" y1="162" x2="430" y2="184" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,2"/>
                         <line x1="590" y1="72" x2="590" y2="184" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="3,2"/>
-                        <text x="430" y="200" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">a1 (OK)</text>
+                        <foreignObject x="390" y="187.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="a1 (OK)"></div></foreignObject>
                         <text x="505" y="200" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">u0</text>
-                        <text x="590" y="200" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">a2 (Rejete)</text>
+                        <foreignObject x="537.5" y="187.1" width="105.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="a2 (\\text{Rejete})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

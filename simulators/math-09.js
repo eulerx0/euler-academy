@@ -11,22 +11,22 @@
   const C = () => global.EulerCanvas;
 
   const MODES_META = [
-    { id: 'order1', label: '1. الرتبة الأولى y\' = ay + b', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
+    { id: 'order1', label: '1. الرتبة الأولى $y\' = ay + b$', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
     { id: 'char-delta', label: '2. المميز $\\Delta$ والأنظمة الثلاثة', activeCls: 'bg-emerald-500 text-slate-950 shadow' },
     { id: 'ivp-2nd', label: '3. تزاوج الشرطين $y(0), y\'(0)$', activeCls: 'bg-amber-500 text-slate-950 shadow' },
     { id: 'reducible', label: '4. اختزال المعادلات بـ $z$', activeCls: 'bg-purple-500 text-slate-950 shadow' }
   ];
 
   const O1_PRESETS = {
-    neg: { a: -1, b: 2, eqLabel: 'y\' = -y + 2', title: '$y\' = -y + 2$' },
-    pos: { a: 0.5, b: -1, eqLabel: 'y\' = 0.5y - 1', title: '$y\' = \\frac{1}{2}y - 1$' },
-    two: { a: -1.5, b: 3, eqLabel: '2y\' + 3y = 6', title: '$2y\' + 3y = 6$' }
+    neg: { a: -1, b: 2, eqLabel: '$y\' = -y + 2$', title: '$y\' = -y + 2$' },
+    pos: { a: 0.5, b: -1, eqLabel: '$y\' = 0.5y - 1$', title: '$y\' = \\frac{1}{2}y - 1$' },
+    two: { a: -1.5, b: 3, eqLabel: '$2y\' + 3y = 6$', title: '$2y\' + 3y = 6$' }
   };
 
   const IVP_PRESETS = {
     damped: { a: 1, b: 4.25, tex: '$y\'\' + y\' + \\frac{17}{4}y = 0$', rootsTex: '$r = -\\frac{1}{2} \\pm 2i$' },
     undamped: { a: 0, b: 4, tex: '$y\'\' + 4y = 0$', rootsTex: '$r = \\pm 2i$' },
-    double: { a: 2, b: 1, tex: '$y\'\' + 2y\' + y = 0$', rootsTex: '$r_0 = -1$ (double)' }
+    double: { a: 2, b: 1, tex: '$y\'\' + 2y\' + y = 0$', rootsTex: '$r_0 = -1$ (مضاعف)' }
   };
 
   function metricCard(labelHtml, valId, initVal, valueCls = 'text-cyan-300') {
@@ -105,9 +105,7 @@
     ctx.fill();
     ctx.stroke();
 
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = 'bold 9.5px monospace';
-    ctx.fillText('Roots in C', bx + 8, by + 14);
+    C().drawLabel(ctx, 'الجذور في $\\mathbb{C}$', bx + 8, by + 14, { color: '#94a3b8', font: 'bold 9.5px monospace' });
 
     // Mini axes
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.35)';
@@ -224,7 +222,7 @@
                   <button type="button" id="m9PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="m9ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="m9StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">y(0) = 0.00 | y'(0) = +2.00</span>
+                <span id="m9StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">$y(0) = 0.00 \;\mid\; y'(0) = +2.00$</span>
               </div>
 
               <div>
@@ -326,7 +324,7 @@
         `;
         legend.innerHTML = `
           <span>عائلة الحلول للمعادلة <bdi class="math-inline" dir="ltr">${p.title}</bdi> حول الحل الثابت <bdi class="math-inline" dir="ltr">$y = -\\frac{b}{a} = 2$</bdi></span>
-          <span class="font-mono text-cyan-300" dir="ltr">${p.eqLabel}</span>
+          <span class="text-cyan-300" dir="ltr">${p.eqLabel}</span>
         `;
         sliderLabel.innerHTML = 'الشرط البدئي <bdi class="math-inline" dir="ltr">$y_0 = y(0)$</bdi>:';
         metricsGrid.innerHTML = [
@@ -354,13 +352,13 @@
           <button type="button" data-m9-d="pure" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${isPure ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$y\'\' + b y = 0$ ($a=0$)</button>
         `;
         legend.innerHTML = isPure
-          ? `<span>تذبذب دوري خالص للمعادلة <bdi class="math-inline" dir="ltr">$y'' + b y = 0$</bdi> ($a = 0, b \\gt 0$) بشروط <bdi class="math-inline" dir="ltr">$y(0)=1,\\; y'(0)=2$</bdi></span><span class="font-mono text-emerald-300" dir="ltr">a = 0, r = +-i sqrt(b)</span>`
-          : `<span>انتقال مستمر للمعادلة <bdi class="math-inline" dir="ltr">$y'' + 2y' + b y = 0$</bdi> عبر المميز <bdi class="math-inline" dir="ltr">$\\Delta = 4(1 - b)$</bdi> بشروط <bdi class="math-inline" dir="ltr">$y(0)=1,\\; y'(0)=2$</bdi></span><span class="font-mono text-emerald-300" dir="ltr">y'' + 2y' + b*y = 0</span>`;
+          ? `<span>تذبذب دوري خالص للمعادلة <bdi class="math-inline" dir="ltr">$y'' + b y = 0$</bdi> ($a = 0, b \\gt 0$) بشروط <bdi class="math-inline" dir="ltr">$y(0)=1,\\; y'(0)=2$</bdi></span><span class="text-emerald-300" dir="ltr">$a = 0,\\; r = \\pm i\\sqrt{b}$</span>`
+          : `<span>انتقال مستمر للمعادلة <bdi class="math-inline" dir="ltr">$y'' + 2y' + b y = 0$</bdi> عبر المميز <bdi class="math-inline" dir="ltr">$\\Delta = 4(1 - b)$</bdi> بشروط <bdi class="math-inline" dir="ltr">$y(0)=1,\\; y'(0)=2$</bdi></span><span class="text-emerald-300" dir="ltr">$y'' + 2y' + by = 0$</span>`;
         sliderLabel.innerHTML = isPure ? 'المعامل الموجب <bdi class="math-inline" dir="ltr">$b = \\omega^2$</bdi>:' : 'الوسيط <bdi class="math-inline" dir="ltr">$b$</bdi> (الحالة الحرجة عند $b = 1$):';
         metricsGrid.innerHTML = [
           metricCard('المميز <bdi class="math-inline" dir="ltr">$\\Delta = a^2 - 4b$</bdi>:', 'm9Val_delta', '-16.00', 'text-amber-300'),
           metricCard('نوع النظام:', 'm9Val_regime', 'تذبذبي مخمد', 'text-purple-300'),
-          metricCard('جذور المميزة $r_{1,2}$:', 'm9Val_roots', '-1.00 +- 2.00i', 'text-cyan-300'),
+          metricCard('جذور المميزة $r_{1,2}$:', 'm9Val_roots', '$-1.00 \\pm 2.00i$', 'text-cyan-300'),
           metricCard('ثوابت الحل ($\\alpha, \\beta$):', 'm9Val_ab', '1.00 , 1.50', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
@@ -386,7 +384,7 @@
         `;
         legend.innerHTML = `
           <span>تأثير تغيّر الميل البدئي <bdi class="math-inline" dir="ltr">$y'(0)$</bdi> على المماس وعلى <bdi class="math-inline" dir="ltr">$(\\alpha, \\beta)$</bdi> للمعادلة <bdi class="math-inline" dir="ltr">${pr.tex}</bdi></span>
-          <span class="font-mono text-amber-300" dir="ltr">Tangent at x=0</span>
+          <span class="text-amber-300">المماس عند $x = 0$</span>
         `;
         sliderLabel.innerHTML = 'الميل البدئي <bdi class="math-inline" dir="ltr">$y\'(0)$</bdi> (معامل توجيه المماس عند $0$):';
         metricsGrid.innerHTML = [
@@ -411,19 +409,19 @@
           <button type="button" data-m9-red="deriv" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.redKey === 'deriv' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$y\'\' + 2y\' = 0$ ($z = y\'$)</button>
         `;
         legend.innerHTML = state.redKey === 'affine'
-          ? `<span>المعادلة غير المتجانسة <bdi class="math-inline" dir="ltr">$y'+y=x+1$</bdi>: تقترب كل الحلول من المقارب المائل <bdi class="math-inline" dir="ltr">$\\varphi(x)=x$</bdi> عبر الفرق <bdi class="math-inline" dir="ltr">$z(x)=\\lambda e^{-x}$</bdi></span><span class="font-mono text-purple-300" dir="ltr">y = x + z(x)</span>`
-          : `<span>الرتبة الثانية بدون $y$: نضع <bdi class="math-inline" dir="ltr">$z = y'$</bdi> فنحل <bdi class="math-inline" dir="ltr">$z' + 2z = 0$</bdi> ثم نكامل مع $y(0)=1$</span><span class="font-mono text-cyan-300" dir="ltr">z = y', y'' + 2y' = 0</span>`;
+          ? `<span>المعادلة غير المتجانسة <bdi class="math-inline" dir="ltr">$y'+y=x+1$</bdi>: تقترب كل الحلول من المقارب المائل <bdi class="math-inline" dir="ltr">$\\varphi(x)=x$</bdi> عبر الفرق <bdi class="math-inline" dir="ltr">$z(x)=\\lambda e^{-x}$</bdi></span><span class="text-purple-300" dir="ltr">$y = x + z(x)$</span>`
+          : `<span>الرتبة الثانية بدون $y$: نضع <bdi class="math-inline" dir="ltr">$z = y'$</bdi> فنحل <bdi class="math-inline" dir="ltr">$z' + 2z = 0$</bdi> ثم نكامل مع $y(0)=1$</span><span class="text-cyan-300" dir="ltr">$z = y',\\; y'' + 2y' = 0$</span>`;
         sliderLabel.innerHTML = 'الوسيط التكاملي <bdi class="math-inline" dir="ltr">$\\lambda$</bdi>:';
         metricsGrid.innerHTML = state.redKey === 'affine'
           ? [
-              metricCard('المعادلة المختزلة في $z$:', 'm9Val_req', 'z\' + z = 0', 'text-purple-300'),
-              metricCard('الحل المساعد <bdi class="math-inline" dir="ltr">$z(x)$</bdi>:', 'm9Val_rz', '2.00*e^(-x)', 'text-emerald-300'),
+              metricCard('المعادلة المختزلة في $z$:', 'm9Val_req', "$z' + z = 0$", 'text-purple-300'),
+              metricCard('الحل المساعد <bdi class="math-inline" dir="ltr">$z(x)$</bdi>:', 'm9Val_rz', '$2.00\\,e^{-x}$', 'text-emerald-300'),
               metricCard('قيمة $y(0)$:', 'm9Val_ry0', '2.00', 'text-cyan-300'),
               metricCard('الفرق $y(2) - \\varphi(2)$:', 'm9Val_rdiff', '+0.271', 'text-amber-300')
             ].join('')
           : [
-              metricCard('المعادلة المختزلة في $z=y\'$:', 'm9Val_req', 'z\' = -2z', 'text-purple-300'),
-              metricCard('المشتقة <bdi class="math-inline" dir="ltr">$z(x) = y\'(x)$</bdi>:', 'm9Val_rz', '2.00*e^(-2x)', 'text-emerald-300'),
+              metricCard('المعادلة المختزلة في $z=y\'$:', 'm9Val_req', "$z' = -2z$", 'text-purple-300'),
+              metricCard('المشتقة <bdi class="math-inline" dir="ltr">$z(x) = y\'(x)$</bdi>:', 'm9Val_rz', '$2.00\\,e^{-2x}$', 'text-emerald-300'),
               metricCard('ثابت التكامل <bdi class="math-inline" dir="ltr">$y(0)=1 \\implies C$</bdi>:', 'm9Val_ry0', '2.00', 'text-cyan-300'),
               metricCard('النهاية <bdi class="math-inline" dir="ltr">$\\lim_{+\\infty} y(x)$</bdi>:', 'm9Val_rdiff', '+2.000', 'text-amber-300')
             ].join('');
@@ -466,7 +464,7 @@
 
         // Equilibrium asymptote y = -b/a
         c.drawLine(ctx, plane, -3, eqY, 7, eqY, { color: '#f59e0b', lineWidth: 2.0, dash: [7, 5] });
-        c.drawLabel(ctx, `y = -b/a = ${eqY}`, plane.toPxX(4.4), plane.toPxY(eqY) - 8, { color: '#fcd34d', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$y = -\\frac{b}{a} = ${eqY}$`, plane.toPxX(4.4), plane.toPxY(eqY) - 8, { color: '#fcd34d', font: 'bold 11px monospace' });
 
         // Particular curve
         const fn = (x) => lam * Math.exp(p.a * x) + eqY;
@@ -475,18 +473,18 @@
         // Tangent at x = 0
         drawTangentSegment(c, ctx, plane, 0, y0, yp0, 0.9, '#34d399');
         c.drawPoint(ctx, plane, 0, y0, { fill: '#f43f5e', radius: 6, stroke: '#ffffff' });
-        c.drawLabel(ctx, `(0, ${y0.toFixed(1)})`, plane.toPxX(0) + 10, plane.toPxY(y0) - 8, { color: '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$(0, ${y0.toFixed(1)})$`, plane.toPxX(0) + 10, plane.toPxY(y0) - 8, { color: '#fda4af', font: 'bold 11px monospace' });
 
-        sliderVal.textContent = `y0 = ${y0.toFixed(1)}`;
-        statusEq.textContent = `y(0) = ${y0.toFixed(2)} | y'(0) = ${yp0 >= 0 ? '+' : ''}${yp0.toFixed(2)}`;
+        api.renderTex(sliderVal, `y_0 = ${y0.toFixed(1)}`);
+        api.renderTex(statusEq, `y(0) = ${y0.toFixed(2)} \\;\\mid\\; y'(0) = ${yp0 >= 0 ? '+' : ''}${yp0.toFixed(2)}`);
         hostEl.querySelector('#m9Val_y0').textContent = y0.toFixed(2);
         hostEl.querySelector('#m9Val_yp0').textContent = `${yp0 >= 0 ? '+' : ''}${yp0.toFixed(2)}`;
         hostEl.querySelector('#m9Val_lam').textContent = lam.toFixed(2);
-        hostEl.querySelector('#m9Val_lim').textContent = Math.abs(lam) < 1e-4
-          ? `${eqY.toFixed(2)} (const)`
+        api.setMathHtml(hostEl.querySelector('#m9Val_lim'), Math.abs(lam) < 1e-4
+          ? `$ ${eqY.toFixed(2)}$ (ثابت)`
           : p.a < 0
-            ? `${eqY.toFixed(2)} (conv)`
-            : lam > 0 ? '+inf (div)' : '-inf (div)';
+            ? `$ ${eqY.toFixed(2)}$ (متقارب)`
+            : lam > 0 ? '$+\\infty$ (متباعد)' : '$-\\infty$ (متباعد)');
       } else if (state.mode === 'char-delta') {
         const a = state.dA;
         const b = state.dB;
@@ -499,22 +497,22 @@
         c.plotCurve(ctx, plane, sol.fn, -2, 7, { color: curveColor, lineWidth: 3.0, step: 0.03 });
         drawTangentSegment(c, ctx, plane, 0, 1, 2, 0.75, '#34d399');
         c.drawPoint(ctx, plane, 0, 1, { fill: '#f43f5e', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, 'y(0)=1, y\'(0)=2', plane.toPxX(0) + 10, plane.toPxY(1) + 14, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, "$y(0)=1,\\; y'(0)=2$", plane.toPxX(0) + 10, plane.toPxY(1) + 14, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
         drawComplexRootsBadge(ctx, W, H, sol);
 
-        sliderVal.textContent = `b = ${b.toFixed(2)}`;
-        statusEq.textContent = `a=${a}, b=${b.toFixed(2)} | Delta = ${sol.delta.toFixed(2)}`;
+        api.renderTex(sliderVal, `b = ${b.toFixed(2)}`);
+        api.renderTex(statusEq, `a = ${a},\\; b = ${b.toFixed(2)} \\;\\mid\\; \\Delta = ${sol.delta.toFixed(2)}`);
         hostEl.querySelector('#m9Val_delta').textContent = sol.delta.toFixed(2);
         hostEl.querySelector('#m9Val_regime').textContent = sol.regime === 'pos'
           ? 'حقيقي متمايز (لا دوري)'
           : sol.regime === 'zero'
             ? 'حالة حرجة (جذر مزدوج)'
             : a === 0 ? 'تذبذب دوري خالص' : 'تذبذب مخمد (عقدي)';
-        hostEl.querySelector('#m9Val_roots').textContent = sol.regime === 'zero'
-          ? `r0 = ${sol.r1.toFixed(2)} (double)`
+        api.renderTex(hostEl.querySelector('#m9Val_roots'), sol.regime === 'zero'
+          ? `r_0 = ${sol.r1.toFixed(2)}\\;(\\text{double})`
           : sol.regime === 'pos'
-            ? `${sol.r1.toFixed(2)} ; ${sol.r2.toFixed(2)}`
-            : `${sol.r1.toFixed(2)} +- ${sol.i1.toFixed(2)}i`;
+            ? `${sol.r1.toFixed(2)} \\;;\\; ${sol.r2.toFixed(2)}`
+            : `${sol.r1.toFixed(2)} \\pm ${sol.i1.toFixed(2)}i`);
         hostEl.querySelector('#m9Val_ab').textContent = `${sol.alpha.toFixed(2)} , ${sol.beta.toFixed(2)}`;
       } else if (state.mode === 'ivp-2nd') {
         const pr = IVP_PRESETS[state.ivpKey];
@@ -530,10 +528,10 @@
         c.plotCurve(ctx, plane, sol.fn, -2, 6.5, { color: '#f59e0b', lineWidth: 3.0, step: 0.03 });
         drawTangentSegment(c, ctx, plane, 0, state.ivpY0, state.ivpYp0, 0.85, '#22d3ee');
         c.drawPoint(ctx, plane, 0, state.ivpY0, { fill: '#f43f5e', radius: 6, stroke: '#ffffff' });
-        c.drawLabel(ctx, `slope y'(0) = ${state.ivpYp0.toFixed(1)}`, plane.toPxX(0) + 12, plane.toPxY(state.ivpY0) - 10, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `الميل $y'(0) = ${state.ivpYp0.toFixed(1)}$`, plane.toPxX(0) + 12, plane.toPxY(state.ivpY0) - 10, { color: '#67e8f9', font: 'bold 11px monospace' });
 
-        sliderVal.textContent = `y'(0) = ${state.ivpYp0.toFixed(1)}`;
-        statusEq.textContent = `y(0) = ${state.ivpY0.toFixed(1)} | y'(0) = ${state.ivpYp0.toFixed(1)}`;
+        api.renderTex(sliderVal, `y'(0) = ${state.ivpYp0.toFixed(1)}`);
+        api.renderTex(statusEq, `y(0) = ${state.ivpY0.toFixed(1)} \\;\\mid\\; y'(0) = ${state.ivpYp0.toFixed(1)}`);
         hostEl.querySelector('#m9Val_iy0').textContent = state.ivpY0.toFixed(2);
         hostEl.querySelector('#m9Val_iyp0').textContent = `${state.ivpYp0 >= 0 ? '+' : ''}${state.ivpYp0.toFixed(2)}`;
         hostEl.querySelector('#m9Val_ialpha').textContent = sol.alpha.toFixed(2);
@@ -549,13 +547,13 @@
           c.plotCurve(ctx, plane, (x) => lam * Math.exp(-x), -2.5, 6.5, { color: '#34d399', lineWidth: 1.8, dash: [3, 4], step: 0.04 });
           c.plotCurve(ctx, plane, (x) => x + lam * Math.exp(-x), -2.5, 6.5, { color: '#22d3ee', lineWidth: 3.0, step: 0.04 });
           c.drawPoint(ctx, plane, 0, lam, { fill: '#f43f5e', radius: 5.5, stroke: '#ffffff' });
-          c.drawLabel(ctx, 'phi(x) = x', plane.toPxX(3.1), plane.toPxY(3.1) - 10, { color: '#fcd34d', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, 'y(x) = x + z(x)', plane.toPxX(1.2), plane.toPxY(1.2 + lam * Math.exp(-1.2)) - 12, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$\\varphi(x) = x$', plane.toPxX(3.1), plane.toPxY(3.1) - 10, { color: '#fcd34d', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$y(x) = x + z(x)$', plane.toPxX(1.2), plane.toPxY(1.2 + lam * Math.exp(-1.2)) - 12, { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
-          sliderVal.textContent = `lam = ${lam.toFixed(1)}`;
-          statusEq.textContent = `y(x) = x + (${lam.toFixed(1)})*e^(-x)`;
-          hostEl.querySelector('#m9Val_req').textContent = 'z\' + z = 0';
-          hostEl.querySelector('#m9Val_rz').textContent = `${lam.toFixed(2)}*e^(-x)`;
+          api.renderTex(sliderVal, `\\lambda = ${lam.toFixed(1)}`);
+          api.renderTex(statusEq, `y(x) = x + (${lam.toFixed(1)})e^{-x}`);
+          api.renderTex(hostEl.querySelector('#m9Val_req'), "z' + z = 0");
+          api.renderTex(hostEl.querySelector('#m9Val_rz'), `${lam.toFixed(2)}\\,e^{-x}`);
           hostEl.querySelector('#m9Val_ry0').textContent = lam.toFixed(2);
           hostEl.querySelector('#m9Val_rdiff').textContent = `${(lam * Math.exp(-2)).toFixed(3)}`;
         } else {
@@ -566,13 +564,13 @@
           c.plotCurve(ctx, plane, fnZ, -2.5, 6.5, { color: '#34d399', lineWidth: 2.0, dash: [4, 3], step: 0.04 });
           c.plotCurve(ctx, plane, fnY, -2.5, 6.5, { color: '#22d3ee', lineWidth: 3.0, step: 0.04 });
           c.drawPoint(ctx, plane, 0, 1, { fill: '#f43f5e', radius: 5.5, stroke: '#ffffff' });
-          c.drawLabel(ctx, `y_inf = ${cst.toFixed(2)}`, plane.toPxX(3.8), plane.toPxY(cst) - 8, { color: '#fcd34d', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, 'z(x) = y\'(x)', plane.toPxX(0.35), plane.toPxY(fnZ(0.35)) + 14, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$y_{\\infty} = ${cst.toFixed(2)}$`, plane.toPxX(3.8), plane.toPxY(cst) - 8, { color: '#fcd34d', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, "$z(x) = y'(x)$", plane.toPxX(0.35), plane.toPxY(fnZ(0.35)) + 14, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
-          sliderVal.textContent = `lam = ${lam.toFixed(1)}`;
-          statusEq.textContent = `z(x) = (${lam.toFixed(1)})*e^(-2x) | y(0)=1`;
-          hostEl.querySelector('#m9Val_req').textContent = 'z\' = -2z';
-          hostEl.querySelector('#m9Val_rz').textContent = `${lam.toFixed(2)}*e^(-2x)`;
+          api.renderTex(sliderVal, `\\lambda = ${lam.toFixed(1)}`);
+          api.renderTex(statusEq, `z(x) = (${lam.toFixed(1)})e^{-2x} \\;\\mid\\; y(0) = 1`);
+          api.renderTex(hostEl.querySelector('#m9Val_req'), "z' = -2z");
+          api.renderTex(hostEl.querySelector('#m9Val_rz'), `${lam.toFixed(2)}\\,e^{-2x}`);
           hostEl.querySelector('#m9Val_ry0').textContent = cst.toFixed(2);
           hostEl.querySelector('#m9Val_rdiff').textContent = cst.toFixed(3);
         }

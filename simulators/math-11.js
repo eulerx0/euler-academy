@@ -93,7 +93,7 @@
                   <button type="button" id="m11PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="m11ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="m11StatusEq" class="text-xs font-mono text-cyan-300" dir="ltr">d(Omega, P) = 3.00 | H(2, 3, -1)</span>
+                <span id="m11StatusEq" class="text-xs font-mono text-cyan-300" dir="ltr">$d(\Omega, P) = 3.00 \;\mid\; H(2, 3, -1)$</span>
               </div>
 
               <div>
@@ -192,14 +192,14 @@
         `;
         legend.innerHTML = `
           <span>حساب $d(\\Omega, (P)) = \\frac{|2x_0 - y_0 + 2z_0 + 1|}{3}$ وإحداثيات المسقط العمودي $H$ على $(P)$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">||n|| = sqrt(4+1+4) = 3</span>
+          <span class="text-cyan-300" dir="ltr">$\\|\\vec{n}\\| = \\sqrt{4+1+4} = 3$</span>
         `;
         sliderLabel.innerHTML = 'الأنسوب $z_0$ للنقطة $\\Omega$ ($z_0 \\in [-4, 5]$):';
         metricsGrid.innerHTML = [
           metricCard('المسافة $d(\\Omega, (P))$:', 'm11Val_dp', '3.00', 'text-cyan-300'),
           metricCard('وسيط التقاطع $t$:', 'm11Val_t', '-1.00', 'text-amber-300'),
-          metricCard('المسقط العمودي $H$:', 'm11Val_h', '(2.0, 3.0, -1.0)', 'text-emerald-300'),
-          metricCard('وضع النقطة $\\Omega$:', 'm11Val_in', 'خارج (P)', 'text-rose-300')
+          metricCard('المسقط العمودي $H$:', 'm11Val_h', '$(2.0, 3.0, -1.0)$', 'text-emerald-300'),
+          metricCard('وضع النقطة $\\Omega$:', 'm11Val_in', 'خارج $(P)$', 'text-rose-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
@@ -219,14 +219,14 @@
         `;
         legend.innerHTML = `
           <span>مقارنة المسافة $d = d(\\Omega, (P))$ بالشعاع $R$ لتحديد طبيعة تقاطع الفلكة $(S)$ مع المستوى $(P)$</span>
-          <span class="font-mono text-emerald-300" dir="ltr">r = sqrt(R^2 - d^2)</span>
+          <span class="text-emerald-300" dir="ltr">$r = \\sqrt{R^2 - d^2}$</span>
         `;
         sliderLabel.innerHTML = 'مسافة المركز عن المستوى $d = d(\\Omega, (P))$:';
         metricsGrid.innerHTML = [
-          metricCard('الشعاع $R$ مقابل $d$:', 'm11Val_dr', 'd = 3.0 < R = 5.0', 'text-cyan-300'),
+          metricCard('الشعاع $R$ مقابل $d$:', 'm11Val_dr', '$d = 3.0 \\lt R = 5.0$', 'text-cyan-300'),
           metricCard('شعاع دائرة التقاطع $r$:', 'm11Val_rc', '4.00', 'text-emerald-300'),
-          metricCard('طبيعة التقاطع $(S)\\cap(P)$:', 'm11Val_spstate', 'دائرة (C)', 'text-amber-300'),
-          metricCard('قاعدة فيتاغورس:', 'm11Val_pyth', '3^2 + 4^2 = 5^2', 'text-purple-300')
+          metricCard('طبيعة التقاطع $(S)\\cap(P)$:', 'm11Val_spstate', 'دائرة $(\\mathcal{C})$', 'text-amber-300'),
+          metricCard('قاعدة فيتاغورس:', 'm11Val_pyth', '$3^2 + 4^2 = 5^2$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
@@ -246,13 +246,13 @@
         `;
         legend.innerHTML = `
           <span>منظم الجداء المتجهي <bdi class="math-inline" dir="ltr">$\\|\\vec{u}\\wedge\\vec{v}\\| = \\|\\vec{u}\\|\\|\\vec{v}\\|\\,|\\sin\\theta|$</bdi> ومساحتا متوازي الأضلاع والمثلث</span>
-          <span class="font-mono text-amber-300" dir="ltr">theta in [0, 180 deg]</span>
+          <span class="text-amber-300" dir="ltr">$\\theta \\in [0^\\circ, 180^\\circ]$</span>
         `;
         sliderLabel.innerHTML = 'الزاوية الهندسية $\\theta = (\\widehat{\\vec{u}, \\vec{v}})$ بالدرجات ($^\\circ$):';
         metricsGrid.innerHTML = [
           metricCard('منظم $\\|\\vec{u}\\wedge\\vec{v}\\|$', 'm11Val_wnorm', '10.39', 'text-amber-300'),
-          metricCard('مساحة متوازي الأضلاع:', 'm11Val_par', '10.39 u.a', 'text-cyan-300'),
-          metricCard('مساحة المثلث $\\frac{1}{2}\\|\\vec{u}\\wedge\\vec{v}\\|$', 'm11Val_tri', '5.20 u.a', 'text-emerald-300'),
+          metricCard('مساحة متوازي الأضلاع:', 'm11Val_par', '$10.39\\text{ u.a}$', 'text-cyan-300'),
+          metricCard('مساحة المثلث $\\frac{1}{2}\\|\\vec{u}\\wedge\\vec{v}\\|$', 'm11Val_tri', '$5.20\\text{ u.a}$', 'text-emerald-300'),
           metricCard('الاستقامية:', 'm11Val_col', 'غير مستقيميتين', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
@@ -273,13 +273,13 @@
         `;
         legend.innerHTML = `
           <span>حساب $d(\\Omega, (D)) = \\frac{\\|\\overrightarrow{A\\Omega}\\wedge\\vec{u}\\|}{\\|\\vec{u}\\|}$ والوضع النسبي لمستقيم $(D)$ وفلكة $(S)$</span>
-          <span class="font-mono text-purple-300" dir="ltr">|M1M2| = 2 * sqrt(R^2 - d^2)</span>
+          <span class="text-purple-300" dir="ltr">$|M_1 M_2| = 2\\sqrt{R^2 - d^2}$</span>
         `;
         sliderLabel.innerHTML = 'مسافة المركز عن المستقيم $d(\\Omega, (D))$:';
         metricsGrid.innerHTML = [
           metricCard('المسافة $d(\\Omega, (D))$:', 'm11Val_ld', '2.24', 'text-purple-300'),
-          metricCard('مقارنة $d$ مع $R$:', 'm11Val_lcmp', 'd < R (نقطتان)', 'text-cyan-300'),
-          metricCard('المميز الموافق $\\delta$:', 'm11Val_ldelta', 'delta > 0', 'text-emerald-300'),
+          metricCard('مقارنة $d$ مع $R$:', 'm11Val_lcmp', '$d \\lt R$ (نقطتان)', 'text-cyan-300'),
+          metricCard('المميز الموافق $\\delta$:', 'm11Val_ldelta', '$\\delta \\gt 0$', 'text-emerald-300'),
           metricCard('طول الوتر $|M_1M_2|$:', 'm11Val_chord', '4.00', 'text-amber-300')
         ].join('');
         banner.innerHTML = `
@@ -346,14 +346,14 @@
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, 'Plan (P): 2x - y + 2z + 1 = 0', 135, 276, { color: '#38bdf8', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'المستوى $(P): 2x - y + 2z + 1 = 0$', 135, 276, { color: '#38bdf8', font: 'bold 11px monospace' });
 
         // Normal vector n at A=(200, 244)
         drawArrow2d(200, 244, 200, 136, '#10b981', 2.4);
         ctx.strokeStyle = '#94a3b8';
         ctx.lineWidth = 1.2;
         ctx.strokeRect(200, 232, 12, 12);
-        c.drawLabel(ctx, 'n(2, -1, 2) | ||n||=3', 138, 124, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$\\vec{n}(2, -1, 2) \\;\\mid\\; \\|\\vec{n}\\|=3$', 138, 124, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         // Projected point H at center of plane & Omega offset vertically along normal
         const pxH = 405;
@@ -390,7 +390,7 @@
         ctx.arc(pxH, pyH, 5.5, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
-        c.drawLabel(ctx, `H(${hx.toFixed(1)}, ${hy.toFixed(1)}, ${hz.toFixed(1)})`, pxH + 14, pyH + 4, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$H(${hx.toFixed(1)}, ${hy.toFixed(1)}, ${hz.toFixed(1)})$`, pxH + 14, pyH + 4, { color: '#fde68a', font: 'bold 10.5px monospace' });
 
         ctx.beginPath();
         ctx.arc(pxH, pyOm, 6.5, 0, Math.PI * 2);
@@ -399,15 +399,15 @@
         ctx.strokeStyle = '#ffffff';
         ctx.lineWidth = 1.4;
         ctx.stroke();
-        c.drawLabel(ctx, `Omega(${x0}, ${y0}, ${z0.toFixed(1)})`, pxH + 14, pyOm + 4, { color: '#fda4af', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `d = ${d.toFixed(2)}`, pxH - 72, 0.5 * (pyOm + pyH) + 4, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$\\Omega(${x0}, ${y0}, ${z0.toFixed(1)})$`, pxH + 14, pyOm + 4, { color: '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$d = ${d.toFixed(2)}$`, pxH - 12, 0.5 * (pyOm + pyH) + 4, { color: '#fde68a', font: 'bold 11px monospace', align: 'right' });
 
-        sliderVal.textContent = `z0 = ${z0.toFixed(1)}`;
-        statusEq.textContent = `d(Omega, P) = ${d.toFixed(2)} | H(${hx.toFixed(1)}, ${hy.toFixed(1)}, ${hz.toFixed(1)})`;
+        api.renderTex(sliderVal, `z_0 = ${z0.toFixed(1)}`);
+        api.renderTex(statusEq, `d(\\Omega, P) = ${d.toFixed(2)} \\;\\mid\\; H(${hx.toFixed(1)}, ${hy.toFixed(1)}, ${hz.toFixed(1)})`);
         hostEl.querySelector('#m11Val_dp').textContent = d.toFixed(2);
         hostEl.querySelector('#m11Val_t').textContent = t.toFixed(2);
-        hostEl.querySelector('#m11Val_h').textContent = `(${hx.toFixed(1)}, ${hy.toFixed(1)}, ${hz.toFixed(1)})`;
-        hostEl.querySelector('#m11Val_in').textContent = d < 0.08 ? 'ينتمي إلى (P)!' : valP > 0 ? 'فوق (P) (موجب)' : 'تحت (P) (سالب)';
+        api.renderTex(hostEl.querySelector('#m11Val_h'), `(${hx.toFixed(1)}, ${hy.toFixed(1)}, ${hz.toFixed(1)})`);
+        api.setMathHtml(hostEl.querySelector('#m11Val_in'), d < 0.08 ? 'ينتمي إلى $(P)$!' : valP > 0 ? 'فوق $(P)$ (موجب)' : 'تحت $(P)$ (سالب)');
       } else if (state.mode === 'sphere-plane') {
         const R = state.R;
         const d = state.planeD;
@@ -441,7 +441,7 @@
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, '(P)', cx + 178, pyP - 4, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$(P)$', cx + 178, pyP - 4, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         // Intersection circle (C) when d < R
         const r = d < R ? Math.sqrt(Math.max(0, R * R - d * d)) : 0;
@@ -475,8 +475,8 @@
           ctx.lineWidth = 1.2;
           ctx.strokeRect(cx, pyP, 10, 10);
 
-          c.drawLabel(ctx, `r = ${r.toFixed(2)}`, cx + rPx * 0.45, pyP - 10, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, `R=${R.toFixed(1)}`, cx + rPx * 0.56, 0.5 * (cy + pyP) + 12, { color: '#fda4af', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$r = ${r.toFixed(2)}$`, cx + rPx * 0.45, pyP - 10, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$R = ${R.toFixed(1)}$`, cx + rPx * 0.56, 0.5 * (cy + pyP) + 12, { color: '#fda4af', font: 'bold 10px monospace' });
         }
 
         // Center Omega & H
@@ -484,28 +484,28 @@
         ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#f43f5e';
         ctx.fill();
-        c.drawLabel(ctx, 'Omega', cx - 46, cy + 5, { color: '#fda4af', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$\\Omega$', cx - 10, cy + 5, { color: '#fda4af', font: 'bold 10.5px monospace', align: 'right' });
 
         ctx.beginPath();
         ctx.arc(cx, pyP, 4, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
-        c.drawLabel(ctx, `H (d=${d.toFixed(1)})`, cx - 78, pyP - 6, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$H\\;(d=${d.toFixed(1)})$`, cx - 10, pyP - 6, { color: '#fde68a', font: 'bold 10px monospace', align: 'right' });
 
         const cmpLabel = Math.abs(d - R) < 0.12
-          ? 'مماس في H (r=0)'
+          ? 'مماس في $H$ ($r=0$)'
           : d < R
-            ? 'دائرة (C)'
-            : 'تقاطع فارغ';
-        const colTag = Math.abs(d - R) < 0.12 ? 'Tangence (d = R)' : d < R ? `Cercle (r = ${r.toFixed(2)})` : 'Vide (d > R)';
+            ? 'دائرة $(\\mathcal{C})$'
+            : 'تقاطع فارغ ($\\emptyset$)';
+        const colTag = Math.abs(d - R) < 0.12 ? 'تماس ($d = R$)' : d < R ? `دائرة ($r = ${r.toFixed(2)}$)` : 'تقاطع فارغ ($d \\gt R$)';
         c.drawLabel(ctx, colTag, 38, 36, { color: d > R ? '#fda4af' : Math.abs(d - R) < 0.12 ? '#fde68a' : '#6ee7b7', font: 'bold 12px monospace' });
 
-        sliderVal.textContent = `d = ${d.toFixed(1)}`;
-        statusEq.textContent = `d=${d.toFixed(1)} | R=${R.toFixed(1)} | r = ${r.toFixed(2)}`;
-        hostEl.querySelector('#m11Val_dr').textContent = `d=${d.toFixed(1)} ${d < R ? '<' : d > R ? '>' : '='} R=${R.toFixed(1)}`;
-        hostEl.querySelector('#m11Val_rc').textContent = d < R ? r.toFixed(2) : Math.abs(d - R) < 0.12 ? '0 (نقطة H)' : 'غير معرف (d > R)';
-        hostEl.querySelector('#m11Val_spstate').textContent = cmpLabel;
-        hostEl.querySelector('#m11Val_pyth').textContent = d < R ? `${d.toFixed(1)}^2 + ${r.toFixed(2)}^2 = ${R.toFixed(1)}^2` : `${d.toFixed(1)}^2 > ${R.toFixed(1)}^2`;
+        api.renderTex(sliderVal, `d = ${d.toFixed(1)}`);
+        api.renderTex(statusEq, `d = ${d.toFixed(1)} \\;\\mid\\; R = ${R.toFixed(1)} \\;\\mid\\; r = ${r.toFixed(2)}`);
+        api.renderTex(hostEl.querySelector('#m11Val_dr'), `d=${d.toFixed(1)} ${d < R ? '\\lt' : d > R ? '\\gt' : '='} R=${R.toFixed(1)}`);
+        api.setMathHtml(hostEl.querySelector('#m11Val_rc'), d < R ? `$ ${r.toFixed(2)}$` : Math.abs(d - R) < 0.12 ? '$0$ (نقطة $H$)' : 'غير معرف ($d \\gt R$)');
+        api.setMathHtml(hostEl.querySelector('#m11Val_spstate'), cmpLabel);
+        api.renderTex(hostEl.querySelector('#m11Val_pyth'), d < R ? `${d.toFixed(1)}^2 + ${r.toFixed(2)}^2 = ${R.toFixed(1)}^2` : `${d.toFixed(1)}^2 \\gt ${R.toFixed(1)}^2`);
       } else if (state.mode === 'cross-area') {
         const cr = CROSS_PRESETS[state.crossKey];
         const thRad = (state.thetaDeg * Math.PI) / 180;
@@ -547,10 +547,10 @@
 
         // Vectors u, v, and vertical normal w = u ^ v (scaled 13 px per unit)
         drawArrow2d(ox, oy, ox + ux, oy + uy, '#38bdf8', 2.8);
-        c.drawLabel(ctx, `u (||u||=${cr.u})`, ox + ux + 8, oy + 6, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$\\vec{u}\\;(\\|\\vec{u}\\|=${cr.u})$`, ox + ux + 8, oy + 6, { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
         drawArrow2d(ox, oy, ox + vx, oy + vy, '#34d399', 2.8);
-        c.drawLabel(ctx, `v (||v||=${cr.v})`, ox + vx - 28, oy + vy - 12, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$\\vec{v}\\;(\\|\\vec{v}\\|=${cr.v})$`, ox + vx - 28, oy + vy - 12, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
         const wLenPx = wNorm * 13;
         if (wLenPx > 3) {
@@ -558,20 +558,20 @@
           ctx.strokeStyle = '#94a3b8';
           ctx.lineWidth = 1.2;
           ctx.strokeRect(ox, oy - 11, 11, 11);
-          c.drawLabel(ctx, `u ^ v (norme = ${wNorm.toFixed(2)})`, ox + 12, oy - wLenPx - 6, { color: '#fde68a', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, `$\\vec{u} \\wedge \\vec{v}\\;(\\|\\cdot\\| = ${wNorm.toFixed(2)})$`, ox + 12, oy - wLenPx - 6, { color: '#fde68a', font: 'bold 11px monospace' });
         } else {
-          c.drawLabel(ctx, 'u ^ v = 0 (Vecteurs colineaires !)', ox - 55, oy - 35, { color: '#fda4af', font: 'bold 11.5px monospace' });
+          c.drawLabel(ctx, '$\\vec{u} \\wedge \\vec{v} = \\vec{0}$ (متجهتان مستقيميتان!)', ox, oy - 35, { color: '#fda4af', font: 'bold 11.5px monospace', align: 'center' });
         }
 
         // Angle arc label
-        c.drawLabel(ctx, `theta = ${state.thetaDeg.toFixed(0)} deg`, 38, 36, { color: '#fde68a', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `$\\theta = ${state.thetaDeg.toFixed(0)}^\\circ$`, 38, 36, { color: '#fde68a', font: 'bold 12px monospace' });
 
-        sliderVal.textContent = `theta = ${state.thetaDeg.toFixed(0)} deg`;
-        statusEq.textContent = `||u ^ v|| = ${wNorm.toFixed(2)} | Aire(Tri) = ${triArea.toFixed(2)}`;
+        api.renderTex(sliderVal, `\\theta = ${state.thetaDeg.toFixed(0)}^\\circ`);
+        api.renderTex(statusEq, `\\|\\vec{u} \\wedge \\vec{v}\\| = ${wNorm.toFixed(2)} \\;\\mid\\; \\mathcal{A}_{\\text{tri}} = ${triArea.toFixed(2)}`);
         hostEl.querySelector('#m11Val_wnorm').textContent = wNorm.toFixed(2);
-        hostEl.querySelector('#m11Val_par').textContent = `${wNorm.toFixed(2)} u.a`;
-        hostEl.querySelector('#m11Val_tri').textContent = `${triArea.toFixed(2)} u.a`;
-        hostEl.querySelector('#m11Val_col').textContent = isCol ? 'مستقيميتان (0)!' : 'غير مستقيميتين';
+        api.renderTex(hostEl.querySelector('#m11Val_par'), `${wNorm.toFixed(2)}\\text{ u.a}`);
+        api.renderTex(hostEl.querySelector('#m11Val_tri'), `${triArea.toFixed(2)}\\text{ u.a}`);
+        api.setMathHtml(hostEl.querySelector('#m11Val_col'), isCol ? 'مستقيميتان ($\\vec{0}$)!' : 'غير مستقيميتين');
       } else {
         const R = state.lsR;
         const d = state.lineD;
@@ -600,16 +600,16 @@
         ctx.moveTo(70, pyD);
         ctx.lineTo(610, pyD);
         ctx.stroke();
-        c.drawLabel(ctx, '(D(A, u))', 540, pyD - 10, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$(D(A, \\vec{u}))$', 540, pyD - 10, { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
         // Point A and direction u on (D)
         ctx.beginPath();
         ctx.arc(140, pyD, 4, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
-        c.drawLabel(ctx, 'A', 136, pyD - 10, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$A$', 136, pyD - 10, { color: '#fde68a', font: 'bold 10px monospace' });
         drawArrow2d(140, pyD, 210, pyD, '#34d399', 2.4);
-        c.drawLabel(ctx, 'u', 175, pyD + 14, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\vec{u}$', 175, pyD + 14, { color: '#6ee7b7', font: 'bold 10px monospace' });
 
         // Perpendicular drop Omega-H
         ctx.save();
@@ -645,31 +645,31 @@
           ctx.arc(cx + dxPx, pyD, 5, 0, Math.PI * 2);
           ctx.fillStyle = '#34d399';
           ctx.fill();
-          c.drawLabel(ctx, 'M1', cx - dxPx - 14, pyD - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
-          c.drawLabel(ctx, 'M2', cx + dxPx + 6, pyD - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$M_1$', cx - dxPx - 14, pyD - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$M_2$', cx + dxPx + 6, pyD - 10, { color: '#6ee7b7', font: 'bold 10px monospace' });
         }
 
         ctx.beginPath();
         ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
         ctx.fillStyle = '#f43f5e';
         ctx.fill();
-        c.drawLabel(ctx, `Omega (R=${R.toFixed(1)})`, cx - 32, cy + 16, { color: '#fda4af', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$\\Omega\\;(R=${R.toFixed(1)})$`, cx, cy + 16, { color: '#fda4af', font: 'bold 10.5px monospace', align: 'center' });
         ctx.beginPath();
         ctx.arc(cx, pyD, 4, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
-        c.drawLabel(ctx, `H | d=${d.toFixed(2)}`, cx + 10, 0.5 * (cy + pyD) + 4, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$H \\;\\mid\\; d=${d.toFixed(2)}$`, cx + 10, 0.5 * (cy + pyD) + 4, { color: '#fde68a', font: 'bold 10.5px monospace' });
 
-        const stateTxt = Math.abs(d - R) < 0.08 ? 'd = R (نقطة تماس H)' : d < R ? 'd < R (نقطتان M1, M2)' : 'd > R (خارج الفلكة)';
-        const deltaTxt = Math.abs(d - R) < 0.08 ? 'delta = 0' : d < R ? 'delta > 0' : 'delta < 0';
+        const stateTxt = Math.abs(d - R) < 0.08 ? '$d = R$ (نقطة تماس $H$)' : d < R ? '$d \\lt R$ (نقطتان $M_1, M_2$)' : '$d \\gt R$ (خارج الفلكة)';
+        const deltaTxt = Math.abs(d - R) < 0.08 ? '\\delta = 0' : d < R ? '\\delta \\gt 0' : '\\delta \\lt 0';
         const chordLen = 2 * chordHalf;
-        c.drawLabel(ctx, Math.abs(d - R) < 0.08 ? 'Tangence (1 point)' : d < R ? `Secante (|M1M2|=${chordLen.toFixed(2)})` : 'Exterieure (Vide)', 38, 36, { color: d > R ? '#fda4af' : Math.abs(d - R) < 0.08 ? '#fde68a' : '#6ee7b7', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, Math.abs(d - R) < 0.08 ? 'تماس (نقطة وحيدة $H$)' : d < R ? `قاطع ($|M_1 M_2|=${chordLen.toFixed(2)}$)` : 'خارج الفلكة ($\\emptyset$)', 38, 36, { color: d > R ? '#fda4af' : Math.abs(d - R) < 0.08 ? '#fde68a' : '#6ee7b7', font: 'bold 12px monospace' });
 
-        sliderVal.textContent = `d = ${d.toFixed(2)}`;
-        statusEq.textContent = `d(Omega, D) = ${d.toFixed(2)} | R = ${R.toFixed(1)} | |M1M2| = ${chordLen.toFixed(2)}`;
+        api.renderTex(sliderVal, `d = ${d.toFixed(2)}`);
+        api.renderTex(statusEq, `d(\\Omega, D) = ${d.toFixed(2)} \\;\\mid\\; R = ${R.toFixed(1)} \\;\\mid\\; |M_1M_2| = ${chordLen.toFixed(2)}`);
         hostEl.querySelector('#m11Val_ld').textContent = d.toFixed(2);
-        hostEl.querySelector('#m11Val_lcmp').textContent = stateTxt;
-        hostEl.querySelector('#m11Val_ldelta').textContent = deltaTxt;
+        api.setMathHtml(hostEl.querySelector('#m11Val_lcmp'), stateTxt);
+        api.renderTex(hostEl.querySelector('#m11Val_ldelta'), deltaTxt);
         hostEl.querySelector('#m11Val_chord').textContent = chordLen.toFixed(2);
       }
     }

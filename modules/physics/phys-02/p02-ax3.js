@@ -33,7 +33,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardDiffractionWater">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🖼️ المقارنة البصرية بين تحقق شرط الحيود ($a \\le \\lambda$) وغيابه ($a \\gg \\lambda$) في حوض الموجات</span>
-                      <span class="text-[11px] font-mono text-cyan-400">lambda' = lambda  |  v' = v  |  N' = N</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\lambda ' = \\lambda \\;\\mid\\; v' = v \\;\\mid\\; N' = N$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -41,35 +41,35 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                           <span class="flex items-center gap-1.5 text-cyan-300"><span class="inline-block w-3 h-3 rounded-full bg-cyan-500/40 border border-cyan-400"></span> 1. حيود واضح ($a \\le \\lambda \\implies$ موجات دائرية)</span>
                           <span class="flex items-center gap-1.5 text-amber-300"><span class="inline-block w-3 h-3 rounded-full bg-amber-500/40 border border-amber-400"></span> 2. دون حيود ($a \\gg \\lambda \\implies$ انتشار مستقيم)</span>
                         </div>
-                        <span class="text-emerald-300 font-mono">Ecartement constant = lambda</span>
+                        <span class="text-emerald-300 font-mono">$\\text{Écartement constant} = \\lambda$</span>
                       </div>
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto">
                         <!-- Left Panel: Diffraction a <= lambda -->
                         <rect x="16" y="16" width="314" height="204" rx="10" fill="rgba(34,211,238,0.04)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="173" y="36" fill="#67e8f9" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">1) a &lt;= lambda : Diffraction nette</text>
+                        <foreignObject x="25" y="21" width="296.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.04px;font-weight:700;" data-svg-math="1) a \\le \\lambda : \\text{Diffraction nette}"></div></foreignObject>
 
                         <!-- Incident parallel lines spaced by 28px -->
                         <line x1="48" y1="62" x2="48" y2="178" stroke="#22d3ee" stroke-width="2.2"/>
                         <line x1="76" y1="62" x2="76" y2="178" stroke="#22d3ee" stroke-width="2.2"/>
                         <line x1="104" y1="62" x2="104" y2="178" stroke="#22d3ee" stroke-width="2.2"/>
                         <line x1="132" y1="62" x2="132" y2="178" stroke="#22d3ee" stroke-width="2.2"/>
-                        <text x="90" y="196" fill="#67e8f9" font-size="10.5" font-family="monospace" text-anchor="middle">lambda</text>
+                        <foreignObject x="50" y="182.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;" data-svg-math="\\lambda"></div></foreignObject>
 
                         <!-- Obstacle walls leaving small slit a (y=111..129, size 18px) -->
                         <rect x="154" y="54" width="7" height="57" fill="#94a3b8"/>
                         <rect x="154" y="129" width="7" height="57" fill="#94a3b8"/>
-                        <text x="158" y="202" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">a</text>
+                        <foreignObject x="118" y="188.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="a"></div></foreignObject>
 
                         <!-- Diffracted concentric circular arcs centered at (161, 120) with R = 28, 56, 84, 112 -->
                         <path d="M 176 96 A 28 28 0 0 1 176 144" fill="none" stroke="#34d399" stroke-width="2.2"/>
                         <path d="M 192 73 A 56 56 0 0 1 192 167" fill="none" stroke="#34d399" stroke-width="2.2"/>
                         <path d="M 208 55 A 84 84 0 0 1 208 185" fill="none" stroke="#34d399" stroke-width="2.2"/>
                         <path d="M 225 48 A 112 112 0 0 1 225 192" fill="none" stroke="#34d399" stroke-width="2.2"/>
-                        <text x="272" y="202" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">lambda' = lambda</text>
+                        <foreignObject x="200" y="188.4" width="144.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\lambda ' = \\lambda"></div></foreignObject>
 
                         <!-- Right Panel: No Diffraction a >> lambda -->
                         <rect x="350" y="16" width="314" height="204" rx="10" fill="rgba(251,191,36,0.04)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="507" y="36" fill="#fde68a" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">2) a &gt;&gt; lambda : Pas de diffraction</text>
+                        <foreignObject x="355" y="21" width="304.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:11.04px;font-weight:700;" data-svg-math="2) a \\gg \\lambda : Pas \\text{de diffraction}"></div></foreignObject>
 
                         <!-- Incident lines spaced by 26px -->
                         <line x1="382" y1="62" x2="382" y2="178" stroke="#fbbf24" stroke-width="2.2"/>
@@ -80,7 +80,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                         <!-- Obstacle walls leaving wide slit a (y=72..168, size 96px) -->
                         <rect x="488" y="54" width="7" height="18" fill="#94a3b8"/>
                         <rect x="488" y="168" width="7" height="18" fill="#94a3b8"/>
-                        <text x="492" y="202" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">a (large)</text>
+                        <foreignObject x="445" y="188.4" width="94.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="a (\\text{large})"></div></foreignObject>
 
                         <!-- Straight transmitted wavefronts within slit height -->
                         <line x1="524" y1="74" x2="524" y2="166" stroke="#fbbf24" stroke-width="2.2"/>
@@ -96,7 +96,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardUltrasonicDiffraction">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📡 تبيانة التركيب التجريبي لإبراز حيود الموجات فوق الصوتية في الهواء (مطلب رسمي في الإطار المرجعي)</span>
-                      <span class="text-[11px] font-mono text-emerald-400">E (40 kHz) + Fente (a &lt;= 8.5 mm) + R</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$E (40 kHz) + \\text{Fente} (a \\le 8.5 mm) + R$</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed mb-3">
                       للكشف عن حيود موجة فوق صوتية ترددها $N = 40\\text{ kHz}$ (طول موجتها في الهواء $\\lambda = \\frac{340}{40000} = 8.5\\text{ mm}$)، نضع أمام الباعث $E$ حاجزاً به فتحة عرضها قابل للضبط بحيث <b>$a \\le \\lambda$</b> (مثلاً $a = 6.0\\text{ mm}$)، ونُحرّك المستقبل $R$ على قوس دائري حول الفتحة مع معاينة التوتر $U_R$ على راسم التذبذب: <b>نلتقط إشارة واضحة حتى عند الزوايا $\\theta &gt; 0$ خارج الحزمة المستقيمة</b>، مما يثبت حدوث الحيود!
@@ -110,11 +110,11 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                         </defs>
                         <!-- Labels top -->
                         <text x="70" y="24" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Emetteur US</text>
-                        <text x="244" y="24" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">a &lt;= lambda</text>
+                        <foreignObject x="188" y="9.7" width="112.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="a \\le \\lambda"></div></foreignObject>
 
                         <!-- Emitter E -->
                         <rect x="26" y="70" width="88" height="44" rx="8" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.8"/>
-                        <text x="70" y="96" fill="#e0f2fe" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">E (40 kHz)</text>
+                        <foreignObject x="17.5" y="81.7" width="105.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e0f2fe;font-size:10.56px;font-weight:700;" data-svg-math="E (40 kHz)"></div></foreignObject>
 
                         <!-- Incident waves -->
                         <line x1="138" y1="62" x2="138" y2="122" stroke="#22d3ee" stroke-width="2"/>
@@ -138,13 +138,13 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                         <!-- Receiver on straight axis (theta = 0) -->
                         <rect x="440" y="80" width="44" height="24" rx="5" fill="rgba(52,211,153,0.14)" stroke="#34d399" stroke-width="1.6"/>
                         <text x="462" y="96" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">R0</text>
-                        <text x="496" y="96" fill="#94a3b8" font-size="10.5" font-family="monospace" text-anchor="start">theta = 0 (U_max)</text>
+                        <foreignObject x="496" y="82.4" width="147.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;" data-svg-math="\\theta = 0 (U_{max})"></div></foreignObject>
 
                         <!-- Off-axis Receiver R(theta > 0) -->
                         <line x1="248" y1="92" x2="398" y2="42" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,3" marker-end="url(#arrUsDiff)"/>
                         <rect x="404" y="28" width="44" height="24" rx="5" fill="rgba(251,191,36,0.16)" stroke="#fbbf24" stroke-width="1.8"/>
-                        <text x="426" y="44" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">R(θ)</text>
-                        <text x="458" y="44" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">theta &gt; 0 : Signal non nul !</text>
+                        <foreignObject x="386" y="30.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="R(\\theta )"></div></foreignObject>
+                        <foreignObject x="458" y="30.4" width="220.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\theta \\gt 0 : \\text{Signal} non nul !"></div></foreignObject>
 
                         <!-- Bottom caption -->
                         <text x="340" y="174" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">Oscilloscope relie a R : diffraction prouvee hors de l'axe rectiligne</text>

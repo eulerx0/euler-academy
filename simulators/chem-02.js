@@ -64,10 +64,10 @@
         <div id="c2CondSub" class="hidden mb-4 flex flex-wrap gap-2 items-center bg-slate-950/70 p-3 rounded-2xl border border-slate-800/80">
           <span class="text-xs text-slate-400 font-semibold px-2">نوع التفاعل المتبع بالموصلية $\\sigma(t)$:</span>
           <button type="button" data-c2-cond="saponification" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-cyan-500 text-slate-950 transition">
-            1) التصبن: تناقص $\\sigma(t)$ ($\\lambda_{\\text{HO}^-} &gt; \\lambda_{\\text{CH}_3\\text{COO}^-}$)
+            1) التصبن: تناقص $\\sigma(t)$ ($\\lambda_{\\mathrm{HO^-}} \\gt \\lambda_{\\mathrm{CH_3COO^-}}$)
           </button>
           <button type="button" data-c2-cond="hydrolysis" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            2) الحلمأة: تزايد $\\sigma(t)$ من $0$ (تكون $\\text{H}_3\\text{O}^+ + \\text{Cl}^-$)
+            2) الحلمأة: تزايد $\\sigma(t)$ من $0$ (تكون $\\mathrm{H_3O^+} + \\mathrm{Cl^-}$)
           </button>
         </div>
 
@@ -75,10 +75,10 @@
         <div id="c2CompSub" class="hidden mb-4 flex flex-wrap gap-2 items-center bg-slate-950/70 p-3 rounded-2xl border border-slate-800/80">
           <span class="text-xs text-slate-400 font-semibold px-2">تأثير التخفيف بالماء المقطر:</span>
           <button type="button" data-c2-dilute="no" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-500 text-slate-950 transition">
-            نفس التركيز ($V_S = 100\\text{ mL}$)
+            نفس التركيز ($V_S = 100\\,\\mathrm{mL}$)
           </button>
           <button type="button" data-c2-dilute="yes" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            إضافة ماء مقطر ($V_S' = 200\\text{ mL}$ — تخفيف للنصف)
+            إضافة ماء مقطر ($V_S' = 200\\,\\mathrm{mL}$ — تخفيف للنصف)
           </button>
         </div>
 
@@ -97,14 +97,14 @@
                     ↺ إعادة ($t = 0$)
                   </button>
                 </div>
-                <span id="chem2ProbeLabel" class="text-[11px] text-slate-400 font-mono" dir="ltr">t = 3.00 min</span>
+                <span id="chem2ProbeLabel" class="text-[11px] text-slate-400 font-bold" dir="ltr"></span>
               </div>
 
               <!-- Shared Time Slider -->
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
                   <span class="text-slate-300">اللحظة الزمنية $t$:</span>
-                  <span id="c2TimeDisplay" class="font-mono text-emerald-300" dir="ltr">t = 3.00 min</span>
+                  <span id="c2TimeDisplay" class="text-emerald-300 font-bold" dir="ltr"></span>
                 </div>
                 <input id="c2TimeSlider" type="range" min="0" max="12" step="0.1" value="3.0" class="w-full accent-emerald-400 cursor-pointer" />
               </div>
@@ -114,14 +114,14 @@
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
                     <span class="text-slate-300">درجة الحرارة المطلقة $T$:</span>
-                    <span id="c2TempKDisplay" class="font-mono text-amber-300" dir="ltr">T = 300 K</span>
+                    <span id="c2TempKDisplay" class="text-amber-300 font-bold" dir="ltr"></span>
                   </div>
                   <input id="c2TempKSlider" type="range" min="280" max="340" step="5" value="300" class="w-full accent-amber-400 cursor-pointer" />
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-slate-300">تركيز الحمض $[\\text{H}_3\\text{O}^+]_0$:</span>
-                    <span id="c2AcidDisplay" class="font-mono text-cyan-300" dir="ltr">C = 0.20 mol/L</span>
+                    <span class="text-slate-300">تركيز الحمض $[\\mathrm{H_3O^+}]_0$:</span>
+                    <span id="c2AcidDisplay" class="text-cyan-300 font-bold" dir="ltr"></span>
                   </div>
                   <input id="c2AcidSlider" type="range" min="0.10" max="0.40" step="0.05" value="0.20" class="w-full accent-cyan-400 cursor-pointer" />
                 </div>
@@ -130,8 +130,8 @@
               <!-- Mode 4 Slider: Compare Temperature °C -->
               <div id="c2CompSliders" class="hidden pt-2 border-t border-slate-800/80">
                 <div class="flex justify-between text-xs font-bold mb-1">
-                  <span class="text-slate-300">درجة حرارة التجربة المختبرة $\\theta_2$ (المرجعية $20^\\circ\\text{C}$):</span>
-                  <span id="c2TempCDisplay" class="font-mono text-purple-300" dir="ltr">θ₂ = 45 °C</span>
+                  <span class="text-slate-300">درجة حرارة التجربة المختبرة $\\theta_2$ (المرجعية $20^\\circ\\mathrm{C}$):</span>
+                  <span id="c2TempCDisplay" class="text-purple-300 font-bold" dir="ltr"></span>
                 </div>
                 <input id="c2TempCSlider" type="range" min="15" max="65" step="5" value="45" class="w-full accent-purple-400 cursor-pointer" />
               </div>
@@ -182,52 +182,52 @@
       if (state.mode === 'manometry') {
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> منحنى الضغط $P(t)$ [hPa]</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-amber-400 inline-block"></span> منحنى الضغط $P(t)\\;[\\mathrm{hPa}]$</span>
             <span class="flex items-center gap-1.5"><span class="w-3 border-t border-dashed border-purple-400 inline-block"></span> $P(t_{1/2}) = \\frac{P_0 + P_{\\max}}{2}$</span>
           </div>
-          <span class="text-amber-300 font-semibold">$P(t) - P_0 = \\frac{n_{\\text{gaz}} R T}{V_{\\text{gaz}}}$</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$P(t) - P_0 = \\frac{n_{\\mathrm{gaz}} R T}{V_{\\mathrm{gaz}}}$</span>
         `;
         metricsGrid.innerHTML = [
-          metricCard('الضغط المقاس $P(t)$:', 'c2Val_P', '1200 hPa', 'text-amber-300'),
-          metricCard('فرْق الضغط $\\Delta P = P - P_0$:', 'c2Val_dP', '+187 hPa', 'text-cyan-300'),
-          metricCard('التقدم $x(t)$ ($x_{\\max}=5\\text{ mmol}$):', 'c2Val_x', '2.50 mmol', 'text-emerald-400'),
-          metricCard('السرعة الحجمية $v(t)$:', 'c2Val_v', '4.10 mmol/L/min', 'text-rose-300')
+          metricCard('الضغط المقاس $P(t)$:', 'c2Val_P', '$1200\\,\\mathrm{hPa}$', 'text-amber-300'),
+          metricCard('فرْق الضغط $\\Delta P = P - P_0$:', 'c2Val_dP', '$+187\\,\\mathrm{hPa}$', 'text-cyan-300'),
+          metricCard('التقدم $x(t)$ ($x_{\\max}=5\\,\\mathrm{mmol}$):', 'c2Val_x', '$2.50\\,\\mathrm{mmol}$', 'text-emerald-400'),
+          metricCard('السرعة الحجمية $v(t)$:', 'c2Val_v', '$4.10\\,\\mathrm{mmol/(L\\cdot min)}$', 'text-rose-300')
         ].join('');
         statusBanner.innerHTML = `
           <div id="c2BannerInner" class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-            <span>🌡️</span> <span>ينطلق $P(t)$ من الضغط الجوي $P_0 = 1013\\text{ hPa}$ لأن الحوجلة مملوءة بالهواء عند $t=0$.</span>
+            <span>🌡️</span> <span>ينطلق $P(t)$ من الضغط الجوي $P_0 = 1013\\,\\mathrm{hPa}$ لأن الحوجلة مملوءة بالهواء عند $t=0$.</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>ملاحظات التتبع بقياس الضغط (الامتحان الوطني):</b><br/>
-          • $V_{\\text{gaz}} = V_{\\text{flacon}} - V_S = 250\\text{ mL}$ (حجم الهواء وفوق المحلول فقط).<br/>
+          • $V_{\\mathrm{gaz}} = V_{\\mathrm{flacon}} - V_S = 250\\,\\mathrm{mL}$ (حجم الهواء وفوق المحلول فقط).<br/>
           • لاحظ كيف يتسارع صعود $P(t)$ إذا رفعت $T$ أو تركيز الحمض $C$، وكيف يرتفع $P_{\\max}$ قليلاً عند زيادة $T$ وفق $PV = nRT$!<br/>
           • $P(t_{1/2}) = \\frac{P_0 + P_{\\max}}{2}$ دوماً، وليس $\\frac{P_{\\max}}{2}$.
         `;
       } else if (state.mode === 'conductimetry') {
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> الموصلية $\\sigma(t)$ [mS/m]</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> الموصلية $\\sigma(t)\\;[\\mathrm{mS/m}]$</span>
             <span class="flex items-center gap-1.5"><span class="w-3 border-t border-dashed border-purple-400 inline-block"></span> $\\sigma(t_{1/2}) = \\frac{\\sigma_0 + \\sigma_f}{2}$</span>
           </div>
-          <span class="text-cyan-300 font-semibold">$\\sigma(t) = \\sum \\lambda_i [X_i]_t$</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$\\sigma(t) = \\sum \\lambda_i [X_i]_t$</span>
         `;
         metricsGrid.innerHTML = [
-          metricCard('الموصلية اللحظية $\\sigma(t)$:', 'c2Val_sig', '170 mS/m', 'text-cyan-300'),
-          metricCard('الموصلية $\\sigma_0 \\to \\sigma_f$:', 'c2Val_s0sf', '250 → 90 mS/m', 'text-amber-300'),
-          metricCard('التقدم المستخرج $x(t)$:', 'c2Val_cx', '0.50 mmol', 'text-emerald-400'),
-          metricCard('زمن نصف التفاعل $t_{1/2}$:', 'c2Val_cthalf', '2.8 min', 'text-purple-300')
+          metricCard('الموصلية اللحظية $\\sigma(t)$:', 'c2Val_sig', '$170\\,\\mathrm{mS/m}$', 'text-cyan-300'),
+          metricCard('الموصلية $\\sigma_0 \\to \\sigma_f$:', 'c2Val_s0sf', '$250 \\to 90\\,\\mathrm{mS/m}$', 'text-amber-300'),
+          metricCard('التقدم المستخرج $x(t)$:', 'c2Val_cx', '$0.50\\,\\mathrm{mmol}$', 'text-emerald-400'),
+          metricCard('زمن نصف التفاعل $t_{1/2}$:', 'c2Val_cthalf', '$2.80\\,\\mathrm{min}$', 'text-purple-300')
         ].join('');
         statusBanner.innerHTML = `
           <div id="c2CondBannerInner" class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>⚡</span> <span>في التصبن تتناقص $\\sigma(t)$ لأن $\\text{HO}^-$ ($\\lambda=20$) تُعوَّض بأيونات $\\text{CH}_3\\text{COO}^-$ ($\\lambda=4$) الأضعف توصيلاً.</span>
+            <span>⚡</span> <span>في التصبن تتناقص $\\sigma(t)$ لأن $\\mathrm{HO^-}$ ($\\lambda=20$) تُعوَّض بأيونات $\\mathrm{CH_3COO^-}$ ($\\lambda=4$) الأضعف توصيلاً.</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>قاعدة الوحدات وحذف الأيونات المتفرجة:</b><br/>
-          • تدخل $\\text{Na}^+$ في $\\sigma_0$ و $\\sigma(t)$؛ ويختفي أثرها فقط في الفرق $\\sigma(t) - \\sigma_0$.<br/>
+          • تدخل $\\mathrm{Na^+}$ في $\\sigma_0$ و $\\sigma(t)$؛ ويختفي أثرها فقط في الفرق $\\sigma(t) - \\sigma_0$.<br/>
           • النسبة المئوية للتقدم صحيحة دائماً أكان المنحنى متزايداً أم متناقصاً: $x(t) = x_{\\max}\\frac{\\sigma(t) - \\sigma_0}{\\sigma_f - \\sigma_0}$.<br/>
-          • بدّل إلى <b>الحلمأة</b> لملاحظة صعود $\\sigma(t)$ من الصفر عندما تنتقل من جزيئات متعادلة إلى أيونات $\\text{H}_3\\text{O}^+ + \\text{Cl}^-$!
+          • بدّل إلى <b>الحلمأة</b> لملاحظة صعود $\\sigma(t)$ من الصفر عندما تنتقل من جزيئات متعادلة إلى أيونات $\\mathrm{H_3O^+} + \\mathrm{Cl^-}$!
         `;
       } else if (state.mode === 'tangent-speed') {
         legend.innerHTML = `
@@ -235,13 +235,13 @@
             <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span> فوق: التقدم $x(t)$ والمماس</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-rose-400 inline-block"></span> تحت: السرعة الحجمية $v(t)$</span>
           </div>
-          <span class="text-emerald-300 font-semibold">$v(t) = \\frac{1}{V_S}\\frac{dx}{dt}$</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$v(t) = \\frac{1}{V_S}\\frac{dx}{dt}$</span>
         `;
         metricsGrid.innerHTML = [
-          metricCard('التقدم $x(t)$ ($x_{\\max}=4\\text{ mmol}$):', 'c2Val_tx', '2.11 mmol', 'text-cyan-300'),
-          metricCard('ميل المماس $\\frac{dx}{dt}$:', 'c2Val_slope', '0.47 mmol/min', 'text-amber-300'),
-          metricCard('السرعة الحجمية $v(t)$:', 'c2Val_tv', '2.36 mmol/L/min', 'text-emerald-400'),
-          metricCard('السرعة البدئية القصوى $v_0$:', 'c2Val_tv0', '5.00 mmol/L/min', 'text-rose-300')
+          metricCard('التقدم $x(t)$ ($x_{\\max}=4\\,\\mathrm{mmol}$):', 'c2Val_tx', '$2.11\\,\\mathrm{mmol}$', 'text-cyan-300'),
+          metricCard('ميل المماس $\\frac{dx}{dt}$:', 'c2Val_slope', '$0.47\\,\\mathrm{mmol/min}$', 'text-amber-300'),
+          metricCard('السرعة الحجمية $v(t)$:', 'c2Val_tv', '$2.36\\,\\mathrm{mmol/(L\\cdot min)}$', 'text-emerald-400'),
+          metricCard('السرعة البدئية القصوى $v_0$:', 'c2Val_tv0', '$5.00\\,\\mathrm{mmol/(L\\cdot min)}$', 'text-rose-300')
         ].join('');
         statusBanner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
@@ -250,23 +250,23 @@
         `;
         ruleBox.innerHTML = `
           <b>لماذا تنخفض السرعة الحجمية $v(t)$ مع مرور الزمن؟</b><br/>
-          • عند $t = 0$: تراكيز المتفاعلات أعظمية $\\implies$ تواتر التصادمات الفعالة أعظمي $\\implies$ $v(0) = v_{\\max}$.<br/>
-          • أثناء التفاعل ($t &gt; 0$): يستهلك المتفاعلان فتقل تراكيزهما $\\implies$ يضعف ميل المماس $\\frac{dx}{dt}$ تدريجياً.<br/>
+          • عند $t = 0$: تراكيز المتفاعلات أعظمية $\\implies$ تواتر التصادمات الفعالة أعظمي $\\implies v(0) = v_{\\max}$.<br/>
+          • أثناء التفاعل ($t \\gt 0$): يستهلك المتفاعلان فتقل تراكيزهما $\\implies$ يضعف ميل المماس $\\frac{dx}{dt}$ تدريجياً.<br/>
           • عند نهاية التفاعل ($t \\ge t_f$): يُستنفد المتفاعل المحد ويصبح المماس أفقياً ($v(t_f) = 0$).
         `;
       } else {
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> المرجعية ($20^\\circ\\text{C}$)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-cyan-400 inline-block"></span> المرجعية ($20^\\circ\\mathrm{C}$)</span>
             <span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-purple-400 inline-block"></span> التجربة المعدّلة ($\\theta_2$)</span>
           </div>
           <span class="text-purple-300 font-semibold">ثبات $x_{\\max}$ مقابل تغيّر $t_{1/2}$ و $v_0$</span>
         `;
         metricsGrid.innerHTML = [
-          metricCard('$v_{0,1}$ (المرجعية $20^\\circ\\text{C}$):', 'c2Val_cv1', '5.00 mmol/L/min', 'text-cyan-300'),
-          metricCard('$v_{0,2}$ (المعدّلة):', 'c2Val_cv2', '10.6 mmol/L/min', 'text-purple-300'),
-          metricCard('زمن نصف التفاعل $t_{1/2}^{(1)}$:', 'c2Val_ct1', '2.77 min', 'text-cyan-300'),
-          metricCard('زمن نصف التفاعل $t_{1/2}^{(2)}$:', 'c2Val_ct2', '1.31 min', 'text-emerald-400')
+          metricCard('$v_{0,1}$ (المرجعية $20^\\circ\\mathrm{C}$):', 'c2Val_cv1', '$5.00\\,\\mathrm{mmol/(L\\cdot min)}$', 'text-cyan-300'),
+          metricCard('$v_{0,2}$ (المعدّلة):', 'c2Val_cv2', '$10.6\\,\\mathrm{mmol/(L\\cdot min)}$', 'text-purple-300'),
+          metricCard('زمن نصف التفاعل $t_{1/2}^{(1)}$:', 'c2Val_ct1', '$2.77\\,\\mathrm{min}$', 'text-cyan-300'),
+          metricCard('زمن نصف التفاعل $t_{1/2}^{(2)}$:', 'c2Val_ct2', '$1.31\\,\\mathrm{min}$', 'text-emerald-400')
         ].join('');
         statusBanner.innerHTML = `
           <div id="c2CompBannerInner" class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
@@ -280,20 +280,17 @@
         `;
       }
 
-      api.renderMath(legend);
-      api.renderMath(metricsGrid);
-      api.renderMath(statusBanner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
       const c = C();
       ctx.clearRect(0, 0, W, H);
-      timeDisplay.textContent = `t = ${state.t.toFixed(2)} min`;
-      tempKDisplay.textContent = `T = ${state.tempK} K`;
-      acidDisplay.textContent = `C = ${state.acidC.toFixed(2)} mol/L`;
-      tempCDisplay.textContent = `θ₂ = ${state.compareTempC} °C`;
-      probeLabel.textContent = `t = ${state.t.toFixed(2)} min`;
+      api.renderTex(timeDisplay, `t = ${state.t.toFixed(2)}\\,\\mathrm{min}`);
+      api.renderTex(tempKDisplay, `T = ${state.tempK}\\,\\mathrm{K}`);
+      api.renderTex(acidDisplay, `C = ${state.acidC.toFixed(2)}\\,\\mathrm{mol/L}`);
+      api.renderTex(tempCDisplay, `\\theta_2 = ${state.compareTempC}^\\circ\\mathrm{C}`);
+      api.renderTex(probeLabel, `t = ${state.t.toFixed(2)}\\,\\mathrm{min}`);
 
       if (state.mode === 'manometry') {
         const P0 = 1013; // hPa
@@ -349,7 +346,7 @@
         ctx.moveTo(99, 64);
         ctx.lineTo(99 + 24 * Math.cos(angle), 64 + 24 * Math.sin(angle));
         ctx.stroke();
-        c.drawLabel(ctx, `${Math.round(PVal)} hPa`, 65, 118, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$ ${Math.round(PVal)}\\,\\mathrm{hPa}$`, 99, 118, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
 
         // Zn granule & rising H2 bubbles proportional to vVal
         const znRatio = Math.max(0.15, 1 - 0.5 * (xVal / xMax));
@@ -367,15 +364,12 @@
         ctx.restore();
 
         // Right subplot: P(t) curve
-        const plane = c.createPlane(W, H, { originX: 250, originY: 326, scaleX: 33, scaleY: 0.38 });
-        // Shift y origin so P0=1013 is near y=296 and Pmax~1650 fits cleanly above!
-        const pOriginY = 326 + 1013 * 0.36; //Wait: use custom transformed function P - 900!
         const pPlane = c.createPlane(W, H, { originX: 250, originY: 328, scaleX: 32, scaleY: 0.38 });
         // P - 950 in [0..700] -> pixel height 266px -> y in [62..328]!
         c.drawGrid(ctx, pPlane, { xMin: 0, xMax: 12, xStep: 2, yMin: 0, yMax: 700, yStep: 100 });
         c.drawAxes(ctx, pPlane);
-        c.drawLabel(ctx, 'P(t) [hPa] (P0=1013)', 256, 36, { color: '#fde68a', font: 'bold 11.5px monospace' });
-        c.drawLabel(ctx, 't (min)', W - 54, pPlane.originY + 18, { color: '#94a3b8', font: '10.5px monospace' });
+        c.drawLabel(ctx, '$P(t)\\;[\\mathrm{hPa}]\\;(P_0=1013)$', 256, 34, { color: '#fde68a', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, pPlane.originY + 20, { color: '#94a3b8', font: '10.5px monospace', align: 'right' });
 
         const pRelFn = (tt) => (P0 + dPmax * (1 - Math.exp(-rateK * tt))) - 950;
         const yP0 = P0 - 950;
@@ -383,10 +377,10 @@
         const yPhalf = 0.5 * (yP0 + yPmax);
 
         c.drawLine(ctx, pPlane, 0, yPmax, 12, yPmax, { color: '#34d399', dash: [4, 4] });
-        c.drawLabel(ctx, `P_max=${Math.round(Pmax)}`, 196, pPlane.toPxY(yPmax) + 4, { color: '#6ee7b7', font: '10px monospace' });
+        c.drawLabel(ctx, `$P_{\\max}=${Math.round(Pmax)}$`, 244, pPlane.toPxY(yPmax) + 4, { color: '#6ee7b7', font: '10px monospace', align: 'right' });
         c.drawLine(ctx, pPlane, 0, yPhalf, 12, yPhalf, { color: '#c084fc', dash: [3, 3] });
-        c.drawLabel(ctx, `P(t1/2)=${Math.round(0.5 * (P0 + Pmax))}`, 178, pPlane.toPxY(yPhalf) + 4, { color: '#d8b4fe', font: '10px monospace' });
-        c.drawLabel(ctx, `P0=1013`, 196, pPlane.toPxY(yP0) + 4, { color: '#94a3b8', font: '10px monospace' });
+        c.drawLabel(ctx, `$P(t_{1/2})=${Math.round(0.5 * (P0 + Pmax))}$`, 244, pPlane.toPxY(yPhalf) + 4, { color: '#d8b4fe', font: '10px monospace', align: 'right' });
+        c.drawLabel(ctx, '$P_0=1013$', 244, pPlane.toPxY(yP0) + 4, { color: '#94a3b8', font: '10px monospace', align: 'right' });
 
         c.plotCurve(ctx, pPlane, pRelFn, 0, 12, { color: '#fbbf24', lineWidth: 3 });
         c.drawPoint(ctx, pPlane, state.t, PVal - 950, { fill: '#fb7185', radius: 6 });
@@ -395,10 +389,10 @@
         const elDP = hostEl.querySelector('#c2Val_dP');
         const elX = hostEl.querySelector('#c2Val_x');
         const elV = hostEl.querySelector('#c2Val_v');
-        if (elP) elP.textContent = `${PVal.toFixed(0)} hPa`;
-        if (elDP) elDP.textContent = `+${dP.toFixed(0)} hPa`;
-        if (elX) elX.textContent = `${xVal.toFixed(2)} mmol`;
-        if (elV) elV.textContent = `${vVal.toFixed(2)} mmol/L/min`;
+        if (elP) api.renderTex(elP, `${PVal.toFixed(0)}\\,\\mathrm{hPa}`);
+        if (elDP) api.renderTex(elDP, `+${dP.toFixed(0)}\\,\\mathrm{hPa}`);
+        if (elX) api.renderTex(elX, `${xVal.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elV) api.renderTex(elV, `${vVal.toFixed(2)}\\,\\mathrm{mmol/(L\\cdot min)}`);
       } else if (state.mode === 'conductimetry') {
         const isSapon = state.condKind === 'saponification';
         const sig0 = isSapon ? 250.0 : 0.0; // mS/m
@@ -414,16 +408,16 @@
         const plane = c.createPlane(W, H, { originX: 74, originY: 326, scaleX: 46, scaleY: 0.56 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 12, xStep: 2, yMin: 0, yMax: 450, yStep: 50 });
         c.drawAxes(ctx, plane);
-        c.drawLabel(ctx, `sigma(t) [mS/m] (${isSapon ? 'Saponification decroissante' : 'Hydrolyse croissante'})`, 78, 28, { color: '#67e8f9', font: 'bold 11.5px monospace' });
-        c.drawLabel(ctx, 't (min)', W - 56, plane.originY + 18, { color: '#94a3b8', font: '10.5px monospace' });
+        c.drawLabel(ctx, `$\\sigma(t)\\;[\\mathrm{mS/m}]$ (${isSapon ? 'تصبن متناقص' : 'حلمأة متزايدة'})`, 82, 28, { color: '#67e8f9', font: 'bold 11.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 20, { color: '#94a3b8', font: '10.5px monospace', align: 'right' });
 
         // Horizontal references sig0, sigF, sigHalf
         c.drawLine(ctx, plane, 0, sigF, 12, sigF, { color: '#34d399', dash: [5, 4] });
-        c.drawLabel(ctx, `sig_f=${sigF}`, 10, plane.toPxY(sigF) + 4, { color: '#6ee7b7', font: '10px monospace' });
+        c.drawLabel(ctx, `$\\sigma_f=${sigF}$`, 68, plane.toPxY(sigF) + 4, { color: '#6ee7b7', font: '10px monospace', align: 'right' });
         c.drawLine(ctx, plane, 0, sigHalf, tHalf, sigHalf, { color: '#c084fc', dash: [4, 3] });
         c.drawLine(ctx, plane, tHalf, sigHalf, tHalf, 0, { color: '#c084fc', dash: [4, 3] });
-        c.drawLabel(ctx, `t1/2=${tHalf.toFixed(1)}`, plane.toPxX(tHalf) - 22, plane.originY + 18, { color: '#d8b4fe', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `mid=${sigHalf}`, 10, plane.toPxY(sigHalf) + 4, { color: '#d8b4fe', font: '10px monospace' });
+        c.drawLabel(ctx, `$t_{1/2}=${tHalf.toFixed(1)}$`, plane.toPxX(tHalf), plane.originY + 20, { color: '#d8b4fe', font: 'bold 10.5px monospace', align: 'center' });
+        c.drawLabel(ctx, `$\\sigma_{1/2}=${sigHalf}$`, 68, plane.toPxY(sigHalf) + 4, { color: '#d8b4fe', font: '10px monospace', align: 'right' });
 
         c.plotCurve(ctx, plane, sigFn, 0, 12, { color: '#22d3ee', lineWidth: 3.2 });
         c.drawPoint(ctx, plane, state.t, sigNow, { fill: '#fb7185', radius: 6.5 });
@@ -434,14 +428,17 @@
         const elX = hostEl.querySelector('#c2Val_cx');
         const elTh = hostEl.querySelector('#c2Val_cthalf');
         const condBan = hostEl.querySelector('#c2CondBannerInner');
-        if (elSig) elSig.textContent = `${sigNow.toFixed(1)} mS/m`;
-        if (elS0) elS0.textContent = `${sig0} → ${sigF} mS/m`;
-        if (elX) elX.textContent = `${xNow.toFixed(2)} mmol`;
-        if (elTh) elTh.textContent = `${tHalf.toFixed(2)} min`;
+        if (elSig) api.renderTex(elSig, `${sigNow.toFixed(1)}\\,\\mathrm{mS/m}`);
+        if (elS0) api.renderTex(elS0, `${sig0} \\to ${sigF}\\,\\mathrm{mS/m}`);
+        if (elX) api.renderTex(elX, `${xNow.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elTh) api.renderTex(elTh, `${tHalf.toFixed(2)}\\,\\mathrm{min}`);
         if (condBan) {
-          condBan.textContent = isSapon
-            ? '⚡ التصبن: σ تتناقص من 250 إلى 90 mS/m — عند t₁/₂ نقرأ منتصفهما (170 mS/m)!'
-            : '⚡ الحلمأة: σ تتزايد من 0 إلى 426 mS/m بفضل ظهور أيونات H₃O⁺ + Cl⁻!';
+          api.setMathHtml(
+            condBan,
+            isSapon
+              ? '<span>⚡</span> <span>التصبن: $\\sigma$ تتناقص من $250$ إلى $90\\,\\mathrm{mS/m}$ — عند $t_{1/2}$ نقرأ منتصفهما ($170\\,\\mathrm{mS/m}$)!</span>'
+              : '<span>⚡</span> <span>الحلمأة: $\\sigma$ تتزايد من $0$ إلى $426\\,\\mathrm{mS/m}$ بفضل ظهور أيونات $\\mathrm{H_3O^+} + \\mathrm{Cl^-}$!</span>'
+          );
         }
       } else if (state.mode === 'tangent-speed') {
         const xMax = 4.0; // mmol
@@ -458,9 +455,9 @@
         const topPlane = c.createPlane(W, H, { originX: 70, originY: 186, scaleX: 46, scaleY: 36 });
         c.drawGrid(ctx, topPlane, { xMin: 0, xMax: 12, xStep: 2, yMin: 0, yMax: 4.5, yStep: 1 });
         c.drawAxes(ctx, topPlane);
-        c.drawLabel(ctx, 'x(t) [mmol] & Tangente mobile', 74, 20, { color: '#34d399', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, '$x(t)\\;[\\mathrm{mmol}]$ والمماس المتحرك', 78, 20, { color: '#34d399', font: 'bold 11.5px Cairo, sans-serif' });
         c.drawLine(ctx, topPlane, 0, xMax, 12, xMax, { color: '#334155', dash: [4, 4] });
-        c.drawLabel(ctx, 'x_max=4.0', 6, topPlane.toPxY(xMax) + 4, { color: '#94a3b8', font: '10px monospace' });
+        c.drawLabel(ctx, '$x_{\\max}=4.0$', 64, topPlane.toPxY(xMax) + 4, { color: '#94a3b8', font: '10px monospace', align: 'right' });
 
         c.plotCurve(ctx, topPlane, xFn, 0, 12, { color: '#34d399', lineWidth: 3 });
 
@@ -486,8 +483,8 @@
         const botPlane = c.createPlane(W, H, { originX: 70, originY: 356, scaleX: 46, scaleY: 21 });
         c.drawLine(ctx, botPlane, 0, 0, 12, 0, { color: '#475569', lineWidth: 1.5 });
         c.drawLine(ctx, botPlane, 0, 0, 0, 5.5, { color: '#475569', lineWidth: 1.5 });
-        c.drawLabel(ctx, 'v(t) = (1/V_S)(dx/dt) [mmol/L/min]', 74, 232, { color: '#fda4af', font: 'bold 11.5px monospace' });
-        c.drawLabel(ctx, 't (min)', W - 56, botPlane.originY + 18, { color: '#94a3b8', font: '10.5px monospace' });
+        c.drawLabel(ctx, '$v(t) = \\frac{1}{V_S}\\frac{dx}{dt}\\;[\\mathrm{mmol/(L\\cdot min)}]$', 78, 232, { color: '#fda4af', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, botPlane.originY + 20, { color: '#94a3b8', font: '10.5px monospace', align: 'right' });
         c.plotCurve(ctx, botPlane, (tt) => dxDtFn(tt) / VsL, 0, 12, { color: '#fb7185', lineWidth: 2.8 });
         c.drawPoint(ctx, botPlane, state.t, vNow, { fill: '#fbbf24', radius: 5.5 });
 
@@ -495,10 +492,10 @@
         const elSl = hostEl.querySelector('#c2Val_slope');
         const elTv = hostEl.querySelector('#c2Val_tv');
         const elTv0 = hostEl.querySelector('#c2Val_tv0');
-        if (elTx) elTx.textContent = `${xNow.toFixed(2)} mmol`;
-        if (elSl) elSl.textContent = `${slopeNow.toFixed(2)} mmol/min`;
-        if (elTv) elTv.textContent = `${vNow.toFixed(2)} mmol/L/min`;
-        if (elTv0) elTv0.textContent = `${v0.toFixed(2)} mmol/L/min`;
+        if (elTx) api.renderTex(elTx, `${xNow.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elSl) api.renderTex(elSl, `${slopeNow.toFixed(2)}\\,\\mathrm{mmol/min}`);
+        if (elTv) api.renderTex(elTv, `${vNow.toFixed(2)}\\,\\mathrm{mmol/(L\\cdot min)}`);
+        if (elTv0) api.renderTex(elTv0, `${v0.toFixed(2)}\\,\\mathrm{mmol/(L\\cdot min)}`);
       } else {
         // Mode 4: Kinetic Comparison (t_1/2 & v0)
         const xMax = 4.0;
@@ -515,13 +512,13 @@
         const plane = c.createPlane(W, H, { originX: 74, originY: 326, scaleX: 46, scaleY: 56 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 12, xStep: 2, yMin: 0, yMax: 4.5, yStep: 1 });
         c.drawAxes(ctx, plane);
-        c.drawLabel(ctx, 'Comparaison x(t) : Exp (1) Ref vs Exp (2) Test', 78, 28, { color: '#d8b4fe', font: 'bold 11.5px monospace' });
-        c.drawLabel(ctx, 't (min)', W - 56, plane.originY + 18, { color: '#94a3b8', font: '10.5px monospace' });
+        c.drawLabel(ctx, 'مقارنة $x(t)$: المرجعية $(1)$ مقابل المعدّلة $(2)$', 82, 28, { color: '#d8b4fe', font: 'bold 11.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 20, { color: '#94a3b8', font: '10.5px monospace', align: 'right' });
 
         c.drawLine(ctx, plane, 0, xMax, 12, xMax, { color: '#34d399', dash: [5, 4] });
-        c.drawLabel(ctx, 'x_max=4.0', 10, plane.toPxY(xMax) + 4, { color: '#6ee7b7', font: '10px monospace' });
+        c.drawLabel(ctx, '$x_{\\max}=4.0$', 68, plane.toPxY(xMax) + 4, { color: '#6ee7b7', font: '10px monospace', align: 'right' });
         c.drawLine(ctx, plane, 0, xMax / 2, Math.min(12, Math.max(tHalf1, tHalf2)), xMax / 2, { color: '#94a3b8', dash: [3, 3] });
-        c.drawLabel(ctx, 'x_max/2', 10, plane.toPxY(xMax / 2) + 4, { color: '#cbd5e1', font: '10px monospace' });
+        c.drawLabel(ctx, '$\\frac{x_{\\max}}{2}$', 68, plane.toPxY(xMax / 2) + 4, { color: '#cbd5e1', font: '10px monospace', align: 'right' });
 
         const fn1 = (tt) => xMax * (1 - Math.exp(-k1 * tt));
         const fn2 = (tt) => xMax * (1 - Math.exp(-k2 * tt));
@@ -549,16 +546,19 @@
         const elT1 = hostEl.querySelector('#c2Val_ct1');
         const elT2 = hostEl.querySelector('#c2Val_ct2');
         const compBan = hostEl.querySelector('#c2CompBannerInner');
-        if (elV1) elV1.textContent = `${v01.toFixed(2)} mmol/L/min`;
-        if (elV2) elV2.textContent = `${v02.toFixed(2)} mmol/L/min`;
-        if (elT1) elT1.textContent = `${tHalf1.toFixed(2)} min`;
-        if (elT2) elT2.textContent = `${tHalf2.toFixed(2)} min`;
+        if (elV1) api.renderTex(elV1, `${v01.toFixed(2)}\\,\\mathrm{mmol/(L\\cdot min)}`);
+        if (elV2) api.renderTex(elV2, `${v02.toFixed(2)}\\,\\mathrm{mmol/(L\\cdot min)}`);
+        if (elT1) api.renderTex(elT1, `${tHalf1.toFixed(2)}\\,\\mathrm{min}`);
+        if (elT2) api.renderTex(elT2, `${tHalf2.toFixed(2)}\\,\\mathrm{min}`);
         if (compBan) {
-          compBan.textContent = v02 > v01 + 0.2
-            ? `⚡ أسرع من المرجعية: t₁/₂ انخفض من ${tHalf1.toFixed(2)} إلى ${tHalf2.toFixed(2)} min مع بقاء x_max ثابتاً!`
-            : (v02 < v01 - 0.2
-              ? `⏳ أبطأ من المرجعية: t₁/₂ ارتفع إلى ${tHalf2.toFixed(2)} min مع بقاء x_max ثابتاً!`
-              : '⚖️ السرعتان متطابقتان تقريباً عند هذه الإعدادات.');
+          api.setMathHtml(
+            compBan,
+            v02 > v01 + 0.2
+              ? `<span>⚡</span> <span>أسرع من المرجعية: $t_{1/2}$ انخفض من $ ${tHalf1.toFixed(2)}$ إلى $ ${tHalf2.toFixed(2)}\\,\\mathrm{min}$ مع بقاء $x_{\\max}$ ثابتاً!</span>`
+              : (v02 < v01 - 0.2
+                ? `<span>⏳</span> <span>أبطأ من المرجعية: $t_{1/2}$ ارتفع إلى $ ${tHalf2.toFixed(2)}\\,\\mathrm{min}$ مع بقاء $x_{\\max}$ ثابتاً!</span>`
+                : '<span>⚖️</span> <span>السرعتان متطابقتان تقريباً عند هذه الإعدادات.</span>')
+          );
         }
       }
     }
@@ -569,7 +569,7 @@
         cancelAnimationFrame(state.rafId);
         state.rafId = null;
       }
-      playBtn.textContent = '▶ تشغيل الزمن';
+      api.setMathHtml(playBtn, '▶ تشغيل الزمن $t$');
     }
 
     function startAnim() {

@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCrossProductAreaAndPointLineDist">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التأويل الهندسي للجداء المتجهي: المنظمية على $(ABC)$ ومساحة المثلث مقابل مسافة نقطة عن مستقيم $d(\\Omega,(D))$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">n = AB ^ AC | A_ABC = 1/2 ||AB ^ AC|| | d(Omega,D) = ||AOmega ^ u|| / ||u||</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$n = AB ^ AC \\;\\mid\\; A_{ABC} = 1/2 ||AB ^ AC|| \\;\\mid\\; d(\\Omega ,D) = ||AOmega ^ u|| / \\|\\vec{u}\\|$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,30 +53,30 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax3', `
 
                         <!-- Left Panel: Plane (ABC), Normal AB ^ AC & Triangle Area (x: 12..340) -->
                         <rect x="12" y="12" width="328" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="176" y="30" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Normal AB ^ AC &amp; Aire du Triangle ABC</text>
+                        <foreignObject x="41.5" y="17.8" width="269.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Normal} AB ^ AC \\&amp; \\text{Aire du Triangle} ABC"></div></foreignObject>
 
                         <!-- Base Plane (ABC) -->
                         <polygon points="34,200 108,136 318,136 244,200" fill="rgba(34,211,238,0.08)" stroke="#334155" stroke-width="1.2"/>
                         <!-- Triangle ABC shaded inside plane -->
                         <polygon points="104,178 242,178 212,146" fill="rgba(16,185,129,0.24)" stroke="#34d399" stroke-width="1.6"/>
                         <circle cx="104" cy="178" r="3.5" fill="#fbbf24"/>
-                        <text x="93" y="185" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace">A</text>
+                        <foreignObject x="93" y="173.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                         <circle cx="242" cy="178" r="3.5" fill="#34d399"/>
-                        <text x="249" y="185" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace">B</text>
+                        <foreignObject x="249" y="173.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="B"></div></foreignObject>
                         <circle cx="212" cy="146" r="3.5" fill="#22d3ee"/>
-                        <text x="219" y="148" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace">C</text>
+                        <foreignObject x="219" y="136.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="C"></div></foreignObject>
 
                         <!-- Normal Vector w = AB ^ AC rising perpendicularly from A -->
                         <line x1="104" y1="178" x2="104" y2="66" stroke="#c084fc" stroke-width="2.4" marker-end="url(#arrM11Ax3P)"/>
-                        <text x="112" y="72" fill="#e9d5ff" font-size="9" font-weight="bold" font-family="monospace">n = AB ^ AC</text>
-                        <text x="112" y="85" fill="#c084fc" font-size="7.6" font-family="monospace">(Normal a (ABC))</text>
+                        <foreignObject x="112" y="60.4" width="93.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e9d5ff;font-size:8.64px;font-weight:700;" data-svg-math="n = AB ^ AC"></div></foreignObject>
+                        <foreignObject x="112" y="75.5" width="109.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#c084fc;font-size:7.3px;" data-svg-math="(\\text{Normal} a (ABC))"></div></foreignObject>
                         <polyline points="104,167 115,167 115,178" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
 
-                        <text x="176" y="218" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Aire(ABC) = 1/2 * ||AB ^ AC||</text>
+                        <foreignObject x="80" y="207.1" width="192.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Aire}(ABC) = 1/2 \\cdot ||AB ^ AC||"></div></foreignObject>
 
                         <!-- Right Panel: Point-to-Line Distance & Minor Determinant Signs (x: 354..668) -->
                         <rect x="354" y="12" width="314" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="511" y="30" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Distance d(Omega, (D)) &amp; Signes (+ - +)</text>
+                        <foreignObject x="370" y="17.8" width="282.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Distance} d(\\Omega , (D)) \\&amp; \\text{Signes} (+ - +)"></div></foreignObject>
 
                         <!-- Line (D) slanted -->
                         <line x1="376" y1="138" x2="646" y2="106" stroke="#38bdf8" stroke-width="1.8"/>
@@ -84,23 +84,23 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax3', `
 
                         <!-- Point A on (D) and Vector u -->
                         <circle cx="412" cy="133.8" r="3.4" fill="#fbbf24"/>
-                        <text x="403" y="146" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">A</text>
+                        <foreignObject x="403" y="135.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                         <line x1="412" y1="133.8" x2="490" y2="124.5" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrM11Ax3G)"/>
-                        <text x="454" y="142" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace">u</text>
+                        <foreignObject x="454" y="131.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="u"></div></foreignObject>
 
                         <!-- Point Omega and Orthogonal Drop H on (D) -->
                         <circle cx="546" cy="54" r="4" fill="#f43f5e" stroke="#ffffff" stroke-width="1.1"/>
-                        <text x="554" y="55" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace">Omega</text>
+                        <foreignObject x="554" y="43.4" width="57.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\Omega"></div></foreignObject>
                         <line x1="554" y1="117" x2="546" y2="54" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3"/>
                         <circle cx="554" cy="117" r="3.3" fill="#fbbf24"/>
-                        <text x="562" y="129" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">H</text>
-                        <text x="530" y="92" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">d</text>
+                        <foreignObject x="562" y="118.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="H"></div></foreignObject>
+                        <foreignObject x="480" y="81.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="d"></div></foreignObject>
 
                         <!-- Determinant Sign Reminder Box -->
                         <rect x="372" y="158" width="278" height="62" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
-                        <text x="511" y="174" fill="#fde68a" font-size="8.3" font-weight="bold" font-family="monospace" text-anchor="middle">d(Omega,(D)) = ||AOmega ^ u|| / ||u||</text>
-                        <text x="511" y="191" fill="#e2e8f0" font-size="8.0" font-family="monospace" text-anchor="middle">u ^ v :  + det_x (i)   - det_y (j)   + det_z (k)</text>
-                        <text x="511" y="207" fill="#fda4af" font-size="7.5" font-weight="bold" font-family="monospace" text-anchor="middle">Piege : Ne jamais oublier le signe (-) devant j !</text>
+                        <foreignObject x="391.5" y="163.1" width="239.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.97px;font-weight:700;" data-svg-math="d(\\Omega ,(D)) = ||AOmega ^ u|| / \\|\\vec{u}\\|"></div></foreignObject>
+                        <foreignObject x="365.5" y="180.8" width="291.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.68px;" data-svg-math="u ^ v : + det_x (i) - det_y (j) + det_z (k)"></div></foreignObject>
+                        <foreignObject x="371" y="197.5" width="280.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.2px;font-weight:700;" data-svg-math="\\text{Piege} : Ne \\text{jamais oublier le signe} (-) \\text{devant} j !"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

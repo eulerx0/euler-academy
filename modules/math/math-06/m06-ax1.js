@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardComplexAlgebraicConjugate">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📐 المرافق $\\bar{z}$ كتماثل بالنسبة للمحور الحقيقي ومعيار العدد $|z| = \\sqrt{a^2 + b^2}$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">z = a + ib | z.z_bar = |z|^2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$z = a + ib \\;\\mid\\; z.\\bar{z} = |z|^{2}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -51,9 +51,9 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax1', `
                         <rect x="12" y="12" width="390" height="210" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <line x1="36" y1="118" x2="386" y2="118" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM6Ax1)"/>
                         <line x1="116" y1="212" x2="116" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM6Ax1)"/>
-                        <text x="386" y="134" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">Re(z)</text>
-                        <text x="106" y="28" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">Im(z)</text>
-                        <text x="104" y="132" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">O</text>
+                        <foreignObject x="326" y="121.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="Re(z)"></div></foreignObject>
+                        <foreignObject x="46" y="15.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="Im(z)"></div></foreignObject>
+                        <foreignObject x="54" y="119.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="O"></div></foreignObject>
 
                         <!-- Point M(z = a + ib) at (268, 58) & Right Triangle -->
                         <polygon points="116,118 268,118 268,58" fill="rgba(34,211,238,0.10)"/>
@@ -61,31 +61,31 @@ window.EulerAcademy.registerAxis('math-06', 'm06-ax1', `
                         <line x1="268" y1="58" x2="268" y2="178" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4,3"/>
                         <line x1="116" y1="58" x2="268" y2="58" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,3"/>
                         <circle cx="268" cy="58" r="5" fill="#22d3ee"/>
-                        <text x="278" y="62" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace">M(z = a + ib)</text>
+                        <foreignObject x="278" y="49.1" width="114.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="M(z = a + ib)"></div></foreignObject>
                         <text x="184" y="76" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">|z|</text>
 
                         <!-- Point M'(z_bar = a - ib) at (268, 178) -->
                         <line x1="116" y1="118" x2="268" y2="178" stroke="#34d399" stroke-width="2" stroke-dasharray="5,3"/>
                         <line x1="116" y1="178" x2="268" y2="178" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,3"/>
                         <circle cx="268" cy="178" r="5" fill="#34d399"/>
-                        <text x="278" y="182" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace">M'(z_bar = a - ib)</text>
+                        <foreignObject x="278" y="169.1" width="148.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="M'(\\bar{z} = a - ib)"></div></foreignObject>
 
                         <!-- Axis coordinates a, b, -b -->
-                        <text x="268" y="133" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">a</text>
-                        <text x="106" y="62" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">b</text>
-                        <text x="106" y="182" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">-b</text>
+                        <foreignObject x="228" y="120.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="a"></div></foreignObject>
+                        <foreignObject x="56" y="49.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="b"></div></foreignObject>
+                        <foreignObject x="56" y="169.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="-b"></div></foreignObject>
                         <text x="336" y="106" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Sym. axe reel</text>
 
                         <!-- Right Panel: Core Algebraic & Conjugate Rules -->
                         <rect x="414" y="12" width="254" height="210" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                         <text x="541" y="36" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Criteres sans calcul</text>
                         <line x1="428" y1="48" x2="654" y2="48" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="76" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">z in R   &lt;=&gt; z_bar = z</text>
-                        <text x="541" y="102" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">z in iR  &lt;=&gt; z_bar = -z</text>
+                        <foreignObject x="451" y="63.1" width="180.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="z \\in \\mathbb{R} \\iff \\bar{z} = z"></div></foreignObject>
+                        <foreignObject x="448" y="89.1" width="186.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="z in iR \\iff \\bar{z} = -z"></div></foreignObject>
                         <line x1="428" y1="120" x2="654" y2="120" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="148" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">|z|^2 = z . z_bar = a^2 + b^2</text>
-                        <text x="541" y="176" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">Re(z) = (z + z_bar)/2</text>
-                        <text x="541" y="202" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">Im(z) = (z - z_bar)/(2i)</text>
+                        <foreignObject x="427.5" y="135.1" width="227.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="|z|^{2} = z . \\bar{z} = a^{2} + b^{2}"></div></foreignObject>
+                        <foreignObject x="458" y="163.8" width="166.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="Re(z) = (z + \\bar{z})/2"></div></foreignObject>
+                        <foreignObject x="448.5" y="189.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="Im(z) = (z - \\bar{z})/(2i)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

@@ -123,7 +123,7 @@
                   <button type="button" id="m12PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="m12ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="m12StatusEq" class="text-xs font-mono text-cyan-300" dir="ltr">Card(Omega)=56 | P(2R,1B)=0.429</span>
+                <span id="m12StatusEq" class="text-xs font-mono text-cyan-300" dir="ltr">$\text{Card}(\Omega)=56 \;\mid\; P(2R,1B)=0.429$</span>
               </div>
 
               <div>
@@ -219,12 +219,12 @@
         `;
         legend.innerHTML = `
           <span>صندوق يحتوي على $n_R$ كرة حمراء و $4$ كرات زرقاء ($N = n_R + 4$)، نسحب $p = 3$ كرات</span>
-          <span class="font-mono text-cyan-300" dir="ltr">Ordre: Coeff = 3! / (2!1!) = 3 (si successif)</span>
+          <span class="text-cyan-300" dir="ltr">معامل الترتيب: $\\frac{3!}{2!1!} = 3$ (عند التتابع)</span>
         `;
         sliderLabel.innerHTML = 'عدد الكرات الحمراء في الصندوق $n_R$:';
         metricsGrid.innerHTML = [
           metricCard('كون الإمكانيات $\\text{Card}(\\Omega)$:', 'm12Val_omega', '56', 'text-cyan-300'),
-          metricCard('معامل الترتيب المستعمل:', 'm12Val_ord', '1 (تزامني)', 'text-amber-300'),
+          metricCard('معامل الترتيب المستعمل:', 'm12Val_ord', '$1$ (تزامني)', 'text-amber-300'),
           metricCard('$\\text{Card}(2R + 1B)$:', 'm12Val_fav', '24', 'text-purple-300'),
           metricCard('الاحتمال $P(2R + 1B)$:', 'm12Val_prob', '0.4286', 'text-emerald-300')
         ].join('');
@@ -246,7 +246,7 @@
         `;
         legend.innerHTML = `
           <span>شجرة الاحتمالات المرجحة لتجزيء $\\{A, \\bar{A}\\}$ وحساب $P(B)$ والاحتمال العكسي $P_B(A)$</span>
-          <span class="font-mono text-emerald-300" dir="ltr">PB(A) = P(A n B) / P(B)</span>
+          <span class="text-emerald-300" dir="ltr">$P_B(A) = \\frac{P(A \\cap B)}{P(B)}$</span>
         `;
         sliderLabel.innerHTML = 'الاحتمال القبلي $P(A)$:';
         metricsGrid.innerHTML = [
@@ -273,7 +273,7 @@
         `;
         legend.innerHTML = `
           <span>مخطط قانون احتمال $X$، نقطة التوازن $E(X)$، وتشتت $\\sigma(X) = \\sqrt{V(X)}$</span>
-          <span class="font-mono text-purple-300" dir="ltr">sum(pi) = 1.000 | V(X) = E(X^2) - [E(X)]^2</span>
+          <span class="text-purple-300" dir="ltr">$\\sum p_i = 1 \\;\\mid\\; V(X) = E(X^2) - [E(X)]^2$</span>
         `;
         sliderLabel.innerHTML = 'انزياح ثقل التوزيع نحو القيم الكبرى ($\\alpha$):';
         metricsGrid.innerHTML = [
@@ -300,7 +300,7 @@
         `;
         legend.innerHTML = `
           <span>التوزيع الحداني $Y \\sim \\mathcal{B}(n, p)$: احتمال كل $k \\in \\{0,\\dots,n\\}$ وقاعدة «على الأقل نجاح واحد»</span>
-          <span class="font-mono text-amber-300" dir="ltr">P(Y=k) = C(n,k) p^k (1-p)^(n-k)</span>
+          <span class="text-amber-300" dir="ltr">$P(Y=k) = C_n^k\\,p^k(1-p)^{n-k}$</span>
         `;
         sliderLabel.innerHTML = 'احتمال النجاح الفردي $p$:';
         metricsGrid.innerHTML = [
@@ -358,7 +358,7 @@
         ctx.roundRect(24, 34, 240, 326, 16);
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, `Urne: ${nR} Rouges + ${nB} Bleues (N=${N})`, 38, 22, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `الصندوق: $ ${nR}$ حمراء $+$ $ ${nB}$ زرقاء ($N=${N}$)`, 38, 22, { color: '#67e8f9', font: 'bold 11px monospace' });
 
         // Draw balls inside urn with gentle hover oscillation when playing
         const balls = [];
@@ -377,7 +377,7 @@
           ctx.lineWidth = 2;
           ctx.strokeStyle = b.stroke;
           ctx.stroke();
-          c.drawLabel(ctx, `${b.txt}${idx + 1}`, bx - 8, by + 4, { color: '#ffffff', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, `$ ${b.txt}_{${idx + 1}}$`, bx, by, { color: '#ffffff', font: 'bold 11px monospace', align: 'center', baseline: 'middle' });
         });
 
         // Right Combinatorial Breakdown & Visual Meter (x: 292..656)
@@ -389,13 +389,14 @@
         ctx.fill();
         ctx.stroke();
 
-        c.drawLabel(ctx, `Tirage p = 3 : mode "${state.drawKey.toUpperCase()}"`, 312, 62, { color: '#fde68a', font: 'bold 12px monospace' });
-        c.drawLabel(ctx, `Card(Omega) = ${omega}`, 312, 94, { color: '#67e8f9', font: 'bold 12px monospace' });
-        c.drawLabel(ctx, `Coeff. d'ordre = ${ord} ${ord === 1 ? '(simultane: aucun)' : '(3!/(2!1!))'}`, 312, 122, { color: ord === 1 ? '#cbd5e1' : '#fcd34d', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `Card(2R, 1B) = ${fav}`, 312, 150, { color: '#e9d5ff', font: 'bold 12px monospace' });
+        const modeFormula = state.drawKey === 'sim' ? 'C_n^p' : state.drawKey === 'sans' ? 'A_n^p' : 'n^p';
+        c.drawLabel(ctx, `سحب $p = 3$ : نمط $ ${modeFormula}$`, 312, 62, { color: '#fde68a', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `$\\text{Card}(\\Omega) = ${omega}$`, 312, 94, { color: '#67e8f9', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, ord === 1 ? 'معامل الترتيب $= 1$ (تزامني: لا ترتيب)' : 'معامل الترتيب $= \\frac{3!}{2!1!} = 3$', 312, 122, { color: ord === 1 ? '#cbd5e1' : '#fcd34d', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$\\text{Card}(2R, 1B) = ${fav}$`, 312, 150, { color: '#e9d5ff', font: 'bold 12px monospace' });
 
         // Horizontal Probability Bar
-        c.drawLabel(ctx, `Probabilite P(2R, 1B) = ${fav} / ${omega} = ${prob.toFixed(4)}`, 312, 198, { color: '#6ee7b7', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `$P(2R, 1B) = \\frac{${fav}}{${omega}} = ${prob.toFixed(4)}$`, 312, 198, { color: '#6ee7b7', font: 'bold 12px monospace' });
         ctx.fillStyle = '#0f172a';
         ctx.strokeStyle = '#334155';
         ctx.beginPath();
@@ -409,7 +410,7 @@
         ctx.fill();
 
         // Draw 3 sampled slots preview at bottom
-        c.drawLabel(ctx, ord === 1 ? 'Sous-ensemble sans ordre: {R, R, B}' : 'Triplets ordonnes possibles (x3):', 312, 274, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, ord === 1 ? 'تأليفة بدون ترتيب: $\\{R, R, B\\}$' : 'ترتيبات ممكنة ($\\times 3$):', 312, 274, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
         const sampleColors = ord === 1
           ? [['#f43f5e', '#f43f5e', '#38bdf8']]
           : [['#f43f5e', '#f43f5e', '#38bdf8'], ['#f43f5e', '#38bdf8', '#f43f5e'], ['#38bdf8', '#f43f5e', '#f43f5e']];
@@ -425,12 +426,12 @@
           });
         });
 
-        sliderVal.textContent = `nR = ${nR} (N = ${N})`;
-        statusEq.textContent = `Card(Omega)=${omega} | Card(A)=${fav} | P=${prob.toFixed(4)}`;
+        api.renderTex(sliderVal, `n_R = ${nR} \\;(N = ${N})`);
+        api.renderTex(statusEq, `\\text{Card}(\\Omega)=${omega} \\;\\mid\\; \\text{Card}(A)=${fav} \\;\\mid\\; P=${prob.toFixed(4)}`);
         hostEl.querySelector('#m12Val_omega').textContent = String(omega);
-        hostEl.querySelector('#m12Val_ord').textContent = ord === 1 ? '1 (لا يُستعمل)' : '3 = 3!/(2!1!)';
+        api.setMathHtml(hostEl.querySelector('#m12Val_ord'), ord === 1 ? '$1$ (لا يُستعمل)' : '$3 = \\frac{3!}{2!1!}$');
         hostEl.querySelector('#m12Val_fav').textContent = String(fav);
-        hostEl.querySelector('#m12Val_prob').textContent = `${fav}/${omega} (${prob.toFixed(4)})`;
+        api.renderTex(hostEl.querySelector('#m12Val_prob'), `\\frac{${fav}}{${omega}} \\approx ${prob.toFixed(4)}`);
       } else if (state.mode === 'cond-tree') {
         const pr = TREE_PRESETS[state.treeKey];
         const pA = state.priorPa;
@@ -469,8 +470,8 @@
         edge(ax, ay2, bx, by[3], '#fb7185', 1.8);
 
         // Edge Labels
-        c.drawLabel(ctx, `P(A) = ${pA.toFixed(2)}`, 124, 134, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `P(A') = ${pNA.toFixed(2)}`, 116, 268, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$P(A) = ${pA.toFixed(2)}$`, 124, 134, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$P(\\bar{A}) = ${pNA.toFixed(2)}$`, 116, 268, { color: '#cbd5e1', font: 'bold 11px monospace' });
         c.drawLabel(ctx, `${pr.pba.toFixed(2)}`, 345, 68, { color: '#6ee7b7', font: 'bold 11px monospace' });
         c.drawLabel(ctx, `${(1 - pr.pba).toFixed(2)}`, 345, 146, { color: '#fda4af', font: 'bold 10.5px monospace' });
         c.drawLabel(ctx, `${pr.pbaBar.toFixed(2)}`, 345, 250, { color: '#6ee7b7', font: 'bold 11px monospace' });
@@ -485,22 +486,22 @@
           ctx.strokeStyle = col;
           ctx.lineWidth = 2.2;
           ctx.stroke();
-          c.drawLabel(ctx, lbl, nx - (lbl.length > 1 ? 8 : 4), ny + 4, { color: '#ffffff', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, lbl, nx, ny, { color: '#ffffff', font: 'bold 10.5px monospace', align: 'center', baseline: 'middle' });
         };
 
-        node(ox, oy, '#fbbf24', 'O');
-        node(ax, ay1, '#22d3ee', 'A');
-        node(ax, ay2, '#94a3b8', "A'");
-        node(bx, by[0], '#10b981', 'B');
-        node(bx, by[1], '#fb7185', "B'");
-        node(bx, by[2], '#10b981', 'B');
-        node(bx, by[3], '#fb7185', "B'");
+        node(ox, oy, '#fbbf24', '$O$');
+        node(ax, ay1, '#22d3ee', '$A$');
+        node(ax, ay2, '#94a3b8', '$\\bar{A}$');
+        node(bx, by[0], '#10b981', '$B$');
+        node(bx, by[1], '#fb7185', '$\\bar{B}$');
+        node(bx, by[2], '#10b981', '$B$');
+        node(bx, by[3], '#fb7185', '$\\bar{B}$');
 
         // Path probabilities
-        c.drawLabel(ctx, `P(A n B)  = ${pAB.toFixed(4)}`, 494, by[0] + 4, { color: '#6ee7b7', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `P(A n B') = ${(pA - pAB).toFixed(4)}`, 494, by[1] + 4, { color: '#fda4af', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `P(A'n B)  = ${pNAB.toFixed(4)}`, 494, by[2] + 4, { color: '#a7f3d0', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `P(A'n B') = ${(pNA - pNAB).toFixed(4)}`, 494, by[3] + 4, { color: '#fda4af', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$P(A \\cap B) = ${pAB.toFixed(4)}$`, 494, by[0] + 4, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$P(A \\cap \\bar{B}) = ${(pA - pAB).toFixed(4)}$`, 494, by[1] + 4, { color: '#fda4af', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$P(\\bar{A} \\cap B) = ${pNAB.toFixed(4)}$`, 494, by[2] + 4, { color: '#a7f3d0', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$P(\\bar{A} \\cap \\bar{B}) = ${(pNA - pNAB).toFixed(4)}$`, 494, by[3] + 4, { color: '#fda4af', font: 'bold 10.5px monospace' });
 
         // Animated signal along P(A->B) when playing
         if (state.playing) {
@@ -520,14 +521,14 @@
         ctx.roundRect(42, 354, 596, 26, 8);
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, `Total P(B) = ${pB.toFixed(4)}   |   Bayes Inverse P_B(A) = P(A n B) / P(B) = ${pBA.toFixed(4)}`, 74, 371, { color: '#a7f3d0', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `الكلية $P(B) = ${pB.toFixed(4)}$ $\\mid$ العكسي $P_B(A) = \\frac{P(A \\cap B)}{P(B)} = ${pBA.toFixed(4)}$`, W / 2, 367, { color: '#a7f3d0', font: 'bold 11px monospace', align: 'center', baseline: 'middle' });
 
-        sliderVal.textContent = `P(A) = ${pA.toFixed(2)}`;
-        statusEq.textContent = `P(B)=${pB.toFixed(4)} | PB(A)=${pBA.toFixed(4)}`;
+        api.renderTex(sliderVal, `P(A) = ${pA.toFixed(2)}`);
+        api.renderTex(statusEq, `P(B) = ${pB.toFixed(4)} \\;\\mid\\; P_B(A) = ${pBA.toFixed(4)}`);
         hostEl.querySelector('#m12Val_pab').textContent = pAB.toFixed(4);
         hostEl.querySelector('#m12Val_pnab').textContent = pNAB.toFixed(4);
         hostEl.querySelector('#m12Val_pb').textContent = pB.toFixed(4);
-        hostEl.querySelector('#m12Val_pba').textContent = `${pBA.toFixed(4)} (${(pBA * 100).toFixed(1)}%)`;
+        api.renderTex(hostEl.querySelector('#m12Val_pba'), `${pBA.toFixed(4)} \\;(${(pBA * 100).toFixed(1)}\\%)`);
       } else if (state.mode === 'va-stats') {
         const law = LAW_PRESETS[state.lawKey];
         const m = law.x.length;
@@ -574,8 +575,8 @@
           ctx.fill();
           ctx.stroke();
 
-          c.drawLabel(ctx, probs[i].toFixed(3), cx - 17, baseY - bh - 8, { color: '#e9d5ff', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, `x=${xi}`, cx - 12, baseY + 20, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, probs[i].toFixed(3), cx, baseY - bh - 8, { color: '#e9d5ff', font: 'bold 10.5px monospace', align: 'center' });
+          c.drawLabel(ctx, `$x = ${xi}$`, cx, baseY + 20, { color: '#cbd5e1', font: 'bold 10.5px monospace', align: 'center' });
         });
 
         // Fulcrum Triangle & Vertical Marker at Mean E(X)
@@ -597,7 +598,7 @@
         ctx.lineTo(exPx + 10, baseY + 18);
         ctx.closePath();
         ctx.fill();
-        c.drawLabel(ctx, `E(X)=${ex.toFixed(2)}`, Math.max(92, exPx - 36), 40, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$E(X) = ${ex.toFixed(2)}$`, Math.max(92, Math.min(W - 92, exPx)), 36, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
 
         // Spread bar for +/- sigma
         const sigSpan = (sig / Math.max(1, xMax - xMin)) * (chartR - chartL - slotW);
@@ -607,10 +608,10 @@
         ctx.moveTo(Math.max(chartL, exPx - sigSpan), baseY + 48);
         ctx.lineTo(Math.min(chartR, exPx + sigSpan), baseY + 48);
         ctx.stroke();
-        c.drawLabel(ctx, `[E(X) - sigma, E(X) + sigma] | sigma = ${sig.toFixed(3)}`, 196, baseY + 68, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$[E(X) - \\sigma,\\; E(X) + \\sigma] \\;\\mid\\; \\sigma = ${sig.toFixed(3)}$`, W / 2, baseY + 68, { color: '#6ee7b7', font: 'bold 11px monospace', align: 'center' });
 
-        sliderVal.textContent = `bias = ${state.bias.toFixed(2)}`;
-        statusEq.textContent = `E(X)=${ex.toFixed(3)} | V(X)=${vx.toFixed(3)} | sigma=${sig.toFixed(3)}`;
+        api.renderTex(sliderVal, `\\alpha = ${state.bias.toFixed(2)}`);
+        api.renderTex(statusEq, `E(X) = ${ex.toFixed(3)} \\;\\mid\\; V(X) = ${vx.toFixed(3)} \\;\\mid\\; \\sigma = ${sig.toFixed(3)}`);
         hostEl.querySelector('#m12Val_ex').textContent = ex.toFixed(3);
         hostEl.querySelector('#m12Val_ex2').textContent = ex2.toFixed(3);
         hostEl.querySelector('#m12Val_vx').textContent = vx.toFixed(3);
@@ -659,9 +660,9 @@
           ctx.stroke();
 
           if (n <= 6 || pk > 0.025) {
-            c.drawLabel(ctx, pk.toFixed(2), cx - 12, baseY - bh - 7, { color: k === 0 ? '#fda4af' : '#fde68a', font: 'bold 9.5px monospace' });
+            c.drawLabel(ctx, pk.toFixed(2), cx, baseY - bh - 7, { color: k === 0 ? '#fda4af' : '#fde68a', font: 'bold 9.5px monospace', align: 'center' });
           }
-          c.drawLabel(ctx, String(k), cx - 4, baseY + 18, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, String(k), cx, baseY + 18, { color: '#cbd5e1', font: 'bold 10.5px monospace', align: 'center' });
         });
 
         // Vertical dashed line at E(Y) = np
@@ -676,11 +677,11 @@
         ctx.stroke();
         ctx.restore();
 
-        c.drawLabel(ctx, `E(Y)=np=${ey.toFixed(2)}`, Math.min(eyPx + 6, W - 130), 58, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `P(Y=0)=${pmf[0].toFixed(3)} (rouge) | P(Y>=1)=${pge1.toFixed(3)} (ambre)`, 146, 366, { color: '#e2e8f0', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$E(Y) = np = ${ey.toFixed(2)}$`, Math.min(eyPx + 6, W - 150), 58, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$P(Y=0)=${pmf[0].toFixed(3)}$ (أحمر) $\\mid$ $P(Y\\ge 1)=${pge1.toFixed(3)}$ (ذهبي)`, W / 2, 366, { color: '#e2e8f0', font: 'bold 10.5px monospace', align: 'center' });
 
-        sliderVal.textContent = `p = ${p.toFixed(2)} (n=${n})`;
-        statusEq.textContent = `B(${n}, ${p.toFixed(2)}) | E=${ey.toFixed(2)} | V=${vy.toFixed(3)}`;
+        api.renderTex(sliderVal, `p = ${p.toFixed(2)} \\;(n = ${n})`);
+        api.renderTex(statusEq, `\\mathcal{B}(${n}, ${p.toFixed(2)}) \\;\\mid\\; E = ${ey.toFixed(2)} \\;\\mid\\; V = ${vy.toFixed(3)}`);
         hostEl.querySelector('#m12Val_ey').textContent = ey.toFixed(3);
         hostEl.querySelector('#m12Val_vy').textContent = vy.toFixed(3);
         hostEl.querySelector('#m12Val_sigy').textContent = sigy.toFixed(3);

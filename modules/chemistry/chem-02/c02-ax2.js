@@ -60,7 +60,7 @@ window.EulerAcademy.registerAxis('chem-02', 'c02-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardKineticTangents">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 استغلال منحنى التقدم $x(t)$: المماسان عند $t=0$ و $t_1$ وتحديد $t_{1/2}$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">v(t) = (1/V_S) * (dx/dt)  |  x(t_1/2) = x_max / 2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$v(t) = (1/V_S) \\cdot (dx/dt) \\;\\mid\\; x(t_{1/2}) = x_{\\max} / 2$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -69,7 +69,7 @@ window.EulerAcademy.registerAxis('chem-02', 'c02-ax2', `
                           <span class="flex items-center gap-1.5 text-rose-300"><span class="inline-block w-3 border-t-2 border-dashed border-rose-400"></span> المماس عند $t=0$ (ميل أعظمي)</span>
                           <span class="flex items-center gap-1.5 text-amber-300"><span class="inline-block w-3 h-0.5 bg-amber-400"></span> المماس عند $t_1$ (ميل أصغر)</span>
                         </div>
-                        <span class="text-emerald-300 font-mono">x_f = x_max</span>
+                        <span class="text-emerald-300 font-mono">$x_f = x_{\\max}$</span>
                       </div>
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto">
                         <defs>
@@ -80,32 +80,32 @@ window.EulerAcademy.registerAxis('chem-02', 'c02-ax2', `
                         <!-- Axes: Origin (76, 195). t=max around 615, x_max at y=55 (amplitude=140px) -->
                         <line x1="66" y1="195" x2="630" y2="195" stroke="#475569" stroke-width="1.6" marker-end="url(#arrK2Ax)"/>
                         <line x1="76" y1="206" x2="76" y2="24" stroke="#475569" stroke-width="1.6" marker-end="url(#arrK2Ax)"/>
-                        <text x="640" y="199" fill="#94a3b8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">t</text>
-                        <text x="52" y="28" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">x(t)</text>
+                        <foreignObject x="640" y="184.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.56px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="12" y="13.7" width="80.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="x(t)"></div></foreignObject>
 
                         <!-- Asymptote x_max (y=55) -->
                         <line x1="76" y1="55" x2="610" y2="55" stroke="#34d399" stroke-width="1.4" stroke-dasharray="5,4"/>
-                        <text x="68" y="59" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">x_max</text>
+                        <foreignObject x="6" y="45.4" width="62.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="x_{\\max}"></div></foreignObject>
 
                         <!-- Saturation curve x(t) = 140*(1 - exp(-(px-76)/135)) -->
                         <path d="M 76 195 C 125 140, 175 95, 250 74 C 340 58, 460 56, 605 55" fill="none" stroke="#22d3ee" stroke-width="3"/>
 
                         <!-- Tangent at t=0 passing (76,195) to asymptote (206,55) -->
                         <line x1="76" y1="195" x2="220" y2="40" stroke="#fb7185" stroke-width="1.8" stroke-dasharray="5,4"/>
-                        <text x="230" y="38" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">Tangente (t=0)</text>
+                        <foreignObject x="230" y="24.4" width="126.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Tangente} (t=0)"></div></foreignObject>
 
                         <!-- Half-reaction x_max / 2 at y = 125, hits curve around x = 166 -->
                         <line x1="76" y1="125" x2="166" y2="125" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,3"/>
                         <line x1="166" y1="125" x2="166" y2="195" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,3"/>
                         <circle cx="166" cy="125" r="4.5" fill="#c084fc"/>
-                        <text x="68" y="129" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">x_max/2</text>
-                        <text x="166" y="214" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">t_1/2</text>
+                        <foreignObject x="2" y="115.4" width="66.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#d8b4fe;font-size:10.08px;font-weight:700;" data-svg-math="x_{\\max}/2"></div></foreignObject>
+                        <foreignObject x="126" y="200.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.08px;font-weight:700;" data-svg-math="t_{1/2}"></div></foreignObject>
 
                         <!-- Tangent at t1 = 290 (y on curve ~ 69) with clear delta triangle -->
                         <line x1="185" y1="90" x2="435" y2="42" stroke="#fbbf24" stroke-width="2"/>
                         <circle cx="290" cy="70" r="4.5" fill="#fbbf24"/>
                         <line x1="290" y1="70" x2="290" y2="195" stroke="#475569" stroke-width="1" stroke-dasharray="3,3"/>
-                        <text x="290" y="214" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">t_1</text>
+                        <foreignObject x="250" y="200.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="t_1"></div></foreignObject>
 
                         <!-- Slope triangle on tangent at t1: (310, 66) to (410, 47) -->
                         <line x1="310" y1="66" x2="410" y2="66" stroke="#fde68a" stroke-width="1.2" stroke-dasharray="3,2"/>

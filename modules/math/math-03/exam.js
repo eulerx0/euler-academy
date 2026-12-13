@@ -122,15 +122,15 @@ window.EulerAcademy.registerExam('math-03', `
                     <polygon points="402,221 412,225 402,229" fill="#475569" />
                     <line x1="45" y1="242" x2="45" y2="20" stroke="#475569" stroke-width="1.8" />
                     <polygon points="41,22 45,12 49,22" fill="#475569" />
-                    <text x="410" y="216" fill="#94a3b8" font-size="11" font-family="monospace">x</text>
-                    <text x="53" y="22" fill="#94a3b8" font-size="11" font-family="monospace">y</text>
+                    <foreignObject x="410" y="201.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.56px;" data-svg-math="x"></div></foreignObject>
+                    <foreignObject x="53" y="7.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.56px;" data-svg-math="y"></div></foreignObject>
                     <text x="34" y="238" fill="#64748b" font-size="10" font-family="monospace">0</text>
                     <!-- Oblique asymptote y = 0.5 x -->
                     <line x1="45" y1="225" x2="388" y2="127" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4 4" />
-                    <text x="342" y="160" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace">(D): y=½x</text>
+                    <foreignObject x="342" y="143.7" width="76.0" height="24" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9px;font-weight:700;" data-svg-math="(D): y=\\frac{1}{2}x"></div></foreignObject>
                     <!-- Bisector y = x -->
                     <line x1="45" y1="225" x2="367" y2="41" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5 3" />
-                    <text x="328" y="34" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace">Δ : y = x</text>
+                    <foreignObject x="328" y="19.7" width="90.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\Delta : y = x"></div></foreignObject>
                     <!-- Curve (Cf): 0.5*(x + 4/x) -->
                     <path d="M 94 97 L 115 125 L 143 140 L 164 144 L 185 145 L 206 144.2 L 220 143 L 255 138.3 L 290 132.1 L 325 125 L 367 115.6" fill="none" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round" />
                     <text x="372" y="114" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace">(Cf)</text>
@@ -144,11 +144,11 @@ window.EulerAcademy.registerExam('math-03', `
                     <circle cx="325" cy="225" r="4" fill="#34d399" />
                     <circle cx="220" cy="225" r="3.8" fill="#34d399" />
                     <circle cx="185" cy="225" r="3.8" fill="#fbbf24" />
-                    <text x="160" y="166" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">A(2, 2)</text>
+                    <foreignObject x="120" y="153.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="A(2, 2)"></div></foreignObject>
                     <text x="32" y="149" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="end">2</text>
-                    <text x="176" y="244" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">ℓ=2</text>
-                    <text x="230" y="244" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">u₁=2.5</text>
-                    <text x="325" y="244" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">u₀=4</text>
+                    <foreignObject x="136" y="231.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="\\ell =2"></div></foreignObject>
+                    <foreignObject x="190" y="231.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="u_{1}=2.5"></div></foreignObject>
+                    <foreignObject x="285" y="231.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="u_{0}=4"></div></foreignObject>
                   </svg>
                 </div>
               </div>

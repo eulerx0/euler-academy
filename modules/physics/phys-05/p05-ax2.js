@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardNuclearEnergyDiagram">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 مخطط الطاقة لتفاعل الاندماج $ {}_{1}^{2}\\text{H} + {}_{1}^{3}\\text{H} \\longrightarrow {}_{2}^{4}\\text{He} + {}_{0}^{1}n$ وتلخيص الطرق الثلاث</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Delta E = Sum El(react) - Sum El(prod) &lt; 0</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\Delta E = Sum El(\\text{react}) - Sum El(\\text{prod}) \\lt 0$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -60,44 +60,44 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax2', `
                         <!-- Left Panel: Energy Diagram -->
                         <rect x="12" y="12" width="406" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <line x1="48" y1="216" x2="48" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP5En)"/>
-                        <text x="40" y="34" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">E</text>
+                        <foreignObject x="-10" y="20.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="E"></div></foreignObject>
 
                         <!-- Top Level: Separated Nucleons 2p + 3n -->
                         <line x1="92" y1="54" x2="365" y2="54" stroke="#cbd5e1" stroke-width="2.2" stroke-dasharray="4,3"/>
-                        <text x="228" y="42" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Nucleons separes : 2 p + 3 n</text>
+                        <foreignObject x="118" y="29.1" width="220.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Nucleons separes} : 2 p + 3 n"></div></foreignObject>
 
                         <!-- Middle Level: Reactants H-2 + H-3 -->
                         <line x1="92" y1="114" x2="210" y2="114" stroke="#22d3ee" stroke-width="2.6"/>
-                        <text x="150" y="132" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">H-2 + H-3 (E1)</text>
+                        <foreignObject x="87.5" y="119.1" width="125.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="H-2 + H-3 (E1)"></div></foreignObject>
 
                         <!-- Bottom Level: Products He-4 + n -->
                         <line x1="230" y1="192" x2="365" y2="192" stroke="#34d399" stroke-width="2.6"/>
-                        <text x="298" y="210" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">He-4 + n (E2)</text>
+                        <foreignObject x="239" y="197.1" width="118.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="He-4 + \\cap (E2)"></div></foreignObject>
 
                         <!-- Arrow 1: Upward absorption +Sum El(react) = +10.70 MeV -->
                         <line x1="150" y1="112" x2="150" y2="58" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrP5Up)"/>
-                        <text x="158" y="88" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace">+10.70 MeV</text>
+                        <foreignObject x="158" y="75.8" width="91.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="+10.70 MeV"></div></foreignObject>
 
                         <!-- Arrow 2: Downward binding -El(He-4) = -28.30 MeV -->
                         <line x1="258" y1="58" x2="258" y2="188" stroke="#34d399" stroke-width="2" marker-end="url(#arrP5Dn)"/>
-                        <text x="266" y="128" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">-28.30 MeV</text>
+                        <foreignObject x="266" y="115.8" width="91.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="-28.30 MeV"></div></foreignObject>
 
                         <!-- Net Drop Arrow: Delta E = -17.60 MeV -->
                         <line x1="150" y1="114" x2="345" y2="114" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
                         <line x1="345" y1="116" x2="345" y2="188" stroke="#f43f5e" stroke-width="2.4" marker-end="url(#arrP5Ros)"/>
-                        <text x="352" y="156" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace">DE=-17.6</text>
+                        <foreignObject x="352" y="143.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="\\text{DE}=-17.6"></div></foreignObject>
 
                         <!-- Right Panel: 3 Methods Card -->
                         <rect x="430" y="12" width="238" height="220" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                         <text x="549" y="36" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">3 Methodes Bilan d'Energie</text>
                         <line x1="444" y1="48" x2="654" y2="48" stroke="#334155" stroke-width="1"/>
-                        <text x="549" y="72" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">1. Masses : (m_prod - m_react)c^2</text>
-                        <text x="549" y="98" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">2. El : El(react) - El(prod)</text>
-                        <text x="549" y="124" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">3. Diagramme : E_fin - E_ini</text>
+                        <foreignObject x="427.5" y="59.8" width="243.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="1. \\text{Masses} : (m_{prod} - m_{react})c^{2}"></div></foreignObject>
+                        <foreignObject x="443.5" y="85.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="2. El : El(\\text{react}) - El(\\text{prod})"></div></foreignObject>
+                        <foreignObject x="443.5" y="111.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="3. \\text{Diagramme} : E_{fin} - E_{ini}"></div></foreignObject>
                         <line x1="444" y1="140" x2="654" y2="140" stroke="#334155" stroke-width="1"/>
-                        <text x="549" y="164" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Attention : El(n, p, e) = 0 !</text>
-                        <text x="549" y="190" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">E_liberee = |Delta E| &gt; 0</text>
-                        <text x="549" y="214" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">E_tot = N * E_liberee</text>
+                        <foreignObject x="435.5" y="151.1" width="227.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Attention} : El(n, p, e) = 0 !"></div></foreignObject>
+                        <foreignObject x="449" y="177.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="E_{liberee} = |\\Delta E| \\gt 0"></div></foreignObject>
+                        <foreignObject x="466" y="201.8" width="166.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="E_{tot} = N \\cdot E_{liberee}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

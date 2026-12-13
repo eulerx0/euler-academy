@@ -65,31 +65,31 @@
     {
       id: 'exam',
       btnText: '$f(x) = (x-2)e^x + x + 2$ (المسألة)',
-      formulaFr: 'f(x) = (x-2)e^x + x + 2',
+      formulaFr: '$f(x) = (x-2)e^x + x + 2$',
       fn: (x) => (x - 2) * Math.exp(x) + x + 2,
       dfn: (x) => (x - 1) * Math.exp(x) + 1,
       asymp: (x) => x + 2,
-      asympLbl: '(D): y = x + 2 (asymptote -inf)',
+      asympLbl: '$(D): y = x + 2$ (مقارب عند $-\\infty$)',
       noteHtml: 'نقطة انعطاف بمماس أفقي عند $O(0,0)$ مع مقارب مائل $y=x+2$ بجوار $-\\infty$ وفرع شلجمي اتجاهه $(Oy)$ بجوار $+\\infty$!'
     },
     {
       id: 'prod',
       btnText: '$f(x) = (x - 1)e^x$',
-      formulaFr: 'f(x) = (x-1)e^x',
+      formulaFr: '$f(x) = (x-1)e^x$',
       fn: (x) => (x - 1) * Math.exp(x),
       dfn: (x) => x * Math.exp(x),
       asymp: () => 0,
-      asympLbl: 'y = 0 (asymptote -inf)',
+      asympLbl: '$y = 0$ (مقارب عند $-\\infty$)',
       noteHtml: 'مشتقتها $x e^x$ تعطينا قيمة دنيا $(0,-1)$، ونقطة انعطاف عند $(-1, -2/e \\approx -0.74)$ ومقارب أفقي $y=0$ بجوار $-\\infty$.'
     },
     {
       id: 'sig',
       btnText: '$f(x) = \\frac{4 e^x}{e^x + 1}$ (منحنى لوجستي)',
-      formulaFr: 'f(x) = 4e^x / (e^x + 1)',
+      formulaFr: '$f(x) = \\frac{4e^x}{e^x + 1}$',
       fn: (x) => (4 * Math.exp(x)) / (Math.exp(x) + 1),
       dfn: (x) => (4 * Math.exp(x)) / Math.pow(Math.exp(x) + 1, 2),
       asymp: () => 4,
-      asympLbl: 'y = 4 (+inf) et y = 0 (-inf)',
+      asympLbl: '$y = 4\\;(+\\infty)$ و $y = 0\\;(-\\infty)$',
       noteHtml: 'محصورة بين المقاربين الأفقيين $y=0$ (بجوار $-\\infty$) و $y=4$ (بجوار $+\\infty$) مع مركز تماثل ونقطة انعطاف عند $(0, 2)$!'
     }
   ];
@@ -157,7 +157,7 @@
                   <button type="button" id="m7PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="m7ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="m7StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">exp(0.70) = 2.01 | ln(2.01) = 0.70</span>
+                <span id="m7StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">$\exp(0.70) = 2.01 \;\mid\; \ln(2.01) = 0.70$</span>
               </div>
 
               <div>
@@ -264,11 +264,11 @@
           <button type="button" data-m7-cmp="tangent" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.cmpMode === 'tangent' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">المماس $y=x+1$ والتحدب ($e^x \\ge x+1$)</button>
         `;
         legend.innerHTML = state.cmpMode === 'sym'
-          ? '<span>النقطة $M(a, e^a)$ على $C_{\\exp}$ تتماثل مع $M\'(e^a, a)$ على $C_{\\ln}$ بالنسبة لـ $y=x$</span><span class="font-mono text-amber-300" dir="ltr">exp(R) = ]0,+inf[</span>'
-          : '<span>منحنى $y = e^x$ يقع دائماً فوق مماسه $(T): y = x + 1$ في $(0,1)$</span><span class="font-mono text-emerald-300" dir="ltr">e^x - (x+1) >= 0</span>';
+          ? '<span>النقطة $M(a, e^a)$ على $C_{\\exp}$ تتماثل مع $M\'(e^a, a)$ على $C_{\\ln}$ بالنسبة لـ $y=x$</span><span class="text-amber-300" dir="ltr">$\\exp(\\mathbb{R}) = ]0, +\\infty[$</span>'
+          : '<span>منحنى $y = e^x$ يقع دائماً فوق مماسه $(T): y = x + 1$ في $(0,1)$</span><span class="text-emerald-300" dir="ltr">$e^x - (x+1) \\ge 0$</span>';
         sliderLabel.innerHTML = 'قيمة الأفصول $a$:';
         metricsGrid.innerHTML = [
-          metricCard('القيمة $e^a$ (دائمة $>0$):', 'm7Val_exp', '2.01', 'text-amber-300'),
+          metricCard('القيمة $e^a$ (دائمة $\\gt 0$):', 'm7Val_exp', '2.01', 'text-amber-300'),
           metricCard('النظير $\\ln(e^a)$:', 'm7Val_lnexp', '0.70', 'text-cyan-300'),
           metricCard('قيمة المماس $a + 1$:', 'm7Val_tan', '1.70', 'text-emerald-300'),
           metricCard('فارق التحدب $e^a - a - 1$:', 'm7Val_gap', '0.31', 'text-purple-300')
@@ -291,13 +291,13 @@
             <button type="button" data-m7-lim="${l.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${l.id === state.limId ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">${l.btnText}</button>
           `).join('')}
         `;
-        legend.innerHTML = `<span>تحقق عملي بالرسم من هيمنة الأسية أو ميل القاطع في $0$</span><span class="font-mono text-emerald-300" dir="ltr">${lp.formulaHtml}</span>`;
+        legend.innerHTML = `<span>تحقق عملي بالرسم من هيمنة الأسية أو ميل القاطع في $0$</span><span class="text-emerald-300" dir="ltr">${lp.formulaHtml}</span>`;
         sliderLabel.innerHTML = lp.sliderHtml;
         metricsGrid.innerHTML = [
           metricCard('قيمة المتغير $x$:', 'm7Val_lx', state.limVal.toFixed(2), 'text-amber-300'),
           metricCard('قيمة المقدار الرئيسي:', 'm7Val_lv1', '20.0', 'text-emerald-300'),
           metricCard('قيمة المقارنة ($n=2$):', 'm7Val_lv2', '4.44', 'text-cyan-300'),
-          metricCard('النتيجة عند النهاية:', 'm7Val_lres', '+∞', 'text-purple-300')
+          metricCard('النتيجة عند النهاية:', 'm7Val_lres', '$+\\infty$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
@@ -318,7 +318,7 @@
         `;
         legend.innerHTML = `
           <span>الدالة $f(x) = a^x = e^{x\\ln a}$ تمر دائماً من $(0,1)$ وتنقلب رتابتها حول $a = 1$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">(a^x)' = (ln a) . a^x</span>
+          <span class="text-cyan-300" dir="ltr">$(a^x)' = (\\ln a)\\cdot a^x$</span>
         `;
         sliderLabel.innerHTML = 'قيمة الأساس $a \\gt 0$:';
         metricsGrid.innerHTML = [
@@ -345,7 +345,7 @@
             <button type="button" data-m7-study="${s.id}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${s.id === state.studyId ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">${s.btnText}</button>
           `).join('')}
         `;
-        legend.innerHTML = `<span>استكشاف المماس اللحظي والمقاربات ونقطة الانعطاف</span><span class="font-mono text-purple-300" dir="ltr">${sp.formulaFr}</span>`;
+        legend.innerHTML = `<span>استكشاف المماس اللحظي والمقاربات ونقطة الانعطاف</span><span class="text-purple-300" dir="ltr">${sp.formulaFr}</span>`;
         sliderLabel.innerHTML = 'الأفصول المختبر $x$:';
         metricsGrid.innerHTML = [
           metricCard('الأفصول $x$:', 'm7Val_sx', state.studyX.toFixed(2), 'text-amber-300'),
@@ -364,12 +364,7 @@
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -382,8 +377,8 @@
         const tanY = a + 1;
         const gap = ea - tanY;
 
-        sliderVal.textContent = `a = ${a.toFixed(2)}`;
-        statusEq.textContent = `exp(${a.toFixed(2)}) = ${ea.toFixed(2)} | tan(${a.toFixed(2)}) = ${tanY.toFixed(2)}`;
+        api.renderTex(sliderVal, `a = ${a.toFixed(2)}`);
+        api.renderTex(statusEq, `e^{${a.toFixed(2)}} = ${ea.toFixed(2)} \\;\\mid\\; y_T(${a.toFixed(2)}) = ${tanY.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 255, originY: 268, scaleX: 68, scaleY: 46 });
         c.drawGrid(ctx, plane, { xMin: -3, xMax: 6, xStep: 1, yMin: -2.2, yMax: 5.5, yStep: 1 });
@@ -391,27 +386,27 @@
 
         // Curve y = exp(x)
         c.plotCurve(ctx, plane, (x) => Math.exp(x), -3.2, 1.72, { color: '#fbbf24', lineWidth: 3 });
-        c.drawLabel(ctx, 'y = e^x', plane.toPxX(1.32), 28, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$y = e^x$', plane.toPxX(1.32), 28, { color: '#fde68a', font: 'bold 11px monospace' });
 
         if (state.cmpMode === 'sym') {
           c.plotCurve(ctx, plane, (x) => x, -2.1, 5.2, { color: '#c084fc', lineWidth: 1.8, dash: [5, 4] });
           c.plotCurve(ctx, plane, (x) => Math.log(x), 0.12, 5.8, { color: '#22d3ee', lineWidth: 2.6 });
-          c.drawLabel(ctx, 'y = x', plane.toPxX(3.8), plane.toPxY(4.2), { color: '#d8b4fe', font: 'bold 10px monospace' });
-          c.drawLabel(ctx, 'y = ln(x)', plane.toPxX(4.4), plane.toPxY(1.9), { color: '#67e8f9', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$y = x$', plane.toPxX(3.8), plane.toPxY(4.2), { color: '#d8b4fe', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$y = \\ln(x)$', plane.toPxX(4.4), plane.toPxY(1.9), { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
           c.drawLine(ctx, plane, a, ea, ea, a, { color: 'rgba(148,163,184,0.55)', dash: [3, 3] });
           c.drawPoint(ctx, plane, a, ea, { fill: '#fbbf24', radius: 6 });
           c.drawPoint(ctx, plane, ea, a, { fill: '#22d3ee', radius: 6 });
         } else {
           c.plotCurve(ctx, plane, (x) => x + 1, -2.8, 3.8, { color: '#34d399', lineWidth: 2, dash: [4, 3] });
-          c.drawLabel(ctx, '(T): y = x + 1', plane.toPxX(2.4), plane.toPxY(3.75), { color: '#6ee7b7', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$(T): y = x + 1$', plane.toPxX(2.4), plane.toPxY(3.75), { color: '#6ee7b7', font: 'bold 10px monospace' });
           c.drawLine(ctx, plane, a, tanY, a, ea, { color: '#a855f7', lineWidth: 3 });
           c.drawPoint(ctx, plane, a, ea, { fill: '#fbbf24', radius: 6 });
           c.drawPoint(ctx, plane, a, tanY, { fill: '#34d399', radius: 5 });
         }
 
-        c.drawLabel(ctx, 'x', W - 18, plane.originY - 8, { color: '#94a3b8', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'y', plane.originX + 8, 18, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$x$', W - 18, plane.originY - 8, { color: '#94a3b8', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$y$', plane.originX + 8, 18, { color: '#cbd5e1', font: 'bold 11px monospace' });
 
         hostEl.querySelector('#m7Val_exp').textContent = ea.toFixed(2);
         hostEl.querySelector('#m7Val_lnexp').textContent = a.toFixed(2);
@@ -422,8 +417,8 @@
         if (state.limId === 'inf') {
           const v1 = Math.exp(x) / x;
           const v2 = Math.exp(x) / (x * x);
-          sliderVal.textContent = `x = ${x.toFixed(2)} -> +inf`;
-          statusEq.textContent = `e^x / x = ${v1.toFixed(1)} | e^x / x^2 = ${v2.toFixed(1)}`;
+          api.renderTex(sliderVal, `x = ${x.toFixed(2)} \\to +\\infty`);
+          api.renderTex(statusEq, `\\frac{e^x}{x} = ${v1.toFixed(1)} \\;\\mid\\; \\frac{e^x}{x^2} = ${v2.toFixed(1)}`);
 
           const plane = c.createPlane(W, H, { originX: 68, originY: 332, scaleX: 54, scaleY: 8.5 });
           c.drawGrid(ctx, plane, { xMin: 0, xMax: 10.5, xStep: 1, yMin: 0, yMax: 42, yStep: 5 });
@@ -431,8 +426,8 @@
 
           c.plotCurve(ctx, plane, (t) => Math.exp(t) / t, 0.5, 6.2, { color: '#34d399', lineWidth: 3 });
           c.plotCurve(ctx, plane, (t) => Math.exp(t) / (t * t), 0.7, 7.2, { color: '#22d3ee', lineWidth: 2.4, dash: [5, 3] });
-          c.drawLabel(ctx, 'e^x / x', plane.toPxX(4.8), 32, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, 'e^x / x^2', plane.toPxX(6.4), 76, { color: '#67e8f9', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$\\frac{e^x}{x}$', plane.toPxX(4.8), 32, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$\\frac{e^x}{x^2}$', plane.toPxX(6.4), 76, { color: '#67e8f9', font: 'bold 10px monospace' });
 
           if (v1 <= 41) {
             c.drawProjections(ctx, plane, x, v1, { color: '#fbbf24', dash: [3, 3] });
@@ -442,12 +437,12 @@
           hostEl.querySelector('#m7Val_lx').textContent = x.toFixed(2);
           hostEl.querySelector('#m7Val_lv1').textContent = v1 > 999 ? v1.toExponential(2) : v1.toFixed(2);
           hostEl.querySelector('#m7Val_lv2').textContent = v2 > 999 ? v2.toExponential(2) : v2.toFixed(2);
-          hostEl.querySelector('#m7Val_lres').textContent = '+∞';
+          api.renderTex(hostEl.querySelector('#m7Val_lres'), '+\\infty');
         } else if (state.limId === 'neg') {
           const v1 = x * Math.exp(x);
           const v2 = x * x * Math.exp(x);
-          sliderVal.textContent = `x = ${x.toFixed(2)} -> -inf`;
-          statusEq.textContent = `x*e^x = ${v1.toFixed(4)} | x^2*e^x = ${v2.toFixed(4)}`;
+          api.renderTex(sliderVal, `x = ${x.toFixed(2)} \\to -\\infty`);
+          api.renderTex(statusEq, `x e^x = ${v1.toFixed(4)} \\;\\mid\\; x^2 e^x = ${v2.toFixed(4)}`);
 
           const plane = c.createPlane(W, H, { originX: 590, originY: 165, scaleX: 72, scaleY: 160 });
           c.drawGrid(ctx, plane, { xMin: -7.5, xMax: 1, xStep: 1, yMin: -0.9, yMax: 0.9, yStep: 0.25 });
@@ -456,7 +451,7 @@
           c.plotCurve(ctx, plane, (t) => t * Math.exp(t), -7.4, 0.45, { color: '#34d399', lineWidth: 3 });
           c.plotCurve(ctx, plane, (t) => t * t * Math.exp(t), -7.4, 0.55, { color: '#22d3ee', lineWidth: 2.4, dash: [5, 3] });
           c.drawPoint(ctx, plane, -1, -Math.exp(-1), { fill: '#fbbf24', radius: 4.5 });
-          c.drawLabel(ctx, 'Min (-1, -1/e)', plane.toPxX(-1) - 48, plane.toPxY(-Math.exp(-1)) + 20, { color: '#fde68a', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$\\min\\,(-1, -\\frac{1}{e})$', plane.toPxX(-1), plane.toPxY(-Math.exp(-1)) + 22, { color: '#fde68a', font: 'bold 9.5px monospace', align: 'center' });
           c.drawProjections(ctx, plane, x, v1, { color: '#34d399', dash: [3, 3] });
           c.drawPoint(ctx, plane, x, v1, { fill: '#34d399', radius: 6 });
 
@@ -466,8 +461,8 @@
           hostEl.querySelector('#m7Val_lres').textContent = '0';
         } else {
           const qx = Math.abs(x) < 1e-4 ? 1.0 : (Math.exp(x) - 1) / x;
-          sliderVal.textContent = `x = ${x.toFixed(2)} -> 0`;
-          statusEq.textContent = `(e^x - 1) / x = ${qx.toFixed(4)}`;
+          api.renderTex(sliderVal, `x = ${x.toFixed(2)} \\to 0`);
+          api.renderTex(statusEq, `\\frac{e^x - 1}{x} = ${qx.toFixed(4)}`);
 
           const plane = c.createPlane(W, H, { originX: 340, originY: 326, scaleX: 115, scaleY: 74 });
           c.drawGrid(ctx, plane, { xMin: -2.4, xMax: 2.4, xStep: 0.5, yMin: -0.2, yMax: 4.0, yStep: 0.5 });
@@ -475,7 +470,7 @@
 
           c.plotCurve(ctx, plane, (t) => (Math.abs(t) < 1e-3 ? 1.0 : (Math.exp(t) - 1) / t), -2.2, 2.2, { color: '#34d399', lineWidth: 3 });
           c.drawPoint(ctx, plane, 0, 1.0, { fill: '#050811', stroke: '#fbbf24', radius: 5.5 });
-          c.drawLabel(ctx, 'Limite = 1', plane.toPxX(0.15), plane.toPxY(1.0) - 8, { color: '#fde68a', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, 'النهاية $= 1$', plane.toPxX(0.15), plane.toPxY(1.0) - 8, { color: '#fde68a', font: 'bold 10.5px monospace' });
           c.drawProjections(ctx, plane, x, qx, { color: '#22d3ee', dash: [3, 3] });
           c.drawPoint(ctx, plane, x, qx, { fill: '#22d3ee', radius: 6 });
 
@@ -487,10 +482,10 @@
       } else if (state.mode === 'base-a') {
         const a = Math.max(0.1, state.baseA);
         const lna = Math.log(a);
-        const mono = Math.abs(a - 1) < 0.04 ? 'ثابتة (1^x=1)' : a > 1 ? 'تزايدية قطعا' : 'تناقصية قطعا';
+        const mono = Math.abs(a - 1) < 0.04 ? 'ثابتة ($1^x=1$)' : a > 1 ? 'تزايدية قطعاً' : 'تناقصية قطعاً';
 
-        sliderVal.textContent = `a = ${a.toFixed(2)}  |  ln(a) = ${lna.toFixed(3)}`;
-        statusEq.textContent = `f(x) = ${a.toFixed(2)}^x  |  pente en 0 = ${lna.toFixed(3)}`;
+        api.renderTex(sliderVal, `a = ${a.toFixed(2)} \\;\\mid\\; \\ln(a) = ${lna.toFixed(3)}`);
+        api.renderTex(statusEq, `f(x) = ${a.toFixed(2)}^x \\;\\mid\\; f'(0) = ${lna.toFixed(3)}`);
 
         const plane = c.createPlane(W, H, { originX: 340, originY: 325, scaleX: 72, scaleY: 48 });
         c.drawGrid(ctx, plane, { xMin: -4, xMax: 4, xStep: 1, yMin: -0.5, yMax: 6.5, yStep: 1 });
@@ -500,12 +495,12 @@
         c.plotCurve(ctx, plane, (x) => Math.pow(a, x), -4.0, 4.0, { color: a >= 1 ? '#22d3ee' : '#f43f5e', lineWidth: 3 });
         c.plotCurve(ctx, plane, (x) => 1 + lna * x, -3.5, 3.5, { color: '#fbbf24', lineWidth: 1.8, dash: [4, 3] });
         c.drawPoint(ctx, plane, 0, 1, { fill: '#fbbf24', radius: 5.5 });
-        c.drawLabel(ctx, '(0, 1) commun', plane.toPxX(0.15), plane.toPxY(1) + 16, { color: '#fde68a', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, `y = ${a.toFixed(2)}^x`, plane.toPxX(a >= 1 ? 1.15 : -2.6), 44, { color: a >= 1 ? '#67e8f9' : '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$(0, 1)$ مشتركة', plane.toPxX(0.15), plane.toPxY(1) + 16, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$y = ${a.toFixed(2)}^x$`, plane.toPxX(a >= 1 ? 1.15 : -2.6), 44, { color: a >= 1 ? '#67e8f9' : '#fda4af', font: 'bold 11px monospace' });
 
         hostEl.querySelector('#m7Val_ba').textContent = a.toFixed(2);
         hostEl.querySelector('#m7Val_blna').textContent = lna.toFixed(3);
-        hostEl.querySelector('#m7Val_bmon').textContent = mono;
+        api.setMathHtml(hostEl.querySelector('#m7Val_bmon'), mono);
         hostEl.querySelector('#m7Val_ba2').textContent = (a * a).toFixed(2);
       } else {
         const sp = STUDY_PRESETS.find((s) => s.id === state.studyId) || STUDY_PRESETS[0];
@@ -514,8 +509,8 @@
         const dy = sp.dfn(x);
         const ya = sp.asymp(x);
 
-        sliderVal.textContent = `x = ${x.toFixed(2)}  |  f(x) = ${y.toFixed(2)}`;
-        statusEq.textContent = `f(${x.toFixed(2)}) = ${y.toFixed(2)} | f'(${x.toFixed(2)}) = ${dy.toFixed(2)}`;
+        api.renderTex(sliderVal, `x = ${x.toFixed(2)} \\;\\mid\\; f(x) = ${y.toFixed(2)}`);
+        api.renderTex(statusEq, `f(${x.toFixed(2)}) = ${y.toFixed(2)} \\;\\mid\\; f'(${x.toFixed(2)}) = ${dy.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 315, originY: 238, scaleX: 66, scaleY: 36 });
         c.drawGrid(ctx, plane, { xMin: -4.2, xMax: 4.5, xStep: 1, yMin: -3.5, yMax: 6.0, yStep: 1 });

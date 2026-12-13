@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSaponificationAndSoapMicelle">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔬 بطاقة تفاعل التصبن ($1:3:3:1$) والبنية الأمفيليكية للصابون وتكوّن الميسيل المنظف</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Triester + 3 HO- -&gt; 3 Savon + Glycerol | Queue Lipophile + Tete Hydrophile</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Triester} + 3 \\mathrm{HO^-} \\to 3 \\text{Savon} + \\text{Glycerol} \\;\\mid\\; \\text{Queue Lipophile} + \\text{Tete Hydrophile}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,16 +53,16 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax2', `
 
                         <!-- Reaction Schema Box -->
                         <rect x="24" y="42" width="308" height="62" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
-                        <text x="178" y="61" fill="#fde68a" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Triester (1 mol) + 3 (Na+ + HO-)</text>
-                        <line x1="88" y1="73" x2="268" y2="73" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrC10Ax2)"/>
-                        <text x="178" y="69" fill="#6ee7b7" font-size="7.3" font-family="monospace" text-anchor="middle">Totale (fleche unique) + Chauffage reflux</text>
-                        <text x="178" y="92" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">3 R-COO- + 3 Na+ (Savon) + Glycerol</text>
+                        <foreignObject x="50" y="43" width="256" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.4px;font-weight:700;" data-svg-math="\\text{Triester }(1\\text{ mol}) + 3\\,(\\mathrm{Na^+} + \\mathrm{HO^-})"></div></foreignObject>
+                        <foreignObject x="50" y="57.5" width="256" height="13" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:6.8px;" data-svg-math="\\text{Totale (flèche unique) + Chauffage à reflux}"></div></foreignObject>
+                        <line x1="88" y1="74" x2="268" y2="74" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrC10Ax2)"/>
+                        <foreignObject x="40" y="81" width="276" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.4px;font-weight:700;" data-svg-math="3\\,\\mathrm{R-COO^-} + 3\\,\\mathrm{Na^+} \\;(\\text{Savon}) + \\text{Glycérol}"></div></foreignObject>
 
                         <!-- Steps Pipeline -->
                         <rect x="24" y="116" width="96" height="58" rx="7" fill="rgba(34,211,238,0.10)" stroke="#22d3ee" stroke-width="1"/>
                         <text x="72" y="133" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">1. Ethanol</text>
                         <text x="72" y="146" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">Solvant commun</text>
-                        <text x="72" y="158" fill="#94a3b8" font-size="7.0" font-family="monospace" text-anchor="middle">(huile + soude)</text>
+                        <foreignObject x="21.5" y="148.5" width="101.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:6.72px;" data-svg-math="(\\text{huile} + \\text{soude})"></div></foreignObject>
 
                         <line x1="120" y1="145" x2="132" y2="145" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrC10Ax2)"/>
 
@@ -76,11 +76,11 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax2', `
                         <rect x="244" y="116" width="88" height="58" rx="7" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1"/>
                         <text x="288" y="133" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">3. Buchner</text>
                         <text x="288" y="146" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">Filtration vide</text>
-                        <text x="288" y="158" fill="#94a3b8" font-size="7.0" font-family="monospace" text-anchor="middle">+ lavage froid</text>
+                        <foreignObject x="239.5" y="148.5" width="97.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:6.72px;" data-svg-math="+ \\text{lavage froid}"></div></foreignObject>
 
                         <rect x="24" y="184" width="308" height="36" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="178" y="199" fill="#fda4af" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">Perte d&#39;efficacite : Eau dure (Ca2+, Mg2+) ou Milieu acide</text>
-                        <text x="178" y="212" fill="#cbd5e1" font-size="7.3" font-family="monospace" text-anchor="middle">Stoechiometrie critique : n_th(savon) = 3 * xmax !</text>
+                        <foreignObject x="9" y="188.8" width="338.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.49px;font-weight:700;" data-svg-math="\\text{Perte} d'efficacite : Eau \\text{dure} (Ca2+, Mg2+) \\text{ou Milieu acide}"></div></foreignObject>
+                        <foreignObject x="39" y="202.5" width="278.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.01px;" data-svg-math="\\text{Stoechiometrie critique} : n_{th}(\\text{savon}) = 3 \\cdot \\text{xmax} !"></div></foreignObject>
 
                         <!-- Right Panel: Amphiphile Ion & Cleaning Micelle (x: 356..668) -->
                         <rect x="356" y="12" width="312" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
@@ -89,11 +89,11 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax2', `
                         <!-- Single Amphiphile Ion Diagram at Top Right -->
                         <path d="M 384 64 L 402 56 L 420 64 L 438 56 L 456 64 L 474 56 L 492 64 L 510 56" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
                         <circle cx="520" cy="56" r="10.5" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1.4"/>
-                        <text x="520" y="60" fill="#ffffff" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">-</text>
-                        <text x="442" y="47" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">Queue -R (Apolaire)</text>
-                        <text x="442" y="79" fill="#fbbf24" font-size="7.3" font-family="monospace" text-anchor="middle">Hydrophobe / Lipophile</text>
-                        <text x="598" y="53" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">Tete -COO-</text>
-                        <text x="598" y="65" fill="#bae6fd" font-size="7.3" font-family="monospace" text-anchor="middle">Hydrophile (Eau)</text>
+                        <foreignObject x="480" y="49.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#ffffff;font-size:8.16px;font-weight:700;" data-svg-math="-"></div></foreignObject>
+                        <foreignObject x="376.5" y="36.8" width="131.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.49px;font-weight:700;" data-svg-math="\\text{Queue} -R (\\text{Apolaire})"></div></foreignObject>
+                        <foreignObject x="372.5" y="69.5" width="139.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:7.01px;" data-svg-math="\\text{Hydrophobe} / \\text{Lipophile}"></div></foreignObject>
+                        <foreignObject x="556.5" y="42.8" width="83.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.49px;font-weight:700;" data-svg-math="\\text{Tete} -COO-"></div></foreignObject>
+                        <foreignObject x="543.5" y="55.5" width="109.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#bae6fd;font-size:7.01px;" data-svg-math="\\text{Hydrophile} (Eau)"></div></foreignObject>
 
                         <!-- Dividing line -->
                         <line x1="372" y1="88" x2="652" y2="88" stroke="#1e293b" stroke-width="1"/>
@@ -130,8 +130,8 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax2', `
                         <circle cx="475" cy="197" r="5.5" fill="#0ea5e9" stroke="#e0f2fe" stroke-width="1"/>
 
                         <text x="614" y="148" fill="#67e8f9" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">Milieu aqueux</text>
-                        <text x="614" y="160" fill="#94a3b8" font-size="7.2" font-family="monospace" text-anchor="middle">Tetes (-COO-) vers</text>
-                        <text x="614" y="171" fill="#94a3b8" font-size="7.2" font-family="monospace" text-anchor="middle">l&#39;eau + repulsion</text>
+                        <foreignObject x="555" y="150.5" width="118.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:6.91px;" data-svg-math="\\text{Tetes} (-COO-) \\text{vers}"></div></foreignObject>
+                        <foreignObject x="557.5" y="161.5" width="113.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:6.91px;" data-svg-math="l'eau + \\text{repulsion}"></div></foreignObject>
                         <text x="410" y="155" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">Micelle</text>
                         <text x="410" y="167" fill="#cbd5e1" font-size="7.1" font-family="monospace" text-anchor="middle">Deplacement tache</text>
                       </svg>

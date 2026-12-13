@@ -32,7 +32,7 @@ window.EulerAcademy.registerAxis('chem-08', 'c08-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardElectrolysisQuantitativeApps">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🏭 التطبيقات الكمية للتحليل الكهربائي: الطلاء الكهربائي ($e = \\frac{m}{\\rho S}$)، نسبة غازي الماء ($2:1$)، وشحن المركم</span>
-                      <span class="text-[11px] font-mono text-emerald-400">n(e-) = I.dt / F | Galvanoplastie: Objet = Cathode (-)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$n(e^-) = I.dt / F \\;\\mid\\; \\text{Galvanoplastie}: \\text{Objet} = \\text{Cathode} (-)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,13 +50,13 @@ window.EulerAcademy.registerAxis('chem-08', 'c08-ax2', `
 
                         <!-- Left Panel: Galvanoplastie Plating -->
                         <rect x="12" y="12" width="322" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="173" y="29" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Galvanoplastie (Depot sur Cathode -)</text>
+                        <foreignObject x="41.5" y="16.8" width="263.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Galvanoplastie} (\\text{Depot sur Cathode} -)"></div></foreignObject>
 
                         <!-- Top Generator G (+ on LEFT, - on RIGHT) -->
                         <circle cx="173" cy="54" r="13" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-                        <text x="173" y="58" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
-                        <text x="151" y="51" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">+</text>
-                        <text x="195" y="51" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">-</text>
+                        <foreignObject x="133" y="45.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="G"></div></foreignObject>
+                        <foreignObject x="111" y="38.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="+"></div></foreignObject>
+                        <foreignObject x="155" y="38.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="-"></div></foreignObject>
                         <polyline points="160,54 96,54 96,112" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
                         <polyline points="186,54 250,54 250,112" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
 
@@ -64,34 +64,34 @@ window.EulerAcademy.registerAxis('chem-08', 'c08-ax2', `
                         <rect x="40" y="122" width="266" height="68" rx="6" fill="rgba(34,211,238,0.08)" stroke="#475569" stroke-width="1.3"/>
                         <!-- Soluble anode M -->
                         <rect x="89" y="112" width="14" height="68" rx="2" fill="#fb7185" fill-opacity="0.3" stroke="#fda4af" stroke-width="1.5" stroke-dasharray="3,2"/>
-                        <text x="58" y="106" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Anode M(+)</text>
+                        <foreignObject x="15" y="95.1" width="86.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Anode} M(+)"></div></foreignObject>
 
                         <!-- Target object coated at Cathode (-) -->
                         <rect x="242" y="112" width="16" height="68" rx="2" fill="#22d3ee" fill-opacity="0.45" stroke="#67e8f9" stroke-width="2"/>
-                        <text x="292" y="106" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Objet (-)</text>
+                        <foreignObject x="252" y="95.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Objet} (-)"></div></foreignObject>
 
                         <!-- Cations flowing right -->
-                        <text x="173" y="148" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">M^n+ -&gt; depot</text>
+                        <foreignObject x="122" y="137.1" width="102.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="M^n+ \\to \\text{depot}"></div></foreignObject>
                         <line x1="126" y1="158" x2="220" y2="158" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC8Ax2)"/>
 
                         <!-- Formula block cleanly below beaker -->
-                        <text x="173" y="206" fill="#e2e8f0" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">dm = (I.dt / (z.F)) . M</text>
-                        <text x="173" y="222" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Epaisseur: e = dm / (rho . S)</text>
+                        <foreignObject x="94" y="195.1" width="158.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.87px;font-weight:700;" data-svg-math="dm = (I.dt / (z.F)) . M"></div></foreignObject>
+                        <foreignObject x="77" y="211.1" width="192.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Epaisseur}: e = dm / (\\rho . S)"></div></foreignObject>
 
                         <!-- Right Panel: Gas Volume Ratio 2:1 & Accumulator Recharge -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="29" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Gaz (H2/O2 = 2:1) &amp; Recharge</text>
+                        <foreignObject x="402.5" y="16.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="Gaz (H2/O2 = 2:1) \\&amp; \\text{Recharge}"></div></foreignObject>
 
                         <!-- Upper bar comparison V(H2) vs V(O2) -->
                         <rect x="364" y="42" width="288" height="84" rx="8" fill="rgba(2,6,23,0.7)" stroke="#334155" stroke-width="1"/>
                         <rect x="386" y="54" width="26" height="54" rx="3" fill="rgba(34,211,238,0.28)" stroke="#22d3ee" stroke-width="1.6"/>
-                        <text x="399" y="120" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">H2 (z=2)</text>
+                        <foreignObject x="359" y="109.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="\\mathrm{H_2} (z=2)"></div></foreignObject>
                         <rect x="444" y="81" width="26" height="27" rx="3" fill="rgba(251,191,36,0.28)" stroke="#fbbf24" stroke-width="1.6"/>
-                        <text x="457" y="120" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">O2 (z=4)</text>
+                        <foreignObject x="417" y="109.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="\\mathrm{O_2} (z=4)"></div></foreignObject>
 
-                        <text x="564" y="68" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">V(H2) = 2 . V(O2)</text>
-                        <text x="564" y="87" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">n(H2) = n(e-) / 2</text>
-                        <text x="564" y="103" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">n(O2) = n(e-) / 4</text>
+                        <foreignObject x="500" y="57.1" width="128.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="V(\\mathrm{H_2}) = 2 . V(\\mathrm{O_2})"></div></foreignObject>
+                        <foreignObject x="503" y="76.8" width="122.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="n(\\mathrm{H_2}) = n(e^-) / 2"></div></foreignObject>
+                        <foreignObject x="503" y="92.8" width="122.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="n(\\mathrm{O_2}) = n(e^-) / 4"></div></foreignObject>
 
                         <!-- Lower Accumulator Cycle -->
                         <rect x="364" y="138" width="288" height="82" rx="8" fill="rgba(2,6,23,0.7)" stroke="#334155" stroke-width="1"/>
@@ -106,7 +106,7 @@ window.EulerAcademy.registerAxis('chem-08', 'c08-ax2', `
                         <line x1="472" y1="166" x2="540" y2="166" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrC8Ax2G)"/>
                         <text x="506" y="157" fill="#6ee7b7" font-size="7.5" font-family="monospace" text-anchor="middle">Spontane</text>
                         <line x1="540" y1="192" x2="472" y2="192" stroke="#f43f5e" stroke-width="1.6" marker-end="url(#arrC8Ax2R)"/>
-                        <text x="506" y="210" fill="#fda4af" font-size="7.5" font-family="monospace" text-anchor="middle">Force (+)</text>
+                        <foreignObject x="466" y="200.5" width="80.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.2px;" data-svg-math="\\text{Force} (+)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

@@ -64,7 +64,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax4', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardBranchesInfinies">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🌳 الشجرة التقريرية الشاملة للفروع اللانهائية عند $\\pm\\infty$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">f(x) -&gt; +/- inf &rArr; f(x)/x &rArr; f(x) - ax</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$f(x) \\to +/- \\infty \\&rArr; f(x)/x \\&rArr; f(x) - ax$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -83,38 +83,38 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax4', `
 
                         <!-- Root node -->
                         <rect x="20" y="92" width="136" height="52" rx="10" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="1.5"/>
-                        <text x="88" y="114" fill="#67e8f9" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">lim f(x) = ?</text>
-                        <text x="88" y="132" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">(x -&gt; +/- inf)</text>
+                        <foreignObject x="26" y="99" width="124.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.04px;font-weight:700;" data-svg-math="\\lim f(x) = ?"></div></foreignObject>
+                        <foreignObject x="25.5" y="119.1" width="125.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;" data-svg-math="(x \\to +/- \\infty )"></div></foreignObject>
 
                         <!-- Top Branch: = b in R -> Asymptote horizontale -->
                         <line x1="156" y1="104" x2="212" y2="42" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrBranch)"/>
                         <rect x="216" y="18" width="212" height="44" rx="10" fill="rgba(52,211,153,0.10)" stroke="#34d399" stroke-width="1.5"/>
-                        <text x="322" y="37" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">= b in R  ==&gt;  y = b</text>
+                        <foreignObject x="232" y="22.7" width="180.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="= b \\in \\mathbb{R} \\implies y = b"></div></foreignObject>
                         <text x="322" y="53" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Asymptote horizontale</text>
 
                         <!-- Bottom Branch: = +/- inf -> Compute f(x)/x -->
                         <line x1="156" y1="130" x2="212" y2="156" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrBranch)"/>
                         <rect x="216" y="132" width="144" height="50" rx="10" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="1.5"/>
-                        <text x="288" y="153" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">= +/- inf</text>
-                        <text x="288" y="170" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">Calcul: lim f(x)/x</text>
+                        <foreignObject x="239.5" y="138.7" width="97.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="= +/- \\infty"></div></foreignObject>
+                        <foreignObject x="208.5" y="156.4" width="159.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="\\text{Calcul}: \\lim f(x)/x"></div></foreignObject>
 
                         <!-- 3 Outputs of f(x)/x -->
                         <!-- 0 -> BP Ox -->
                         <line x1="360" y1="142" x2="428" y2="96" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arrBranch)"/>
                         <rect x="432" y="76" width="232" height="36" rx="8" fill="rgba(251,191,36,0.06)" stroke="#f59e0b" stroke-width="1.3"/>
-                        <text x="548" y="98" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">= 0 ==&gt; B.P. direction (Ox)</text>
+                        <foreignObject x="436.5" y="84.4" width="223.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="= 0 \\implies B.P. \\text{direction} (\\mathrm{Ox})"></div></foreignObject>
 
                         <!-- +/- inf -> BP Oy -->
                         <line x1="360" y1="156" x2="428" y2="142" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arrBranch)"/>
                         <rect x="432" y="122" width="232" height="36" rx="8" fill="rgba(251,191,36,0.06)" stroke="#f59e0b" stroke-width="1.3"/>
-                        <text x="548" y="144" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">= +/-inf ==&gt; B.P. direction (Oy)</text>
+                        <foreignObject x="419" y="130.4" width="258.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="= +/-\\infty \\implies B.P. \\text{direction} (Oy)"></div></foreignObject>
 
                         <!-- a != 0 -> f(x)-ax split -->
                         <line x1="360" y1="172" x2="428" y2="194" stroke="#94a3b8" stroke-width="1.4" marker-end="url(#arrBranch)"/>
                         <rect x="432" y="168" width="232" height="54" rx="8" fill="rgba(168,85,247,0.10)" stroke="#c084fc" stroke-width="1.4"/>
-                        <text x="548" y="186" fill="#e9d5ff" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">= a != 0 ==&gt; lim(f(x) - ax)</text>
-                        <text x="548" y="202" fill="#6ee7b7" font-size="10" font-family="monospace" text-anchor="middle">-&gt; b in R: Asymp. obliq. y=ax+b</text>
-                        <text x="548" y="216" fill="#fda4af" font-size="10" font-family="monospace" text-anchor="middle">-&gt; +/-inf: B.P. dir. y = ax</text>
+                        <foreignObject x="436.5" y="172.4" width="223.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:10.08px;font-weight:700;" data-svg-math="= a \\neq 0 \\implies \\lim (f(x) - ax)"></div></foreignObject>
+                        <foreignObject x="427.5" y="189.1" width="241.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;" data-svg-math="\\to b \\in \\mathbb{R}: \\text{Asymp}. \\text{obliq}. y=ax+b"></div></foreignObject>
+                        <foreignObject x="441" y="203.1" width="214.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;" data-svg-math="\\to +/-\\infty : B.P. dir. y = ax"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

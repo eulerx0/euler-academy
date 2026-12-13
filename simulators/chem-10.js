@@ -88,13 +88,13 @@
                   <button type="button" id="c10PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="c10ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c10StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">Anhydride + R'-OH -&gt; Total (100%)</span>
+                <span id="c10StatusEq" class="text-xs font-bold text-emerald-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c10SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c10SliderVal" class="font-mono text-cyan-300 font-bold" dir="ltr"></span>
+                  <span id="c10SliderVal" class="text-cyan-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c10Slider" min="0" max="60" step="1" value="12" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -197,30 +197,30 @@
     function syncChrome() {
       if (state.mode === 'anhydride') {
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">طريقة الاصطناع ($n_0=0.20\\text{ mol}$):</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">طريقة الاصطناع ($n_0=0.20\\,\\mathrm{mol}$):</span>
           <button type="button" data-c10-cond="std-acid" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'std-acid' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حمض + كحول ($\\rightleftharpoons$ بطيء)</button>
-          <button type="button" data-c10-cond="cat-acid" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'cat-acid' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حمض + كحول + حفاز $\\text{H}_3\\text{O}^+$</button>
+          <button type="button" data-c10-cond="cat-acid" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'cat-acid' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حمض + كحول + حفاز $\\mathrm{H_3O^+}$</button>
           <button type="button" data-c10-cond="anhydride" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.condKey === 'anhydride' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">أنهيدريد الحمض + كحول ($\\longrightarrow$ كلي)</button>
         `;
         legend.innerHTML = `
           <span>نسبة التقدم <bdi class="math-inline" dir="ltr">$\\tau(t) = \\frac{x(t)}{x_{\\max}}$</bdi> بدلالة الزمن $t$ — مقارنة الحفاز بتعويض المتفاعل</span>
-          <span class="font-mono text-emerald-300" dir="ltr">t in [0, 60 min]</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$t \\in [0,\\; 60\\,\\mathrm{min}]$</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t$ (دقيقة):';
         metricsGrid.innerHTML = [
-          metricCard('نوع التحول:', 'c10Val_type', 'سريع وكلي ->', 'text-emerald-300'),
-          metricCard('التقدم الحالي <bdi class="math-inline" dir="ltr">$x(t)$</bdi>:', 'c10Val_xt', '0.190 mol', 'text-cyan-300'),
-          metricCard('النسبة اللحظية <bdi class="math-inline" dir="ltr">$x/x_{\\max}$</bdi>:', 'c10Val_pct', '95.0%', 'text-amber-300'),
-          metricCard('الناتج الثانوي:', 'c10Val_sec', 'R-COOH', 'text-purple-300')
+          metricCard('نوع التحول:', 'c10Val_type', 'سريع وكلي ($\\to$)', 'text-emerald-300'),
+          metricCard('التقدم الحالي <bdi class="math-inline" dir="ltr">$x(t)$</bdi>:', 'c10Val_xt', '$0.190\\,\\mathrm{mol}$', 'text-cyan-300'),
+          metricCard('النسبة اللحظية <bdi class="math-inline" dir="ltr">$x/x_{\\max}$</bdi>:', 'c10Val_pct', '$95.0\\%$', 'text-amber-300'),
+          metricCard('الناتج الثانوي:', 'c10Val_sec', '$\\mathrm{R-COOH}$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
-            <span>⚗️</span> <span>الحفاز $\\text{H}_3\\text{O}^+$ يسرّع الأسترة فقط عند $67\\%$؛ أما تعويض الحمض بـ<b>أنهيدريد الحمض</b> فيُغيّر المعادلة ($\\longrightarrow$) ويُعطي مردوداً نظرياً <b>$100\\%$</b> لعدم تشكل الماء!</span>
+            <span>⚗️</span> <span>الحفاز $\\mathrm{H_3O^+}$ يسرّع الأسترة فقط عند $67\\%$؛ أما تعويض الحمض بـ<b>أنهيدريد الحمض</b> فيُغيّر المعادلة ($\\longrightarrow$) ويُعطي مردوداً نظرياً <b>$100\\%$</b> لعدم تشكل الماء!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>المعادلة بالسهم الواحد وخصائصها:</b><br/>
-          <bdi class="math-inline" dir="ltr">$\\text{R}-\\text{CO}-\\text{O}-\\text{CO}-\\text{R} + \\text{R}'-\\text{OH} \\longrightarrow \\text{R}-\\text{COO}-\\text{R}' + \\text{R}-\\text{COOH}$</bdi>. ممنوع إضافة الماء لأنه يحلمئ الأنهيدريد!
+          <bdi class="math-inline" dir="ltr">$\\mathrm{R-CO-O-CO-R} + \\mathrm{R'-OH} \\longrightarrow \\mathrm{R-COO-R'} + \\mathrm{R-COOH}$</bdi>. ممنوع إضافة الماء لأنه يحلمئ الأنهيدريد!
         `;
       } else if (state.mode === 'yield-calc') {
         subBar.innerHTML = `
@@ -230,24 +230,24 @@
           `).join('')}
         `;
         legend.innerHTML = `
-          <span>حساب $n_0 = \\frac{d\\cdot \\rho_{\\text{eau}}\\cdot V}{M}$ وتعيين $x_{\\max}$ لاستنتاج $m_{\\text{th}}$ ومردود الفصل $r$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">d_anh=1.08 | d_alc=0.80</span>
+          <span>حساب $n_0 = \\frac{d\\cdot \\rho_{\\mathrm{eau}}\\cdot V}{M}$ وتعيين $x_{\\max}$ لاستنتاج $m_{\\mathrm{th}}$ ومردود الفصل $r$</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$d_{\\mathrm{anh}}=1.08 \\;\\mid\\; d_{\\mathrm{alc}}=0.80$</span>
         `;
-        sliderLabel.innerHTML = 'الكتلة التجريبية المفصولة $m_{\\text{exp}}$ ($\\text{g}$):';
+        sliderLabel.innerHTML = 'الكتلة التجريبية المفصولة $m_{\\mathrm{exp}}$ ($\\mathrm{g}$):';
         metricsGrid.innerHTML = [
           metricCard('المتفاعل المحدّ:', 'c10Val_lim', 'البروبان-1-ول', 'text-rose-300'),
-          metricCard('التقدم الأقصى <bdi class="math-inline" dir="ltr">$x_{\\max}$</bdi>:', 'c10Val_xmax', '0.120 mol', 'text-amber-300'),
-          metricCard('الكتلة النظرية <bdi class="math-inline" dir="ltr">$m_{\\text{th}}$</bdi>:', 'c10Val_mth', '12.24 g', 'text-cyan-300'),
-          metricCard('المردود التجريبي $r$:', 'c10Val_rend', '90.0%', 'text-emerald-300')
+          metricCard('التقدم الأقصى <bdi class="math-inline" dir="ltr">$x_{\\max}$</bdi>:', 'c10Val_xmax', '$0.120\\,\\mathrm{mol}$', 'text-amber-300'),
+          metricCard('الكتلة النظرية <bdi class="math-inline" dir="ltr">$m_{\\mathrm{th}}$</bdi>:', 'c10Val_mth', '$12.24\\,\\mathrm{g}$', 'text-cyan-300'),
+          metricCard('المردود التجريبي $r$:', 'c10Val_rend', '$90.0\\%$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>📐</span> <span>خطأ قاتل في الوطني: استخراج $m_{\\text{th}}$ دون فحص أي المتفاعلين أصغر كميةً! تحوّل أولاً كل حجم $V$ إلى $n_0 = \\frac{d\\cdot\\rho\\cdot V}{M}$.</span>
+            <span>📐</span> <span>خطأ قاتل في الوطني: استخراج $m_{\\mathrm{th}}$ دون فحص أي المتفاعلين أصغر كميةً! تحوّل أولاً كل حجم $V$ إلى $n_0 = \\frac{d\\cdot\\rho\\cdot V}{M}$.</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>سلسلة الحساب الدقيق للمردود:</b><br/>
-          <bdi class="math-inline" dir="ltr">$r = \\frac{m_{\\text{exp}}}{m_{\\text{th}}} = \\frac{m_{\\text{exp}}}{x_{\\max}\\cdot M(E)}$</bdi>. وضياع جزء من $m_{\\text{exp}}$ أثناء التسخين بالارتداد والتقطير المجزأ يفسر كون $r \\lt 100\\%$.
+          <bdi class="math-inline" dir="ltr">$r = \\frac{m_{\\mathrm{exp}}}{m_{\\mathrm{th}}} = \\frac{m_{\\mathrm{exp}}}{x_{\\max}\\cdot M(E)}$</bdi>. وضياع جزء من $m_{\\mathrm{exp}}$ أثناء التسخين بالارتداد والتقطير المجزأ يفسر كون $r \\lt 100\\%$.
         `;
       } else if (state.mode === 'saponification') {
         subBar.innerHTML = `
@@ -257,73 +257,73 @@
         `;
         if (state.sapSub === 'triester') {
           legend.innerHTML = `
-            <span>تصبن $0.020\\text{ mol}$ من ثلاثي الأوليين ($M=884$) مع تغيير $n_0(\\text{HO}^-)$ ومقارنة $n_0(\\text{HO}^-)/3$</span>
-            <span class="font-mono text-amber-300" dir="ltr">n_th(savon) = 3 * x_max</span>
+            <span>تصبن $0.020\\,\\mathrm{mol}$ من ثلاثي الأوليين ($M=884$) مع تغيير $n_0(\\mathrm{HO^-})$ ومقارنة $n_0(\\mathrm{HO^-})/3$</span>
+            <span class="text-amber-300 font-semibold" dir="ltr">$n_{\\mathrm{th}}(\\mathrm{savon}) = 3\\,x_{\\max}$</span>
           `;
-          sliderLabel.innerHTML = 'كمية مادة هيدروكسيد الصوديوم $n_0(\\text{HO}^-)$ ($\\text{mol}$):';
+          sliderLabel.innerHTML = 'كمية مادة هيدروكسيد الصوديوم $n_0(\\mathrm{HO^-})$ ($\\mathrm{mol}$):';
           metricsGrid.innerHTML = [
-            metricCard('اختبار المحد <bdi class="math-inline" dir="ltr">$n_0(\\text{HO}^-)/3$</bdi>:', 'c10Val_ratio', '0.027 mol', 'text-cyan-300'),
+            metricCard('اختبار المحد <bdi class="math-inline" dir="ltr">$n_0(\\mathrm{HO^-})/3$</bdi>:', 'c10Val_ratio', '$0.027\\,\\mathrm{mol}$', 'text-cyan-300'),
             metricCard('المتفاعل المحدّ:', 'c10Val_saplim', 'ثلاثي الأوليين', 'text-rose-300'),
-            metricCard('كمية الصابون <bdi class="math-inline" dir="ltr">$3x_{\\max}$</bdi>:', 'c10Val_nsav', '0.060 mol', 'text-amber-300'),
-            metricCard('الكتلة النظرية للصابون:', 'c10Val_msav', '18.24 g', 'text-emerald-300')
+            metricCard('كمية الصابون <bdi class="math-inline" dir="ltr">$3x_{\\max}$</bdi>:', 'c10Val_nsav', '$0.060\\,\\mathrm{mol}$', 'text-amber-300'),
+            metricCard('الكتلة النظرية للصابون:', 'c10Val_msav', '$18.24\\,\\mathrm{g}$', 'text-emerald-300')
           ].join('');
           banner.innerHTML = `
             <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-              <span>🧼</span> <span>حذارِ! عندما يكون <bdi class="math-inline" dir="ltr">$n_0(\\text{HO}^-) \\lt 0.060\\text{ mol}$</bdi> تصبح الصودا محدّة ($x_{\\max}=n_0/3$) ويبقى زيت غير متفاعل؛ والعتبة هي $3 \\times 0.020$!</span>
+              <span>🧼</span> <span>حذارِ! عندما يكون <bdi class="math-inline" dir="ltr">$n_0(\\mathrm{HO^-}) \\lt 0.060\\,\\mathrm{mol}$</bdi> تصبح الصودا محدّة ($x_{\\max}=n_0/3$) ويبقى زيت غير متفاعل؛ والعتبة هي $3 \\times 0.020$!</span>
             </div>
           `;
           ruleBox.innerHTML = `
             <b>بروتوكول التصبن الكلي:</b><br/>
-            الإيثانول <b>مذيب مشترك</b> (خارج المعادلة) + تسخين بالارتداد لتسريع التفاعل الكلي + تمليح بـ $\\text{NaCl}$ مشبع لترسيب الصابون ثم الترشيح بـ <code>Büchner</code>.
+            الإيثانول <b>مذيب مشترك</b> (خارج المعادلة) + تسخين بالارتداد لتسريع التفاعل الكلي + تمليح بـ $\\mathrm{NaCl}$ مشبع لترسيب الصابون ثم الترشيح بـ <code>Büchner</code>.
           `;
         } else {
           legend.innerHTML = `
-            <span>تناقص المواصلة $\\sigma(t)$ عند حلمأة إيثانوات الإيثيل ($C=10\\text{ mol/m}^3$) لضعف $\\lambda_{\\text{CH}_3\\text{COO}^-}$ مقارنة بـ $\\lambda_{\\text{HO}^-}$</span>
-            <span class="font-mono text-cyan-300" dir="ltr">sigma: 249 -&gt; 91 mS/m</span>
+            <span>تناقص المواصلة $\\sigma(t)$ عند حلمأة إيثانوات الإيثيل ($C=10\\,\\mathrm{mol/m^3}$) لضعف $\\lambda_{\\mathrm{CH_3COO^-}}$ مقارنة بـ $\\lambda_{\\mathrm{HO^-}}$</span>
+            <span class="text-cyan-300 font-semibold" dir="ltr">$\\sigma: 249 \\to 91\\,\\mathrm{mS/m}$</span>
           `;
           sliderLabel.innerHTML = 'اللحظة الزمنية $t$ (دقيقة):';
           metricsGrid.innerHTML = [
-            metricCard('المواصلة اللحظية $\\sigma(t)$:', 'c10Val_sig', '170 mS/m', 'text-cyan-300'),
-            metricCard('التقدم الحالي <bdi class="math-inline" dir="ltr">$x(t)$</bdi>:', 'c10Val_xsig', '1.00 mmol', 'text-amber-300'),
-            metricCard('نسبة التقدم <bdi class="math-inline" dir="ltr">$x/x_{\\max}$</bdi>:', 'c10Val_tausig', '50.0%', 'text-emerald-300'),
-            metricCard('النهاية غير المنعدمة $\\sigma_f$:', 'c10Val_sigf', '91 mS/m', 'text-purple-300')
+            metricCard('المواصلة اللحظية $\\sigma(t)$:', 'c10Val_sig', '$170\\,\\mathrm{mS/m}$', 'text-cyan-300'),
+            metricCard('التقدم الحالي <bdi class="math-inline" dir="ltr">$x(t)$</bdi>:', 'c10Val_xsig', '$1.00\\,\\mathrm{mmol}$', 'text-amber-300'),
+            metricCard('نسبة التقدم <bdi class="math-inline" dir="ltr">$x/x_{\\max}$</bdi>:', 'c10Val_tausig', '$50.0\\%$', 'text-emerald-300'),
+            metricCard('النهاية غير المنعدمة $\\sigma_f$:', 'c10Val_sigf', '$91\\,\\mathrm{mS/m}$', 'text-purple-300')
           ].join('');
           banner.innerHTML = `
             <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-              <span>⚡</span> <span>تنخفض المواصلة لأن $\\lambda_{\\text{HO}^-}=19.9 \\gt \\lambda_{\\text{CH}_3\\text{COO}^-}=4.1$، لكنها <b>لا تنعدم</b> لبقاء $\\text{Na}^+$ وأيونات الكربوكسيلات!</span>
+              <span>⚡</span> <span>تنخفض المواصلة لأن $\\lambda_{\\mathrm{HO^-}}=19.9 \\gt \\lambda_{\\mathrm{CH_3COO^-}}=4.1$، لكنها <b>لا تنعدم</b> لبقاء $\\mathrm{Na^+}$ وأيونات الكربوكسيلات!</span>
             </div>
           `;
           ruleBox.innerHTML = `
             <b>قانون التتبع الخطي بالمواصلة:</b><br/>
-            <bdi class="math-inline" dir="ltr">$x(t) = x_{\\max}\\cdot\\frac{\\sigma_0 - \\sigma(t)}{\\sigma_0 - \\sigma_f}$</bdi> حيث $\\sigma_0 = 249\\text{ mS/m}$ و$\\sigma_f = 91\\text{ mS/m}$ وزمن نصف التفاعل $t_{1/2} = 8.0\\text{ min}$.
+            <bdi class="math-inline" dir="ltr">$x(t) = x_{\\max}\\cdot\\frac{\\sigma_0 - \\sigma(t)}{\\sigma_0 - \\sigma_f}$</bdi> حيث $\\sigma_0 = 249\\,\\mathrm{mS/m}$ و$\\sigma_f = 91\\,\\mathrm{mS/m}$ وزمن نصف التفاعل $t_{1/2} = 8.0\\,\\mathrm{min}$.
           `;
         }
       } else {
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">وسط الغسل المستعمل:</span>
           <button type="button" data-c10-med="eau-pure" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.medKey === 'eau-pure' ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">ماء نقي دافئ (فعال)</button>
-          <button type="button" data-c10-med="eau-dure" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.medKey === 'eau-dure' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">ماء عسر ($\\text{Ca}^{2+}, \\text{Mg}^{2+}$)</button>
-          <button type="button" data-c10-med="acide" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.medKey === 'acide' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">وسط حمضي ($\\text{pH} \\lt 4.8$)</button>
+          <button type="button" data-c10-med="eau-dure" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.medKey === 'eau-dure' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">ماء عسر ($\\mathrm{Ca^{2+}},\\; \\mathrm{Mg^{2+}}$)</button>
+          <button type="button" data-c10-med="acide" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.medKey === 'acide' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">وسط حمضي ($\\mathrm{pH} \\lt 4.8$)</button>
         `;
         legend.innerHTML = `
-          <span>تفاعل البنية الأمفيليكية للصابون (رأس <b>Hydrophile</b> $-\\text{COO}^-$ وذيل <b>Lipophile</b> $-\\text{R}$) مع بقعة الدهن</span>
-          <span class="font-mono text-purple-300" dir="ltr">Micelle &amp; Hydrophobic Effect</span>
+          <span>تفاعل البنية الأمفيليكية للصابون (رأس محب للماء $-\\mathrm{COO^-}$ وذيل كاره للماء $-\\mathrm{R}$) مع بقعة الدهن</span>
+          <span class="text-purple-300 font-semibold">الميسيل والأثر الكاره للماء</span>
         `;
         sliderLabel.innerHTML = 'تقدم عملية الفرك والتحريك ($\\%$):';
         metricsGrid.innerHTML = [
           metricCard('نوع الوسط:', 'c10Val_med', 'ماء نقي', 'text-purple-300'),
           metricCard('حالة الصابون:', 'c10Val_sstat', 'أيونات حرة نشطة', 'text-emerald-300'),
-          metricCard('انتزاع الدهن:', 'c10Val_clean', '75%', 'text-cyan-300'),
-          metricCard('الناتج المترسب:', 'c10Val_prec', 'لا يوجد (0%)', 'text-amber-300')
+          metricCard('انتزاع الدهن:', 'c10Val_clean', '$75\\%$', 'text-cyan-300'),
+          metricCard('الناتج المترسب:', 'c10Val_prec', 'لا يوجد ($0\\%$)', 'text-amber-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
-            <span>🫧</span> <span>يفقد الصابون قدرته المنظفة في <b>الماء العسر</b> ($\\text{Ca}^{2+},\\text{Mg}^{2+}$) لترسبه ككربوكسيلات الكالسيوم، وفي <b>الوسط الحمضي</b> لتكون $\\text{RCOOH}$!</span>
+            <span>🫧</span> <span>يفقد الصابون قدرته المنظفة في <b>الماء العسر</b> ($\\mathrm{Ca^{2+}},\\mathrm{Mg^{2+}}$) لترسبه ككربوكسيلات الكالسيوم، وفي <b>الوسط الحمضي</b> لتكون $\\mathrm{RCOOH}$!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>آلية التنظيف بالميسيلات (<code>Micelles</code>):</b><br/>
-          تغوص الذيول $-\\text{R}$ الكارهة للماء داخل الدهن وتبقى الرؤوس $-\\text{COO}^-$ نحو الماء؛ وبفعل التنافر الكهربائي السلبي تتفكك البقعة وتُجرف بالماء.
+          تغوص الذيول $-\\mathrm{R}$ الكارهة للماء داخل الدهن وتبقى الرؤوس $-\\mathrm{COO^-}$ نحو الماء؛ وبفعل التنافر الكهربائي السلبي تتفكك البقعة وتُجرف بالماء.
         `;
       }
       api.renderMath(hostEl);
@@ -348,9 +348,9 @@
 
         // Asymptotes 100% (0.200 mol) and 66.7% (0.133 mol)
         c.drawLine(ctx, plane, 0, n0, 60, n0, { color: '#10b981', lineWidth: 1.4, dash: [6, 4] });
-        c.drawLabel(ctx, '100% (x_max = 0.200 mol)', plane.toPxX(36), plane.toPxY(n0) - 9, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$100\\%\\;(x_{\\max} = 0.200\\,\\mathrm{mol})$', plane.toPxX(35), plane.toPxY(n0) - 9, { color: '#6ee7b7', font: 'bold 10px monospace' });
         c.drawLine(ctx, plane, 0, 0.1333, 60, 0.1333, { color: '#fbbf24', lineWidth: 1.3, dash: [5, 4] });
-        c.drawLabel(ctx, '66.7% (0.133 mol)', plane.toPxX(42), plane.toPxY(0.1333) + 14, { color: '#fde68a', font: 'bold 9.5px monospace' });
+        c.drawLabel(ctx, '$66.7\\%\\;(0.133\\,\\mathrm{mol})$', plane.toPxX(41), plane.toPxY(0.1333) + 14, { color: '#fde68a', font: 'bold 9.5px monospace' });
 
         c.plotCurve(ctx, plane, fnStd, 0, 60, {
           color: '#f59e0b',
@@ -375,17 +375,22 @@
         const activeFn = state.condKey === 'std-acid' ? fnStd : state.condKey === 'cat-acid' ? fnCat : fnAnh;
         const xVal = activeFn(t0);
         c.drawPoint(ctx, plane, t0, xVal, { fill: '#f43f5e', radius: 5.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `x(${t0.toFixed(0)}) = ${xVal.toFixed(3)} mol`, Math.min(plane.toPxX(t0) + 10, W - 175), plane.toPxY(xVal) - 8, { color: '#ffffff', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$x(${t0.toFixed(0)}) = ${xVal.toFixed(3)}\\,\\mathrm{mol}$`, Math.min(plane.toPxX(t0) + 10, W - 175), plane.toPxY(xVal) - 8, { color: '#ffffff', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$x\\;(\\mathrm{mol})$', 12, 24, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        sliderVal.textContent = `t = ${t0.toFixed(0)} min`;
+        api.renderTex(sliderVal, `t = ${t0.toFixed(0)}\\,\\mathrm{min}`);
         const pct = (xVal / n0) * 100;
-        statusEq.textContent = state.condKey === 'anhydride'
-          ? `Anhydride + Alcool -> Total (x=${xVal.toFixed(3)}, ${pct.toFixed(1)}%)`
-          : `Acide + Alcool -> Equilibre (${pct.toFixed(1)}% / cap 66.7%)`;
-        hostEl.querySelector('#c10Val_type').textContent = state.condKey === 'anhydride' ? 'سريع وكلي (->)' : state.condKey === 'cat-acid' ? 'مسرّع ومحدود' : 'بطيء ومحدود';
-        hostEl.querySelector('#c10Val_xt').textContent = `${xVal.toFixed(3)} mol`;
-        hostEl.querySelector('#c10Val_pct').textContent = `${pct.toFixed(1)}%`;
-        hostEl.querySelector('#c10Val_sec').textContent = state.condKey === 'anhydride' ? 'R-COOH' : 'H2O (مذيب عكسي)';
+        api.setMathHtml(
+          statusEq,
+          state.condKey === 'anhydride'
+            ? `أنهيدريد + كحول $\\longrightarrow$ كلي ($x=${xVal.toFixed(3)},\\; ${pct.toFixed(1)}\\%$)`
+            : `حمض + كحول $\\rightleftharpoons$ توازن ($ ${pct.toFixed(1)}\\%$ / حد $66.7\\%$)`
+        );
+        api.setMathHtml(hostEl.querySelector('#c10Val_type'), state.condKey === 'anhydride' ? 'سريع وكلي ($\\to$)' : state.condKey === 'cat-acid' ? 'مسرّع ومحدود' : 'بطيء ومحدود');
+        api.renderTex(hostEl.querySelector('#c10Val_xt'), `${xVal.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c10Val_pct'), `${pct.toFixed(1)}\\%`);
+        api.setMathHtml(hostEl.querySelector('#c10Val_sec'), state.condKey === 'anhydride' ? '$\\mathrm{R-COOH}$' : '$\\mathrm{H_2O}$ (مذيب عكسي)');
       } else if (state.mode === 'yield-calc') {
         const st = getYieldMixStats();
         const mExp = Math.min(st.mTh, state.mExpG);
@@ -396,9 +401,9 @@
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 2.9, xStep: 0.5, yMin: 0, yMax: 0.52, yStep: 0.1 });
 
         const bars = [
-          { x: 0.22, lbl: 'n0(Anhydride)', val: st.nAnh, col: '#fbbf24' },
-          { x: 0.62, lbl: 'n0(Alcool)', val: st.nAlc, col: '#22d3ee' },
-          { x: 1.02, lbl: 'x_max (Lim)', val: st.xMax, col: '#f43f5e' }
+          { x: 0.22, lbl: '$n_0(\\mathrm{Anh})$', val: st.nAnh, col: '#fbbf24' },
+          { x: 0.62, lbl: '$n_0(\\mathrm{Alc})$', val: st.nAlc, col: '#22d3ee' },
+          { x: 1.02, lbl: '$x_{\\max}$', val: st.xMax, col: '#f43f5e' }
         ];
         bars.forEach((b) => {
           const topY = plane.toPxY(Math.min(0.50, b.val));
@@ -407,8 +412,8 @@
           ctx.globalAlpha = 0.78;
           ctx.fillRect(plane.toPxX(b.x), topY, 0.24 * 195, botY - topY);
           ctx.globalAlpha = 1;
-          c.drawLabel(ctx, b.lbl, plane.toPxX(b.x), botY + 16, { color: b.col, font: 'bold 9px monospace' });
-          c.drawLabel(ctx, b.val.toFixed(3), plane.toPxX(b.x), topY - 8, { color: b.col, font: 'bold 10px monospace' });
+          c.drawLabel(ctx, b.lbl, plane.toPxX(b.x + 0.12), botY + 18, { color: b.col, font: 'bold 10px monospace', align: 'center' });
+          c.drawLabel(ctx, b.val.toFixed(3), plane.toPxX(b.x + 0.12), topY - 8, { color: b.col, font: 'bold 10px monospace', align: 'center' });
         });
 
         // Right Mass comparison bar & Yield % gauge (pixel coordinates for clean layout)
@@ -417,7 +422,7 @@
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(390, 56, 260, 260);
 
-        c.drawLabel(ctx, 'Comparaison Massique (g)', 432, 82, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'مقارنة الكتلتين ($\\mathrm{g}$)', 520, 82, { color: '#cbd5e1', font: 'bold 11.5px Cairo, sans-serif', align: 'center' });
 
         // m_th bar
         const maxBarW = 200;
@@ -425,7 +430,7 @@
         ctx.fillRect(420, 108, maxBarW, 28);
         ctx.strokeStyle = '#22d3ee';
         ctx.strokeRect(420, 108, maxBarW, 28);
-        c.drawLabel(ctx, `m_th = ${st.mTh.toFixed(2)} g (100%)`, 426, 126, { color: '#bae6fd', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$m_{\\mathrm{th}} = ${st.mTh.toFixed(2)}\\,\\mathrm{g}\\;(100\\%)$`, 426, 126, { color: '#bae6fd', font: 'bold 10.5px monospace' });
 
         // m_exp bar scaled by rPct
         const expW = Math.max(2, (rPct / 100) * maxBarW);
@@ -433,18 +438,18 @@
         ctx.fillRect(420, 154, expW, 28);
         ctx.strokeStyle = '#10b981';
         ctx.strokeRect(420, 154, maxBarW, 28);
-        c.drawLabel(ctx, `m_exp = ${mExp.toFixed(2)} g`, 426, 172, { color: '#ffffff', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$m_{\\mathrm{exp}} = ${mExp.toFixed(2)}\\,\\mathrm{g}$`, 426, 172, { color: '#ffffff', font: 'bold 10.5px monospace' });
 
         // Large Yield Display
-        c.drawLabel(ctx, `Rendement r = ${rPct.toFixed(1)}%`, 436, 232, { color: rPct >= 80 ? '#34d399' : '#fde68a', font: 'bold 15px monospace' });
-        c.drawLabel(ctx, `Pertes (distillation) = ${(st.mTh - mExp).toFixed(2)} g`, 418, 264, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `المردود $r = ${rPct.toFixed(1)}\\%$`, 520, 232, { color: rPct >= 80 ? '#34d399' : '#fde68a', font: 'bold 15px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, `الضياع (التقطير) $= ${(st.mTh - mExp).toFixed(2)}\\,\\mathrm{g}$`, 520, 264, { color: '#fda4af', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
-        sliderVal.textContent = `m_exp = ${mExp.toFixed(1)} g / ${st.mTh.toFixed(2)} g`;
-        statusEq.textContent = `Lim = ${st.xMax.toFixed(3)} mol | m_th = ${st.mTh.toFixed(2)} g | r = ${rPct.toFixed(1)}%`;
+        api.renderTex(sliderVal, `m_{\\mathrm{exp}} = ${mExp.toFixed(1)}\\,\\mathrm{g} \\;/\\; ${st.mTh.toFixed(2)}\\,\\mathrm{g}`);
+        api.renderTex(statusEq, `x_{\\max} = ${st.xMax.toFixed(3)}\\,\\mathrm{mol} \\;\\mid\\; m_{\\mathrm{th}} = ${st.mTh.toFixed(2)}\\,\\mathrm{g} \\;\\mid\\; r = ${rPct.toFixed(1)}\\%`);
         hostEl.querySelector('#c10Val_lim').textContent = st.lim;
-        hostEl.querySelector('#c10Val_xmax').textContent = `${st.xMax.toFixed(3)} mol`;
-        hostEl.querySelector('#c10Val_mth').textContent = `${st.mTh.toFixed(2)} g`;
-        hostEl.querySelector('#c10Val_rend').textContent = `${rPct.toFixed(1)}%`;
+        api.renderTex(hostEl.querySelector('#c10Val_xmax'), `${st.xMax.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c10Val_mth'), `${st.mTh.toFixed(2)}\\,\\mathrm{g}`);
+        api.renderTex(hostEl.querySelector('#c10Val_rend'), `${rPct.toFixed(1)}\\%`);
       } else if (state.mode === 'saponification') {
         if (state.sapSub === 'triester') {
           const nTri0 = 0.020;
@@ -455,16 +460,16 @@
           const nSavon = 3 * xMax;
           const nGly = xMax;
           const mSavon = nSavon * 304;
-          const limTxt = Math.abs(nTri0 - nHo0 / 3) < 1e-4 ? 'خليط متكافئ (معاً)' : (nHo0 / 3) < nTri0 ? 'الصودا HO- (نقص!)' : 'ثلاثي الأوليين';
+          const limTxt = Math.abs(nTri0 - nHo0 / 3) < 1e-4 ? 'خليط متكافئ (معاً)' : (nHo0 / 3) < nTri0 ? 'الصودا $\\mathrm{HO^-}$ (نقص!)' : 'ثلاثي الأوليين';
 
           const plane = c.createPlane(W, H, { originX: 68, originY: 325, scaleX: 145, scaleY: 3800 });
           c.drawGrid(ctx, plane, { xMin: 0, xMax: 3.9, xStep: 1, yMin: 0, yMax: 0.072, yStep: 0.015 });
 
           const items = [
-            { x: 0.25, lbl: 'Triester(f)', val: triRem, col: '#f43f5e' },
-            { x: 1.15, lbl: 'HO-(f)', val: hoRem, col: '#38bdf8' },
-            { x: 2.05, lbl: 'Savon (3x)', val: nSavon, col: '#10b981' },
-            { x: 2.95, lbl: 'Glycerol (x)', val: nGly, col: '#fbbf24' }
+            { x: 0.25, lbl: 'ثلاثي الإستر', val: triRem, col: '#f43f5e' },
+            { x: 1.15, lbl: '$\\mathrm{HO^-}$', val: hoRem, col: '#38bdf8' },
+            { x: 2.05, lbl: 'صابون ($3x$)', val: nSavon, col: '#10b981' },
+            { x: 2.95, lbl: 'غليسيرول ($x$)', val: nGly, col: '#fbbf24' }
           ];
           items.forEach((it) => {
             const topY = plane.toPxY(Math.min(0.070, it.val));
@@ -473,19 +478,19 @@
             ctx.globalAlpha = 0.78;
             ctx.fillRect(plane.toPxX(it.x), topY, 0.55 * 145, botY - topY);
             ctx.globalAlpha = 1;
-            c.drawLabel(ctx, it.lbl, plane.toPxX(it.x), botY + 16, { color: it.col, font: 'bold 9.5px monospace' });
-            c.drawLabel(ctx, it.val.toFixed(3), plane.toPxX(it.x), topY - 8, { color: it.col, font: 'bold 10px monospace' });
+            c.drawLabel(ctx, it.lbl, plane.toPxX(it.x + 0.275), botY + 18, { color: it.col, font: 'bold 10px Cairo, sans-serif', align: 'center' });
+            c.drawLabel(ctx, it.val.toFixed(3), plane.toPxX(it.x + 0.275), topY - 8, { color: it.col, font: 'bold 10px monospace', align: 'center' });
           });
 
           c.drawLine(ctx, plane, 0, 0.060, 3.85, 0.060, { color: '#34d399', lineWidth: 1.3, dash: [5, 4] });
-          c.drawLabel(ctx, 'Plafond Savon = 3 * 0.020 = 0.060 mol', plane.toPxX(1.30), plane.toPxY(0.060) - 9, { color: '#6ee7b7', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, 'سقف الصابون $= 3 \\times 0.020 = 0.060\\,\\mathrm{mol}$', plane.toPxX(1.30), plane.toPxY(0.060) - 9, { color: '#6ee7b7', font: 'bold 10px Cairo, sans-serif' });
 
-          sliderVal.textContent = `n0(HO-) = ${nHo0.toFixed(3)} mol`;
-          statusEq.textContent = `x_max = ${xMax.toFixed(3)} mol | n(savon) = 3*x_max = ${nSavon.toFixed(3)} mol`;
-          hostEl.querySelector('#c10Val_ratio').textContent = `${(nHo0 / 3).toFixed(3)} mol`;
-          hostEl.querySelector('#c10Val_saplim').textContent = limTxt;
-          hostEl.querySelector('#c10Val_nsav').textContent = `${nSavon.toFixed(3)} mol`;
-          hostEl.querySelector('#c10Val_msav').textContent = `${mSavon.toFixed(2)} g`;
+          api.renderTex(sliderVal, `n_0(\\mathrm{HO^-}) = ${nHo0.toFixed(3)}\\,\\mathrm{mol}`);
+          api.renderTex(statusEq, `x_{\\max} = ${xMax.toFixed(3)}\\,\\mathrm{mol} \\;\\mid\\; n(\\mathrm{savon}) = 3x_{\\max} = ${nSavon.toFixed(3)}\\,\\mathrm{mol}`);
+          api.renderTex(hostEl.querySelector('#c10Val_ratio'), `${(nHo0 / 3).toFixed(3)}\\,\\mathrm{mol}`);
+          api.setMathHtml(hostEl.querySelector('#c10Val_saplim'), limTxt);
+          api.renderTex(hostEl.querySelector('#c10Val_nsav'), `${nSavon.toFixed(3)}\\,\\mathrm{mol}`);
+          api.renderTex(hostEl.querySelector('#c10Val_msav'), `${mSavon.toFixed(2)}\\,\\mathrm{g}`);
         } else {
           // sigma(t) conductimetric decay from 249 to 91 mS/m with half-reaction at t_1/2 = 8.0 min
           const s0 = 249.0;
@@ -499,11 +504,11 @@
           c.drawLine(ctx, plane, 0, 0, 0, 285, { color: '#64748b', lineWidth: 1.5 });
 
           c.drawLine(ctx, plane, 0, sf, 40, sf, { color: '#c084fc', lineWidth: 1.4, dash: [6, 4] });
-          c.drawLabel(ctx, 'sigma_f = 91 mS/m (Na+ & CH3COO-)', plane.toPxX(15), plane.toPxY(sf) + 15, { color: '#e9d5ff', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$\\sigma_f = 91\\,\\mathrm{mS/m}\\;(\\mathrm{Na^+}$ و $\\mathrm{CH_3COO^-})$', plane.toPxX(15), plane.toPxY(sf) + 15, { color: '#e9d5ff', font: 'bold 10px Cairo, sans-serif' });
 
           c.drawLine(ctx, plane, 0, 170, 8.0, 170, { color: '#fbbf24', lineWidth: 1.1, dash: [3, 3] });
           c.drawLine(ctx, plane, 8.0, 0, 8.0, 170, { color: '#fbbf24', lineWidth: 1.1, dash: [3, 3] });
-          c.drawLabel(ctx, 't_1/2 = 8.0 min', plane.toPxX(8.4), plane.toPxY(22), { color: '#fde68a', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$t_{1/2} = 8.0\\,\\mathrm{min}$', plane.toPxX(8.4), plane.toPxY(22), { color: '#fde68a', font: 'bold 10px monospace' });
 
           c.plotCurve(ctx, plane, fnSigma, 0, 40, { color: '#22d3ee', lineWidth: 2.8, step: 0.4 });
 
@@ -513,14 +518,16 @@
           const xMmol = 2.0 * frac;
 
           c.drawPoint(ctx, plane, tNow, sigNow, { fill: '#f59e0b', radius: 5.5, stroke: '#ffffff' });
-          c.drawLabel(ctx, `sigma=${sigNow.toFixed(1)} mS/m`, Math.min(plane.toPxX(tNow) + 10, W - 155), plane.toPxY(sigNow) - 10, { color: '#ffffff', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$\\sigma=${sigNow.toFixed(1)}\\,\\mathrm{mS/m}$`, Math.min(plane.toPxX(tNow) + 10, W - 155), plane.toPxY(sigNow) - 10, { color: '#ffffff', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$\\sigma\\;(\\mathrm{mS/m})$', 12, 24, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-          sliderVal.textContent = `t = ${tNow.toFixed(1)} min`;
-          statusEq.textContent = `sigma = ${sigNow.toFixed(1)} mS/m | x = ${xMmol.toFixed(2)} mmol (${(frac * 100).toFixed(1)}%)`;
-          hostEl.querySelector('#c10Val_sig').textContent = `${sigNow.toFixed(1)} mS/m`;
-          hostEl.querySelector('#c10Val_xsig').textContent = `${xMmol.toFixed(2)} mmol`;
-          hostEl.querySelector('#c10Val_tausig').textContent = `${(frac * 100).toFixed(1)}%`;
-          hostEl.querySelector('#c10Val_sigf').textContent = '91.0 mS/m';
+          api.renderTex(sliderVal, `t = ${tNow.toFixed(1)}\\,\\mathrm{min}`);
+          api.renderTex(statusEq, `\\sigma = ${sigNow.toFixed(1)}\\,\\mathrm{mS/m} \\;\\mid\\; x = ${xMmol.toFixed(2)}\\,\\mathrm{mmol}\\;(${(frac * 100).toFixed(1)}\\%)`);
+          api.renderTex(hostEl.querySelector('#c10Val_sig'), `${sigNow.toFixed(1)}\\,\\mathrm{mS/m}`);
+          api.renderTex(hostEl.querySelector('#c10Val_xsig'), `${xMmol.toFixed(2)}\\,\\mathrm{mmol}`);
+          api.renderTex(hostEl.querySelector('#c10Val_tausig'), `${(frac * 100).toFixed(1)}\\%`);
+          api.renderTex(hostEl.querySelector('#c10Val_sigf'), '91.0\\,\\mathrm{mS/m}');
         }
       } else {
         // Mode 4: Soap Amphiphile Action, Micelle vs Hard Water / Acidic Precipitation
@@ -531,7 +538,7 @@
         ctx.fillRect(40, 290, 600, 62);
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(40, 290, 600, 62);
-        c.drawLabel(ctx, 'Tissu / Fibre textile', 265, 326, { color: '#94a3b8', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'نسيج / ليف نسيجي', 340, 326, { color: '#94a3b8', font: 'bold 11.5px Cairo, sans-serif', align: 'center' });
 
         if (state.medKey === 'eau-pure') {
           // Grease lifts linearly with agitation
@@ -547,7 +554,7 @@
           ctx.lineWidth = 2;
           ctx.strokeStyle = '#fbbf24';
           ctx.stroke();
-          c.drawLabel(ctx, 'Graisse', cx - 24, cy + 4, { color: '#fef3c7', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, 'بقعة دهن', cx, cy + 4, { color: '#fef3c7', font: 'bold 11px Cairo, sans-serif', align: 'center' });
 
           // 12 radial soap amphiphilic ions attaching as agitation builds
           const numAttach = Math.max(2, Math.round(ag * 12));
@@ -571,14 +578,20 @@
             ctx.strokeStyle = '#e0f2fe';
             ctx.lineWidth = 1.2;
             ctx.stroke();
-            c.drawLabel(ctx, '-', xOut - 3, yOut + 3.5, { color: '#ffffff', font: 'bold 10px monospace' });
+            c.drawLabel(ctx, '$-$', xOut, yOut + 3.5, { color: '#ffffff', font: 'bold 10px monospace', align: 'center' });
           }
 
-          c.drawLabel(ctx, ag > 0.55 ? 'Micelle repoussee en phase aqueuse -> Nettoyage !' : 'Adsorption des queues hydrophobes (-R) dans la graisse...', 95, 42, { color: '#6ee7b7', font: 'bold 12px monospace' });
+          c.drawLabel(
+            ctx,
+            ag > 0.55 ? 'انفصال الميسيل في الطور المائي $\\longrightarrow$ تنظيف!' : 'امتزاز الذيول الكارهة للماء ($-\\mathrm{R}$) في الدهن...',
+            340,
+            42,
+            { color: '#6ee7b7', font: 'bold 12px Cairo, sans-serif', align: 'center' }
+          );
           hostEl.querySelector('#c10Val_med').textContent = 'ماء نقي';
           hostEl.querySelector('#c10Val_sstat').textContent = 'أيونات نشطة';
-          hostEl.querySelector('#c10Val_clean').textContent = `${Math.round(ag * 100)}%`;
-          hostEl.querySelector('#c10Val_prec').textContent = '0% (ذواب كلياً)';
+          api.renderTex(hostEl.querySelector('#c10Val_clean'), `${Math.round(ag * 100)}\\%`);
+          api.setMathHtml(hostEl.querySelector('#c10Val_prec'), '$0\\%$ (ذواب كلياً)');
         } else {
           // Grease stays stuck at fabric surface (y=276)!
           const cx = 340;
@@ -590,7 +603,7 @@
           ctx.lineWidth = 2;
           ctx.strokeStyle = '#fbbf24';
           ctx.stroke();
-          c.drawLabel(ctx, 'Graisse collee', cx - 44, cy + 4, { color: '#fef3c7', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, 'دهن ملتصق', cx, cy + 4, { color: '#fef3c7', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
           const count = 4 + Math.round(ag * 4);
           for (let i = 0; i < count; i++) {
@@ -609,7 +622,7 @@
               ctx.lineTo(px, py);
               ctx.lineTo(px + 22, py + 8);
               ctx.stroke();
-              c.drawLabel(ctx, 'Ca2+', px - 12, py - 14, { color: '#fde68a', font: 'bold 9.5px monospace' });
+              c.drawLabel(ctx, '$\\mathrm{Ca^{2+}}$', px, py - 14, { color: '#fde68a', font: 'bold 9.5px monospace', align: 'center' });
             } else {
               // Fatty acid R-COOH clump
               ctx.fillStyle = 'rgba(244, 63, 94, 0.85)';
@@ -622,31 +635,34 @@
               ctx.moveTo(px - 24, py);
               ctx.lineTo(px, py);
               ctx.stroke();
-              c.drawLabel(ctx, 'R-COOH', px - 22, py - 14, { color: '#fda4af', font: 'bold 9.5px monospace' });
+              c.drawLabel(ctx, '$\\mathrm{R-COOH}$', px, py - 14, { color: '#fda4af', font: 'bold 9.5px monospace', align: 'center' });
             }
           }
 
           c.drawLabel(
             ctx,
             state.medKey === 'eau-dure'
-              ? 'Precipite (R-COO)2Ca insoluble -> Perte de mousse et d\'efficacite !'
-              : 'Protonation en R-COOH insoluble -> Le savon perd son pouvoir lavant !',
-            68,
+              ? 'ترسب $(\\mathrm{R-COO})_2\\mathrm{Ca}$ غير ذواب $\\implies$ فقدان الرغوة والفعالية!'
+              : 'برتنة إلى $\\mathrm{R-COOH}$ غير ذواب $\\implies$ يفقد الصابون قدرته المنظفة!',
+            340,
             42,
-            { color: '#fda4af', font: 'bold 11.5px monospace' }
+            { color: '#fda4af', font: 'bold 11.5px Cairo, sans-serif', align: 'center' }
           );
-          hostEl.querySelector('#c10Val_med').textContent = state.medKey === 'eau-dure' ? 'ماء عسر Ca2+' : 'وسط حمضي';
-          hostEl.querySelector('#c10Val_sstat').textContent = state.medKey === 'eau-dure' ? 'ترسب (RCOO)2Ca' : 'تحول لـ R-COOH';
-          hostEl.querySelector('#c10Val_clean').textContent = `${Math.max(4, Math.round(12 * (1 - ag * 0.7)))}% (ضعيف!)`;
-          hostEl.querySelector('#c10Val_prec').textContent = `${Math.round(65 + ag * 32)}%`;
+          api.setMathHtml(hostEl.querySelector('#c10Val_med'), state.medKey === 'eau-dure' ? 'ماء عسر $\\mathrm{Ca^{2+}}$' : 'وسط حمضي');
+          api.setMathHtml(hostEl.querySelector('#c10Val_sstat'), state.medKey === 'eau-dure' ? 'ترسب $(\\mathrm{RCOO})_2\\mathrm{Ca}$' : 'تحول لـ $\\mathrm{R-COOH}$');
+          api.setMathHtml(hostEl.querySelector('#c10Val_clean'), `$ ${Math.max(4, Math.round(12 * (1 - ag * 0.7)))}\\%$ (ضعيف!)`);
+          api.renderTex(hostEl.querySelector('#c10Val_prec'), `${Math.round(65 + ag * 32)}\\%`);
         }
 
-        sliderVal.textContent = `${Math.round(state.agitationPct)}%`;
-        statusEq.textContent = state.medKey === 'eau-pure'
-          ? `Micelle formation (${Math.round(state.agitationPct)}%) -> Grease lifted`
-          : state.medKey === 'eau-dure'
-            ? 'Ca2+ / Mg2+ + 2 R-COO- -> Precipite (RCOO)2Ca'
-            : 'R-COO- + H3O+ -> R-COOH (s) + H2O';
+        api.renderTex(sliderVal, `${Math.round(state.agitationPct)}\\%`);
+        api.setMathHtml(
+          statusEq,
+          state.medKey === 'eau-pure'
+            ? `تكون الميسيل ($ ${Math.round(state.agitationPct)}\\%$) $\\longrightarrow$ انتزاع الدهن`
+            : state.medKey === 'eau-dure'
+              ? '$\\mathrm{Ca^{2+}/Mg^{2+}} + 2\\,\\mathrm{R-COO^-} \\longrightarrow (\\mathrm{RCOO})_2\\mathrm{Ca}(s)$'
+              : '$\\mathrm{R-COO^-} + \\mathrm{H_3O^+} \\longrightarrow \\mathrm{R-COOH}(s) + \\mathrm{H_2O}$'
+        );
       }
     }
 

@@ -16,17 +16,24 @@
   ];
 
   const ACID_PRESETS = [
-    { id: 'ethanoic', name: 'الإيثانويك ($\\text{CH}_3\\text{COOH}$)', labelFr: 'CH3COOH', K: 1.80e-5, lamH: 35.0, lamA: 4.09, col: '#22d3ee' },
-    { id: 'methanoic', name: 'الميثانويك ($\\text{HCOOH}$)', labelFr: 'HCOOH', K: 1.80e-4, lamH: 35.0, lamA: 5.46, col: '#34d399' },
-    { id: 'propanoic', name: 'البروبانويك ($\\text{C}_2\\text{H}_5\\text{COOH}$)', labelFr: 'C2H5COOH', K: 1.34e-5, lamH: 35.0, lamA: 3.58, col: '#fbbf24' }
+    { id: 'ethanoic', name: 'الإيثانويك ($\\mathrm{CH_3COOH}$)', labelFr: '\\mathrm{CH_3COOH}', K: 1.80e-5, lamH: 35.0, lamA: 4.09, col: '#22d3ee' },
+    { id: 'methanoic', name: 'الميثانويك ($\\mathrm{HCOOH}$)', labelFr: '\\mathrm{HCOOH}', K: 1.80e-4, lamH: 35.0, lamA: 5.46, col: '#34d399' },
+    { id: 'propanoic', name: 'البروبانويك ($\\mathrm{C_2H_5COOH}$)', labelFr: '\\mathrm{C_2H_5COOH}', K: 1.34e-5, lamH: 35.0, lamA: 3.58, col: '#fbbf24' }
   ];
 
   const TRANS_PRESETS = [
-    { id: 'base', btnText: 'المعادلة الأصلية ($1 \\times$)', labelFr: 'a A + b B <=> c C + d D', formulaHtml: '$K = Q_{r,\\text{éq}}$', eqScale: 1, factor: (k0) => k0 },
-    { id: 'reverse', btnText: 'عكس المعادلة ($-1$)', labelFr: 'c C + d D <=> a A + b B', formulaHtml: "$K' = 1 / K$", eqScale: -1, factor: (k0) => 1 / k0 },
-    { id: 'double', btnText: 'ضرب المعاملات ($\\times 2$)', labelFr: '2a A + 2b B <=> 2c C + 2d D', formulaHtml: "$K'' = K^2$", eqScale: 2, factor: (k0) => k0 * k0 },
-    { id: 'half', btnText: 'قسمة المعاملات ($\\div 2$)', labelFr: '(a/2) A + (b/2) B <=> (c/2) C + (d/2) D', formulaHtml: "$K''' = \\sqrt{K}$", eqScale: 0.5, factor: (k0) => Math.sqrt(k0) }
+    { id: 'base', btnText: 'المعادلة الأصلية ($1 \\times$)', eqTex: 'a\\,\\mathrm{A} + b\\,\\mathrm{B} \\rightleftharpoons c\\,\\mathrm{C} + d\\,\\mathrm{D}', formulaHtml: '$K = Q_{r,\\text{éq}}$', eqScale: 1, factor: (k0) => k0 },
+    { id: 'reverse', btnText: 'عكس المعادلة ($-1$)', eqTex: 'c\\,\\mathrm{C} + d\\,\\mathrm{D} \\rightleftharpoons a\\,\\mathrm{A} + b\\,\\mathrm{B}', formulaHtml: "$K' = \\frac{1}{K}$", eqScale: -1, factor: (k0) => 1 / k0 },
+    { id: 'double', btnText: 'ضرب المعاملات ($\\times 2$)', eqTex: '2a\\,\\mathrm{A} + 2b\\,\\mathrm{B} \\rightleftharpoons 2c\\,\\mathrm{C} + 2d\\,\\mathrm{D}', formulaHtml: "$K'' = K^2$", eqScale: 2, factor: (k0) => k0 * k0 },
+    { id: 'half', btnText: 'قسمة المعاملات ($\\div 2$)', eqTex: '\\tfrac{a}{2}\\,\\mathrm{A} + \\tfrac{b}{2}\\,\\mathrm{B} \\rightleftharpoons \\tfrac{c}{2}\\,\\mathrm{C} + \\tfrac{d}{2}\\,\\mathrm{D}', formulaHtml: "$K''' = \\sqrt{K}$", eqScale: 0.5, factor: (k0) => Math.sqrt(k0) }
   ];
+
+  function fmtSciTex(val, dec = 2) {
+    if (!val) return '0';
+    const exp = Math.floor(Math.log10(Math.abs(val)));
+    const mant = val / Math.pow(10, exp);
+    return `${mant.toFixed(dec)}\\times 10^{${exp}}`;
+  }
 
   // Solve [H3O+]^2 + K*[H3O+] - K*C = 0 for weak acid in water
   function solveEqConc(C0, K) {
@@ -101,13 +108,13 @@
                   <button type="button" id="c4PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل التطور</button>
                   <button type="button" id="c4ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c4StatusEq" class="text-xs font-mono text-cyan-300" dir="ltr">K = 1.80e-5 | Qr,eq = K</span>
+                <span id="c4StatusEq" class="text-xs font-bold text-cyan-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c4SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c4SliderVal" class="font-mono text-amber-300 font-bold" dir="ltr"></span>
+                  <span id="c4SliderVal" class="text-amber-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c4Slider" min="0" max="100" step="1" value="65" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -197,23 +204,23 @@
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">درجة حرارة التجربة $T$:</span>
-          <button type="button" data-c4-temp="25" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.tempCode === '25' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$T_1 = 25^\\circ\\text{C}$ ($K_1 = 1.80\\times 10^{-5}$)</button>
-          <button type="button" data-c4-temp="60" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.tempCode === '60' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$T_2 = 60^\\circ\\text{C}$ ($K_2 = 3.20\\times 10^{-5}$)</button>
+          <button type="button" data-c4-temp="25" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.tempCode === '25' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$T_1 = 25^\\circ\\mathrm{C}$ ($K_1 = 1.80\\times 10^{-5}$)</button>
+          <button type="button" data-c4-temp="60" class="px-3 py-1.5 rounded-xl text-xs font-bold ${state.tempCode === '60' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$T_2 = 60^\\circ\\mathrm{C}$ ($K_2 = 3.20\\times 10^{-5}$)</button>
         `;
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> $C_1 = 0.050\\text{ mol/L}$</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> $C_2 = 0.010\\text{ mol/L}$</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> $C_3 = 0.002\\text{ mol/L}$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> $C_1 = 0.050\\,\\mathrm{mol/L}$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> $C_2 = 0.010\\,\\mathrm{mol/L}$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> $C_3 = 0.002\\,\\mathrm{mol/L}$</span>
           </div>
-          <span class="font-mono text-amber-300" dir="ltr">Qr,eq = K(T)</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$Q_{r,\\text{éq}} = K(T)$</span>
         `;
-        sliderLabel.innerHTML = 'الزمن التفاعلي $t$ ($\\text{s}$):';
+        sliderLabel.innerHTML = 'الزمن التفاعلي $t$ ($\\mathrm{s}$):';
         metricsGrid.innerHTML = [
-          metricCard('ثابتة التوازن $K(T)$:', 'c4Val_K1', '1.80e-5', 'text-amber-300'),
-          metricCard('$\\tau_1$ ($C_1 = 0.050$):', 'c4Val_tau1', '1.9%', 'text-cyan-300'),
-          metricCard('$\\tau_2$ ($C_2 = 0.010$):', 'c4Val_tau2', '4.2%', 'text-emerald-300'),
-          metricCard('$\\tau_3$ ($C_3 = 0.002$):', 'c4Val_tau3', '9.0%', 'text-rose-300')
+          metricCard('ثابتة التوازن $K(T)$:', 'c4Val_K1', '$1.80\\times 10^{-5}$', 'text-amber-300'),
+          metricCard('$\\tau_1$ ($C_1 = 0.050$):', 'c4Val_tau1', '$1.9\\%$', 'text-cyan-300'),
+          metricCard('$\\tau_2$ ($C_2 = 0.010$):', 'c4Val_tau2', '$4.2\\%$', 'text-emerald-300'),
+          metricCard('$\\tau_3$ ($C_3 = 0.002$):', 'c4Val_tau3', '$9.0\\%$', 'text-rose-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
@@ -228,48 +235,48 @@
         const ac = ACID_PRESETS[state.acidIdx];
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">الحمض المختار ($25^\\circ\\text{C}$):</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">الحمض المختار ($25^\\circ\\mathrm{C}$):</span>
           ${ACID_PRESETS.map((a, i) => `
             <button type="button" data-c4-acid="${i}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${i === state.acidIdx ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">${a.name}</button>
           `).join('')}
-          <button type="button" data-c4-cell="toggle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-cyan-500/40 text-cyan-300 hover:bg-slate-800 transition">الخلية $k = ${(state.cellK * 100).toFixed(2)}\\text{ cm}$</button>
+          <button type="button" data-c4-cell="toggle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-cyan-500/40 text-cyan-300 hover:bg-slate-800 transition">الخلية $k = ${(state.cellK * 100).toFixed(2)}\\,\\mathrm{cm}$</button>
         `;
         legend.innerHTML = `
-          <span>مسار استنتاج $Q_{r,\\text{éq}}$ عبر قياس المواصلة $G = k\\cdot\\sigma$ وتحويل $\\text{mol}/\\text{m}^3 \\to \\text{mol}/\\text{L}$</span>
-          <span class="font-mono text-emerald-300" dir="ltr">G = k * sigma</span>
+          <span>مسار استنتاج $Q_{r,\\text{éq}}$ عبر قياس المواصلة $G = k\\cdot\\sigma$ وتحويل $\\mathrm{mol/m^3} \\to \\mathrm{mol/L}$</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$G = k\\cdot\\sigma$</span>
         `;
-        sliderLabel.innerHTML = 'التركيز البدئي للحمض $C$ ($\\text{mol}\\cdot\\text{L}^{-1}$):';
+        sliderLabel.innerHTML = 'التركيز البدئي للحمض $C$ ($\\mathrm{mol\\cdot L^{-1}}$):';
         metricsGrid.innerHTML = [
-          metricCard('المواصلة المقاسة $G_{\\text{éq}}$:', 'c4Val_G', '2.03e-4 S', 'text-cyan-300'),
-          metricCard('الموصلية $\\sigma_{\\text{éq}}$:', 'c4Val_sig', '16.2 mS/m', 'text-emerald-300'),
-          metricCard('$[\\text{H}_3\\text{O}^+]_{\\text{éq}}$ ($\\text{mol}/\\text{m}^3$):', 'c4Val_hm3', '0.415', 'text-amber-300'),
-          metricCard('نسبة التقدم $\\tau$ و $K$:', 'c4Val_tauK', '4.15%', 'text-purple-300')
+          metricCard('المواصلة المقاسة $G_{\\text{éq}}$:', 'c4Val_G', '$2.03\\times 10^{-4}\\,\\mathrm{S}$', 'text-cyan-300'),
+          metricCard('الموصلية $\\sigma_{\\text{éq}}$:', 'c4Val_sig', '$16.2\\,\\mathrm{mS/m}$', 'text-emerald-300'),
+          metricCard('$[\\mathrm{H_3O^+}]_{\\text{éq}}$ ($\\mathrm{mol/m^3}$):', 'c4Val_hm3', '$0.415$', 'text-amber-300'),
+          metricCard('نسبة التقدم $\\tau$ و $K$:', 'c4Val_tauK', '$4.15\\%$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2">
-            <span>🚨</span> <span>حذارِ من فخ التحويل! القيمة الناتجة من $\\frac{\\sigma}{\\lambda_1 + \\lambda_2}$ تكون بوحدة $\\text{mol}\\cdot\\text{m}^{-3}$؛ اضرب دائماً في $10^{-3}$ قبل حساب $\\tau$ و $K$!</span>
+            <span>🚨</span> <span>حذارِ من فخ التحويل! القيمة الناتجة من $\\frac{\\sigma}{\\lambda_1 + \\lambda_2}$ تكون بوحدة $\\mathrm{mol\\cdot m^{-3}}$؛ اضرب دائماً في $10^{-3}$ قبل حساب $\\tau$ و $K$!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>علاقة كولروش عند التوازن:</b><br/>
-          $[\\text{H}_3\\text{O}^+]_{\\text{éq}} = [\\text{A}^-]_{\\text{éq}} \\implies \\sigma_{\\text{éq}} = (\\lambda_{\\text{H}_3\\text{O}^+} + \\lambda_{\\text{A}^-})[\\text{H}_3\\text{O}^+]_{\\text{éq}}$ لـ ${ac.name}.
+          $[\\mathrm{H_3O^+}]_{\\text{éq}} = [\\mathrm{A^-}]_{\\text{éq}} \\implies \\sigma_{\\text{éq}} = (\\lambda_{\\mathrm{H_3O^+}} + \\lambda_{\\mathrm{A^-}})[\\mathrm{H_3O^+}]_{\\text{éq}}$ لـ ${ac.name}.
         `;
       } else if (state.mode === 'influence') {
         subBar.classList.add('hidden');
         subBar.innerHTML = '';
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> حمض 1: $\\text{HCOOH}$ ($K_1 = 1.8\\times 10^{-4}$)</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> حمض 2: $\\text{CH}_3\\text{COOH}$ ($K_2 = 1.8\\times 10^{-5}$)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> حمض 1: $\\mathrm{HCOOH}$ ($K_1 = 1.8\\times 10^{-4}$)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> حمض 2: $\\mathrm{CH_3COOH}$ ($K_2 = 1.8\\times 10^{-5}$)</span>
           </div>
-          <span class="font-mono text-amber-300" dir="ltr">tau^2 / (1 - tau) = K / C</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$\\frac{\\tau^2}{1 - \\tau} = \\frac{K}{C}$</span>
         `;
-        sliderLabel.innerHTML = 'التركيز المولي البدئي المشترك $C$ ($\\text{mol}\\cdot\\text{L}^{-1}$):';
+        sliderLabel.innerHTML = 'التركيز المولي البدئي المشترك $C$ ($\\mathrm{mol\\cdot L^{-1}}$):';
         metricsGrid.innerHTML = [
-          metricCard('التركيز المشترك $C$:', 'c4Val_C3', '0.010 mol/L', 'text-slate-200'),
-          metricCard('$\\tau_1$ ($\\text{HCOOH}$):', 'c4Val_tInf1', '12.6%', 'text-cyan-300'),
-          metricCard('$\\tau_2$ ($\\text{CH}_3\\text{COOH}$):', 'c4Val_tInf2', '4.15%', 'text-amber-300'),
-          metricCard('الفرق $pH_2 - pH_1$:', 'c4Val_dpH', '0.48', 'text-emerald-300')
+          metricCard('التركيز المشترك $C$:', 'c4Val_C3', '$0.010\\,\\mathrm{mol/L}$', 'text-slate-200'),
+          metricCard('$\\tau_1$ ($\\mathrm{HCOOH}$):', 'c4Val_tInf1', '$12.6\\%$', 'text-cyan-300'),
+          metricCard('$\\tau_2$ ($\\mathrm{CH_3COOH}$):', 'c4Val_tInf2', '$4.15\\%$', 'text-amber-300'),
+          metricCard('الفرق $\\mathrm{pH_2 - pH_1}$:', 'c4Val_dpH', '$0.48$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
@@ -290,15 +297,15 @@
           `).join('')}
         `;
         legend.innerHTML = `
-          <span>أثر عكس المعادلة أو ضرب معاملاتها في $n$ على ثابتة التوازن $K$ وإقصاء $(s)$ و $\\text{H}_2\\text{O}$</span>
-          <span class="font-mono text-purple-300" dir="ltr">${state.transId === 'base' ? 'K = K0' : state.transId === 'reverse' ? "K' = 1/K0" : state.transId === 'double' ? "K'' = K0^2" : "K''' = sqrt(K0)"}</span>
+          <span>أثر عكس المعادلة أو ضرب معاملاتها في $n$ على ثابتة التوازن $K$ وإقصاء $(s)$ و $\\mathrm{H_2O}$</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$ ${state.transId === 'base' ? 'K = K_0' : state.transId === 'reverse' ? "K' = \\frac{1}{K_0}" : state.transId === 'double' ? "K'' = K_0^2" : "K''' = \\sqrt{K_0}"}$</span>
         `;
         sliderLabel.innerHTML = 'ثابتة التوازن للمعادلة الأصلية $K_0$:';
         metricsGrid.innerHTML = [
-          metricCard('الثابتة الأصلية $K_0$:', 'c4Val_K0', '4.00', 'text-cyan-300'),
-          metricCard('الثابتة المحوّلة:', 'c4Val_Kp', '4.00', 'text-purple-300'),
-          metricCard('قيمة $\\log_{10} K_{\\text{new}}$:', 'c4Val_logK', '0.60', 'text-amber-300'),
-          metricCard('حالة $(s)$ و $\\text{H}_2\\text{O}$:', 'c4Val_phase', 'تُعوض بـ 1', 'text-emerald-300')
+          metricCard('الثابتة الأصلية $K_0$:', 'c4Val_K0', '$4.00$', 'text-cyan-300'),
+          metricCard('الثابتة المحوّلة:', 'c4Val_Kp', '$4.00$', 'text-purple-300'),
+          metricCard('قيمة $\\log_{10} K_{\\mathrm{new}}$:', 'c4Val_logK', '$0.60$', 'text-amber-300'),
+          metricCard('حالة $(s)$ و $\\mathrm{H_2O}$:', 'c4Val_phase', 'تُعوض بـ $1$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
@@ -307,16 +314,11 @@
         `;
         ruleBox.innerHTML = `
           <b>قاعدة الطور والمعاملات (معيار د. الرياح):</b><br/>
-          لا تدخل في $Q_r$ سوى الأنواع المذابة ($\\text{aq}$) بتراكيزها بوحدة $\\text{mol/L}$؛ وكل جسم صلب أو مذيب وفير يعوض بالعدد $1$.
+          لا تدخل في $Q_r$ سوى الأنواع المذابة ($\\mathrm{aq}$) بتراكيزها بوحدة $\\mathrm{mol/L}$؛ وكل جسم صلب أو مذيب وفير يعوض بالعدد $1$.
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -334,8 +336,8 @@
         const t = state.tSec;
         const taus = concs.map((item) => solveEqConc(item.C0, K) / item.C0);
 
-        sliderVal.textContent = `t = ${t.toFixed(0)} s`;
-        statusEq.textContent = `T = ${state.tempCode} C  |  K = ${K.toExponential(2)}  (Invariant de C)`;
+        api.renderTex(sliderVal, `t = ${t.toFixed(0)}\\,\\mathrm{s}`);
+        api.renderTex(statusEq, `T = ${state.tempCode}^\\circ\\mathrm{C} \\;\\mid\\; K = ${fmtSciTex(K, 2)}`);
 
         const plane = c.createPlane(W, H, { originX: 74, originY: H - 50, scaleX: 5.5, scaleY: 74 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 105, xStep: 20, yMin: 0, yMax: 4.0, yStep: 1.0 });
@@ -343,7 +345,7 @@
 
         // Plateau K(T)
         c.drawLine(ctx, plane, 0, Kscaled, 102, Kscaled, { color: '#f43f5e', lineWidth: 2.0, dash: [6, 4] });
-        c.drawLabel(ctx, `Plafond K(${state.tempCode} C) = ${Kscaled.toFixed(2)} x 10^-5`, 86, plane.toPxY(Kscaled) - 8, { color: '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `السقف $K(${state.tempCode}^\\circ\\mathrm{C}) = ${Kscaled.toFixed(2)}\\times 10^{-5}$`, 86, plane.toPxY(Kscaled) - 8, { color: '#fda4af', font: 'bold 11px Cairo, sans-serif' });
 
         concs.forEach((item) => {
           const fn = (x) => Kscaled * (1 - Math.exp(-item.rate * x));
@@ -351,8 +353,8 @@
           c.drawPoint(ctx, plane, t, fn(t), { fill: item.col, radius: 5.0 });
         });
 
-        c.drawLabel(ctx, 't (s)', W - 56, H - 16, { color: '#cbd5e1', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'Qr (x 10^-5)', 12, 24, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{s})$', W - 20, H - 16, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'right' });
+        c.drawLabel(ctx, '$Q_r\\;(\\times 10^{-5})$', 12, 24, { color: '#cbd5e1', font: 'bold 11px monospace' });
 
         // Top-right mini inset proving different tau values
         ctx.save();
@@ -360,19 +362,19 @@
         ctx.fillRect(430, 18, 234, 82);
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(430, 18, 234, 82);
-        c.drawLabel(ctx, `tau1 (C1) = ${(taus[0] * 100).toFixed(2)}%`, 444, 42, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `tau2 (C2) = ${(taus[1] * 100).toFixed(2)}%`, 444, 63, { color: '#6ee7b7', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `tau3 (C3) = ${(taus[2] * 100).toFixed(2)}%`, 444, 84, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$\\tau_1\\,(C_1) = ${(taus[0] * 100).toFixed(2)}\\%$`, 444, 42, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$\\tau_2\\,(C_2) = ${(taus[1] * 100).toFixed(2)}\\%$`, 444, 63, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$\\tau_3\\,(C_3) = ${(taus[2] * 100).toFixed(2)}\\%$`, 444, 84, { color: '#fde68a', font: 'bold 11px monospace' });
         ctx.restore();
 
         const elK1 = hostEl.querySelector('#c4Val_K1');
         const elT1 = hostEl.querySelector('#c4Val_tau1');
         const elT2 = hostEl.querySelector('#c4Val_tau2');
         const elT3 = hostEl.querySelector('#c4Val_tau3');
-        if (elK1) elK1.textContent = K.toExponential(2);
-        if (elT1) elT1.textContent = `${(taus[0] * 100).toFixed(2)}%`;
-        if (elT2) elT2.textContent = `${(taus[1] * 100).toFixed(2)}%`;
-        if (elT3) elT3.textContent = `${(taus[2] * 100).toFixed(2)}%`;
+        if (elK1) api.renderTex(elK1, fmtSciTex(K, 2));
+        if (elT1) api.renderTex(elT1, `${(taus[0] * 100).toFixed(2)}\\%`);
+        if (elT2) api.renderTex(elT2, `${(taus[1] * 100).toFixed(2)}\\%`);
+        if (elT3) api.renderTex(elT3, `${(taus[2] * 100).toFixed(2)}\\%`);
       } else if (state.mode === 'conductance') {
         const ac = ACID_PRESETS[state.acidIdx];
         const C0 = state.concCond;
@@ -384,8 +386,8 @@
         const G_S = state.cellK * sigma_Sm;
         const tauPct = (h3o_molL / C0) * 100;
 
-        sliderVal.textContent = `C = ${C0.toFixed(3)} mol/L`;
-        statusEq.textContent = `G = ${G_S.toExponential(2)} S  |  tau = ${tauPct.toFixed(2)}%`;
+        api.renderTex(sliderVal, `C = ${C0.toFixed(3)}\\,\\mathrm{mol/L}`);
+        api.renderTex(statusEq, `G = ${fmtSciTex(G_S, 2)}\\,\\mathrm{S} \\;\\mid\\; \\tau = ${tauPct.toFixed(2)}\\%`);
 
         ctx.save();
         // Left Cell Visual + Digital Meter
@@ -394,7 +396,7 @@
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 1.6;
         ctx.strokeRect(22, 22, 275, 344);
-        c.drawLabel(ctx, `Conductimetre (${ac.labelFr})`, 46, 48, { color: '#6ee7b7', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `خلية القياس ($ ${ac.labelFr}$)`, 159, 48, { color: '#6ee7b7', font: 'bold 12px Cairo, sans-serif', align: 'center' });
 
         // Beaker
         ctx.fillStyle = 'rgba(34,211,238,0.14)';
@@ -407,14 +409,14 @@
         ctx.fillStyle = '#64748b';
         ctx.fillRect(102, 102, 12, 140);
         ctx.fillRect(206, 102, 12, 140);
-        c.drawLabel(ctx, `k = S/L = ${state.cellK.toFixed(4)} m`, 74, 92, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$k = \\frac{S}{L} = ${state.cellK.toFixed(4)}\\,\\mathrm{m}$`, 159, 92, { color: '#cbd5e1', font: 'bold 10.5px monospace', align: 'center' });
 
         // Digital conductance badge
         ctx.fillStyle = '#020617';
         ctx.fillRect(48, 314, 222, 38);
         ctx.strokeStyle = '#10b981';
         ctx.strokeRect(48, 314, 222, 38);
-        c.drawLabel(ctx, `G = ${G_S.toExponential(2)} S`, 74, 338, { color: '#34d399', font: 'bold 13px monospace' });
+        c.drawLabel(ctx, `$G = ${fmtSciTex(G_S, 2)}\\,\\mathrm{S}$`, 159, 338, { color: '#34d399', font: 'bold 13px monospace', align: 'center' });
 
         // Animated ion indicators in beaker (H3O+ and A-)
         const nPairs = Math.max(2, Math.min(8, Math.round(h3o_molm3 * 12)));
@@ -428,16 +430,16 @@
           ctx.arc(px, py, 6, 0, Math.PI * 2);
           ctx.fill();
         }
-        c.drawLabel(ctx, 'Ions H3O+ & A-', 102, 286, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'أيونات $\\mathrm{H_3O^+}$ و $\\mathrm{A^-}$', 159, 286, { color: '#fde68a', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
         // Right 4-Step Quantitative Conversion Pipeline
         const steps = [
-          { t: `1. sigma = G / k = ${sigma_mSm.toFixed(2)} mS/m`, c: '#38bdf8', bg: 'rgba(56,189,248,0.12)' },
-          { t: `2. [H3O+] = ${h3o_molm3.toFixed(3)} mol/m^3`, c: '#34d399', bg: 'rgba(52,211,153,0.12)' },
-          { t: `3. Convertir x10^-3 => ${h3o_molL.toExponential(2)} mol/L`, c: '#f43f5e', bg: 'rgba(244,63,94,0.15)' },
-          { t: `4. tau = ${tauPct.toFixed(2)}%  |  K = ${ac.K.toExponential(2)}`, c: '#fbbf24', bg: 'rgba(251,191,36,0.12)' }
+          { t: `1. $\\sigma = \\frac{G}{k} = ${sigma_mSm.toFixed(2)}\\,\\mathrm{mS/m}$`, c: '#38bdf8', bg: 'rgba(56,189,248,0.12)' },
+          { t: `2. $[\\mathrm{H_3O^+}] = ${h3o_molm3.toFixed(3)}\\,\\mathrm{mol/m^3}$`, c: '#34d399', bg: 'rgba(52,211,153,0.12)' },
+          { t: `3. تحويل $\\times 10^{-3} \\implies ${fmtSciTex(h3o_molL, 2)}\\,\\mathrm{mol/L}$`, c: '#f43f5e', bg: 'rgba(244,63,94,0.15)' },
+          { t: `4. $\\tau = ${tauPct.toFixed(2)}\\% \\;\\mid\\; K = ${fmtSciTex(ac.K, 2)}$`, c: '#fbbf24', bg: 'rgba(251,191,36,0.12)' }
         ];
-        c.drawLabel(ctx, 'Pipeline de Calcul (2BAC PC)', 336, 44, { color: '#cbd5e1', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, 'سلسلة الحساب (2BAC PC)', 490, 44, { color: '#cbd5e1', font: 'bold 12px Cairo, sans-serif', align: 'center' });
         steps.forEach((st, idx) => {
           const sy = 68 + idx * 76;
           ctx.fillStyle = st.bg;
@@ -445,7 +447,7 @@
           ctx.strokeStyle = st.c;
           ctx.lineWidth = 1.5;
           ctx.strokeRect(322, sy, 336, 52);
-          c.drawLabel(ctx, st.t, 336, sy + 31, { color: st.c, font: 'bold 11.5px monospace' });
+          c.drawLabel(ctx, st.t, 336, sy + 31, { color: st.c, font: 'bold 11.5px Cairo, sans-serif' });
         });
         ctx.restore();
 
@@ -453,10 +455,10 @@
         const elSig = hostEl.querySelector('#c4Val_sig');
         const elHm3 = hostEl.querySelector('#c4Val_hm3');
         const elTK = hostEl.querySelector('#c4Val_tauK');
-        if (elG) elG.textContent = `${G_S.toExponential(2)} S`;
-        if (elSig) elSig.textContent = `${sigma_mSm.toFixed(2)} mS/m`;
-        if (elHm3) elHm3.textContent = `${h3o_molm3.toFixed(3)}`;
-        if (elTK) elTK.textContent = `${tauPct.toFixed(2)}% (K=${ac.K.toExponential(1)})`;
+        if (elG) api.renderTex(elG, `${fmtSciTex(G_S, 2)}\\,\\mathrm{S}`);
+        if (elSig) api.renderTex(elSig, `${sigma_mSm.toFixed(2)}\\,\\mathrm{mS/m}`);
+        if (elHm3) api.renderTex(elHm3, h3o_molm3.toFixed(3));
+        if (elTK) api.renderTex(elTK, `${tauPct.toFixed(2)}\\%\\;(K=${fmtSciTex(ac.K, 1)})`);
       } else if (state.mode === 'influence') {
         const Csel = state.concInf;
         const K1 = 1.80e-4;
@@ -468,8 +470,8 @@
         const ph1 = -Math.log10(h1);
         const ph2 = -Math.log10(h2);
 
-        sliderVal.textContent = `C = ${Csel.toFixed(3)} mol/L`;
-        statusEq.textContent = `tau1 = ${tau1Pct.toFixed(1)}%  >  tau2 = ${tau2Pct.toFixed(1)}%`;
+        api.renderTex(sliderVal, `C = ${Csel.toFixed(3)}\\,\\mathrm{mol/L}`);
+        api.renderTex(statusEq, `\\tau_1 = ${tau1Pct.toFixed(1)}\\% \\;\\gt\\; \\tau_2 = ${tau2Pct.toFixed(1)}\\%`);
 
         const plane = c.createPlane(W, H, { originX: 74, originY: H - 50, scaleX: 10500, scaleY: 4.9 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 0.052, xStep: 0.01, yMin: 0, yMax: 58, yStep: 10 });
@@ -485,27 +487,27 @@
         c.drawPoint(ctx, plane, Csel, tau1Pct, { fill: '#22d3ee', radius: 6 });
         c.drawPoint(ctx, plane, Csel, tau2Pct, { fill: '#fbbf24', radius: 6 });
 
-        c.drawLabel(ctx, 'C (mol/L)', W - 76, H - 16, { color: '#cbd5e1', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'tau (%)', 16, 24, { color: '#cbd5e1', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'K1 = 1.8e-4 (HCOOH)', 380, 128, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'K2 = 1.8e-5 (CH3COOH)', 380, 212, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$C\\;(\\mathrm{mol/L})$', W - 20, H - 16, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'right' });
+        c.drawLabel(ctx, '$\\tau\\;(\\%)$', 16, 24, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$K_1 = 1.8\\times 10^{-4}\\;(\\mathrm{HCOOH})$', 360, 128, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$K_2 = 1.8\\times 10^{-5}\\;(\\mathrm{CH_3COOH})$', 360, 212, { color: '#fde68a', font: 'bold 11px monospace' });
 
         const elC3 = hostEl.querySelector('#c4Val_C3');
         const elT1 = hostEl.querySelector('#c4Val_tInf1');
         const elT2 = hostEl.querySelector('#c4Val_tInf2');
         const elDpH = hostEl.querySelector('#c4Val_dpH');
-        if (elC3) elC3.textContent = `${Csel.toFixed(3)} mol/L`;
-        if (elT1) elT1.textContent = `${tau1Pct.toFixed(1)}% (pH ${ph1.toFixed(2)})`;
-        if (elT2) elT2.textContent = `${tau2Pct.toFixed(1)}% (pH ${ph2.toFixed(2)})`;
-        if (elDpH) elDpH.textContent = (ph2 - ph1).toFixed(2);
+        if (elC3) api.renderTex(elC3, `${Csel.toFixed(3)}\\,\\mathrm{mol/L}`);
+        if (elT1) api.renderTex(elT1, `${tau1Pct.toFixed(1)}\\%\\;(\\mathrm{pH}\\;${ph1.toFixed(2)})`);
+        if (elT2) api.renderTex(elT2, `${tau2Pct.toFixed(1)}\\%\\;(\\mathrm{pH}\\;${ph2.toFixed(2)})`);
+        if (elDpH) api.renderTex(elDpH, (ph2 - ph1).toFixed(2));
       } else {
         const pr = TRANS_PRESETS.find((x) => x.id === state.transId) || TRANS_PRESETS[0];
         const k0 = state.baseK0;
         const kNew = pr.factor(k0);
         const logK = Math.log10(kNew);
 
-        sliderVal.textContent = `K0 = ${k0.toFixed(2)}`;
-        statusEq.textContent = `${pr.labelFr}  |  K_new = ${kNew.toFixed(2)}`;
+        api.renderTex(sliderVal, `K_0 = ${k0.toFixed(2)}`);
+        api.renderTex(statusEq, `${pr.eqTex} \\;\\mid\\; K_{\\mathrm{new}} = ${kNew.toFixed(2)}`);
 
         ctx.save();
         // Top Reaction Header Card
@@ -514,8 +516,8 @@
         ctx.strokeStyle = '#a855f7';
         ctx.lineWidth = 1.6;
         ctx.strokeRect(34, 24, 612, 74);
-        c.drawLabel(ctx, `Equation : ${pr.labelFr}`, 54, 54, { color: '#e9d5ff', font: 'bold 13px monospace' });
-        c.drawLabel(ctx, `Regle : (s), (l) et H2O(l) => 1  |  (aq) en mol/L`, 54, 82, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `المعادلة: $ ${pr.eqTex}$`, 340, 50, { color: '#e9d5ff', font: 'bold 12.5px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, 'القاعدة: $(s)$ و $(\\ell)$ و $\\mathrm{H_2O}(\\ell) \\implies 1 \\;\\mid\\; (\\mathrm{aq})$ بوحدة $\\mathrm{mol/L}$', 340, 82, { color: '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'center' });
 
         // Logarithmic Bar Chart comparing log10(K0) vs log10(Knew) centered on log10=0
         const midX = 340;
@@ -526,27 +528,27 @@
         ctx.moveTo(midX, 130);
         ctx.lineTo(midX, 326);
         ctx.stroke();
-        c.drawLabel(ctx, 'K = 1 (log K = 0)', midX - 58, 348, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$K = 1\\;(\\log K = 0)$', midX, 348, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
 
         // Bar 1: K0
         const w0 = Math.max(-220, Math.min(220, Math.log10(k0) * scalePx));
         ctx.fillStyle = 'rgba(34,211,238,0.82)';
         ctx.fillRect(w0 >= 0 ? midX : midX + w0, 152, Math.abs(w0), 48);
-        c.drawLabel(ctx, `Original K0 = ${k0.toFixed(2)}`, 44, 180, { color: '#67e8f9', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `الأصلية $K_0 = ${k0.toFixed(2)}$`, 44, 180, { color: '#67e8f9', font: 'bold 11.5px Cairo, sans-serif' });
 
         // Bar 2: K_new
         const wNew = Math.max(-220, Math.min(220, logK * scalePx));
         ctx.fillStyle = 'rgba(168,85,247,0.85)';
         ctx.fillRect(wNew >= 0 ? midX : midX + wNew, 232, Math.abs(wNew), 48);
-        c.drawLabel(ctx, `Transforme K' = ${kNew.toFixed(2)}`, 44, 260, { color: '#d8b4fe', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `المحوّلة $K' = ${kNew.toFixed(2)}$`, 44, 260, { color: '#d8b4fe', font: 'bold 11.5px Cairo, sans-serif' });
         ctx.restore();
 
         const elK0 = hostEl.querySelector('#c4Val_K0');
         const elKp = hostEl.querySelector('#c4Val_Kp');
         const elLog = hostEl.querySelector('#c4Val_logK');
-        if (elK0) elK0.textContent = k0.toFixed(2);
-        if (elKp) elKp.textContent = kNew.toFixed(2);
-        if (elLog) elLog.textContent = logK.toFixed(2);
+        if (elK0) api.renderTex(elK0, k0.toFixed(2));
+        if (elKp) api.renderTex(elKp, kNew.toFixed(2));
+        if (elLog) api.renderTex(elLog, logK.toFixed(2));
       }
     }
 

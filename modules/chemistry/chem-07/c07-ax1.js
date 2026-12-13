@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('chem-07', 'c07-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardGalvanicPileSchematic">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚡ التبيانة التجريبية للعمود ومنحى انتقال حملة الشحنة ($e^-$ خارجياً والأيونات داخلياً في القنطرة الملحية)</span>
-                      <span class="text-[11px] font-mono text-emerald-400">(-) Anode (Ox) | Pont salin | Cathode (Red) (+)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$(-) \\text{Anode} (\\mathrm{Ox}) \\;\\mid\\; \\text{Pont salin} \\;\\mid\\; \\text{Cathode} (Red) (+)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -54,61 +54,61 @@ window.EulerAcademy.registerAxis('chem-07', 'c07-ax1', `
                         <!-- External circuit wire & Load R / Ammeter -->
                         <polyline points="84,116 84,32 215,32" fill="none" stroke="#94a3b8" stroke-width="2"/>
                         <rect x="215" y="21" width="50" height="22" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1.6"/>
-                        <text x="240" y="36" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">R / A</text>
+                        <foreignObject x="200" y="23.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;font-weight:700;" data-svg-math="R / A"></div></foreignObject>
                         <polyline points="265,32 424,32 424,116" fill="none" stroke="#94a3b8" stroke-width="2"/>
 
                         <!-- Electron flow e- (Left -> Right, from (-) Anode to (+) Cathode) -->
                         <line x1="120" y1="22" x2="188" y2="22" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrC7Elec)"/>
-                        <text x="154" y="15" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">e-</text>
+                        <foreignObject x="114" y="2.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="e^-"></div></foreignObject>
 
                         <!-- Conventional Current I (Right -> Left, from (+) Cathode to (-) Anode) -->
                         <line x1="382" y1="22" x2="314" y2="22" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrC7Curr)"/>
-                        <text x="348" y="15" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">I</text>
+                        <foreignObject x="308" y="2.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="I"></div></foreignObject>
 
                         <!-- Polarity markers (-) and (+) -->
                         <circle cx="84" cy="56" r="10" fill="rgba(244,63,94,0.2)" stroke="#f43f5e" stroke-width="1.4"/>
-                        <text x="84" y="60" fill="#fda4af" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">-</text>
+                        <foreignObject x="44" y="44.4" width="80.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:11.52px;font-weight:700;" data-svg-math="-"></div></foreignObject>
                         <circle cx="424" cy="56" r="10" fill="rgba(34,211,238,0.2)" stroke="#22d3ee" stroke-width="1.4"/>
-                        <text x="424" y="60" fill="#67e8f9" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">+</text>
+                        <foreignObject x="384" y="44.4" width="80.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.52px;font-weight:700;" data-svg-math="+"></div></foreignObject>
 
                         <!-- Left Beaker: Anode (-) -->
                         <rect x="34" y="106" width="136" height="118" rx="8" fill="rgba(15,23,42,0.8)" stroke="#475569" stroke-width="1.6"/>
                         <rect x="36" y="138" width="132" height="84" rx="4" fill="rgba(56,189,248,0.08)"/>
                         <rect x="74" y="96" width="20" height="96" rx="2" fill="#64748b" stroke="#cbd5e1" stroke-width="1.3"/>
                         <text x="84" y="90" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Anode M1</text>
-                        <text x="102" y="210" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">M1^n+(aq)</text>
+                        <foreignObject x="58" y="197.8" width="88.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="M1^n+(aq)"></div></foreignObject>
 
                         <!-- Right Beaker: Cathode (+) -->
                         <rect x="338" y="106" width="136" height="118" rx="8" fill="rgba(15,23,42,0.8)" stroke="#475569" stroke-width="1.6"/>
                         <rect x="340" y="138" width="132" height="84" rx="4" fill="rgba(34,211,238,0.12)"/>
                         <rect x="414" y="96" width="20" height="96" rx="2" fill="#d97706" stroke="#fde68a" stroke-width="1.3"/>
                         <text x="424" y="90" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Cathode M2</text>
-                        <text x="406" y="210" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">M2^m+(aq)</text>
+                        <foreignObject x="362" y="197.8" width="88.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="M2^m+(aq)"></div></foreignObject>
 
                         <!-- Salt Bridge inverted U-tube connecting beakers (132..376) -->
                         <path d="M 134 156 L 134 86 Q 134 72 150 72 L 358 72 Q 374 72 374 86 L 374 156 L 354 156 L 354 90 L 154 90 L 154 156 Z" fill="rgba(52,211,153,0.16)" stroke="#34d399" stroke-width="1.5"/>
-                        <text x="254" y="64" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Pont salin (K+ + Cl-)</text>
+                        <foreignObject x="174.5" y="52.4" width="159.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Pont salin} (K+ + \\mathrm{Cl^-})"></div></foreignObject>
 
                         <!-- Ion migrations inside salt bridge -->
                         <line x1="234" y1="81" x2="180" y2="81" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrC7Ion)"/>
-                        <text x="206" y="106" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Cl- (anions)</text>
+                        <foreignObject x="154.5" y="94.4" width="103.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\mathrm{Cl^-} (\\text{anions})"></div></foreignObject>
                         <line x1="274" y1="81" x2="328" y2="81" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrC7Ion)"/>
-                        <text x="302" y="106" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">K+ (cations)</text>
+                        <foreignObject x="250.5" y="94.4" width="103.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="K+ (\\text{cations})"></div></foreignObject>
 
                         <!-- Reaction reminders inside/underneath bridge gap -->
-                        <text x="254" y="152" fill="#fda4af" font-size="8.5" font-family="monospace" text-anchor="middle">Ox: M1 -&gt; M1^n+ + ne-</text>
-                        <text x="254" y="170" fill="#67e8f9" font-size="8.5" font-family="monospace" text-anchor="middle">Red: M2^m+ + me- -&gt; M2</text>
+                        <foreignObject x="178.5" y="141.1" width="151.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;" data-svg-math="\\mathrm{Ox}: M1 \\to M1^n+ + ne-"></div></foreignObject>
+                        <foreignObject x="175.5" y="159.1" width="157.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;" data-svg-math="Red: M2^m+ + me- \\to M2"></div></foreignObject>
 
                         <!-- Right Summary Panel (x: 492..668) -->
                         <rect x="492" y="18" width="176" height="206" rx="10" fill="rgba(15,23,42,0.85)" stroke="#1e293b" stroke-width="1.4"/>
                         <text x="580" y="40" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Regles d'or du Bac</text>
                         <line x1="506" y1="50" x2="654" y2="50" stroke="#334155" stroke-width="1"/>
-                        <text x="580" y="70" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">(-) M1|M1^n+ || M2^m+|M2 (+)</text>
-                        <text x="580" y="96" fill="#fda4af" font-size="8.5" font-family="monospace" text-anchor="middle">Anode (-): m diminue</text>
-                        <text x="580" y="116" fill="#67e8f9" font-size="8.5" font-family="monospace" text-anchor="middle">Cathode (+): m augmente</text>
-                        <text x="580" y="144" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">Qr,i &lt; K : sens direct</text>
-                        <text x="580" y="164" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">Qr,i &gt; K : sens inverse</text>
-                        <text x="580" y="196" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Pile usee =&gt; Qr,eq = K</text>
+                        <foreignObject x="484" y="59.1" width="192.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="(-) M1|M1^n+ || M2^m+|M2 (+)"></div></foreignObject>
+                        <foreignObject x="507" y="85.1" width="146.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;" data-svg-math="\\text{Anode} (-): m \\text{diminue}"></div></foreignObject>
+                        <foreignObject x="498.5" y="105.1" width="163.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;" data-svg-math="\\text{Cathode} (+): m \\text{augmente}"></div></foreignObject>
+                        <foreignObject x="501.5" y="133.1" width="157.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="Q_{r,i} \\lt K : \\text{sens direct}"></div></foreignObject>
+                        <foreignObject x="498.5" y="153.1" width="163.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="Q_{r,i} \\gt K : \\text{sens inverse}"></div></foreignObject>
+                        <foreignObject x="501.5" y="185.1" width="157.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Pile usee} \\implies Q_{r,\\text{éq}} = K"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

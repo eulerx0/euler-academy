@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('math-08', 'm08-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardComplexTransforms">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📐 التمثيل الهندسي للتحويلات الاعتيادية الثلاثة: الإزاحة $T_{\\vec{u}}$، التحاكي $h(\\Omega, k)$، والدوران $R(\\Omega, \\theta)$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">z'=z+b | z'-w=k(z-w) | z'-w=e^(i.theta)(z-w)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\dot{z}=z+b \\;\\mid\\; \\dot{z}-w=k(z-w) \\;\\mid\\; \\dot{z}-w=e^(i.\\theta )(z-w)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -55,43 +55,43 @@ window.EulerAcademy.registerAxis('math-08', 'm08-ax3', `
 
                         <!-- Panel 1: Translation -->
                         <rect x="12" y="12" width="212" height="220" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="118" y="32" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">1. Translation T_u</text>
+                        <foreignObject x="45" y="19.8" width="146.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="1. \\text{Translation} T_u"></div></foreignObject>
                         <line x1="56" y1="152" x2="178" y2="92" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrM8T)"/>
                         <circle cx="56" cy="152" r="4" fill="#cbd5e1"/>
                         <circle cx="178" cy="92" r="4" fill="#34d399"/>
-                        <text x="56" y="172" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">M(z)</text>
+                        <foreignObject x="16" y="160.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="M(z)"></div></foreignObject>
                         <text x="178" y="80" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">M'(z')</text>
-                        <text x="108" y="106" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">u(b)</text>
-                        <text x="118" y="212" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">z' = z + b</text>
+                        <foreignObject x="68" y="94.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="u(b)"></div></foreignObject>
+                        <foreignObject x="72.5" y="200.4" width="91.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="\\dot{z} = z + b"></div></foreignObject>
 
                         <!-- Panel 2: Homothety -->
                         <rect x="234" y="12" width="212" height="220" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="340" y="32" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">2. Homothetie h(w,k)</text>
+                        <foreignObject x="260.5" y="19.8" width="159.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="2. \\text{Homothetie} h(w,k)"></div></foreignObject>
                         <line x1="274" y1="174" x2="400" y2="68" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrM8H)"/>
                         <circle cx="274" cy="174" r="4" fill="#f43f5e"/>
                         <circle cx="328" cy="128" r="4" fill="#cbd5e1"/>
                         <circle cx="400" cy="68" r="4" fill="#fbbf24"/>
-                        <text x="276" y="192" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Omega(w)</text>
-                        <text x="342" y="144" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="start">M(z)</text>
+                        <foreignObject x="236" y="180.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\Omega (w)"></div></foreignObject>
+                        <foreignObject x="342" y="132.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="M(z)"></div></foreignObject>
                         <text x="392" y="56" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">M'(z')</text>
-                        <text x="340" y="212" fill="#fde68a" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">z'-w = k(z-w) [k in R*]</text>
+                        <foreignObject x="256" y="200.4" width="168.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.45px;font-weight:700;" data-svg-math="\\dot{z}-w = k(z-w) [k \\in \\mathbb{R} \\cdot ]"></div></foreignObject>
 
                         <!-- Panel 3: Rotation -->
                         <rect x="456" y="12" width="212" height="220" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="562" y="32" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">3. Rotation R(w,theta)</text>
+                        <foreignObject x="476" y="19.8" width="172.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="3. \\text{Rotation} R(w,\\theta )"></div></foreignObject>
                         <!-- Center Omega=(510, 176), R=82, M=(590.8, 161.8), M'=(538.0, 98.9) -->
                         <line x1="510" y1="176" x2="590.8" y2="161.8" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,2"/>
                         <line x1="510" y1="176" x2="538.0" y2="98.9" stroke="#22d3ee" stroke-width="1.8"/>
                         <path d="M 590.8 161.8 A 82 82 0 0 0 538.0 98.9" fill="none" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrM8R)"/>
                         <path d="M 539.5 170.8 A 30 30 0 0 0 520.3 147.8" fill="none" stroke="#fbbf24" stroke-width="1.4"/>
-                        <text x="556" y="148" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace">theta</text>
+                        <foreignObject x="556" y="136.4" width="57.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="\\theta"></div></foreignObject>
                         <circle cx="510" cy="176" r="4" fill="#f43f5e"/>
                         <circle cx="590.8" cy="161.8" r="4" fill="#cbd5e1"/>
                         <circle cx="538.0" cy="98.9" r="4" fill="#22d3ee"/>
-                        <text x="506" y="194" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Omega(w)</text>
-                        <text x="598" y="166" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace">M(z)</text>
+                        <foreignObject x="466" y="182.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\Omega (w)"></div></foreignObject>
+                        <foreignObject x="598" y="154.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="M(z)"></div></foreignObject>
                         <text x="538" y="86" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">M'(z')</text>
-                        <text x="562" y="212" fill="#67e8f9" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">z'-w = e^(it)(z-w)</text>
+                        <foreignObject x="493" y="200.4" width="138.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.45px;font-weight:700;" data-svg-math="\\dot{z}-w = e^(it)(z-w)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

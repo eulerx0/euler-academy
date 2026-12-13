@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardDotProductPlaneAndDistance">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التأويل الهندسي في الفضاء: المتجهة المنظمية $\\vec{n}$، المسقط العمودي $H$، والمسافة $d(\\Omega,(P))$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">n . AM = 0 | H = (D) inter (P) | d = |ax0+by0+cz0+d| / ||n||</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$n . AM = 0 \\;\\mid\\; H = (D) \\text{inter} (P) \\;\\mid\\; d = |ax0+by0+cz0+d| / \\|\\vec{n}\\|$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,7 +53,7 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax1', `
 
                         <!-- Left Panel: Plane (P), Normal n, External point Omega & Projection H (x: 12..354) -->
                         <rect x="12" y="12" width="342" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="183" y="30" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Plan (P): ax+by+cz+d=0 &amp; Distance d(Omega,P)</text>
+                        <foreignObject x="26" y="17.8" width="314.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Plan} (P): ax+by+cz+d=0 \\&amp; \\text{Distance} d(\\Omega ,P)"></div></foreignObject>
 
                         <!-- Oblique Parallelogram representing Plane (P) -->
                         <polygon points="44,195 106,132 328,132 266,195" fill="rgba(34,211,238,0.10)" stroke="#38bdf8" stroke-width="1.5"/>
@@ -61,48 +61,48 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax1', `
 
                         <!-- Point A on (P) and Normal vector n at A -->
                         <circle cx="136" cy="166" r="3.5" fill="#fbbf24"/>
-                        <text x="125" y="177" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">A</text>
+                        <foreignObject x="125" y="166.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                         <line x1="136" y1="166" x2="136" y2="106" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrM11Ax1C)"/>
-                        <text x="115" y="102" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace">n(a,b,c)</text>
+                        <foreignObject x="115" y="90.4" width="75.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="n(a,b,c)"></div></foreignObject>
                         <!-- Right angle box at A -->
                         <polyline points="136,156 146,156 146,166" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
                         <!-- Vector AM inside plane -->
                         <line x1="136" y1="166" x2="196" y2="166" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrM11Ax1G)"/>
                         <circle cx="198" cy="166" r="3.2" fill="#34d399"/>
-                        <text x="204" y="170" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace">M</text>
+                        <foreignObject x="204" y="159.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="M"></div></foreignObject>
 
                         <!-- Point Omega outside (P) and Orthogonal Projection H on (P) -->
                         <circle cx="256" cy="64" r="4.2" fill="#f43f5e" stroke="#ffffff" stroke-width="1.1"/>
-                        <text x="266" y="66" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace">Omega(x0,y0,z0)</text>
+                        <foreignObject x="266" y="53.8" width="123.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\Omega (x_{0},y_{0},z_{0})"></div></foreignObject>
 
                         <line x1="256" y1="68" x2="256" y2="160" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="4,3"/>
                         <circle cx="256" cy="160" r="3.8" fill="#fbbf24" stroke="#ffffff" stroke-width="1"/>
-                        <text x="264" y="164" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace">H (Projete)</text>
+                        <foreignObject x="264" y="152.4" width="93.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="H (\\text{Projete})"></div></foreignObject>
                         <!-- Right angle box at H -->
                         <polyline points="246,160 246,150 256,150" fill="none" stroke="#fde68a" stroke-width="1.2"/>
 
-                        <text x="226" y="114" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">d = OmegaH</text>
-                        <text x="183" y="218" fill="#cbd5e1" font-size="7.8" font-family="monospace" text-anchor="middle">(D) perp (P) passant par Omega =&gt; u(D) = n(P)</text>
+                        <foreignObject x="144" y="103.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="d = \\text{OmegaH}"></div></foreignObject>
+                        <foreignObject x="48.5" y="207.8" width="269.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.49px;" data-svg-math="(D) \\text{perp} (P) \\text{passant par} \\Omega \\implies u(D) = n(P)"></div></foreignObject>
 
                         <!-- Right Panel: Analytical Criteria Summary Box (x: 368..668) -->
                         <rect x="368" y="12" width="300" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="518" y="30" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Reflexes Analytiques (2BAC PC)</text>
+                        <foreignObject x="406" y="17.8" width="224.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Reflexes Analytiques} (2BAC PC)"></div></foreignObject>
 
                         <rect x="382" y="42" width="272" height="40" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="518" y="57" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">1. Plan orthogonal / parallele :</text>
-                        <text x="518" y="72" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">(P) perp (P&#39;) &lt;=&gt; n.n&#39;=0 | (P)//(P&#39;) &lt;=&gt; n = k*n&#39;</text>
+                        <foreignObject x="414" y="46.1" width="208.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="1. \\text{Plan orthogonal} / \\text{parallele} :"></div></foreignObject>
+                        <foreignObject x="376.5" y="62.5" width="283.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="(P) \\text{perp} (P') \\iff n.n'=0 \\;\\mid\\; (P)//(P') \\iff \\cap = k \\cdot n'"></div></foreignObject>
 
                         <rect x="382" y="90" width="272" height="40" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="518" y="105" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">2. Droite (D) et Plan (P) :</text>
-                        <text x="518" y="120" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">(D) perp (P) &lt;=&gt; u = k*n | (D)//(P) &lt;=&gt; u.n = 0</text>
+                        <foreignObject x="427.5" y="94.1" width="181.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="2. \\text{Droite} (D) \\text{et Plan} (P) :"></div></foreignObject>
+                        <foreignObject x="381.5" y="110.5" width="273.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="(D) \\text{perp} (P) \\iff u = k \\cdot n \\;\\mid\\; (D)//(P) \\iff u.n = 0"></div></foreignObject>
 
                         <rect x="382" y="138" width="272" height="40" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
-                        <text x="518" y="153" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">3. Distance point-plan :</text>
-                        <text x="518" y="168" fill="#e2e8f0" font-size="7.6" font-family="monospace" text-anchor="middle">d(Omega,(P)) = |ax0+by0+cz0+d| / sqrt(a2+b2+c2)</text>
+                        <foreignObject x="436" y="142.1" width="164.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="3. \\text{Distance point}-plan :"></div></foreignObject>
+                        <foreignObject x="381.5" y="155.8" width="273.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.84px;" data-svg-math="d(\\Omega ,(P)) = |ax0+by0+cz0+d| / \\sqrt{a2+b2+c2}"></div></foreignObject>
 
                         <rect x="382" y="186" width="272" height="36" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
                         <text x="518" y="201" fill="#fda4af" font-size="8.0" font-weight="bold" font-family="monospace" text-anchor="middle">4. Projete orthogonal H :</text>
-                        <text x="518" y="214" fill="#cbd5e1" font-size="7.3" font-family="monospace" text-anchor="middle">Param(D) dans (P) =&gt; t unique =&gt; H(x(t),y(t),z(t))</text>
+                        <foreignObject x="379" y="204.5" width="278.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.01px;" data-svg-math="\\text{Param}(D) \\text{dans} (P) \\implies t \\text{unique} \\implies H(x(t),y(t),z(t))"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

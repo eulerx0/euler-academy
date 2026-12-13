@@ -108,9 +108,9 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax1', `
                         <line x1="42" y1="168" x2="310" y2="168" stroke="#475569" stroke-width="1.4"/>
                         <line x1="48" y1="176" x2="48" y2="54" stroke="#475569" stroke-width="1.4"/>
                         <line x1="48" y1="68" x2="305" y2="68" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="5,4"/>
-                        <text x="42" y="72" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">M</text>
+                        <foreignObject x="-8" y="58.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="M"></div></foreignObject>
                         <line x1="48" y1="84" x2="305" y2="84" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="3,3"/>
-                        <text x="42" y="88" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">l</text>
+                        <foreignObject x="-8" y="74.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="l"></div></foreignObject>
                         <!-- Discrete points climbing to l (y=84) -->
                         <circle cx="65" cy="154" r="4" fill="#34d399"/>
                         <circle cx="95" cy="130" r="4" fill="#34d399"/>
@@ -120,15 +120,15 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax1', `
                         <circle cx="215" cy="89" r="4" fill="#34d399"/>
                         <circle cx="245" cy="87" r="4" fill="#34d399"/>
                         <circle cx="275" cy="86" r="4" fill="#34d399"/>
-                        <text x="178" y="186" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">u_n &lt;= l &lt;= M (converge vers l)</text>
+                        <foreignObject x="57.5" y="173.1" width="241.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;" data-svg-math="u_n \\le l \\le M (\\text{converge vers} l)"></div></foreignObject>
 
                         <!-- Right Panel: Bounded oscillating non-monotone -->
                         <rect x="350" y="16" width="314" height="184" rx="12" fill="rgba(251,191,36,0.04)" stroke="#1e293b" stroke-width="1.3"/>
-                        <text x="507" y="36" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">2) Bornee non monotone : (-1)^n</text>
+                        <foreignObject x="376" y="21.7" width="262.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="2) \\text{Bornee} non \\text{monotone} : (-1)^n"></div></foreignObject>
                         <line x1="376" y1="118" x2="644" y2="118" stroke="#475569" stroke-width="1.4"/>
                         <line x1="382" y1="176" x2="382" y2="54" stroke="#475569" stroke-width="1.4"/>
                         <line x1="382" y1="74" x2="640" y2="74" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4,3"/>
-                        <text x="376" y="78" fill="#fde68a" font-size="10.5" font-family="monospace" text-anchor="end">+1</text>
+                        <foreignObject x="326" y="64.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:10.08px;" data-svg-math="+1"></div></foreignObject>
                         <line x1="382" y1="162" x2="640" y2="162" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="4,3"/>
                         <text x="376" y="166" fill="#fde68a" font-size="10.5" font-family="monospace" text-anchor="end">-1</text>
                         <!-- Alternating dots +1 and -1 -->
@@ -140,7 +140,7 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax1', `
                         <circle cx="564" cy="162" r="4" fill="#fb7185"/>
                         <circle cx="596" cy="74" r="4" fill="#fbbf24"/>
                         <circle cx="628" cy="162" r="4" fill="#fb7185"/>
-                        <text x="512" y="186" fill="#fda4af" font-size="10" font-family="monospace" text-anchor="middle">-1 &lt;= u_n &lt;= 1 (mais divergente !)</text>
+                        <foreignObject x="381.5" y="173.1" width="261.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;" data-svg-math="-1 \\le u_n \\le 1 (\\text{mais divergente} !)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

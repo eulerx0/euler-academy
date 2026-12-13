@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardInductorAndSquareWave">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚡ اصطلاح مستقبل للوشيعة واستجابة $u_L(t)$ لتيار مثلثي $i(t)$ (حالة مثالية $r=0$ وحالة حقيقية $r \\gt 0$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">uL = r.i + L.(di/dt) | i(t) continue</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$u_L = r.i + L.(di/dt) \\;\\mid\\; i(t) \\text{continue}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 242" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -57,9 +57,9 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax1', `
 
                         <!-- Terminals A & B -->
                         <circle cx="38" cy="96" r="3.5" fill="#cbd5e1"/>
-                        <text x="38" y="84" fill="#e2e8f0" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+                        <foreignObject x="2" y="70.4" width="72.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:10.08px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                         <circle cx="232" cy="96" r="3.5" fill="#cbd5e1"/>
-                        <text x="232" y="84" fill="#e2e8f0" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">B</text>
+                        <foreignObject x="192" y="70.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:10.08px;font-weight:700;" data-svg-math="B"></div></foreignObject>
 
                         <!-- Leads & Inductor Coils (4 loops from x=88 to x=184) -->
                         <line x1="38" y1="96" x2="88" y2="96" stroke="#94a3b8" stroke-width="2.2"/>
@@ -69,16 +69,16 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax1', `
 
                         <!-- Current i arrow (left to right) -->
                         <line x1="48" y1="96" x2="74" y2="96" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrP7Ax1Curr)"/>
-                        <text x="61" y="114" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">i(t)</text>
+                        <foreignObject x="21" y="100.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="i(t)"></div></foreignObject>
 
                         <!-- Tension uL = uAB arrow pointing B -> A -->
                         <line x1="204" y1="136" x2="66" y2="136" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrP7Ax1Volt)"/>
-                        <text x="135" y="156" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">uL = r.i + L.(di/dt)</text>
+                        <foreignObject x="48.5" y="142.4" width="173.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="u_L = r.i + L.(di/dt)"></div></foreignObject>
 
                         <!-- Summary callout -->
                         <rect x="26" y="174" width="218" height="42" rx="7" fill="rgba(2,6,23,0.85)" stroke="#334155" stroke-width="1"/>
-                        <text x="135" y="191" fill="#34d399" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Regime perm (di/dt=0): uL = r.I0</text>
-                        <text x="135" y="207" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">i(t) continue | uL discontinue</text>
+                        <foreignObject x="16.5" y="178.8" width="237.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Regime perm} (di/dt=0): u_L = r.I_{0}"></div></foreignObject>
+                        <foreignObject x="23" y="194.8" width="224.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="i(t) \\text{continue} \\;\\mid\\; u_L \\text{discontinue}"></div></foreignObject>
 
                         <!-- Right Panel: Synchronized Triangular i(t) & Square/Tilted uL(t) -->
                         <rect x="270" y="12" width="398" height="218" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
@@ -86,9 +86,9 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax1', `
                         <!-- Top Plot: i(t) triangular -->
                         <line x1="316" y1="68" x2="646" y2="68" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP7Ax1Axis)"/>
                         <line x1="324" y1="106" x2="324" y2="24" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP7Ax1Axis)"/>
-                        <text x="318" y="34" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">i(t)</text>
-                        <text x="318" y="47" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">+Im</text>
-                        <text x="318" y="96" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">-Im</text>
+                        <foreignObject x="266" y="21.8" width="52.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="i(t)"></div></foreignObject>
+                        <foreignObject x="268" y="36.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="+Im"></div></foreignObject>
+                        <foreignObject x="268" y="85.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="-Im"></div></foreignObject>
 
                         <!-- Vertical period markers -->
                         <line x1="398" y1="42" x2="398" y2="208" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
@@ -101,22 +101,22 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax1', `
                         <polyline points="324,94 472,42 620,94" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
                         <circle cx="398" cy="68" r="3" fill="#22d3ee"/>
                         <circle cx="546" cy="68" r="3" fill="#22d3ee"/>
-                        <text x="380" y="50" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">di/dt &gt; 0</text>
-                        <text x="564" y="50" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">di/dt &lt; 0</text>
+                        <foreignObject x="339" y="39.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="di/dt \\gt 0"></div></foreignObject>
+                        <foreignObject x="523" y="39.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="di/dt \\lt 0"></div></foreignObject>
 
                         <!-- Bottom Plot: uL(t) zero axis at y=166 -->
                         <line x1="316" y1="166" x2="646" y2="166" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP7Ax1Axis)"/>
                         <line x1="324" y1="214" x2="324" y2="122" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP7Ax1Axis)"/>
-                        <text x="318" y="132" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">uL(t)</text>
-                        <text x="318" y="147" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">+La</text>
-                        <text x="318" y="196" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">-La</text>
-                        <text x="646" y="179" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="260" y="119.8" width="58.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="u_L(t)"></div></foreignObject>
+                        <foreignObject x="268" y="136.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="+La"></div></foreignObject>
+                        <foreignObject x="268" y="185.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="-La"></div></foreignObject>
+                        <foreignObject x="596" y="167.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
 
                         <!-- Time tick labels under bottom axis -->
-                        <text x="398" y="220" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">T/4</text>
-                        <text x="472" y="220" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">T/2</text>
-                        <text x="546" y="220" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">3T/4</text>
-                        <text x="620" y="220" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">T</text>
+                        <foreignObject x="358" y="209.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:8.16px;" data-svg-math="T/4"></div></foreignObject>
+                        <foreignObject x="432" y="209.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="T/2"></div></foreignObject>
+                        <foreignObject x="506" y="209.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:8.16px;" data-svg-math="3T/4"></div></foreignObject>
+                        <foreignObject x="580" y="209.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="T"></div></foreignObject>
 
                         <!-- Ideal square wave (r=0) dashed emerald -->
                         <polyline points="324,142 472,142 472,190 620,190" fill="none" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"/>
@@ -124,8 +124,8 @@ window.EulerAcademy.registerAxis('phys-07', 'p07-ax1', `
                         <polyline points="324,150 472,134 472,182 620,198" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
                         <circle cx="398" cy="142" r="3" fill="#fbbf24"/>
                         <circle cx="546" cy="190" r="3" fill="#fbbf24"/>
-                        <text x="556" y="140" fill="#6ee7b7" font-size="8.5" font-family="monospace">r=0 (creneau)</text>
-                        <text x="556" y="153" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">r&gt;0 (incline)</text>
+                        <foreignObject x="556" y="129.1" width="101.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.16px;" data-svg-math="r=0 (\\text{creneau})"></div></foreignObject>
+                        <foreignObject x="556" y="142.1" width="101.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="r \\gt 0 (\\text{incline})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

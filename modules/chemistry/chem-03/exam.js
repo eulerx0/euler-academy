@@ -61,7 +61,7 @@ window.EulerAcademy.registerExam('chem-03', `
               <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem3Curves">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>📊 الشكل (1): مقارنة تطور التقدم $x(t)$ بين محلولي الحمضين بنفس التركيز $C_1$</span>
-                  <span class="text-[11px] font-mono text-emerald-400">x_max = 4.00 mmol</span>
+                  <span class="text-[11px] text-emerald-400" dir="ltr">$x_{\\max} = 4.00 \\text{mmol}$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 205" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -72,8 +72,8 @@ window.EulerAcademy.registerExam('chem-03', `
                     </defs>
                     <line x1="72" y1="175" x2="610" y2="175" stroke="#475569" stroke-width="1.6" marker-end="url(#arrCh3Ex)"/>
                     <line x1="80" y1="185" x2="80" y2="22" stroke="#475569" stroke-width="1.6" marker-end="url(#arrCh3Ex)"/>
-                    <text x="620" y="179" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">t</text>
-                    <text x="50" y="26" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">x(mmol)</text>
+                    <foreignObject x="620" y="165.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                    <foreignObject x="10" y="12.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="x(\\text{mmol})"></div></foreignObject>
 
                     <line x1="80" y1="45" x2="590" y2="45" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="5,4"/>
                     <text x="72" y="49" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">4.00</text>
@@ -81,10 +81,10 @@ window.EulerAcademy.registerExam('chem-03', `
                     <text x="72" y="152" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">0.40</text>
 
                     <path d="M 80 175 C 145 75, 225 47, 360 45 L 590 45" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
-                    <text x="455" y="34" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Courbe (1) : x_f = 4.00</text>
+                    <foreignObject x="354" y="19.7" width="202.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Courbe} (1) : x_f = 4.00"></div></foreignObject>
 
                     <path d="M 80 175 C 120 155, 190 149, 280 148 L 590 148" fill="none" stroke="#fbbf24" stroke-width="2.6"/>
-                    <text x="455" y="136" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Courbe (2) : x_f = 0.40</text>
+                    <foreignObject x="354" y="121.7" width="202.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Courbe} (2) : x_f = 0.40"></div></foreignObject>
                   </svg>
                 </div>
               </div>

@@ -51,19 +51,19 @@ window.EulerAcademy.registerExam('phys-05', `
                     <polygon points="386,32 396,36 386,40" fill="#475569"/>
                     <line x1="64" y1="22" x2="64" y2="194" stroke="#475569" stroke-width="1.6"/>
                     <polygon points="60,192 64,202 68,192" fill="#475569"/>
-                    <text x="404" y="40" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace">A</text>
-                    <text x="58" y="206" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">-El/A</text>
+                    <foreignObject x="404" y="26.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="A"></div></foreignObject>
+                    <foreignObject x="2" y="193.1" width="56.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="-El/A"></div></foreignObject>
 
                     <!-- Aston Curve -->
                     <path d="M 72 52 Q 82 122, 102 156 Q 116 174, 146 172 C 186 168, 255 154, 368 122" fill="none" stroke="#cbd5e1" stroke-width="2.6"/>
                     <circle cx="88" cy="146" r="4" fill="#22d3ee"/>
-                    <text x="95" y="138" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace">C-12</text>
+                    <foreignObject x="95" y="125.8" width="52.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="C-12"></div></foreignObject>
 
                     <circle cx="146" cy="172" r="4.5" fill="#34d399"/>
-                    <text x="146" y="190" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Fe-56 (-8.79)</text>
+                    <foreignObject x="89" y="177.8" width="114.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="Fe-56 (-8.79)"></div></foreignObject>
 
                     <circle cx="348" cy="128" r="4" fill="#fbbf24"/>
-                    <text x="344" y="114" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">Bi-209</text>
+                    <foreignObject x="279" y="101.8" width="65.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="Bi-209"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -112,23 +112,23 @@ window.EulerAcademy.registerExam('phys-05', `
                     <rect width="420" height="215" rx="12" fill="#020617"/>
                     <line x1="48" y1="196" x2="48" y2="20" stroke="#64748b" stroke-width="1.6"/>
                     <polygon points="44,22 48,12 52,22" fill="#64748b"/>
-                    <text x="36" y="24" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">E</text>
+                    <foreignObject x="-14" y="10.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="E"></div></foreignObject>
 
                     <!-- Top Level: 84p + 126n -->
                     <line x1="82" y1="42" x2="368" y2="42" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="4,3"/>
-                    <text x="225" y="30" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">84 p + 126 n</text>
+                    <foreignObject x="169" y="17.1" width="112.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;font-weight:700;" data-svg-math="84 p + 126 n"></div></foreignObject>
 
                     <!-- Initial Level: Po-210 -->
                     <line x1="82" y1="138" x2="196" y2="138" stroke="#22d3ee" stroke-width="2.6"/>
-                    <text x="138" y="156" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Po-210</text>
+                    <foreignObject x="98" y="143.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="Po-210"></div></foreignObject>
 
                     <!-- Final Level: Pb-206 + He-4 -->
                     <line x1="226" y1="172" x2="368" y2="172" stroke="#34d399" stroke-width="2.6"/>
-                    <text x="296" y="190" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Pb-206 + He-4</text>
+                    <foreignObject x="237" y="177.1" width="118.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="Pb-206 + He-4"></div></foreignObject>
 
                     <!-- Arrow Up +1644.9 -->
                     <line x1="138" y1="136" x2="138" y2="46" stroke="#fbbf24" stroke-width="2"/>
-                    <text x="146" y="92" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace">+1644.9</text>
+                    <foreignObject x="146" y="79.8" width="71.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="+1644.9"></div></foreignObject>
 
                     <!-- Arrow Down -1650.3 -->
                     <line x1="262" y1="44" x2="262" y2="168" stroke="#34d399" stroke-width="2"/>

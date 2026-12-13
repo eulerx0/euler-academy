@@ -34,7 +34,7 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRLCEnergyAndMaintenance">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚡ التناقص السُلّمي للطاقة الكلية $E_T(t)$ في $RLC$، وتركيبة الصيانة $u_G = k\\cdot i$ واستعادة الموجة الجيبية</span>
-                      <span class="text-[11px] font-mono text-cyan-400">dET/dt = -RT.i^2 | Entretien: k = R + r => dET/dt = 0</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$dET/dt = -RT.i^{2} \\;\\mid\\; \\text{Entretien}: k = R + r \\implies dET/dt = 0$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -52,13 +52,13 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax3', `
 
                         <!-- Left Panel: Stepped Energy Dissipation -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Dissipation par effet Joule (RLC)</text>
+                        <foreignObject x="50.5" y="16.8" width="243.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Dissipation par effet Joule} (RLC)"></div></foreignObject>
 
                         <line x1="36" y1="186" x2="318" y2="186" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax3)"/>
                         <line x1="42" y1="196" x2="42" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax3)"/>
-                        <text x="36" y="48" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">E</text>
+                        <foreignObject x="-14" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="E"></div></foreignObject>
                         <text x="36" y="61" fill="#cbd5e1" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">ET0</text>
-                        <text x="318" y="200" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="268" y="189.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="t"></div></foreignObject>
 
                         <!-- Ee (cyan), Em (emerald), ET (amber stepped curve) -->
                         <polyline points="42.0,56.0 47.9,62.7 53.8,81.4 59.7,108.0 65.6,136.9 71.6,162.5 77.5,179.9 83.4,186.0 89.3,180.4 95.2,164.8 101.1,143.2 107.0,120.3 112.9,101.3 118.8,89.9 124.8,88.5 130.7,97.1 136.6,113.8 142.5,135.0 148.4,156.5 154.3,173.9 160.2,184.1 166.1,185.4 172.0,178.2 178.0,164.4 183.9,147.3 189.8,130.6 195.7,118.0 201.6,112.1 207.5,113.8 213.4,122.8 219.3,137.0 225.2,153.5 231.2,169.0 237.1,180.4 243.0,185.7 248.9,184.3 254.8,176.8 260.7,165.1 266.6,152.0 272.5,140.2 278.4,132.4 284.4,129.9 290.3,133.4 296.2,141.8 302.1,153.5 308.0,165.9" fill="none" stroke="#22d3ee" stroke-width="1.8" opacity="0.9"/>
@@ -71,35 +71,35 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax3', `
                         <line x1="122.6" y1="88" x2="122.6" y2="186" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
                         <line x1="203.2" y1="112" x2="203.2" y2="186" stroke="#64748b" stroke-width="1" stroke-dasharray="3,3"/>
                         <line x1="203.2" y1="111.8" x2="225" y2="83" stroke="#fbbf24" stroke-width="1" stroke-dasharray="2,2"/>
-                        <text x="234" y="79" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">dET/dt=0 (i=0)</text>
+                        <foreignObject x="181" y="68.8" width="106.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="dET/dt=0 (i=0)"></div></foreignObject>
 
                         <!-- ET drop indicator & ticks -->
-                        <text x="122.6" y="199" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">T/2</text>
-                        <text x="203.2" y="199" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">T</text>
-                        <text x="283.8" y="199" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">3T/2</text>
+                        <foreignObject x="82.6" y="188.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="T/2"></div></foreignObject>
+                        <foreignObject x="163.2" y="188.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="T"></div></foreignObject>
+                        <foreignObject x="243.8" y="188.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="3T/2"></div></foreignObject>
 
                         <!-- Legend bottom -->
                         <text x="74" y="219" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Ee</text>
                         <text x="148" y="219" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Em</text>
-                        <text x="250" y="219" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">ET = Ee+Em</text>
+                        <foreignObject x="206" y="208.1" width="88.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="\\text{ET} = Ee+Em"></div></foreignObject>
 
                         <!-- Right Panel: Oscillation Maintenance G (uG = k.i) + Waveforms -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="29" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Entretien (uG = k.i) &amp; regime entretenu</text>
+                        <foreignObject x="367" y="16.8" width="282.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Entretien} (u_G = k.i) \\&amp; \\text{regime entretenu}"></div></foreignObject>
 
                         <!-- Circuit schematic sub-area (x=362..474, y=46..216) -->
                         <polyline points="384,184 384,64 416,64" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
                         <circle cx="384" cy="124" r="13" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-                        <text x="384" y="128" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">G</text>
-                        <text x="384" y="150" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">uG=k.i</text>
+                        <foreignObject x="344" y="115.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="G"></div></foreignObject>
+                        <foreignObject x="344" y="139.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.49px;font-weight:700;" data-svg-math="u_G=k.i"></div></foreignObject>
 
                         <!-- Current arrow i on bottom wire -->
                         <line x1="406" y1="184" x2="394" y2="184" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrP8Ax3G)"/>
-                        <text x="400" y="197" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">i</text>
+                        <foreignObject x="360" y="186.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="i"></div></foreignObject>
 
                         <!-- Top Resistor R -->
                         <rect x="416" y="56" width="32" height="16" rx="2" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
-                        <text x="432" y="49" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">R</text>
+                        <foreignObject x="392" y="38.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="R"></div></foreignObject>
                         <polyline points="448,64 474,64 474,80" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
 
                         <!-- Right Coil (L, r) -->
@@ -111,20 +111,20 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax3', `
                         <line x1="428" y1="172" x2="428" y2="196" stroke="#22d3ee" stroke-width="2.2"/>
                         <line x1="438" y1="172" x2="438" y2="196" stroke="#22d3ee" stroke-width="2.2"/>
                         <polyline points="384,184 428,184" fill="none" stroke="#94a3b8" stroke-width="1.7"/>
-                        <text x="433" y="210" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">C</text>
+                        <foreignObject x="393" y="199.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="C"></div></foreignObject>
 
                         <!-- Mini wave sub-area (x=498..652, y=56..182) -->
                         <line x1="494" y1="126" x2="656" y2="126" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP8Ax3)"/>
                         <line x1="498" y1="180" x2="498" y2="54" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP8Ax3)"/>
                         <text x="494" y="61" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">uC</text>
-                        <text x="656" y="140" fill="#94a3b8" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="606" y="129.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:7.68px;font-weight:700;" data-svg-math="t"></div></foreignObject>
 
                         <!-- Damped (k < RT) vs Sustained (k = RT) -->
                         <polyline points="498.0,82.0 502.8,87.3 507.6,99.1 512.4,115.1 517.2,132.1 522.1,146.9 526.9,157.2 531.7,161.2 536.5,158.7 541.3,150.5 546.1,138.4 550.9,124.8 555.8,112.2 560.6,102.9 565.4,98.3 570.2,98.9 575.0,104.3 579.8,113.3 584.6,124.0 589.4,134.5 594.2,142.8 599.1,147.6 603.9,148.2 608.7,144.8 613.5,138.3 618.3,130.0 623.1,121.4 627.9,114.2 632.8,109.5 637.6,108.1 642.4,109.9 647.2,114.6 652.0,120.9" fill="none" stroke="#f43f5e" stroke-width="1.7" stroke-dasharray="4,2"/>
                         <polyline points="498.0,82.0 502.8,86.0 507.6,97.4 512.4,114.1 517.2,132.9 522.1,150.4 526.9,163.5 531.7,169.7 536.5,167.8 541.3,158.3 546.1,142.8 550.9,124.3 555.8,106.0 560.6,91.4 565.4,83.2 570.2,82.8 575.0,90.4 579.8,104.5 584.6,122.5 589.4,141.2 594.2,157.1 599.1,167.3 603.9,169.9 608.7,164.4 613.5,151.9 618.3,134.6 623.1,115.7 627.9,98.8 632.8,86.8 637.6,82.0 642.4,85.3 647.2,96.1 652.0,112.4" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
 
-                        <text x="580" y="199" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">k = RT : entretenu (T0)</text>
-                        <text x="580" y="216" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">k &lt; RT : amorti (RLC)</text>
+                        <foreignObject x="502.5" y="188.8" width="155.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="k = RT : \\text{entretenu} (T_{0})"></div></foreignObject>
+                        <foreignObject x="508" y="205.8" width="144.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="k \\lt RT : \\text{amorti} (RLC)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

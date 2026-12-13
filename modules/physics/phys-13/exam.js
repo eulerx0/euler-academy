@@ -58,7 +58,7 @@ window.EulerAcademy.registerExam('phys-13', `
                     <circle cx="208" cy="52" r="3.2" fill="#fbbf24" />
                     <circle cx="288" cy="152" r="3.2" fill="#fb7185" />
 
-                    <text x="56" y="26" fill="#cbd5e1" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">theta' (rad/s)</text>
+                    <foreignObject x="56" y="15.1" width="104.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:7.87px;font-weight:700;" data-svg-math="\\dot{\\theta} (rad/s)"></div></foreignObject>
                     <text x="42" y="55" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">10</text>
                     <text x="42" y="155" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="end">0</text>
                     <text x="128" y="168" fill="#6ee7b7" font-size="8" font-family="monospace" text-anchor="middle">4</text>
@@ -66,9 +66,9 @@ window.EulerAcademy.registerExam('phys-13', `
                     <text x="288" y="168" fill="#fda4af" font-size="8" font-family="monospace" text-anchor="middle">12</text>
                     <text x="334" y="168" fill="#cbd5e1" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">t(s)</text>
 
-                    <text x="168" y="110" fill="#a5f3fc" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">Aire = theta_tot</text>
+                    <foreignObject x="109.5" y="99.8" width="117.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a5f3fc;font-size:7.68px;font-weight:700;" data-svg-math="\\text{Aire} = \\text{theta}_{tot}"></div></foreignObject>
                     <text x="80" y="88" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="end">Phase 1</text>
-                    <text x="168" y="42" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">theta''=0</text>
+                    <foreignObject x="128" y="31.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.49px;font-weight:700;" data-svg-math="\\ddot{\\theta}=0"></div></foreignObject>
                     <text x="260" y="88" fill="#fda4af" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="start">Phase 3</text>
                   </svg>
                 </div>
@@ -140,15 +140,15 @@ window.EulerAcademy.registerExam('phys-13', `
                     <!-- Downward x(+) axis -->
                     <line x1="76" y1="125" x2="46" y2="140" stroke="#94a3b8" stroke-width="1.4" />
 
-                    <text x="128" y="109" fill="#f8fafc" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">S</text>
-                    <text x="192" y="65" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">T</text>
-                    <text x="116" y="143" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">P</text>
+                    <foreignObject x="88" y="98.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f8fafc;font-size:7.87px;font-weight:700;" data-svg-math="S"></div></foreignObject>
+                    <foreignObject x="152" y="54.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="T"></div></foreignObject>
+                    <foreignObject x="66" y="132.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="P"></div></foreignObject>
                     <text x="103" y="67" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">RN</text>
-                    <text x="160" y="83" fill="#c4b5fd" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="start">f</text>
-                    <text x="42" y="133" fill="#cbd5e1" font-size="8" font-weight="bold" font-family="monospace" text-anchor="end">x(+)</text>
-                    <text x="88" y="153" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">alpha=30</text>
-                    <text x="312" y="54" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">C (r, J)</text>
-                    <text x="310" y="106" fill="#94a3b8" font-size="7.6" font-family="monospace" text-anchor="middle">m = 0.80 kg</text>
+                    <foreignObject x="160" y="72.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#c4b5fd;font-size:7.49px;font-weight:700;" data-svg-math="f"></div></foreignObject>
+                    <foreignObject x="-8" y="122.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.68px;font-weight:700;" data-svg-math="x(+)"></div></foreignObject>
+                    <foreignObject x="88" y="142.8" width="70.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="\\alpha =30"></div></foreignObject>
+                    <foreignObject x="272" y="43.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="C (r, J)"></div></foreignObject>
+                    <foreignObject x="266.5" y="96.5" width="87.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.3px;" data-svg-math="m = 0.80 kg"></div></foreignObject>
                   </svg>
                 </div>
               </div>

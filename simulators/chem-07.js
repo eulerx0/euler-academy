@@ -83,13 +83,13 @@
                   <button type="button" id="c7PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="c7ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c7StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">Qr,i = 1.00 < K = 2.20</span>
+                <span id="c7StatusEq" class="text-xs font-bold text-emerald-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c7SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c7SliderVal" class="font-mono text-cyan-300 font-bold" dir="ltr"></span>
+                  <span id="c7SliderVal" class="text-cyan-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c7Slider" min="0.05" max="0.90" step="0.01" value="0.20" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -186,7 +186,7 @@
       ctx.fill();
     }
 
-    function drawBeaker(bx, by, bw, bh, fillCol, metalCol, metalDeltaPx, title, ionsTxt, polSymbol, isAnode) {
+    function drawBeaker(c, bx, by, bw, bh, fillCol, metalCol, metalDeltaPx, titleHtml, ionsHtml, polSymbol, isAnode) {
       ctx.fillStyle = 'rgba(15,23,42,0.85)';
       ctx.strokeStyle = isAnode ? '#f43f5e' : '#22d3ee';
       ctx.lineWidth = 2;
@@ -206,15 +206,17 @@
       ctx.lineWidth = 1.2;
       ctx.strokeRect(px, by - 22, plateW, bh - 8);
 
-      ctx.fillStyle = isAnode ? '#fda4af' : '#67e8f9';
-      ctx.font = 'bold 12px monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`${title} (${polSymbol})`, bx + bw / 2, by - 32);
+      c.drawLabel(ctx, `${titleHtml} $(${polSymbol})$`, bx + bw / 2, by - 32, {
+        color: isAnode ? '#fda4af' : '#67e8f9',
+        font: 'bold 12px Cairo, sans-serif',
+        align: 'center'
+      });
 
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = 'bold 11px monospace';
-      ctx.fillText(ionsTxt, bx + bw / 2, by + bh - 14);
-      ctx.textAlign = 'left';
+      c.drawLabel(ctx, ionsHtml, bx + bw / 2, by + bh - 14, {
+        color: '#e2e8f0',
+        font: 'bold 11px monospace',
+        align: 'center'
+      });
     }
 
     function syncChrome() {
@@ -222,54 +224,54 @@
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">نوع العمود:</span>
-          <button type="button" data-c7-cell="reversible" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.cellPreset === 'reversible' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">عمود قابل للانعكاس $\\text{Pb/Sn}$ ($K=2.20$)</button>
-          <button type="button" data-c7-cell="daniell" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.cellPreset === 'daniell' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">عمود دانيال $\\text{Zn/Cu}$ ($K=10^{37}$)</button>
+          <button type="button" data-c7-cell="reversible" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.cellPreset === 'reversible' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">عمود قابل للانعكاس $\\mathrm{Pb/Sn}$ ($K=2.20$)</button>
+          <button type="button" data-c7-cell="daniell" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.cellPreset === 'daniell' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">عمود دانيال $\\mathrm{Zn/Cu}$ ($K=10^{37}$)</button>
           <button type="button" data-c7-carriers="toggle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.showCarriers ? 'bg-amber-500/20 border border-amber-400 text-amber-300' : 'bg-slate-800 text-slate-400'} transition">${state.showCarriers ? '✓ إظهار حملة الشحنة' : '+ إظهار الشحنات'}</button>
         `;
         const rev = state.cellPreset === 'reversible';
         legend.innerHTML = rev
-          ? `<span>المعادلة المرجعية: $\\text{Pb}(s)+\\text{Sn}^{2+} \\rightleftharpoons \\text{Pb}^{2+}+\\text{Sn}(s)$ مع $[\\text{Sn}^{2+}]_i = 0.20\\text{ mol/L}$</span><span class="font-mono text-emerald-300" dir="ltr">K = 2.20</span>`
-          : `<span>عمود دانيال الكلاسيكي: $\\text{Zn}(s)+\\text{Cu}^{2+} \\rightleftharpoons \\text{Zn}^{2+}+\\text{Cu}(s)$ ($Q_{r,i} \\ll K$)</span><span class="font-mono text-cyan-300" dir="ltr">K = 10^37</span>`;
-        sliderLabel.innerHTML = rev ? 'تركيز $[\\text{Pb}^{2+}]_i$ البدئي ($\\text{mol/L}$ — نقطة الانقلاب عند $0.44$):' : 'تثبيت تركيز المحلول (دانيال دائم القطبية):';
+          ? `<span>المعادلة المرجعية: $\\mathrm{Pb}(s)+\\mathrm{Sn^{2+}} \\rightleftharpoons \\mathrm{Pb^{2+}}+\\mathrm{Sn}(s)$ مع $[\\mathrm{Sn^{2+}}]_i = 0.20\\,\\mathrm{mol/L}$</span><span class="text-emerald-300 font-semibold" dir="ltr">$K = 2.20$</span>`
+          : `<span>عمود دانيال الكلاسيكي: $\\mathrm{Zn}(s)+\\mathrm{Cu^{2+}} \\rightleftharpoons \\mathrm{Zn^{2+}}+\\mathrm{Cu}(s)$ ($Q_{r,i} \\ll K$)</span><span class="text-cyan-300 font-semibold" dir="ltr">$K = 10^{37}$</span>`;
+        sliderLabel.innerHTML = rev ? 'تركيز $[\\mathrm{Pb^{2+}}]_i$ البدئي ($\\mathrm{mol/L}$ — نقطة الانقلاب عند $0.44$):' : 'تثبيت تركيز المحلول (دانيال دائم القطبية):';
         metricsGrid.innerHTML = [
-          metricCard('خارج التفاعل البدئي $Q_{r,i}$:', 'c7Val_qri', '1.00', 'text-emerald-300'),
-          metricCard('منحى التطور التلقائي:', 'c7Val_dir', 'مباشر (-->)', 'text-cyan-300'),
-          metricCard('الأنود ($\\ominus$) — أكسدة:', 'c7Val_an', 'Pb(s)', 'text-rose-300'),
-          metricCard('الكاثود ($\\oplus$) — اختزال:', 'c7Val_ca', 'Sn(s)', 'text-amber-300')
+          metricCard('خارج التفاعل البدئي $Q_{r,i}$:', 'c7Val_qri', '$1.00$', 'text-emerald-300'),
+          metricCard('منحى التطور التلقائي:', 'c7Val_dir', 'مباشر ($\\to$)', 'text-cyan-300'),
+          metricCard('الأنود ($\\ominus$) — أكسدة:', 'c7Val_an', '$\\mathrm{Pb}(s)$', 'text-rose-300'),
+          metricCard('الكاثود ($\\oplus$) — اختزال:', 'c7Val_ca', '$\\mathrm{Sn}(s)$', 'text-amber-300')
         ].join('');
         banner.innerHTML = `
           <div id="c7PolBanner" class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
-            <span>🧭</span> <span id="c7PolBannerTxt">اسحب الزالق لتجاوز $[\\text{Pb}^{2+}]_i = 0.44\\text{ mol/L}$ وشاهد انعكاس حركة الإلكترونات $e^-$ والأيونات داخل القنطرة!</span>
+            <span>🧭</span> <span id="c7PolBannerTxt">اسحب الزالق لتجاوز $[\\mathrm{Pb^{2+}}]_i = 0.44\\,\\mathrm{mol/L}$ وشاهد انعكاس حركة الإلكترونات $e^-$ والأيونات داخل القنطرة!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>معيار القطبية التلقائية:</b><br/>
-          إذا انعكس $Q_{r,i} \\gt K$، يصبح الإلكترود الأيمن أنوداً ($\\ominus$) والأيسر كاثوداً ($\\oplus$) وتنقلب إشارة التيار في الأمبيرمتر وهجرة $\\text{K}^+/\\text{Cl}^-$ فوراً!
+          إذا انعكس $Q_{r,i} \\gt K$، يصبح الإلكترود الأيمن أنوداً ($\\ominus$) والأيسر كاثوداً ($\\oplus$) وتنقلب إشارة التيار في الأمبيرمتر وهجرة $\\mathrm{K^+}/\\mathrm{Cl^-}$ فوراً!
         `;
       } else if (state.mode === 'salt-bridge') {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">مراقبة التآكل واللون الأزرق لـ $\\text{Cu}^{2+}$ ($x_{\\max} = 20\\text{ mmol}$):</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">مراقبة التآكل واللون الأزرق لـ $\\mathrm{Cu^{2+}}$ ($x_{\\max} = 20\\,\\mathrm{mmol}$):</span>
         `;
         legend.innerHTML = `
-          <span>تآكل $\\text{Zn}$ وترسب $\\text{Cu}$ وبهتان لون محلول $\\text{Cu}^{2+}$ الأزرق في عمود دانيال</span>
-          <span class="font-mono text-cyan-300" dir="ltr">V1 = V2 = 100 mL | C_i = 0.20 M</span>
+          <span>تآكل $\\mathrm{Zn}$ وترسب $\\mathrm{Cu}$ وبهتان لون محلول $\\mathrm{Cu^{2+}}$ الأزرق في عمود دانيال</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$V_1 = V_2 = 100\\,\\mathrm{mL} \\;\\mid\\; C_i = 0.20\\,\\mathrm{M}$</span>
         `;
         sliderLabel.innerHTML = 'نسبة التقدم الفعلي $x / x_{\\max}$:';
         metricsGrid.innerHTML = [
-          metricCard('تغير كتلة الأنود $\\Delta m(\\text{Zn})$:', 'c7Val_dmzn', '-0.654 g', 'text-rose-300'),
-          metricCard('تغير كتلة الكاثود $\\Delta m(\\text{Cu})$:', 'c7Val_dmcu', '+0.635 g', 'text-cyan-300'),
-          metricCard('تركيز $[\\text{Zn}^{2+}]$ (أنودي):', 'c7Val_czn', '0.300 M', 'text-amber-300'),
-          metricCard('تركيز $[\\text{Cu}^{2+}]$ (كاثودي):', 'c7Val_ccu', '0.100 M', 'text-emerald-300')
+          metricCard('تغير كتلة الأنود $\\Delta m(\\mathrm{Zn})$:', 'c7Val_dmzn', '$-0.654\\,\\mathrm{g}$', 'text-rose-300'),
+          metricCard('تغير كتلة الكاثود $\\Delta m(\\mathrm{Cu})$:', 'c7Val_dmcu', '$+0.635\\,\\mathrm{g}$', 'text-cyan-300'),
+          metricCard('تركيز $[\\mathrm{Zn^{2+}}]$ (أنودي):', 'c7Val_czn', '$0.300\\,\\mathrm{M}$', 'text-amber-300'),
+          metricCard('تركيز $[\\mathrm{Cu^{2+}}]$ (كاثودي):', 'c7Val_ccu', '$0.100\\,\\mathrm{M}$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>⚗️</span> <span>لا تجمع $V_1 + V_2$! يزداد $[\\text{Zn}^{2+}]$ في $V_1$ بنفس نسبة نقصان $[\\text{Cu}^{2+}]$ في $V_2$، وتعادل القنطرة الشحنات بهجرة $\\text{Cl}^-$ و$\\text{K}^+$.</span>
+            <span>⚗️</span> <span>لا تجمع $V_1 + V_2$! يزداد $[\\mathrm{Zn^{2+}}]$ في $V_1$ بنفس نسبة نقصان $[\\mathrm{Cu^{2+}}]$ في $V_2$، وتعادل القنطرة الشحنات بهجرة $\\mathrm{Cl^-}$ و$\\mathrm{K^+}$.</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>تغير الكتلة والتركيز:</b><br/>
-          $\\Delta m(\\text{Zn}) = -x\\,M(\\text{Zn}) \\lt 0$؛ $\\Delta m(\\text{Cu}) = +x\\,M(\\text{Cu}) \\gt 0$؛ $[\\text{Cu}^{2+}] = C_2 - \\frac{x}{V_2}$.
+          $\\Delta m(\\mathrm{Zn}) = -x\\,M(\\mathrm{Zn}) \\lt 0$؛ $\\Delta m(\\mathrm{Cu}) = +x\\,M(\\mathrm{Cu}) \\gt 0$؛ $[\\mathrm{Cu^{2+}}] = C_2 - \\frac{x}{V_2}$.
         `;
       } else if (state.mode === 'faraday') {
         subBar.classList.remove('hidden');
@@ -280,18 +282,18 @@
         `;
         legend.innerHTML = `
           <span>التغير الخطي للتقدم $x(t) = \\frac{I\\,t}{zF}$ ونفاد المتفاعل المحد عند $\\Delta t_{\\max}$</span>
-          <span class="font-mono text-amber-300" dir="ltr">Q = I * dt = z * x * F</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$Q = I\\cdot\\Delta t = z\\cdot x\\cdot F$</span>
         `;
-        sliderLabel.innerHTML = 'شدة التيار الثابتة $I$ ($\\text{mA}$):';
+        sliderLabel.innerHTML = 'شدة التيار الثابتة $I$ ($\\mathrm{mA}$):';
         metricsGrid.innerHTML = [
-          metricCard('السعة القصوى $Q_{\\max}$:', 'c7Val_qmax', '1930 C', 'text-amber-300'),
-          metricCard('المدة القصوى $\\Delta t_{\\max}$:', 'c7Val_dtmax', '9650 s', 'text-cyan-300'),
-          metricCard('إلكترونات مبادلة $n_{\\max}(e^-)$:', 'c7Val_nmax', '0.020 mol', 'text-purple-300'),
-          metricCard('المعامل $z$ و$x_{\\max}$:', 'c7Val_zmax', 'z=2 | x=10 mmol', 'text-emerald-300')
+          metricCard('السعة القصوى $Q_{\\max}$:', 'c7Val_qmax', '$1930\\,\\mathrm{C}$', 'text-amber-300'),
+          metricCard('المدة القصوى $\\Delta t_{\\max}$:', 'c7Val_dtmax', '$9650\\,\\mathrm{s}$', 'text-cyan-300'),
+          metricCard('إلكترونات مبادلة $n_{\\max}(e^-)$:', 'c7Val_nmax', '$0.020\\,\\mathrm{mol}$', 'text-purple-300'),
+          metricCard('المعامل $z$ و$x_{\\max}$:', 'c7Val_zmax', '$z=2 \\mid x=10\\,\\mathrm{mmol}$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-            <span>⚠️</span> <span>${state.faradayKind === 'z6' ? 'انتبه لمعامل د. الرياح! في $2\\text{Al} + 3\\text{Cu}^{2+} \\to 2\\text{Al}^{3+} + 3\\text{Cu}$ لدينا $n(e^-) = 6x$ ومضاعفة $I$ تقسم $\\Delta t_{\\max}$ على $2$!' : 'في $\\text{Cu} + 2\\text{Ag}^+$ ($n(e^-)=2x$) يكون $x_{\\max} = n_i(\\text{Ag}^+)/2$؛ رفع شدة التيار $I$ يُقلّص مدة الاشتغال $\\Delta t_{\\max}$ دون تغيير $Q_{\\max}$!'}</span>
+            <span>⚠️</span> <span>${state.faradayKind === 'z6' ? 'انتبه لمعامل د. الرياح! في $2\\mathrm{Al} + 3\\mathrm{Cu^{2+}} \\to 2\\mathrm{Al^{3+}} + 3\\mathrm{Cu}$ لدينا $n(e^-) = 6x$ ومضاعفة $I$ تقسم $\\Delta t_{\\max}$ على $2$!' : 'في $\\mathrm{Cu} + 2\\mathrm{Ag^+}$ ($n(e^-)=2x$) يكون $x_{\\max} = n_i(\\mathrm{Ag^+})/2$؛ رفع شدة التيار $I$ يُقلّص مدة الاشتغال $\\Delta t_{\\max}$ دون تغيير $Q_{\\max}$!'}</span>
           </div>
         `;
         ruleBox.innerHTML = `
@@ -306,24 +308,24 @@
           <button type="button" data-c7-lim="metal" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.limitKind === 'metal' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">ذوبان صفيحة الأنود كلياً</button>
         `;
         legend.innerHTML = `
-          <span>تحديد المتفاعل المحد بين فلز $\\text{Zn}$ ($M=65.4\\text{ g/mol}$) وأيونات $\\text{Cu}^{2+}$ ($n_i = 20\\text{ mmol}$, $I = 250\\text{ mA}$)</span>
-          <span class="font-mono text-purple-300" dir="ltr">x_max = min(n_Zn, n_Cu2+)</span>
+          <span>تحديد المتفاعل المحد بين فلز $\\mathrm{Zn}$ ($M=65.4\\,\\mathrm{g/mol}$) وأيونات $\\mathrm{Cu^{2+}}$ ($n_i = 20\\,\\mathrm{mmol}$, $I = 250\\,\\mathrm{mA}$)</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$x_{\\max} = \\min(n_{\\mathrm{Zn}},\\; n_{\\mathrm{Cu^{2+}}})$</span>
         `;
-        sliderLabel.innerHTML = 'الكتلة الابتدائية المغمورة للزنك $m_0(\\text{Zn})$ بالغرام:';
+        sliderLabel.innerHTML = 'الكتلة الابتدائية المغمورة للزنك $m_0(\\mathrm{Zn})$ بالغرام:';
         metricsGrid.innerHTML = [
-          metricCard('كمية $\\text{Zn}$ البدئية:', 'c7Val_nzn', '22.9 mmol', 'text-cyan-300'),
-          metricCard('المتفاعل المحد للعمود:', 'c7Val_lim', 'Cu2+ (20 mmol)', 'text-rose-300'),
-          metricCard('السعة الفعلية $Q_{\\max}$:', 'c7Val_lq', '3860 C', 'text-amber-300'),
-          metricCard('مدة الاشتغال $\\Delta t_{\\max}$:', 'c7Val_ldt', '15440 s (4.29 h)', 'text-emerald-300')
+          metricCard('كمية $\\mathrm{Zn}$ البدئية:', 'c7Val_nzn', '$22.9\\,\\mathrm{mmol}$', 'text-cyan-300'),
+          metricCard('المتفاعل المحد للعمود:', 'c7Val_lim', '$\\mathrm{Cu^{2+}}\\; (20\\,\\mathrm{mmol})$', 'text-rose-300'),
+          metricCard('السعة الفعلية $Q_{\\max}$:', 'c7Val_lq', '$3860\\,\\mathrm{C}$', 'text-amber-300'),
+          metricCard('مدة الاشتغال $\\Delta t_{\\max}$:', 'c7Val_ldt', '$15440\\,\\mathrm{s}\\;(4.29\\,\\mathrm{h})$', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
-            <span>🔋</span> <span>عتبة التكافؤ هي $m_0(\\text{Zn}) = 0.020 \\times 65.4 = 1.308\\text{ g}$: أقل منها يذوب فلز $\\text{Zn}$ كلياً فينقطع التيار رغم وجود $\\text{Cu}^{2+}$ في الكأس!</span>
+            <span>🔋</span> <span>عتبة التكافؤ هي $m_0(\\mathrm{Zn}) = 0.020 \\times 65.4 = 1.308\\,\\mathrm{g}$: أقل منها يذوب فلز $\\mathrm{Zn}$ كلياً فينقطع التيار رغم وجود $\\mathrm{Cu^{2+}}$ في الكأس!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>توازن أو نفاذ:</b><br/>
-          عند التحولات التامة ($K \\gg 1$) يتوقف العمود عند $x = x_{\\max} = \\min(n_{i,\\text{Zn}},\\; n_{i,\\text{Cu}^{2+}})$.
+          عند التحولات التامة ($K \\gg 1$) يتوقف العمود عند $x = x_{\\max} = \\min(n_{i,\\mathrm{Zn}},\\; n_{i,\\mathrm{Cu^{2+}}})$.
         `;
       }
       api.renderMath(hostEl);
@@ -341,16 +343,20 @@
         const K = rev ? 2.20 : 1e37;
         const isDirect = qri < K;
 
-        statusEq.textContent = rev
-          ? `Qr,i = ${qri.toFixed(2)} ${isDirect ? '<' : '>'} K = 2.20 (${isDirect ? 'Direct' : 'Inverse'})`
-          : `Qr,i = 0.50 << K = 10^37 (Toujours Direct)`;
-        sliderVal.textContent = rev ? `[Pb2+]i = ${state.pbConc.toFixed(2)} M` : 'Daniell Fixe';
+        api.setMathHtml(
+          statusEq,
+          rev
+            ? `$Q_{r,i} = ${qri.toFixed(2)} ${isDirect ? '\\lt' : '\\gt'} K = 2.20$ (${isDirect ? 'مباشر' : 'معاكس'})`
+            : '$Q_{r,i} = 0.50 \\ll K = 10^{37}$ (دائماً مباشر)'
+        );
+        if (rev) api.renderTex(sliderVal, `[\\mathrm{Pb^{2+}}]_i = ${state.pbConc.toFixed(2)}\\,\\mathrm{M}`);
+        else sliderVal.textContent = 'عمود دانيال ثابت';
 
         // Left & right electrodes
         const leftName = rev ? 'Pb' : 'Zn';
         const rightName = rev ? 'Sn' : 'Cu';
-        const leftIon = rev ? `Pb2+ (${state.pbConc.toFixed(2)}M)` : 'Zn2+ (0.10M)';
-        const rightIon = rev ? 'Sn2+ (0.20M)' : 'Cu2+ (0.20M)';
+        const leftIon = rev ? `$[\\mathrm{Pb^{2+}}] = ${state.pbConc.toFixed(2)}\\,\\mathrm{M}$` : '$[\\mathrm{Zn^{2+}}] = 0.10\\,\\mathrm{M}$';
+        const rightIon = rev ? '$[\\mathrm{Sn^{2+}}] = 0.20\\,\\mathrm{M}$' : '$[\\mathrm{Cu^{2+}}] = 0.20\\,\\mathrm{M}$';
 
         // External wire frame
         ctx.strokeStyle = '#94a3b8';
@@ -368,14 +374,10 @@
         ctx.lineWidth = 2;
         ctx.fillRect(295, 42, 90, 40);
         ctx.strokeRect(295, 42, 90, 40);
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = 'bold 12px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(isDirect ? 'A: +I' : 'A: -I !', 340, 67);
-        ctx.textAlign = 'left';
+        c.drawLabel(ctx, isDirect ? '$\\mathrm{A}: +I$' : '$\\mathrm{A}: -I\\;!$', 340, 67, { color: '#e2e8f0', font: 'bold 12px monospace', align: 'center' });
 
-        drawBeaker(70, 200, 170, 156, 'rgba(56,189,248,0.12)', '#94a3b8', isDirect ? -4 : 4, leftName, leftIon, isDirect ? '-' : '+', isDirect);
-        drawBeaker(440, 200, 170, 156, rev ? 'rgba(52,211,153,0.12)' : 'rgba(34,211,238,0.22)', rev ? '#cbd5e1' : '#d97706', isDirect ? 4 : -4, rightName, rightIon, isDirect ? '+' : '-', !isDirect);
+        drawBeaker(c, 70, 200, 170, 156, 'rgba(56,189,248,0.12)', '#94a3b8', isDirect ? -4 : 4, `$\\mathrm{${leftName}}$`, leftIon, isDirect ? '-' : '+', isDirect);
+        drawBeaker(c, 440, 200, 170, 156, rev ? 'rgba(52,211,153,0.12)' : 'rgba(34,211,238,0.22)', rev ? '#cbd5e1' : '#d97706', isDirect ? 4 : -4, `$\\mathrm{${rightName}}$`, rightIon, isDirect ? '+' : '-', !isDirect);
 
         // Salt bridge
         ctx.fillStyle = 'rgba(52,211,153,0.18)';
@@ -390,10 +392,7 @@
         ctx.fillRect(444, 162, 24, 96);
         ctx.strokeRect(444, 162, 24, 96);
 
-        ctx.fillStyle = '#6ee7b7';
-        ctx.font = 'bold 10.5px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText('Pont salin (K+ + Cl-)', 340, 124);
+        c.drawLabel(ctx, 'قنطرة ملحية ($\\mathrm{K^+} + \\mathrm{Cl^-}$)', 340, 124, { color: '#6ee7b7', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
         if (state.showCarriers) {
           // Animated carrier offsets along wire & salt bridge
@@ -403,37 +402,26 @@
             drawArrow(490 - off * 0.4, 48, 425 - off * 0.4, 48, '#22d3ee');
             drawArrow(290, 149, 248, 149, '#f43f5e');
             drawArrow(390, 149, 432, 149, '#22d3ee');
-            ctx.fillStyle = '#fde68a';
-            ctx.font = 'bold 11px monospace';
-            ctx.fillText('e- (- -> +)', 225, 36);
-            ctx.fillStyle = '#67e8f9';
-            ctx.fillText('I (+ -> -)', 455, 36);
-            ctx.fillStyle = '#fda4af';
-            ctx.fillText('Cl-', 268, 180);
-            ctx.fillStyle = '#67e8f9';
-            ctx.fillText('K+', 412, 180);
+            c.drawLabel(ctx, '$e^-\\;(- \\to +)$', 225, 36, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
+            c.drawLabel(ctx, '$I\\;(+ \\to -)$', 455, 36, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
+            c.drawLabel(ctx, '$\\mathrm{Cl^-}$', 268, 182, { color: '#fda4af', font: 'bold 11px monospace', align: 'center' });
+            c.drawLabel(ctx, '$\\mathrm{K^+}$', 412, 182, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
           } else {
             drawArrow(490 - off * 0.4, 48, 425 - off * 0.4, 48, '#fbbf24');
             drawArrow(190 + off * 0.4, 48, 255 + off * 0.4, 48, '#22d3ee');
             drawArrow(390, 149, 432, 149, '#f43f5e');
             drawArrow(290, 149, 248, 149, '#22d3ee');
-            ctx.fillStyle = '#fde68a';
-            ctx.font = 'bold 11px monospace';
-            ctx.fillText('e- (- -> +)', 455, 36);
-            ctx.fillStyle = '#67e8f9';
-            ctx.fillText('I (+ -> -)', 225, 36);
-            ctx.fillStyle = '#fda4af';
-            ctx.fillText('Cl-', 412, 180);
-            ctx.fillStyle = '#67e8f9';
-            ctx.fillText('K+', 268, 180);
+            c.drawLabel(ctx, '$e^-\\;(- \\to +)$', 455, 36, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
+            c.drawLabel(ctx, '$I\\;(+ \\to -)$', 225, 36, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
+            c.drawLabel(ctx, '$\\mathrm{Cl^-}$', 412, 182, { color: '#fda4af', font: 'bold 11px monospace', align: 'center' });
+            c.drawLabel(ctx, '$\\mathrm{K^+}$', 268, 182, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
           }
         }
-        ctx.textAlign = 'left';
 
-        hostEl.querySelector('#c7Val_qri').textContent = qri.toFixed(2);
-        hostEl.querySelector('#c7Val_dir').textContent = isDirect ? 'مباشر (-->)' : 'معاكس (<--) !';
-        hostEl.querySelector('#c7Val_an').textContent = isDirect ? `${leftName}(s)` : `${rightName}(s)`;
-        hostEl.querySelector('#c7Val_ca').textContent = isDirect ? `${rightName}(s)` : `${leftName}(s)`;
+        api.renderTex(hostEl.querySelector('#c7Val_qri'), qri.toFixed(2));
+        api.setMathHtml(hostEl.querySelector('#c7Val_dir'), isDirect ? 'مباشر ($\\to$)' : 'معاكس ($\\leftarrow$) !');
+        api.renderTex(hostEl.querySelector('#c7Val_an'), isDirect ? `\\mathrm{${leftName}}(s)` : `\\mathrm{${rightName}}(s)`);
+        api.renderTex(hostEl.querySelector('#c7Val_ca'), isDirect ? `\\mathrm{${rightName}}(s)` : `\\mathrm{${leftName}}(s)`);
       } else if (state.mode === 'salt-bridge') {
         const f = state.progressFrac;
         const xmax = 0.020; // mol
@@ -443,13 +431,13 @@
         const cZn = 0.20 + x / 0.100;
         const cCu = 0.20 - x / 0.100;
 
-        statusEq.textContent = `x = ${(x * 1000).toFixed(1)} mmol | [Cu2+] = ${cCu.toFixed(3)} M`;
-        sliderVal.textContent = `${Math.round(f * 100)}% من التفريغ الكلي`;
+        api.renderTex(statusEq, `x = ${(x * 1000).toFixed(1)}\\,\\mathrm{mmol} \\;\\mid\\; [\\mathrm{Cu^{2+}}] = ${cCu.toFixed(3)}\\,\\mathrm{M}`);
+        api.setMathHtml(sliderVal, `$ ${Math.round(f * 100)}\\%$ من التفريغ الكلي`);
 
         // Color intensity of blue Cu2+ decreases smoothly as cCu -> 0
         const blueAlpha = (0.04 + 0.30 * (1 - f)).toFixed(2);
-        drawBeaker(70, 172, 175, 165, 'rgba(148,163,184,0.16)', '#94a3b8', -8 * f, 'Zn (Anode)', `Zn2+ = ${cZn.toFixed(2)}M`, '-', true);
-        drawBeaker(435, 172, 175, 165, `rgba(14,165,233,${blueAlpha})`, '#d97706', +8 * f, 'Cu (Cathode)', `Cu2+ = ${cCu.toFixed(2)}M`, '+', false);
+        drawBeaker(c, 70, 172, 175, 165, 'rgba(148,163,184,0.16)', '#94a3b8', -8 * f, '$\\mathrm{Zn}$ (أنود)', `$[\\mathrm{Zn^{2+}}] = ${cZn.toFixed(2)}\\,\\mathrm{M}$`, '-', true);
+        drawBeaker(c, 435, 172, 175, 165, `rgba(14,165,233,${blueAlpha})`, '#d97706', +8 * f, '$\\mathrm{Cu}$ (كاثود)', `$[\\mathrm{Cu^{2+}}] = ${cCu.toFixed(2)}\\,\\mathrm{M}$`, '+', false);
 
         // Bridge + live readout center
         ctx.fillStyle = 'rgba(52,211,153,0.16)';
@@ -462,19 +450,20 @@
         ctx.fillRect(433, 134, 22, 86);
         ctx.strokeRect(433, 134, 22, 86);
 
-        ctx.fillStyle = '#e2e8f0';
-        ctx.font = 'bold 12px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(`dm(Zn) = ${dmZn.toFixed(3)} g`, 340, 200);
-        ctx.fillText(`dm(Cu) = +${dmCu.toFixed(3)} g`, 340, 224);
-        ctx.fillStyle = f >= 0.99 ? '#fda4af' : '#6ee7b7';
-        ctx.fillText(f >= 0.99 ? 'Cu2+ epuise -> Pile usee !' : 'Migration active Cl- <- | -> K+', 340, 92);
-        ctx.textAlign = 'left';
+        c.drawLabel(ctx, `$\\Delta m(\\mathrm{Zn}) = ${dmZn.toFixed(3)}\\,\\mathrm{g}$`, 340, 200, { color: '#e2e8f0', font: 'bold 12px monospace', align: 'center' });
+        c.drawLabel(ctx, `$\\Delta m(\\mathrm{Cu}) = +${dmCu.toFixed(3)}\\,\\mathrm{g}$`, 340, 224, { color: '#e2e8f0', font: 'bold 12px monospace', align: 'center' });
+        c.drawLabel(
+          ctx,
+          f >= 0.99 ? 'نفاذ $\\mathrm{Cu^{2+}} \\implies$ عمود مستهلك!' : 'هجرة الأيونات: $\\mathrm{Cl^-} \\leftarrow \\mid \\to \\mathrm{K^+}$',
+          340,
+          92,
+          { color: f >= 0.99 ? '#fda4af' : '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'center' }
+        );
 
-        hostEl.querySelector('#c7Val_dmzn').textContent = `${dmZn.toFixed(3)} g`;
-        hostEl.querySelector('#c7Val_dmcu').textContent = `+${dmCu.toFixed(3)} g`;
-        hostEl.querySelector('#c7Val_czn').textContent = `${cZn.toFixed(3)} M`;
-        hostEl.querySelector('#c7Val_ccu').textContent = `${cCu.toFixed(3)} M`;
+        api.renderTex(hostEl.querySelector('#c7Val_dmzn'), `${dmZn.toFixed(3)}\\,\\mathrm{g}`);
+        api.renderTex(hostEl.querySelector('#c7Val_dmcu'), `+${dmCu.toFixed(3)}\\,\\mathrm{g}`);
+        api.renderTex(hostEl.querySelector('#c7Val_czn'), `${cZn.toFixed(3)}\\,\\mathrm{M}`);
+        api.renderTex(hostEl.querySelector('#c7Val_ccu'), `${cCu.toFixed(3)}\\,\\mathrm{M}`);
       } else if (state.mode === 'faraday') {
         const isZ6 = state.faradayKind === 'z6';
         const z = isZ6 ? 6 : 2;
@@ -485,10 +474,9 @@
         const dtMax = Qmax / I_A; // in seconds
         const dtH = dtMax / 3600;
 
-        statusEq.textContent = `Qmax = ${Qmax.toFixed(0)} C | dt_max = ${dtMax.toFixed(0)} s (${dtH.toFixed(2)} h)`;
-        sliderVal.textContent = `I = ${state.currentMA} mA`;
+        api.renderTex(statusEq, `Q_{\\max} = ${Qmax.toFixed(0)}\\,\\mathrm{C} \\;\\mid\\; \\Delta t_{\\max} = ${dtMax.toFixed(0)}\\,\\mathrm{s}\\;(${dtH.toFixed(2)}\\,\\mathrm{h})`);
+        api.renderTex(sliderVal, `I = ${state.currentMA}\\,\\mathrm{mA}`);
 
-        // Plot x(t) and reactant(t) up to 40,000 s (for z6 scale) or 40,000s normalized in hours [0..40 h] -> better normalized or fixed t in hours [0..20h] vs [0..12h]
         const maxHours = isZ6 ? 20.0 : 12.0;
         const maxMmol = isZ6 ? 90.0 : 22.0;
         const plane = c.createPlane(W, H, { originX: 72, originY: 325, scaleX: isZ6 ? 28 : 46, scaleY: isZ6 ? 3.0 : 12.2 });
@@ -496,7 +484,6 @@
         c.drawAxes(ctx, plane);
 
         const nLim0 = isZ6 ? 90.0 : 20.0; // mmol (Cu2+ or Ag+)
-        const coeff = isZ6 ? 3 : 2;
         const clampedH = Math.min(maxHours, dtH);
 
         // Limiting ion dropping to 0 at dtH
@@ -508,17 +495,17 @@
         if (dtH <= maxHours) {
           c.drawProjections(ctx, plane, clampedH, 0, { color: 'rgba(251,191,36,0.5)', dash: [3, 3] });
           c.drawPoint(ctx, plane, clampedH, 0, { fill: '#fbbf24', radius: 6 });
-          c.drawLabel(ctx, `dt_max=${dtH.toFixed(2)}h`, plane.toPxX(clampedH) + 6, plane.originY - 14, { color: '#fde68a', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$\\Delta t_{\\max}=${dtH.toFixed(2)}\\,\\mathrm{h}$`, plane.toPxX(clampedH) + 6, plane.originY - 14, { color: '#fde68a', font: 'bold 10.5px monospace' });
         }
-        c.drawLabel(ctx, 'n (mmol)', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (heures)', W - 70, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `Lim: n(${isZ6 ? 'Cu2+' : 'Ag+'})`, plane.toPxX(dtH * 0.25), plane.toPxY(nLim0 * 0.78), { color: '#fda4af', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, `Avancement x(t) [z=${coeff}*?]`, plane.toPxX(dtH * 0.35), plane.toPxY(xmax * 420), { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$n\\;(\\mathrm{mmol})$', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{h})$', W - 20, plane.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
+        c.drawLabel(ctx, `المحد: $n(\\mathrm{${isZ6 ? 'Cu^{2+}' : 'Ag^+'}})$`, plane.toPxX(dtH * 0.25), plane.toPxY(nLim0 * 0.78), { color: '#fda4af', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, `التقدم $x(t)\\;(z=${z})$`, plane.toPxX(dtH * 0.35), plane.toPxY(xmax * 420), { color: '#6ee7b7', font: 'bold 10.5px Cairo, sans-serif' });
 
-        hostEl.querySelector('#c7Val_qmax').textContent = `${Qmax.toFixed(0)} C`;
-        hostEl.querySelector('#c7Val_dtmax').textContent = `${dtMax.toFixed(0)} s (${dtH.toFixed(2)}h)`;
-        hostEl.querySelector('#c7Val_nmax').textContent = `${nmaxE.toFixed(3)} mol`;
-        hostEl.querySelector('#c7Val_zmax').textContent = `z=${z} | x=${(xmax * 1000).toFixed(0)} mmol`;
+        api.renderTex(hostEl.querySelector('#c7Val_qmax'), `${Qmax.toFixed(0)}\\,\\mathrm{C}`);
+        api.renderTex(hostEl.querySelector('#c7Val_dtmax'), `${dtMax.toFixed(0)}\\,\\mathrm{s}\\;(${dtH.toFixed(2)}\\,\\mathrm{h})`);
+        api.renderTex(hostEl.querySelector('#c7Val_nmax'), `${nmaxE.toFixed(3)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c7Val_zmax'), `z=${z} \\;\\mid\\; x=${(xmax * 1000).toFixed(0)}\\,\\mathrm{mmol}`);
       } else {
         const nZn = state.m0Zn / 65.4;
         const nCu = 0.020; // 20 mmol fixed Cu2+
@@ -527,10 +514,9 @@
         const Qmax = 2 * xmax * FARADAY;
         const dtMax = Qmax / 0.250; // at I = 250 mA
 
-        statusEq.textContent = `xmax = ${(xmax * 1000).toFixed(1)} mmol | Limitant: ${metalLim ? 'Zn(s)!' : 'Cu2+(aq)!'}`;
-        sliderVal.textContent = `m0(Zn) = ${state.m0Zn.toFixed(2)} g`;
+        api.setMathHtml(statusEq, `$x_{\\max} = ${(xmax * 1000).toFixed(1)}\\,\\mathrm{mmol}$ | المحد: $ ${metalLim ? '\\mathrm{Zn}(s)' : '\\mathrm{Cu^{2+}}(\\mathrm{aq})'}$`);
+        api.renderTex(sliderVal, `m_0(\\mathrm{Zn}) = ${state.m0Zn.toFixed(2)}\\,\\mathrm{g}`);
 
-        const plane = c.createPlane(W, H, { originX: 72, originY: 325, scaleX: 16.5, scaleY: 7.4 }); // x: t (h) [0..32? no max 5h -> scaleX=100]
         const pl = c.createPlane(W, H, { originX: 72, originY: 325, scaleX: 98, scaleY: 6.8 }); // x: t [0..5.5h], y: n(mmol) [0..40]
         c.drawGrid(ctx, pl, { xMin: 0, xMax: 5.5, xStep: 1, yMin: 0, yMax: 40, yStep: 10 });
         c.drawAxes(ctx, pl);
@@ -547,16 +533,16 @@
         c.drawProjections(ctx, pl, dtH, 0, { color: 'rgba(251,191,36,0.55)', dash: [3, 3] });
         c.drawPoint(ctx, pl, dtH, 0, { fill: '#fbbf24', radius: 6 });
 
-        c.drawLabel(ctx, `Zn(s): ${nZnM.toFixed(1)} mmol`, pl.toPxX(0.2), pl.toPxY(Math.min(38, nZnM)) - 10, { color: '#67e8f9', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'Cu2+(aq): 20.0 mmol', pl.toPxX(0.2), pl.toPxY(20) + 14, { color: '#fda4af', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, `Stop (${metalLim ? 'Zn epuise' : 'Cu2+ epuise'})`, pl.toPxX(dtH) + 6, pl.originY - 14, { color: '#fde68a', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'n (mmol)', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (h)', W - 46, pl.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$\\mathrm{Zn}(s): ${nZnM.toFixed(1)}\\,\\mathrm{mmol}$`, pl.toPxX(0.2), pl.toPxY(Math.min(38, nZnM)) - 10, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\mathrm{Cu^{2+}}(\\mathrm{aq}): 20.0\\,\\mathrm{mmol}$', pl.toPxX(0.2), pl.toPxY(20) + 14, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `توقف (${metalLim ? 'نفاذ $\\mathrm{Zn}$' : 'نفاذ $\\mathrm{Cu^{2+}}$'})`, pl.toPxX(dtH) + 6, pl.originY - 14, { color: '#fde68a', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, '$n\\;(\\mathrm{mmol})$', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{h})$', W - 20, pl.originY + 20, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#c7Val_nzn').textContent = `${nZnM.toFixed(1)} mmol`;
-        hostEl.querySelector('#c7Val_lim').textContent = metalLim ? `Zn(s) (${nZnM.toFixed(1)} mmol)` : 'Cu2+(aq) (20.0 mmol)';
-        hostEl.querySelector('#c7Val_lq').textContent = `${Qmax.toFixed(0)} C`;
-        hostEl.querySelector('#c7Val_ldt').textContent = `${dtMax.toFixed(0)} s (${dtH.toFixed(2)}h)`;
+        api.renderTex(hostEl.querySelector('#c7Val_nzn'), `${nZnM.toFixed(1)}\\,\\mathrm{mmol}`);
+        api.renderTex(hostEl.querySelector('#c7Val_lim'), metalLim ? `\\mathrm{Zn}(s)\\;(${nZnM.toFixed(1)}\\,\\mathrm{mmol})` : `\\mathrm{Cu^{2+}}(\\mathrm{aq})\\;(20.0\\,\\mathrm{mmol})`);
+        api.renderTex(hostEl.querySelector('#c7Val_lq'), `${Qmax.toFixed(0)}\\,\\mathrm{C}`);
+        api.renderTex(hostEl.querySelector('#c7Val_ldt'), `${dtMax.toFixed(0)}\\,\\mathrm{s}\\;(${dtH.toFixed(2)}\\,\\mathrm{h})`);
       }
     }
 

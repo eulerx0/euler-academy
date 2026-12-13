@@ -64,7 +64,7 @@ window.EulerAcademy.registerExam('chem-02', `
               <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem2Avancement">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>📊 الشكل (1): تغيّر التقدم $x(t)$ عند درجتي الحرارة $\\theta_1 = 25^\\circ\\text{C}$ و $\\theta_2 = 45^\\circ\\text{C}$</span>
-                  <span class="text-[11px] font-mono text-emerald-400">x_max = 5.0 mmol</span>
+                  <span class="text-[11px] text-emerald-400" dir="ltr">$x_{\\max} = 5.0 \\text{mmol}$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 215" class="w-full h-auto">
@@ -76,7 +76,7 @@ window.EulerAcademy.registerExam('chem-02', `
                     <line x1="72" y1="180" x2="625" y2="180" stroke="#475569" stroke-width="1.6" marker-end="url(#arrChEx1)"/>
                     <line x1="80" y1="190" x2="80" y2="24" stroke="#475569" stroke-width="1.6" marker-end="url(#arrChEx1)"/>
                     <text x="638" y="184" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">t(min)</text>
-                    <text x="52" y="28" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">x(mmol)</text>
+                    <foreignObject x="12" y="14.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="x(\\text{mmol})"></div></foreignObject>
 
                     <!-- Asymptote x_max = 5.0 at y = 45 (scale: 27px per mmol -> 5 mmol = 135px; y=180-135=45) -->
                     <line x1="80" y1="45" x2="610" y2="45" stroke="#34d399" stroke-width="1.3" stroke-dasharray="5,4"/>
@@ -86,13 +86,13 @@ window.EulerAcademy.registerExam('chem-02', `
 
                     <!-- Curve (2) faster (45 C): t_1/2 = 4.0 min (10 min = 180px -> 1 min = 18px; x=80 + 18*t) -->
                     <path d="M 80 180 C 120 112, 165 62, 235 48 C 330 45, 480 45, 600 45" fill="none" stroke="#fbbf24" stroke-width="2.6"/>
-                    <text x="240" y="36" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Courbe (B)</text>
+                    <foreignObject x="189.5" y="22.4" width="101.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Courbe} (B)"></div></foreignObject>
 
                     <!-- Curve (1) ref (25 C): tangent at t=0 passes (0,0) -> (12.5 min, 5.0 mmol) => x = 80 + 18*12.5 = 305 -->
                     <path d="M 80 180 C 155 130, 240 82, 340 58 C 430 48, 520 46, 600 45" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
                     <line x1="80" y1="180" x2="305" y2="45" stroke="#fb7185" stroke-width="1.6" stroke-dasharray="5,4"/>
                     <circle cx="305" cy="45" r="3.5" fill="#fb7185"/>
-                    <text x="360" y="84" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Courbe (A)</text>
+                    <foreignObject x="309.5" y="70.4" width="101.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Courbe} (A)"></div></foreignObject>
                     <text x="305" y="198" fill="#fda4af" font-size="10" font-family="monospace" text-anchor="middle">12.5</text>
                     <line x1="305" y1="45" x2="305" y2="180" stroke="#475569" stroke-width="1" stroke-dasharray="2,3"/>
                   </svg>
@@ -122,7 +122,7 @@ window.EulerAcademy.registerExam('chem-02', `
               <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem2Pressure">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>📈 الشكل (2): منحنى الضغط $P(t)$ داخل الحوجلة المغلقة ($P_0 = 1000\\text{ hPa}$)</span>
-                  <span class="text-[11px] font-mono text-purple-300">P_max = 1312 hPa  •  Tangente en t = 0</span>
+                  <span class="text-[11px] text-purple-300" dir="ltr">$P_{max} = 1312 hPa \\;\\bullet\\; \\text{Tangente en} t = 0$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 600 185" class="w-full h-auto">
@@ -134,7 +134,7 @@ window.EulerAcademy.registerExam('chem-02', `
                     <line x1="76" y1="154" x2="555" y2="154" stroke="#475569" stroke-width="1.6" marker-end="url(#arrChEx2)"/>
                     <line x1="84" y1="164" x2="84" y2="20" stroke="#475569" stroke-width="1.6" marker-end="url(#arrChEx2)"/>
                     <text x="562" y="158" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">t(min)</text>
-                    <text x="52" y="24" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">P(hPa)</text>
+                    <foreignObject x="12" y="10.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.08px;font-weight:700;" data-svg-math="P(hPa)"></div></foreignObject>
 
                     <!-- P0 = 1000 hPa at y = 148, P_max = 1312 hPa at y = 40 (span = 108px) -->
                     <text x="76" y="152" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="end">1000</text>

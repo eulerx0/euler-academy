@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardInclinedPlaneForcesProjection">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📐 جرد وإسقاط القوى ($\\vec{P}, \\vec{R}_N, \\vec{f}, \\vec{R}$) على المستوى المائل بزاوية $\\alpha$ ومقارنة مخطط السرعة $v(t)$</span>
-                      <span class="text-[11px] font-mono text-amber-400">m.ax = m.g.sin(alpha) - f | tan(phi) = f / RN</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$m.ax = m.g.\\sin (\\alpha ) - f \\;\\mid\\; \\tan (\\phi ) = f / RN$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -59,12 +59,12 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax2', `
 
                         <!-- Left Panel: Inclined Plane Free Body Diagram -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Bilan des forces &amp; Projection (alpha)</text>
+                        <foreignObject x="37.5" y="16.8" width="269.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Bilan} des \\text{forces} \\&amp; \\text{Projection} (\\alpha )"></div></foreignObject>
 
                         <!-- Inclined Ramp Triangle (46,89) -> (304,204) -> (46,204) -->
                         <polygon points="46,89 304,204 46,204" fill="rgba(51,65,85,0.28)" stroke="#475569" stroke-width="1.5"/>
-                        <text x="242" y="197" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace">alpha</text>
-                        <text x="310" y="196" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace">x</text>
+                        <foreignObject x="242" y="186.1" width="55.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="\\alpha"></div></foreignObject>
+                        <foreignObject x="310" y="185.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
 
                         <!-- Block (S) -->
                         <polygon points="150.1,135.4 188.5,152.5 199.1,128.8 160.7,111.7" fill="rgba(34,211,238,0.18)" stroke="#22d3ee" stroke-width="1.6"/>
@@ -84,22 +84,22 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax2', `
                         <!-- Px arrow parallel down-slope -->
                         <line x1="175.0" y1="131.2" x2="215.0" y2="149.0" stroke="#22d3ee" stroke-width="1.8" stroke-dasharray="4,2" marker-end="url(#arrP10Ax2C)"/>
 
-                        <text x="183" y="188" fill="#d8b4fe" font-size="8.6" font-weight="bold" font-family="monospace">P</text>
+                        <foreignObject x="183" y="177.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:8.26px;font-weight:700;" data-svg-math="P"></div></foreignObject>
                         <text x="150" y="167" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="end">Py</text>
                         <text x="200" y="88" fill="#6ee7b7" font-size="8.6" font-weight="bold" font-family="monospace">RN</text>
-                        <text x="136" y="114" fill="#fda4af" font-size="8.6" font-weight="bold" font-family="monospace" text-anchor="end">f</text>
-                        <text x="160" y="65" fill="#fde68a" font-size="8.6" font-weight="bold" font-family="monospace" text-anchor="middle">R (phi)</text>
-                        <text x="220" y="148" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace">Px=mg.sin</text>
-                        <text x="172" y="222" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">f toujours opposee a v | RN = m.g.cos(alpha)</text>
+                        <foreignObject x="86" y="103.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:8.26px;font-weight:700;" data-svg-math="f"></div></foreignObject>
+                        <foreignObject x="120" y="54.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.26px;font-weight:700;" data-svg-math="R (\\phi )"></div></foreignObject>
+                        <foreignObject x="220" y="137.8" width="75.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="Px=mg.\\sin"></div></foreignObject>
+                        <foreignObject x="40.5" y="211.8" width="263.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="f \\text{toujours opposee} a v \\;\\mid\\; RN = m.g.\\cos (\\alpha )"></div></foreignObject>
 
                         <!-- Right Panel: v(t) Graph With vs Without Friction -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="29" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Graphe v(t) : Pente a = dv/dt &amp; Aire d</text>
+                        <foreignObject x="370.5" y="16.8" width="275.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Graphe} v(t) : \\text{Pente} a = dv/dt \\&amp; \\text{Aire} d"></div></foreignObject>
 
                         <line x1="378" y1="192" x2="646" y2="192" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP10Ax2C)"/>
                         <line x1="388" y1="204" x2="388" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP10Ax2C)"/>
                         <text x="646" y="206" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">t(s)</text>
-                        <text x="382" y="48" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">v</text>
+                        <foreignObject x="332" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="v"></div></foreignObject>
 
                         <!-- Shaded distance area under friction line -->
                         <polygon points="388,192 598,96 598,192" fill="rgba(52,211,153,0.16)" stroke="none"/>
@@ -109,11 +109,11 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax2', `
                         <line x1="388" y1="192" x2="618" y2="87" stroke="#34d399" stroke-width="2.4"/>
                         <line x1="598" y1="96" x2="598" y2="192" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
 
-                        <text x="506" y="75" fill="#67e8f9" font-size="8.3" font-weight="bold" font-family="monospace">Sans frottement (f=0)</text>
+                        <foreignObject x="506" y="64.1" width="145.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.97px;font-weight:700;" data-svg-math="\\text{Sans frottement} (f=0)"></div></foreignObject>
                         <text x="515" y="114" fill="#6ee7b7" font-size="8.3" font-weight="bold" font-family="monospace">Avec frottement f</text>
-                        <text x="540" y="168" fill="#a7f3d0" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Aire = Distance d</text>
+                        <foreignObject x="477.5" y="157.1" width="125.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Aire} = \\text{Distance} d"></div></foreignObject>
                         <text x="598" y="206" fill="#cbd5e1" font-size="8.3" font-family="monospace" text-anchor="middle">t1</text>
-                        <text x="508" y="222" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">a = (v2 - v1)/(t2 - t1) = g.sin(alpha) - f/m</text>
+                        <foreignObject x="376.5" y="211.8" width="263.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="a = (v_{2} - v_{1})/(t_{2} - t_{1}) = g.\\sin (\\alpha ) - f/m"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

@@ -92,7 +92,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardReciprocalDeriv">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 التأويل الهندسي لصيغة $(f^{-1})'(y_0) = \\frac{1}{f'(x_0)}$ بالتناظر المحوري حول $y = x$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Slope m &harr; Slope 1/m</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Slope} m \\&harr; \\text{Slope} 1/m$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -113,24 +113,24 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax2', `
                         <!-- Coordinate Axes -->
                         <line x1="75" y1="205" x2="75" y2="18" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrRecipAx)"/>
                         <line x1="55" y1="190" x2="355" y2="190" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrRecipAx)"/>
-                        <text x="64" y="24" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="end">y</text>
-                        <text x="364" y="194" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="start">x</text>
+                        <foreignObject x="14" y="9.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;" data-svg-math="y"></div></foreignObject>
+                        <foreignObject x="364" y="179.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.56px;" data-svg-math="x"></div></foreignObject>
 
                         <!-- Bisector y = x -->
                         <line x1="65" y1="200" x2="255" y2="10" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="5,4"/>
-                        <text x="262" y="24" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">y = x</text>
+                        <foreignObject x="262" y="9.7" width="63.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fbbf24;font-size:10.56px;font-weight:700;" data-svg-math="y = x"></div></foreignObject>
 
                         <!-- Curve f (upper-left convex climb) and point A(115, 112) -->
                         <path d="M 75 182 Q 105 110 165 44" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
                         <line x1="88" y1="162" x2="152" y2="52" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="3,2"/>
                         <circle cx="116" cy="112" r="4.5" fill="#22d3ee"/>
-                        <text x="98" y="102" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">A(x0, y0)</text>
+                        <foreignObject x="5" y="87.7" width="93.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="A(x_{0}, y_{0})"></div></foreignObject>
 
                         <!-- Symmetric Curve f^-1 and point A'(153, 149) -->
                         <path d="M 83 190 Q 155 160 221 100" fill="none" stroke="#34d399" stroke-width="2.5"/>
                         <line x1="103" y1="178" x2="213" y2="114" stroke="#6ee7b7" stroke-width="1.5" stroke-dasharray="3,2"/>
                         <circle cx="153" cy="149" r="4.5" fill="#34d399"/>
-                        <text x="166" y="164" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">A'(y0, x0)</text>
+                        <foreignObject x="166" y="149.7" width="101.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="A'(y_{0}, x_{0})"></div></foreignObject>
 
                         <!-- Symmetry tie segment -->
                         <line x1="116" y1="112" x2="153" y2="149" stroke="#64748b" stroke-width="1" stroke-dasharray="2,3"/>
@@ -139,11 +139,11 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax2', `
                         <rect x="392" y="28" width="268" height="170" rx="12" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.4"/>
                         <text x="526" y="54" fill="#f8fafc" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">Bilan Geometrique Crucial</text>
                         <line x1="412" y1="66" x2="640" y2="66" stroke="#334155" stroke-width="1"/>
-                        <text x="526" y="92" fill="#67e8f9" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">T en A : pente m = f'(x0)</text>
-                        <text x="526" y="118" fill="#6ee7b7" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">T' en A' : pente 1 / f'(x0)</text>
+                        <foreignObject x="413" y="77" width="226.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.04px;font-weight:700;" data-svg-math="T \\text{en} A : \\text{pente} m = f'(x_{0})"></div></foreignObject>
+                        <foreignObject x="405.5" y="103" width="241.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:11.04px;font-weight:700;" data-svg-math="T' \\text{en} A' : \\text{pente} 1 / f'(x_{0})"></div></foreignObject>
                         <line x1="412" y1="134" x2="640" y2="134" stroke="#334155" stroke-width="1"/>
-                        <text x="526" y="158" fill="#fda4af" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Si f'(x0) = 0 (horizontale)</text>
-                        <text x="526" y="178" fill="#fda4af" font-size="11" font-family="monospace" text-anchor="middle">-&gt; C_(f^-1) verticale en y0 !</text>
+                        <foreignObject x="410" y="143.7" width="232.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Si} f'(x_{0}) = 0 (\\text{horizontale})"></div></foreignObject>
+                        <foreignObject x="402.5" y="163.7" width="247.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;" data-svg-math="\\to C_(f^{-1}) \\text{verticale en} y_{0} !"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

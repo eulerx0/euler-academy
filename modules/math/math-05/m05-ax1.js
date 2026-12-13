@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardLnPropertiesAndSign">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 منحنى $\\ln$ وتقعره ومجالا الإشارة ($]0,1[$ مقابل $]1,+\\infty[$) والمماس في $A(1,0)$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">ln(1)=0, ln(e)=1, ln(x) &lt;= x-1</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\ln (1)=0, \\ln (e)=1, \\ln (x) \\le x-1$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -51,20 +51,20 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax1', `
                         <!-- Axes -->
                         <line x1="40" y1="138" x2="380" y2="138" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM5Ax1)"/>
                         <line x1="76" y1="212" x2="76" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM5Ax1)"/>
-                        <text x="384" y="142" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace">x</text>
-                        <text x="66" y="28" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="384" y="128.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="16" y="14.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Shaded Zone ]0, 1[: ln(x) < 0 -->
                         <rect x="76" y="138" width="60" height="68" fill="rgba(244,63,94,0.10)"/>
-                        <text x="106" y="198" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">ln &lt; 0</text>
+                        <foreignObject x="66" y="185.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\ln \\lt 0"></div></foreignObject>
 
                         <!-- Shaded Zone ]1, +inf[: ln(x) > 0 -->
                         <rect x="136" y="42" width="234" height="96" fill="rgba(52,211,153,0.06)"/>
-                        <text x="295" y="126" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">ln &gt; 0 sur ]1,+inf[</text>
+                        <foreignObject x="218.5" y="113.8" width="153.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="\\ln \\gt 0 \\text{sur} ]1,+\\infty ["></div></foreignObject>
 
                         <!-- Tangent line y = x - 1 passing through (1,0) at (136, 138) with slope = 1 (scale 60px per unit) -->
                         <line x1="88" y1="186" x2="232" y2="42" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="4,3"/>
-                        <text x="236" y="46" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace">(T): y = x - 1</text>
+                        <foreignObject x="236" y="33.8" width="116.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="(T): y = x - 1"></div></foreignObject>
 
                         <!-- ln(x) curve (scale: x=0->76, 1 unit = 60px; y=0->138, 1 unit = 45px) -->
                         <!-- Points: (0.25, -1.39)->(91, 200), (0.37, -1)->(98, 183), (1, 0)->(136, 138), (2.72, 1)->(239, 93), (4.5, 1.50)->(346, 70) -->
@@ -77,21 +77,21 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax1', `
                         <line x1="239" y1="93" x2="239" y2="138" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <line x1="76" y1="93" x2="239" y2="93" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <circle cx="239" cy="93" r="4.5" fill="#34d399"/>
-                        <text x="239" y="153" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">e</text>
+                        <foreignObject x="199" y="140.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="e"></div></foreignObject>
                         <text x="66" y="96" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">1</text>
-                        <text x="252" y="90" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace">C_ln</text>
+                        <foreignObject x="252" y="77.1" width="53.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="C_{ln}"></div></foreignObject>
 
                         <!-- Right Panel: Protocol for solving equations & inequations -->
                         <rect x="414" y="12" width="254" height="210" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                         <text x="541" y="36" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Protocole Resolution</text>
                         <line x1="428" y1="48" x2="654" y2="48" stroke="#334155" stroke-width="1"/>
                         <text x="541" y="72" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1. Domaine DE AVANT tout !</text>
-                        <text x="541" y="94" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">(Chaque arg dans ln(...) &gt; 0)</text>
+                        <foreignObject x="432.5" y="81.8" width="217.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="(\\text{Chaque} arg \\text{dans} \\ln (...) \\gt 0)"></div></foreignObject>
                         <line x1="428" y1="108" x2="654" y2="108" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="130" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">2. Reduire a ln(A) = ln(B)</text>
-                        <text x="541" y="150" fill="#6ee7b7" font-size="9.5" font-family="monospace" text-anchor="middle">ou X = ln(x) (2nd degre)</text>
+                        <foreignObject x="437.5" y="117.1" width="207.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="2. \\text{Reduire} a \\ln (A) = \\ln (B)"></div></foreignObject>
+                        <foreignObject x="448.5" y="137.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;" data-svg-math="\\text{ou} X = \\ln (x) (2nd \\text{degre})"></div></foreignObject>
                         <line x1="428" y1="164" x2="654" y2="164" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="186" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">3. S = Sol_algebriques inter DE</text>
+                        <foreignObject x="420.5" y="173.1" width="241.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="3. S = Sol_{algebriques} \\text{inter DE}"></div></foreignObject>
                         <text x="541" y="206" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Jamais oublier l'intersection!</text>
                       </svg>
                     </div>

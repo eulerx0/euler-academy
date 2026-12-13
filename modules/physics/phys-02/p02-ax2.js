@@ -42,7 +42,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardPhaseComparison">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚖️ موقع النقطتين $M_2$ ($d = \\lambda$) و $M_3$ ($d = \\frac{\\lambda}{2}$) بالنسبة للنقطة $M_1$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">En phase (k*lambda) vs Opposition ((2k+1)*lambda/2)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{En phase} (k \\cdot \\lambda ) \\text{vs Opposition} ((2k+1) \\cdot \\lambda /2)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -51,11 +51,11 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax2', `
                           <span class="flex items-center gap-1.5 text-emerald-300"><span class="inline-block w-3 h-3 rounded-full bg-emerald-500/40 border border-emerald-400"></span> $M_2$: توافق مع $M_1$ ($d=\\lambda$)</span>
                           <span class="flex items-center gap-1.5 text-rose-300"><span class="inline-block w-3 h-3 rounded-full bg-rose-500/40 border border-rose-400"></span> $M_3$: تعاكس مع $M_1$ ($d=\\lambda/2$)</span>
                         </div>
-                        <span class="text-slate-400 font-mono">tau = d / v</span>
+                        <span class="text-slate-400 font-mono">$\\tau = \\frac{d}{v}$</span>
                       </div>
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 250" class="w-full h-auto">
                         <!-- Top: Spatial Snapshot y(x) -->
-                        <text x="20" y="18" fill="#cbd5e1" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="start">A) Sur la corde y(x) a l'instant t1 :</text>
+                        <foreignObject x="20" y="3" width="315.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:11.04px;font-weight:700;" data-svg-math="A) \\text{Sur la corde} y(x) a l'instant t_{1} :"></div></foreignObject>
                         <line x1="40" y1="94" x2="640" y2="94" stroke="#334155" stroke-width="1.3"/>
                         <!-- Cosine wave: lambda = 220px. Peak1 at x=120, Trough1 at x=230, Peak2 at x=340, Trough2 at x=450, Peak3 at x=560 -->
                         <path d="M 65 94 C 85 60, 102 60, 120 60 C 156 60, 194 128, 230 128 C 266 128, 304 60, 340 60 C 376 60, 414 128, 450 128 C 486 128, 524 60, 560 60 C 578 60, 594 76, 615 94" fill="none" stroke="#94a3b8" stroke-width="2.2"/>
@@ -64,10 +64,10 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax2', `
                         <text x="120" y="48" fill="#22d3ee" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">M1</text>
 
                         <circle cx="230" cy="128" r="5" fill="#fb7185"/>
-                        <text x="230" y="144" fill="#fb7185" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">M3 (d=lambda/2)</text>
+                        <foreignObject x="159" y="129.7" width="142.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fb7185;font-size:10.56px;font-weight:700;" data-svg-math="M3 (d=\\lambda /2)"></div></foreignObject>
 
                         <circle cx="340" cy="60" r="5" fill="#34d399"/>
-                        <text x="340" y="48" fill="#34d399" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">M2 (d=lambda)</text>
+                        <foreignObject x="276.5" y="33.7" width="127.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:10.56px;font-weight:700;" data-svg-math="M2 (d=\\lambda )"></div></foreignObject>
 
                         <!-- Bottom: Dual Temporal Oscilloscope traces -->
                         <rect x="20" y="158" width="308" height="82" rx="10" fill="rgba(52,211,153,0.06)" stroke="#1e293b" stroke-width="1.2"/>

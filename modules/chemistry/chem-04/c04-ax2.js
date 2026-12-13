@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardConductometryEquilibrium">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 تغيّر $\\tau$ بدلالة التركيز البدئي $C$ لقيمتين $K_1 \\gt K_2$ وسلسلة تحويل الوحدات في قياس الموصلية</span>
-                      <span class="text-[11px] font-mono text-amber-400">tau^2/(1-tau) = K / C</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\tau ^{2}/(1-\\tau ) = K / C$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,12 +47,12 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax2', `
 
                         <!-- Left Panel: tau vs C for K1 > K2 -->
                         <rect x="12" y="14" width="388" height="212" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="206" y="34" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Influence de K et C sur tau</text>
+                        <foreignObject x="90" y="19.7" width="232.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Influence de} K \\text{et} C \\text{sur} \\tau"></div></foreignObject>
 
                         <line x1="56" y1="196" x2="380" y2="196" stroke="#475569" stroke-width="1.6" marker-end="url(#arrC4Cond)"/>
                         <line x1="66" y1="208" x2="66" y2="50" stroke="#475569" stroke-width="1.6" marker-end="url(#arrC4Cond)"/>
-                        <text x="382" y="212" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">C (mol/L)</text>
-                        <text x="58" y="56" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">tau</text>
+                        <foreignObject x="292" y="198.4" width="90.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="C (mol/L)"></div></foreignObject>
+                        <foreignObject x="8" y="42.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
 
                         <!-- tau = 1 dashed asymptote -->
                         <line x1="66" y1="68" x2="368" y2="68" stroke="#475569" stroke-width="1" stroke-dasharray="4,3"/>
@@ -60,11 +60,11 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax2', `
 
                         <!-- Curve K1 (larger K -> higher tau) -->
                         <path d="M 76 74 Q 130 108 210 132 T 366 154" fill="none" stroke="#22d3ee" stroke-width="2.8"/>
-                        <text x="275" y="128" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace">Acide 1 (K1 grand)</text>
+                        <foreignObject x="275" y="114.4" width="155.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Acide} 1 (K_{1} \\text{grand})"></div></foreignObject>
 
                         <!-- Curve K2 (smaller K -> lower tau) -->
                         <path d="M 76 108 Q 135 152 225 170 T 366 182" fill="none" stroke="#fbbf24" stroke-width="2.6" stroke-dasharray="5,3"/>
-                        <text x="255" y="166" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace">Acide 2 (K2 petit)</text>
+                        <foreignObject x="255" y="152.4" width="155.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Acide} 2 (K_{2} \\text{petit})"></div></foreignObject>
 
                         <!-- Vertical slice at same C0 -->
                         <line x1="168" y1="68" x2="168" y2="196" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
@@ -78,18 +78,18 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax2', `
                         <line x1="428" y1="50" x2="654" y2="50" stroke="#334155" stroke-width="1"/>
 
                         <rect x="434" y="60" width="214" height="26" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38bdf8" stroke-width="1"/>
-                        <text x="541" y="77" fill="#bae6fd" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1. G = k * sigma =&gt; sigma (S/m)</text>
+                        <foreignObject x="420.5" y="64.1" width="241.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#bae6fd;font-size:9.6px;font-weight:700;" data-svg-math="1. G = k \\cdot \\sigma \\implies \\sigma (S/m)"></div></foreignObject>
 
                         <rect x="434" y="96" width="214" height="26" rx="6" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="1"/>
-                        <text x="541" y="113" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">2. [X] = sigma / sum(lambda_i) mol/m3</text>
+                        <foreignObject x="404" y="96.7" width="274.0" height="24" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9px;font-weight:700;" data-svg-math="2. [X] = \\sigma / \\sum (\\text{lambda}_i) mol/m_{3}"></div></foreignObject>
 
                         <rect x="434" y="132" width="214" height="26" rx="6" fill="rgba(244,63,94,0.14)" stroke="#f43f5e" stroke-width="1.2"/>
-                        <text x="541" y="149" fill="#fecdd3" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">3. Convertir x 10^-3 =&gt; mol/L !</text>
+                        <foreignObject x="420.5" y="136.1" width="241.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fecdd3;font-size:9.6px;font-weight:700;" data-svg-math="3. \\text{Convertir} x 10^{-3} \\implies mol/L !"></div></foreignObject>
 
                         <rect x="434" y="168" width="214" height="26" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1"/>
-                        <text x="541" y="185" fill="#bbf7d0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">4. Calculer tau puis K = Qr,eq</text>
+                        <foreignObject x="424" y="172.1" width="234.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#bbf7d0;font-size:9.6px;font-weight:700;" data-svg-math="4. \\text{Calculer} \\tau \\text{puis} K = Q_{r,\\text{éq}}"></div></foreignObject>
 
-                        <text x="541" y="216" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">1 mS.m^2/mol = 10^-3 S.m^2/mol</text>
+                        <foreignObject x="429" y="203.8" width="224.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="1 mS.m^{2}/mol = 10^{-3} S.m^{2}/mol"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

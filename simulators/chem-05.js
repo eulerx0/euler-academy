@@ -13,48 +13,55 @@
   const MODES_META = [
     { id: 'ke-neutral', label: '1. الجداء $K_e(T)$ والحياد الحراري', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
     { id: 'predominance', label: '2. الهيمنة والتوزيع المئوي $\\%$', activeCls: 'bg-emerald-500 text-slate-950 shadow' },
-    { id: 'titration', label: '3. المعايرة $pH$-مترية والكاشف', activeCls: 'bg-amber-500 text-slate-950 shadow' },
-    { id: 'k-pairs', label: '4. ثابتة التوازن $K = 10^{\\Delta pK_A}$', activeCls: 'bg-purple-500 text-slate-950 shadow' }
+    { id: 'titration', label: '3. المعايرة $\\mathrm{pH}$-مترية والكاشف', activeCls: 'bg-amber-500 text-slate-950 shadow' },
+    { id: 'k-pairs', label: '4. ثابتة التوازن $K = 10^{\\Delta \\mathrm{p}K_A}$', activeCls: 'bg-purple-500 text-slate-950 shadow' }
   ];
 
   const PAIR_PRESETS = [
-    { id: 'hcooh', labelAr: 'الميثانويك ($pK_A = 3.75$)', labelFr: 'HCOOH / HCOO-', pKa: 3.75, col: '#22d3ee' },
-    { id: 'ch3cooh', labelAr: 'الإيثانويك ($pK_A = 4.75$)', labelFr: 'CH3COOH / CH3COO-', pKa: 4.75, col: '#34d399' },
-    { id: 'nh4', labelAr: 'الأمونيوم ($pK_A = 9.20$)', labelFr: 'NH4+ / NH3', pKa: 9.20, col: '#fbbf24' }
+    { id: 'hcooh', labelAr: 'الميثانويك ($\\mathrm{p}K_A = 3.75$)', labelTex: '\\mathrm{HCOOH / HCOO^-}', pKa: 3.75, col: '#22d3ee' },
+    { id: 'ch3cooh', labelAr: 'الإيثانويك ($\\mathrm{p}K_A = 4.75$)', labelTex: '\\mathrm{CH_3COOH / CH_3COO^-}', pKa: 4.75, col: '#34d399' },
+    { id: 'nh4', labelAr: 'الأمونيوم ($\\mathrm{p}K_A = 9.20$)', labelTex: '\\mathrm{NH_4^+ / NH_3}', pKa: 9.20, col: '#fbbf24' }
   ];
 
   const INDICATORS = [
-    { id: 'mr', nameAr: 'أحمر الميثيل ($4.2 - 6.2$)', nameFr: 'Rouge de methyle [4.2 - 6.2]', min: 4.2, max: 6.2, col: 'rgba(244,63,94,0.20)', stroke: '#fb7185' },
-    { id: 'bbt', nameAr: 'أزرق البروموتيمول ($6.0 - 7.6$)', nameFr: 'Bleu de bromothymol [6.0 - 7.6]', min: 6.0, max: 7.6, col: 'rgba(56,189,248,0.20)', stroke: '#38bdf8' },
-    { id: 'pp', nameAr: 'الفينول فتالئين ($8.2 - 10.0$)', nameFr: 'Phenolphtaleine [8.2 - 10.0]', min: 8.2, max: 10.0, col: 'rgba(192,132,252,0.22)', stroke: '#c084fc' }
+    { id: 'mr', nameAr: 'أحمر الميثيل ($4.2 - 6.2$)', nameCanvas: 'أحمر الميثيل $[4.2 - 6.2]$', min: 4.2, max: 6.2, col: 'rgba(244,63,94,0.20)', stroke: '#fb7185' },
+    { id: 'bbt', nameAr: 'أزرق البروموتيمول ($6.0 - 7.6$)', nameCanvas: 'أزرق البروموتيمول $[6.0 - 7.6]$', min: 6.0, max: 7.6, col: 'rgba(56,189,248,0.20)', stroke: '#38bdf8' },
+    { id: 'pp', nameAr: 'الفينول فتالئين ($8.2 - 10.0$)', nameCanvas: 'الفينول فتالئين $[8.2 - 10.0]$', min: 8.2, max: 10.0, col: 'rgba(192,132,252,0.22)', stroke: '#c084fc' }
   ];
 
   const RX_PRESETS = [
     {
       id: 'total',
-      btnText: '$\\text{HCOOH} + \\text{NH}_3$',
-      eqFr: 'HCOOH + NH3 <=> HCOO- + NH4+',
+      btnText: '$\\mathrm{HCOOH} + \\mathrm{NH_3}$',
+      eqTex: '\\mathrm{HCOOH} + \\mathrm{NH_3} \\rightleftharpoons \\mathrm{HCOO^-} + \\mathrm{NH_4^+}',
       pKa1: 3.75,
       pKa2: 9.20,
-      noteAr: 'حمض أقوى مع قاعدة أقوى ($\\Delta pK_A = +5.45$)'
+      noteAr: 'حمض أقوى مع قاعدة أقوى ($\\Delta \\mathrm{p}K_A = +5.45$)'
     },
     {
       id: 'limited',
-      btnText: '$\\text{CH}_3\\text{COOH} + \\text{HCOO}^-$',
-      eqFr: 'CH3COOH + HCOO- <=> CH3COO- + HCOOH',
+      btnText: '$\\mathrm{CH_3COOH} + \\mathrm{HCOO^-}$',
+      eqTex: '\\mathrm{CH_3COOH} + \\mathrm{HCOO^-} \\rightleftharpoons \\mathrm{CH_3COO^-} + \\mathrm{HCOOH}',
       pKa1: 4.75,
       pKa2: 3.75,
-      noteAr: 'تفاعل محدود يرجح المنحى المعاكس ($\\Delta pK_A = -1.00$)'
+      noteAr: 'تفاعل محدود يرجح المنحى المعاكس ($\\Delta \\mathrm{p}K_A = -1.00$)'
     },
     {
       id: 'ho',
-      btnText: '$\\text{C}_6\\text{H}_5\\text{COOH} + \\text{HO}^-$',
-      eqFr: 'C6H5COOH + HO- -> C6H5COO- + H2O',
+      btnText: '$\\mathrm{C_6H_5COOH} + \\mathrm{HO^-}$',
+      eqTex: '\\mathrm{C_6H_5COOH} + \\mathrm{HO^-} \\longrightarrow \\mathrm{C_6H_5COO^-} + \\mathrm{H_2O}',
       pKa1: 4.20,
       pKa2: 14.00,
       noteAr: 'تفاعل معايرة كلي ($K = K_A / K_e = 6.31\\times 10^9$)'
     }
   ];
+
+  function fmtSciTex(val, dec = 2) {
+    if (!val) return '0';
+    const exp = Math.floor(Math.log10(Math.abs(val)));
+    const mant = val / Math.pow(10, exp);
+    return `${mant.toFixed(dec)}\\times 10^{${exp}}`;
+  }
 
   // Smooth experimental interpolation of pKe(T) between 0 C and 80 C
   function pKeAtTemp(tempC) {
@@ -147,7 +154,7 @@
               <span class="text-xs text-slate-400 font-mono">Laboratoire Acide-Base &amp; Titrage pH-métrique (4 Modes)</span>
             </div>
             <h3 class="text-xl sm:text-2xl font-extrabold text-white">
-              محاكي الجداء $K_e(T)$، مخططا الهيمنة والتوزيع المئوي $\\%$، والمعايرة $pH$-مترية
+              محاكي الجداء $K_e(T)$، مخططا الهيمنة والتوزيع المئوي $\\%$، والمعايرة $\\mathrm{pH}$-مترية
             </h3>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -178,13 +185,13 @@
                   <button type="button" id="c5PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل التطور</button>
                   <button type="button" id="c5ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c5StatusEq" class="text-xs font-mono text-cyan-300" dir="ltr">T = 25 C | pKe/2 = 7.00</span>
+                <span id="c5StatusEq" class="text-xs font-bold text-cyan-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c5SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c5SliderVal" class="font-mono text-amber-300 font-bold" dir="ltr"></span>
+                  <span id="c5SliderVal" class="text-amber-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c5Slider" min="0" max="80" step="1" value="25" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -272,100 +279,100 @@
       if (state.mode === 'ke-neutral') {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">$pH$ العينة المقاس:</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">$\\mathrm{pH}$ العينة المقاس:</span>
           ${[6.40, 6.80, 7.00, 7.30].map((v) => `
-            <button type="button" data-c5-ph="${v.toFixed(2)}" class="px-3 py-1.5 rounded-xl text-xs font-bold ${Math.abs(state.samplePH - v) < 0.05 ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$pH = ${v.toFixed(2)}$</button>
+            <button type="button" data-c5-ph="${v.toFixed(2)}" class="px-3 py-1.5 rounded-xl text-xs font-bold ${Math.abs(state.samplePH - v) < 0.05 ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\mathrm{pH} = ${v.toFixed(2)}$</button>
           `).join('')}
         `;
         legend.innerHTML = `
-          <span>أثر درجة الحرارة $T$ على $K_e(T)$ وعتبة الحياد $pH_{\\text{neutre}} = \\frac{pK_e}{2}$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">pKe = -log(Ke)</span>
+          <span>أثر درجة الحرارة $T$ على $K_e(T)$ وعتبة الحياد $\\mathrm{pH}_{\\mathrm{neutre}} = \\frac{\\mathrm{p}K_e}{2}$</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$\\mathrm{p}K_e = -\\log(K_e)$</span>
         `;
-        sliderLabel.innerHTML = 'درجة الحرارة $T$ ($^\\circ\\text{C}$):';
+        sliderLabel.innerHTML = 'درجة الحرارة $T$ ($^\\circ\\mathrm{C}$):';
         metricsGrid.innerHTML = [
-          metricCard('الجداء الأيوني $K_e(T)$:', 'c5Val_Ke', '1.00e-14', 'text-cyan-300'),
-          metricCard('$pK_e$ وعتبة الحياد $\\frac{pK_e}{2}$:', 'c5Val_pKe', '14.00 | 7.00', 'text-amber-300'),
-          metricCard('$[\\text{H}_3\\text{O}^+]$ و $[\\text{HO}^-]$ ($\\text{mol/L}$):', 'c5Val_ions', '1.58e-7 | 6.31e-8', 'text-emerald-300'),
+          metricCard('الجداء الأيوني $K_e(T)$:', 'c5Val_Ke', '$1.00\\times 10^{-14}$', 'text-cyan-300'),
+          metricCard('$\\mathrm{p}K_e$ وعتبة الحياد $\\frac{\\mathrm{p}K_e}{2}$:', 'c5Val_pKe', '$14.00 \\mid 7.00$', 'text-amber-300'),
+          metricCard('$[\\mathrm{H_3O^+}]$ و $[\\mathrm{HO^-}]$ ($\\mathrm{mol/L}$):', 'c5Val_ions', '$1.58\\times 10^{-7} \\mid 6.31\\times 10^{-8}$', 'text-emerald-300'),
           metricCard('طبيعة المحلول عند $T$:', 'c5Val_nat', 'حمضي', 'text-rose-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2">
-            <span>🔥</span> <span>راقب عينة $pH = 6.80$: عند $25^\\circ\\text{C}$ هي <b>حمضية</b> ($6.80 \\lt 7.00$)، وعند $60^\\circ\\text{C}$ تنقلب <b>قاعدية</b> ($6.80 \\gt 6.51$)!</span>
+            <span>🔥</span> <span>راقب عينة $\\mathrm{pH} = 6.80$: عند $25^\\circ\\mathrm{C}$ هي <b>حمضية</b> ($6.80 \\lt 7.00$)، وعند $60^\\circ\\mathrm{C}$ تنقلب <b>قاعدية</b> ($6.80 \\gt 6.51$)!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>القاعدة الحرارية للحياد (معيار د. الرياح):</b><br/>
-          ليس الحياد مرتبطاً بالرقم $7$ إطلاقاً، بل يتحقق عندما يتساوى $[\\text{H}_3\\text{O}^+] = [\\text{HO}^-]$ أي دائماً عند <b>$pH = \\frac{pK_e(T)}{2}$</b>.
+          ليس الحياد مرتبطاً بالرقم $7$ إطلاقاً، بل يتحقق عندما يتساوى $[\\mathrm{H_3O^+}] = [\\mathrm{HO^-}]$ أي دائماً عند <b>$\\mathrm{pH} = \\frac{\\mathrm{p}K_e(T)}{2}$</b>.
         `;
       } else if (state.mode === 'predominance') {
         const pr = PAIR_PRESETS[state.pairIdx];
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">المزدوجة $(\\text{HA}/\\text{A}^-)$:</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">المزدوجة $(\\mathrm{HA}/\\mathrm{A^-})$:</span>
           ${PAIR_PRESETS.map((p, i) => `
             <button type="button" data-c5-pair="${i}" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${i === state.pairIdx ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">${p.labelAr}</button>
           `).join('')}
         `;
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> $\\%(\\text{HA})$</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> $\\%(\\text{A}^-)$</span>
-            <span class="text-amber-300 font-mono" dir="ltr">pKa = ${pr.pKa.toFixed(2)}</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> $\\%(\\mathrm{HA})$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> $\\%(\\mathrm{A^-})$</span>
+            <span class="text-amber-300 font-semibold" dir="ltr">$\\mathrm{p}K_A = ${pr.pKa.toFixed(2)}$</span>
           </div>
-          <span class="font-mono text-emerald-300" dir="ltr">50% <=> pH = pKa</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$50\\% \\iff \\mathrm{pH} = \\mathrm{p}K_A$</span>
         `;
-        sliderLabel.innerHTML = 'قيمة $pH$ الخليط المائي:';
+        sliderLabel.innerHTML = 'قيمة $\\mathrm{pH}$ الخليط المائي:';
         metricsGrid.innerHTML = [
-          metricCard('نسبة الحمض $\\%(\\text{HA})$:', 'c5Val_pctHA', '50.0%', 'text-cyan-300'),
-          metricCard('نسبة القاعدة $\\%(\\text{A}^-)$:', 'c5Val_pctA', '50.0%', 'text-emerald-300'),
-          metricCard('النسبة $\\frac{[\\text{A}^-]}{[\\text{HA}]} = 10^{pH-pK_A}$:', 'c5Val_ratio', '1.00', 'text-amber-300'),
+          metricCard('نسبة الحمض $\\%(\\mathrm{HA})$:', 'c5Val_pctHA', '$50.0\\%$', 'text-cyan-300'),
+          metricCard('نسبة القاعدة $\\%(\\mathrm{A^-})$:', 'c5Val_pctA', '$50.0\\%$', 'text-emerald-300'),
+          metricCard('النسبة $\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]} = 10^{\\mathrm{pH}-\\mathrm{p}K_A}$:', 'c5Val_ratio', '$1.00$', 'text-amber-300'),
           metricCard('النوع المهيمن في المحلول:', 'c5Val_dom', 'تساوي $50\\%$', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
-            <span>📊</span> <span>عند $pH = pK_A = ${pr.pKa.toFixed(2)}$ يتقاطع المنحنيان بالضبط عند $50\\% - 50\\%$، وعند إزاحة $\\pm 1$ يصبح أحد النوعين $90.9\\%$!</span>
+            <span>📊</span> <span>عند $\\mathrm{pH} = \\mathrm{p}K_A = ${pr.pKa.toFixed(2)}$ يتقاطع المنحنيان بالضبط عند $50\\% - 50\\%$، وعند إزاحة $\\pm 1$ يصبح أحد النوعين $90.9\\%$!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>علاقة هندرسون المرجعية:</b><br/>
-          $$pH = pK_A + \\log\\left(\\frac{[\\text{A}^-]}{[\\text{HA}]}\\right) \\implies \\frac{[\\text{A}^-]}{[\\text{HA}]} = 10^{pH - pK_A}$$
+          $$\\mathrm{pH} = \\mathrm{p}K_A + \\log\\left(\\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]}\\right) \\implies \\frac{[\\mathrm{A^-}]}{[\\mathrm{HA}]} = 10^{\\mathrm{pH} - \\mathrm{p}K_A}$$
         `;
       } else if (state.mode === 'titration') {
         const ind = INDICATORS[state.indIdx];
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">نوع المعايرة:</span>
-          <button type="button" data-c5-titr="weak-acid" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.titrKind === 'weak-acid' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حمض ضعيف $\\text{CH}_3\\text{COOH}$ + $\\text{HO}^-$</button>
-          <button type="button" data-c5-titr="weak-base" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.titrKind === 'weak-base' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">قاعدة ضعيفة $\\text{NH}_3$ + $\\text{H}_3\\text{O}^+$</button>
+          <button type="button" data-c5-titr="weak-acid" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.titrKind === 'weak-acid' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">حمض ضعيف $\\mathrm{CH_3COOH} + \\mathrm{HO^-}$</button>
+          <button type="button" data-c5-titr="weak-base" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.titrKind === 'weak-base' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">قاعدة ضعيفة $\\mathrm{NH_3} + \\mathrm{H_3O^+}$</button>
           <button type="button" data-c5-ind="cycle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-900 border border-purple-500/40 text-purple-300 hover:bg-slate-800 transition">الكاشف: ${ind.nameAr}</button>
         `;
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> منحنى $pH(V)$</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-400 inline-block"></span> المشتقة $\\frac{dpH}{dV}$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-cyan-400 inline-block"></span> منحنى $\\mathrm{pH}(V)$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-purple-400 inline-block"></span> المشتقة $\\frac{d\\,\\mathrm{pH}}{dV}$</span>
             <span class="text-emerald-300">نقطة التكافؤ $E$</span>
           </div>
-          <span class="font-mono text-amber-300" dir="ltr">Fleche simple (-&gt;) !</span>
+          <span class="text-amber-300 font-semibold">تفاعل كلي ($\\longrightarrow$)</span>
         `;
         sliderLabel.innerHTML = state.titrKind === 'weak-acid'
-          ? 'حجم المحلول القاعدي المعايِر المضاف $V_B$ ($\\text{mL}$):'
-          : 'حجم المحلول الحمضي المعايِر المضاف $V_A$ ($\\text{mL}$):';
+          ? 'حجم المحلول القاعدي المعايِر المضاف $V_B$ ($\\mathrm{mL}$):'
+          : 'حجم المحلول الحمضي المعايِر المضاف $V_A$ ($\\mathrm{mL}$):';
         metricsGrid.innerHTML = [
-          metricCard('قيمة الـ $pH$ اللحظية:', 'c5Val_titPH', '4.75', 'text-cyan-300'),
-          metricCard('التكافؤ $E(V_E,\\; pH_E)$:', 'c5Val_titE', '15.0 mL | 8.43', 'text-emerald-300'),
-          metricCard('نصف التكافؤ $\\frac{V_E}{2} \\Rightarrow pK_A$:', 'c5Val_titHalf', '7.5 mL | 4.75', 'text-amber-300'),
+          metricCard('قيمة الـ $\\mathrm{pH}$ اللحظية:', 'c5Val_titPH', '$4.75$', 'text-cyan-300'),
+          metricCard('التكافؤ $E(V_E,\\; \\mathrm{pH}_E)$:', 'c5Val_titE', '$15.0\\,\\mathrm{mL} \\mid 8.43$', 'text-emerald-300'),
+          metricCard('نصف التكافؤ $\\frac{V_E}{2} \\Rightarrow \\mathrm{p}K_A$:', 'c5Val_titHalf', '$7.5\\,\\mathrm{mL} \\mid 4.75$', 'text-amber-300'),
           metricCard('صلاحية الكاشف المختار:', 'c5Val_titInd', 'ملائم ✓', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-            <span>🧪</span> <span>تحقق دائماً من انتماء $pH_E$ داخل منطقة انعطاف الكاشف؛ بدّل الكاشف أعلاه لترى أيهما يلتقط القفزة بدقة!</span>
+            <span>🧪</span> <span>تحقق دائماً من انتماء $\\mathrm{pH}_E$ داخل منطقة انعطاف الكاشف؛ بدّل الكاشف أعلاه لترى أيهما يلتقط القفزة بدقة!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>المعادلة وعلاقة التكافؤ:</b><br/>
           ${state.titrKind === 'weak-acid'
-            ? '$\\text{CH}_3\\text{COOH} + \\text{HO}^- \\longrightarrow \\text{CH}_3\\text{COO}^- + \\text{H}_2\\text{O}$ (سهم واحد، $pH_E \\gt 7$).'
-            : '$\\text{NH}_3 + \\text{H}_3\\text{O}^+ \\longrightarrow \\text{NH}_4^+ + \\text{H}_2\\text{O}$ (سهم واحد، $pH_E \\lt 7$).'}
+            ? '$\\mathrm{CH_3COOH} + \\mathrm{HO^-} \\longrightarrow \\mathrm{CH_3COO^-} + \\mathrm{H_2O}$ (سهم واحد، $\\mathrm{pH}_E \\gt 7$).'
+            : '$\\mathrm{NH_3} + \\mathrm{H_3O^+} \\longrightarrow \\mathrm{NH_4^+} + \\mathrm{H_2O}$ (سهم واحد، $\\mathrm{pH}_E \\lt 7$).'}
         `;
       } else {
         const rx = RX_PRESETS[state.rxIdx];
@@ -377,33 +384,28 @@
           `).join('')}
         `;
         legend.innerHTML = `
-          <span>حساب ثابتة التوازن $K = 10^{pK_{A2} - pK_{A1}}$ من فرق قوتَي المزدوجتين</span>
-          <span class="font-mono text-purple-300" dir="ltr">log10(K) = pKa2 - pKa1</span>
+          <span>حساب ثابتة التوازن $K = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$ من فرق قوتَي المزدوجتين</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$\\log_{10}(K) = \\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}$</span>
         `;
-        sliderLabel.innerHTML = 'الفرق المرجعي $\\Delta pK_A = pK_{A2}(\\text{base}) - pK_{A1}(\\text{acide})$:';
+        sliderLabel.innerHTML = 'الفرق المرجعي $\\Delta \\mathrm{p}K_A = \\mathrm{p}K_{A2}(\\mathrm{base}) - \\mathrm{p}K_{A1}(\\mathrm{acide})$:';
         metricsGrid.innerHTML = [
-          metricCard('الفرق $\\Delta pK_A$:', 'c5Val_dPKa', '5.45', 'text-amber-300'),
-          metricCard('ثابتة التوازن $K = 10^{\\Delta pK_A}$:', 'c5Val_Kpair', '2.82e+5', 'text-cyan-300'),
+          metricCard('الفرق $\\Delta \\mathrm{p}K_A$:', 'c5Val_dPKa', '$5.45$', 'text-amber-300'),
+          metricCard('ثابتة التوازن $K = 10^{\\Delta \\mathrm{p}K_A}$:', 'c5Val_Kpair', '$2.82\\times 10^5$', 'text-cyan-300'),
           metricCard('التصنيف التفاعلي ($10^4$):', 'c5Val_Kclass', 'تفاعل كلي ✓', 'text-emerald-300'),
           metricCard('مرجع التفاعل الحالي:', 'c5Val_Kref', rx.noteAr, 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
-            <span>⚡</span> <span>عتبة المعايرة: كلما تجاوز $\\Delta pK_A \\ge +4.0$ يصبح $K \\ge 10^4$ فينحاز التوازن نحو النواتج بشكل شبه كلي!</span>
+            <span>⚡</span> <span>عتبة المعايرة: كلما تجاوز $\\Delta \\mathrm{p}K_A \\ge +4.0$ يصبح $K \\ge 10^4$ فينحاز التوازن نحو النواتج بشكل شبه كلي!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>قاعدة التذكر السريعة في الوطني:</b><br/>
-          $$\\text{HA}_1 + \\text{A}_2^- \\rightleftharpoons \\text{A}_1^- + \\text{HA}_2 \\implies K = \\frac{K_{A1}}{K_{A2}} = 10^{pK_{A2} - pK_{A1}}$$
+          $$\\mathrm{HA_1} + \\mathrm{A_2^-} \\rightleftharpoons \\mathrm{A_1^-} + \\mathrm{HA_2} \\implies K = \\frac{K_{A1}}{K_{A2}} = 10^{\\mathrm{p}K_{A2} - \\mathrm{p}K_{A1}}$$
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -423,8 +425,8 @@
           ? 'محلول محايد'
           : (pHSol < pHNeut ? 'محلول حمضي' : 'محلول قاعدي');
 
-        sliderVal.textContent = `T = ${T.toFixed(0)} °C`;
-        statusEq.textContent = `pKe = ${pKe.toFixed(2)}  |  pKe/2 = ${pHNeut.toFixed(2)}`;
+        api.renderTex(sliderVal, `T = ${T.toFixed(0)}^\\circ\\mathrm{C}`);
+        api.renderTex(statusEq, `\\mathrm{p}K_e = ${pKe.toFixed(2)} \\;\\mid\\; \\frac{\\mathrm{p}K_e}{2} = ${pHNeut.toFixed(2)}`);
 
         // Background tint for neutral threshold pKe(T)/2 across T in [0..80] and pH in [5.0..9.0]
         const yMin = 5.0, yMax = 9.0;
@@ -455,12 +457,12 @@
         for (let t = 0; t <= 80; t += 20) {
           const x = mapX(t);
           ctx.beginPath(); ctx.moveTo(x, 52); ctx.lineTo(x, 332); ctx.stroke();
-          c.drawLabel(ctx, `${t}C`, x - 12, 350, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$ ${t}^\\circ\\mathrm{C}$`, x, 350, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
         }
         for (let ph = 5.5; ph <= 8.5; ph += 0.5) {
           const y = mapY(ph);
           ctx.beginPath(); ctx.moveTo(78, y); ctx.lineTo(638, y); ctx.stroke();
-          c.drawLabel(ctx, ph.toFixed(1), 40, y + 4, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, ph.toFixed(1), 70, y + 4, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
         }
 
         // Fixed horizontal sample pH line
@@ -470,7 +472,7 @@
         ctx.setLineDash([6, 4]);
         ctx.beginPath(); ctx.moveTo(78, ySol); ctx.lineTo(638, ySol); ctx.stroke();
         ctx.setLineDash([]);
-        c.drawLabel(ctx, `Echantillon pH = ${pHSol.toFixed(2)}`, 432, ySol - 8, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `العينة: $\\mathrm{pH} = ${pHSol.toFixed(2)}$`, 628, ySol - 8, { color: '#67e8f9', font: 'bold 11px Cairo, sans-serif', align: 'right' });
 
         // Curve pKe(T)/2
         ctx.strokeStyle = '#fbbf24';
@@ -496,19 +498,19 @@
         ctx.fillStyle = '#22d3ee';
         ctx.beginPath(); ctx.arc(xT, ySol, 6, 0, Math.PI * 2); ctx.fill();
 
-        c.drawLabel(ctx, 'Zone Basique ([HO-] > [H3O+])', 94, 72, { color: '#6ee7b7', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'Zone Acide ([H3O+] > [HO-])', 94, 318, { color: '#fda4af', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'T (C)', 632, 368, { color: '#cbd5e1', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'pH', 36, 40, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'منطقة قاعدية ($[\\mathrm{HO^-}] \\gt [\\mathrm{H_3O^+}]$)', 94, 72, { color: '#6ee7b7', font: 'bold 11px Cairo, sans-serif' });
+        c.drawLabel(ctx, 'منطقة حمضية ($[\\mathrm{H_3O^+}] \\gt [\\mathrm{HO^-}]$)', 94, 318, { color: '#fda4af', font: 'bold 11px Cairo, sans-serif' });
+        c.drawLabel(ctx, '$T\\;(^\\circ\\mathrm{C})$', 636, 368, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'right' });
+        c.drawLabel(ctx, '$\\mathrm{pH}$', 36, 40, { color: '#cbd5e1', font: 'bold 11px monospace' });
         ctx.restore();
 
         const elKe = hostEl.querySelector('#c5Val_Ke');
         const elPKe = hostEl.querySelector('#c5Val_pKe');
         const elIons = hostEl.querySelector('#c5Val_ions');
         const elNat = hostEl.querySelector('#c5Val_nat');
-        if (elKe) elKe.textContent = Ke.toExponential(2);
-        if (elPKe) elPKe.textContent = `${pKe.toFixed(2)} | ${pHNeut.toFixed(2)}`;
-        if (elIons) elIons.textContent = `${h3o.toExponential(2)} | ${ho.toExponential(2)}`;
+        if (elKe) api.renderTex(elKe, fmtSciTex(Ke, 2));
+        if (elPKe) api.renderTex(elPKe, `${pKe.toFixed(2)} \\;\\mid\\; ${pHNeut.toFixed(2)}`);
+        if (elIons) api.renderTex(elIons, `${fmtSciTex(h3o, 2)} \\;\\mid\\; ${fmtSciTex(ho, 2)}`);
         if (elNat) elNat.textContent = nat;
       } else if (state.mode === 'predominance') {
         const pr = PAIR_PRESETS[state.pairIdx];
@@ -517,11 +519,11 @@
         const pctHA = 100 / (1 + ratio);
         const pctA = 100 - pctHA;
         const domText = Math.abs(ph - pr.pKa) < 0.08
-          ? 'تساوي [HA] = [A-]'
-          : (ph < pr.pKa ? 'يهيمن الحمض HA' : 'تهيمن القاعدة A-');
+          ? 'تساوي $[\\mathrm{HA}] = [\\mathrm{A^-}]$'
+          : (ph < pr.pKa ? 'يهيمن الحمض $\\mathrm{HA}$' : 'تهيمن القاعدة $\\mathrm{A^-}$');
 
-        sliderVal.textContent = `pH = ${ph.toFixed(2)}`;
-        statusEq.textContent = `pKa = ${pr.pKa.toFixed(2)}  |  %HA = ${pctHA.toFixed(1)}%  |  %A- = ${pctA.toFixed(1)}%`;
+        api.renderTex(sliderVal, `\\mathrm{pH} = ${ph.toFixed(2)}`);
+        api.renderTex(statusEq, `\\mathrm{p}K_A = ${pr.pKa.toFixed(2)} \\;\\mid\\; \\%(\\mathrm{HA}) = ${pctHA.toFixed(1)}\\% \\;\\mid\\; \\%(\\mathrm{A^-}) = ${pctA.toFixed(1)}\\%`);
 
         ctx.save();
         // Top Strip (y=20..88)
@@ -547,9 +549,9 @@
         ctx.lineWidth = 2.4;
         ctx.beginPath(); ctx.moveTo(xPKa, 24); ctx.lineTo(xPKa, 78); ctx.stroke();
 
-        c.drawLabel(ctx, `Acide HA`, sx0 + 18, 44, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `Base A-`, sx1 - 76, 44, { color: '#6ee7b7', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `pKa=${pr.pKa.toFixed(2)}`, xPKa - 34, 74, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'حمض $\\mathrm{HA}$', sx0 + 18, 44, { color: '#67e8f9', font: 'bold 11px Cairo, sans-serif' });
+        c.drawLabel(ctx, 'قاعدة $\\mathrm{A^-}$', sx1 - 18, 44, { color: '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'right' });
+        c.drawLabel(ctx, `$\\mathrm{p}K_A=${pr.pKa.toFixed(2)}$`, xPKa, 74, { color: '#fde68a', font: 'bold 10.5px monospace', align: 'center' });
 
         // Bottom Plot: Distribution % Curves
         const px0 = 64, px1 = 616, pyTop = 114, pyBot = 342;
@@ -561,12 +563,12 @@
         [0, 50, 100].forEach((p) => {
           const y = mapY(p);
           ctx.beginPath(); ctx.moveTo(px0, y); ctx.lineTo(px1, y); ctx.stroke();
-          c.drawLabel(ctx, `${p}%`, 22, y + 4, { color: p === 50 ? '#fde68a' : '#94a3b8', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$ ${p}\\%$`, 56, y + 4, { color: p === 50 ? '#fde68a' : '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
         });
         for (let v = 0; v <= 14; v += 2) {
           const x = mapX(v);
           ctx.beginPath(); ctx.moveTo(x, pyTop); ctx.lineTo(x, pyBot); ctx.stroke();
-          c.drawLabel(ctx, `${v}`, x - 4, 362, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `${v}`, x, 362, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
         }
 
         // % HA curve
@@ -603,17 +605,17 @@
         ctx.fillStyle = '#fbbf24';
         ctx.beginPath(); ctx.arc(xPKa, mapY(50), 5, 0, Math.PI * 2); ctx.fill();
 
-        c.drawLabel(ctx, 'pH', 632, 362, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$\\mathrm{pH}$', 640, 362, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'right' });
         ctx.restore();
 
         const elHA = hostEl.querySelector('#c5Val_pctHA');
         const elA = hostEl.querySelector('#c5Val_pctA');
         const elR = hostEl.querySelector('#c5Val_ratio');
         const elDom = hostEl.querySelector('#c5Val_dom');
-        if (elHA) elHA.textContent = `${pctHA.toFixed(1)}%`;
-        if (elA) elA.textContent = `${pctA.toFixed(1)}%`;
-        if (elR) elR.textContent = ratio >= 100 || ratio < 0.01 ? ratio.toExponential(2) : ratio.toFixed(2);
-        if (elDom) elDom.textContent = domText;
+        if (elHA) api.renderTex(elHA, `${pctHA.toFixed(1)}\\%`);
+        if (elA) api.renderTex(elA, `${pctA.toFixed(1)}\\%`);
+        if (elR) api.renderTex(elR, ratio >= 100 || ratio < 0.01 ? fmtSciTex(ratio, 2) : ratio.toFixed(2));
+        if (elDom) api.setMathHtml(elDom, domText);
       } else if (state.mode === 'titration') {
         const kind = state.titrKind;
         const VE = kind === 'weak-acid' ? 15.0 : 25.0;
@@ -623,8 +625,8 @@
         const ind = INDICATORS[state.indIdx];
         const indFits = pHE >= ind.min && pHE <= ind.max;
 
-        sliderVal.textContent = `V = ${state.vAdd.toFixed(1)} mL`;
-        statusEq.textContent = `E(${VE.toFixed(1)} mL, ${pHE.toFixed(2)})  |  pH_1/2 = ${pKaRef.toFixed(2)}`;
+        api.renderTex(sliderVal, `V = ${state.vAdd.toFixed(1)}\\,\\mathrm{mL}`);
+        api.renderTex(statusEq, `E(${VE.toFixed(1)}\\,\\mathrm{mL},\\; ${pHE.toFixed(2)}) \\;\\mid\\; \\mathrm{pH}_{1/2} = ${pKaRef.toFixed(2)}`);
 
         const px0 = 64, px1 = 626, pyTop = 30, pyBot = 340;
         const mapX = (v) => px0 + (v / 32) * (px1 - px0);
@@ -641,7 +643,7 @@
         ctx.setLineDash([4, 3]);
         ctx.strokeRect(px0, yIndTop, px1 - px0, yIndBot - yIndTop);
         ctx.setLineDash([]);
-        c.drawLabel(ctx, ind.nameFr, px1 - 210, yIndTop + 14, { color: ind.stroke, font: 'bold 10px monospace' });
+        c.drawLabel(ctx, ind.nameCanvas, px1 - 10, yIndTop + 16, { color: ind.stroke, font: 'bold 10.5px Cairo, sans-serif', align: 'right' });
 
         // Grid lines
         ctx.strokeStyle = '#1e293b';
@@ -649,12 +651,12 @@
         for (let ph = 0; ph <= 14; ph += 2) {
           const y = mapY(ph);
           ctx.beginPath(); ctx.moveTo(px0, y); ctx.lineTo(px1, y); ctx.stroke();
-          c.drawLabel(ctx, `${ph}`, 32, y + 4, { color: '#94a3b8', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `${ph}`, 54, y + 4, { color: '#94a3b8', font: 'bold 10px monospace', align: 'right' });
         }
         for (let v = 0; v <= 30; v += 5) {
           const x = mapX(v);
           ctx.beginPath(); ctx.moveTo(x, pyTop); ctx.lineTo(x, pyBot); ctx.stroke();
-          c.drawLabel(ctx, `${v}`, x - 6, 360, { color: '#94a3b8', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `${v}`, x, 360, { color: '#94a3b8', font: 'bold 10px monospace', align: 'center' });
         }
 
         // Compute curve & derivative peak
@@ -718,27 +720,27 @@
         ctx.fillStyle = '#f43f5e';
         ctx.beginPath(); ctx.arc(mapX(state.vAdd), mapY(curPH), 6.5, 0, Math.PI * 2); ctx.fill();
 
-        c.drawLabel(ctx, `E(${VE.toFixed(1)}, ${pHE.toFixed(2)})`, xE + 8, yE - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `pKa=${pKaRef.toFixed(2)}`, xHalf + 8, yHalf + 14, { color: '#fde68a', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'V (mL)', 626, 372, { color: '#cbd5e1', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'pH', 26, 22, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$E(${VE.toFixed(1)},\\; ${pHE.toFixed(2)})$`, xE + 8, yE - 8, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$\\mathrm{p}K_A=${pKaRef.toFixed(2)}$`, xHalf + 8, yHalf + 14, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$V\\;(\\mathrm{mL})$', 654, 372, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'right' });
+        c.drawLabel(ctx, '$\\mathrm{pH}$', 26, 22, { color: '#cbd5e1', font: 'bold 11px monospace' });
         ctx.restore();
 
         const elPH = hostEl.querySelector('#c5Val_titPH');
         const elE = hostEl.querySelector('#c5Val_titE');
         const elH = hostEl.querySelector('#c5Val_titHalf');
         const elInd = hostEl.querySelector('#c5Val_titInd');
-        if (elPH) elPH.textContent = curPH.toFixed(2);
-        if (elE) elE.textContent = `${VE.toFixed(1)} mL | ${pHE.toFixed(2)}`;
-        if (elH) elH.textContent = `${(VE / 2).toFixed(1)} mL | ${pKaRef.toFixed(2)}`;
-        if (elInd) elInd.textContent = indFits ? `ملائم ✓ (${pHE.toFixed(2)} ∈ [${ind.min}, ${ind.max}])` : `غير ملائم ✗`;
+        if (elPH) api.renderTex(elPH, curPH.toFixed(2));
+        if (elE) api.renderTex(elE, `${VE.toFixed(1)}\\,\\mathrm{mL} \\;\\mid\\; ${pHE.toFixed(2)}`);
+        if (elH) api.renderTex(elH, `${(VE / 2).toFixed(1)}\\,\\mathrm{mL} \\;\\mid\\; ${pKaRef.toFixed(2)}`);
+        if (elInd) api.setMathHtml(elInd, indFits ? `ملائم ✓ ($ ${pHE.toFixed(2)} \\in [${ind.min}, ${ind.max}]$)` : 'غير ملائم ✗');
       } else {
         const dPKa = state.deltaPKa;
         const Kval = Math.pow(10, dPKa);
-        const kClass = Kval >= 1e4 ? 'تفاعل كلي (K >= 10^4) ✓' : (Kval >= 1 ? 'محدود مائل للنواتج' : 'محدود (يرجح المعاكس)');
+        const kClass = Kval >= 1e4 ? 'تفاعل كلي ($K \\ge 10^4$) ✓' : (Kval >= 1 ? 'محدود مائل للنواتج' : 'محدود (يرجح المعاكس)');
 
-        sliderVal.textContent = `ΔpKa = ${dPKa >= 0 ? '+' : ''}${dPKa.toFixed(2)}`;
-        statusEq.textContent = `K = 10^(${dPKa.toFixed(2)}) = ${Kval.toExponential(2)}`;
+        api.renderTex(sliderVal, `\\Delta\\mathrm{p}K_A = ${dPKa >= 0 ? '+' : ''}${dPKa.toFixed(2)}`);
+        api.renderTex(statusEq, `K = 10^{${dPKa.toFixed(2)}} = ${fmtSciTex(Kval, 2)}`);
 
         ctx.save();
         const rx = RX_PRESETS[state.rxIdx];
@@ -747,8 +749,8 @@
         ctx.strokeStyle = '#a855f7';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(34, 22, 612, 68);
-        c.drawLabel(ctx, `Modele : ${rx.eqFr}`, 52, 50, { color: '#e9d5ff', font: 'bold 12px monospace' });
-        c.drawLabel(ctx, `Relation : log10(K) = pKa2(base) - pKa1(acide)`, 52, 74, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `النموذج: $ ${rx.eqTex}$`, 340, 48, { color: '#e9d5ff', font: 'bold 12px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, 'العلاقة: $\\log_{10}(K) = \\mathrm{p}K_{A2}(\\mathrm{base}) - \\mathrm{p}K_{A1}(\\mathrm{acide})$', 340, 74, { color: '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'center' });
 
         // Logarithmic scale from -4 to +10 for log10(K) = ΔpKa
         const bx0 = 70, bx1 = 610, by = 188, bh = 54;
@@ -773,26 +775,26 @@
         ctx.beginPath(); ctx.moveTo(xFour, 125); ctx.lineTo(xFour, 305); ctx.stroke();
         ctx.setLineDash([]);
 
-        c.drawLabel(ctx, 'K < 1 (Sens inverse)', bx0 + 8, 146, { color: '#fda4af', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, '1 <= K < 10^4', xZero + 20, 146, { color: '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'K >= 10^4 (Totale !)', xFour + 20, 146, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$K \\lt 1$ (منحى معاكس)', (bx0 + xZero) / 2, 146, { color: '#fda4af', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, '$1 \\le K \\lt 10^4$', (xZero + xFour) / 2, 146, { color: '#fde68a', font: 'bold 10.5px monospace', align: 'center' });
+        c.drawLabel(ctx, '$K \\ge 10^4$ (كلي!)', (xFour + bx1) / 2, 146, { color: '#6ee7b7', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
         // Dynamic bar from log10=0 to ΔpKa
         const clampedX = Math.max(bx0, Math.min(bx1, xCur));
         ctx.fillStyle = Kval >= 1e4 ? 'rgba(52,211,153,0.85)' : (Kval >= 1 ? 'rgba(251,191,36,0.85)' : 'rgba(244,63,94,0.85)');
         ctx.fillRect(Math.min(xZero, clampedX), by, Math.max(4, Math.abs(clampedX - xZero)), bh);
 
-        c.drawLabel(ctx, `K = ${Kval.toExponential(2)}`, Math.max(bx0, Math.min(bx1 - 120, clampedX - 40)), by + bh + 28, { color: '#ffffff', font: 'bold 12px monospace' });
-        c.drawLabel(ctx, 'K = 1', xZero - 18, 326, { color: '#94a3b8', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'K = 10^4', xFour - 26, 326, { color: '#6ee7b7', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$K = ${fmtSciTex(Kval, 2)}$`, Math.max(bx0 + 60, Math.min(bx1 - 60, clampedX)), by + bh + 28, { color: '#ffffff', font: 'bold 12px monospace', align: 'center' });
+        c.drawLabel(ctx, '$K = 1$', xZero, 326, { color: '#94a3b8', font: 'bold 10px monospace', align: 'center' });
+        c.drawLabel(ctx, '$K = 10^4$', xFour, 326, { color: '#6ee7b7', font: 'bold 10px monospace', align: 'center' });
         ctx.restore();
 
         const elDP = hostEl.querySelector('#c5Val_dPKa');
         const elKp = hostEl.querySelector('#c5Val_Kpair');
         const elKc = hostEl.querySelector('#c5Val_Kclass');
-        if (elDP) elDP.textContent = `${dPKa >= 0 ? '+' : ''}${dPKa.toFixed(2)}`;
-        if (elKp) elKp.textContent = Kval.toExponential(2);
-        if (elKc) elKc.textContent = kClass;
+        if (elDP) api.renderTex(elDP, `${dPKa >= 0 ? '+' : ''}${dPKa.toFixed(2)}`);
+        if (elKp) api.renderTex(elKp, fmtSciTex(Kval, 2));
+        if (elKc) api.setMathHtml(elKc, kClass);
       }
     }
 

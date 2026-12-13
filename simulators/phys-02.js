@@ -311,25 +311,22 @@
         ruleBox.innerHTML = `
           <b>قوانين الحيود والتبدد (2BAC PC):</b><br/>
           • <b>ثبات الخصائص بعد الشق:</b> لأن الوسط لم يتغير والمنبع هو نفسه، تظل $N'=N$ و $v'=v$ و $\\lambda'=\\lambda$ (يتناقص الوسع فقط).<br/>
-          • <b>تجربة التبدد الحقيقية:</b> ارفع التردد $N$ من $20\\text{ Hz}$ إلى $50\\text{ Hz}$ في <b>الماء المبدد</b>: تلاحظ تغيّر $v(N)$ وتقلّص $\\lambda$، ما قد يزيل الحيود عبر الفتحة نفسها إذا صار $a &gt; \\lambda$!
+          • <b>تجربة التبدد الحقيقية:</b> ارفع التردد $N$ من $20\\text{ Hz}$ إلى $50\\text{ Hz}$ في <b>الماء المبدد</b>: تلاحظ تغيّر $v(N)$ وتقلّص $\\lambda$، ما قد يزيل الحيود عبر الفتحة نفسها إذا صار $a \\gt \\lambda$!
         `;
       }
 
-      api.renderMath(legend);
-      api.renderMath(metricsGrid);
-      api.renderMath(statusBanner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
       const c = C();
       ctx.clearRect(0, 0, W, H);
-      freqDisplay.textContent = `N = ${state.freqN} Hz`;
-      speedDisplay.textContent = `v = ${state.speedV.toFixed(1)} m/s`;
-      ratioDisplay.textContent = `d = ${state.dLambdaRatio.toFixed(2)} λ`;
-      strobeDisplay.textContent = `N_e = ${state.strobeNe.toFixed(1)} Hz`;
-      slitDisplay.textContent = `a = ${state.slitAcm.toFixed(1)} cm`;
-      diffFreqDisplay.textContent = `N = ${state.diffFreqN} Hz`;
+      api.renderTex(freqDisplay, `N = ${state.freqN}\\text{ Hz}`);
+      api.renderTex(speedDisplay, `v = ${state.speedV.toFixed(1)}\\text{ m/s}`);
+      api.renderTex(ratioDisplay, `d = ${state.dLambdaRatio.toFixed(2)}\\,\\lambda`);
+      api.renderTex(strobeDisplay, `N_e = ${state.strobeNe.toFixed(1)}\\text{ Hz}`);
+      api.renderTex(slitDisplay, `a = ${state.slitAcm.toFixed(1)}\\text{ cm}`);
+      api.renderTex(diffFreqDisplay, `N = ${state.diffFreqN}\\text{ Hz}`);
 
       if (state.mode === 'double-period') {
         const N = state.freqN;
@@ -348,7 +345,7 @@
         // Top axes & grid
         c.drawGrid(ctx, spPlane, { xMin: 0, xMax: xSpan, xStep: xSpan / 8, yMin: -1.3, yMax: 1.3, yStep: 1.3 });
         c.drawLine(ctx, spPlane, 0, 0, xSpan, 0, { color: '#475569', lineWidth: 1.5 });
-        c.drawLabel(ctx, `Aspect spatial y(x) [m]  |  lambda = ${lambda.toFixed(3)} m`, 56, 22, { color: '#67e8f9', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `Aspect spatial $y(x)\\;[\\text{m}] \\;\\mid\\; \\lambda = ${lambda.toFixed(3)}\\text{ m}$`, 56, 22, { color: '#67e8f9', font: 'bold 11.5px monospace' });
 
         const ySpatial = (x) => amp * Math.sin(omega * state.t - k * x);
         // Clip curve vertically around originY=98 by simply keeping scaleY=54 (<= +/-54px around y=98 => y in [44,152])
@@ -364,14 +361,14 @@
           c.drawLine(ctx, spPlane, crest1, 1.05, crest1, 1.35, { color: '#34d399' });
           c.drawLine(ctx, spPlane, crest2, 1.05, crest2, 1.35, { color: '#34d399' });
           c.drawHalfTangentArrow(ctx, spPlane, crest1, 1.25, crest2, 1.25, '#34d399');
-          c.drawLabel(ctx, `lambda=${lambda.toFixed(2)}m`, 0.5 * (spPlane.toPxX(crest1) + spPlane.toPxX(crest2)) - 34, spPlane.toPxY(1.38), { color: '#34d399', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$\\lambda = ${lambda.toFixed(2)}\\text{ m}$`, 0.5 * (spPlane.toPxX(crest1) + spPlane.toPxX(crest2)), spPlane.toPxY(1.38), { color: '#34d399', font: 'bold 10.5px monospace', align: 'center' });
         }
 
         // Probe M on top plot at xM = 0.25 * xSpan
         const xM = Math.min(0.20, 0.3 * xSpan);
         const ymVal = ySpatial(xM);
         c.drawPoint(ctx, spPlane, xM, ymVal, { fill: '#fb7185', radius: 5.5 });
-        c.drawLabel(ctx, `M`, spPlane.toPxX(xM) - 5, spPlane.toPxY(ymVal) - 10, { color: '#fb7185', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$M$', spPlane.toPxX(xM), spPlane.toPxY(ymVal) - 10, { color: '#fb7185', font: 'bold 11px monospace', align: 'center' });
 
         // Divider
         ctx.save();
@@ -385,11 +382,11 @@
 
         // Bottom subplot: Oscilloscope y_M(t) over t in [0, 0.16 s = 160 ms]
         c.drawLine(ctx, tpPlane, 0, 0, 0.16, 0, { color: '#475569', lineWidth: 1.5 });
-        c.drawLabel(ctx, `Oscillogramme y_M(t) [ms]  |  T = ${(T * 1000).toFixed(1)} ms`, 56, 216, { color: '#fde68a', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `Oscillogramme $y_M(t)\\;[\\text{ms}] \\;\\mid\\; T = ${(T * 1000).toFixed(1)}\\text{ ms}$`, 56, 216, { color: '#fde68a', font: 'bold 11.5px monospace' });
         for (let ms = 0; ms <= 160; ms += 20) {
           const px = tpPlane.toPxX(ms / 1000);
           c.drawLine(ctx, tpPlane, ms / 1000, -1.2, ms / 1000, 1.2, { color: '#1e293b', lineWidth: 1 });
-          c.drawLabel(ctx, `${ms}`, px - 8, tpPlane.originY + 68, { color: '#64748b', font: '10px monospace' });
+          c.drawLabel(ctx, `${ms}`, px, tpPlane.originY + 68, { color: '#64748b', font: '10px monospace', align: 'center' });
         }
         const yTemp = (tt) => amp * Math.sin(omega * tt - k * xM);
         c.plotCurve(ctx, tpPlane, yTemp, 0, 0.16, { color: '#fbbf24', lineWidth: 2.6, step: 0.0008 });
@@ -402,20 +399,20 @@
           c.drawLine(ctx, tpPlane, tC1, 1.05, tC1, 1.32, { color: '#fbbf24' });
           c.drawLine(ctx, tpPlane, tC2, 1.05, tC2, 1.32, { color: '#fbbf24' });
           c.drawHalfTangentArrow(ctx, tpPlane, tC1, 1.24, tC2, 1.24, '#fbbf24');
-          c.drawLabel(ctx, `T=${(T * 1000).toFixed(0)}ms`, 0.5 * (tpPlane.toPxX(tC1) + tpPlane.toPxX(tC2)) - 22, tpPlane.toPxY(1.36), { color: '#fbbf24', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$T = ${(T * 1000).toFixed(0)}\\text{ ms}$`, 0.5 * (tpPlane.toPxX(tC1) + tpPlane.toPxX(tC2)), tpPlane.toPxY(1.36), { color: '#fbbf24', font: 'bold 10.5px monospace', align: 'center' });
         }
         const tWrapped = state.t % 0.16;
         c.drawPoint(ctx, tpPlane, tWrapped, yTemp(tWrapped), { fill: '#fb7185', radius: 5.5 });
 
-        probeLabel.textContent = `t = ${state.t.toFixed(2)} s`;
+        api.renderTex(probeLabel, `t = ${state.t.toFixed(2)}\\text{ s}`);
         const elTN = hostEl.querySelector('#p2Val_TN');
         const elV = hostEl.querySelector('#p2Val_v');
         const elLam = hostEl.querySelector('#p2Val_lam');
         const elYm = hostEl.querySelector('#p2Val_ym');
-        if (elTN) elTN.textContent = `${N} Hz / ${(T * 1000).toFixed(1)} ms`;
-        if (elV) elV.textContent = `${v.toFixed(1)} m/s`;
-        if (elLam) elLam.textContent = `${lambda.toFixed(3)} m`;
-        if (elYm) elYm.textContent = `${(ymVal >= 0 ? '+' : '') + (ymVal * 2.0).toFixed(2)} cm`;
+        if (elTN) api.renderTex(elTN, `${N}\\text{ Hz} \\;/\\; ${(T * 1000).toFixed(1)}\\text{ ms}`);
+        if (elV) api.renderTex(elV, `${v.toFixed(1)}\\text{ m/s}`);
+        if (elLam) api.renderTex(elLam, `${lambda.toFixed(3)}\\text{ m}`);
+        if (elYm) api.renderTex(elYm, `${(ymVal >= 0 ? '+' : '') + (ymVal * 2.0).toFixed(2)}\\text{ cm}`);
       } else if (state.mode === 'phase-compare') {
         const N = state.freqN;
         const v = state.speedV;
@@ -436,7 +433,7 @@
         const spPlane = c.createPlane(W, H, { originX: 52, originY: 96, scaleX: (W - 92) / xSpan, scaleY: 50 });
         c.drawGrid(ctx, spPlane, { xMin: 0, xMax: xSpan, xStep: 0.5 * lambda, yMin: -1.2, yMax: 1.2, yStep: 1.2 });
         c.drawLine(ctx, spPlane, 0, 0, xSpan, 0, { color: '#475569' });
-        c.drawLabel(ctx, `Sur la corde y(x)  |  d = ${r.toFixed(2)} * lambda`, 52, 22, { color: '#e2e8f0', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `Sur la corde $y(x) \\;\\mid\\; d = ${r.toFixed(2)}\\,\\lambda$`, 52, 22, { color: '#e2e8f0', font: 'bold 11.5px monospace' });
 
         const yFn = (x) => Math.sin(omega * state.t - k * x);
         c.plotCurve(ctx, spPlane, yFn, 0, xSpan, { color: '#64748b', lineWidth: 2.2, step: xSpan / 180 });
@@ -447,44 +444,44 @@
         c.drawLine(ctx, spPlane, x2, 0, x2, y2, { color: m2Color, dash: [3, 3] });
         c.drawPoint(ctx, spPlane, x1, y1, { fill: '#22d3ee', radius: 6 });
         c.drawPoint(ctx, spPlane, x2, y2, { fill: m2Color, radius: 6 });
-        c.drawLabel(ctx, 'M1', spPlane.toPxX(x1) - 8, spPlane.toPxY(y1) - 10, { color: '#22d3ee' });
-        c.drawLabel(ctx, 'M2', spPlane.toPxX(x2) - 8, spPlane.toPxY(y2) - 10, { color: m2Color });
+        c.drawLabel(ctx, '$M_1$', spPlane.toPxX(x1), spPlane.toPxY(y1) - 10, { color: '#22d3ee', align: 'center' });
+        c.drawLabel(ctx, '$M_2$', spPlane.toPxX(x2), spPlane.toPxY(y2) - 10, { color: m2Color, align: 'center' });
 
         // d bracket
         c.drawLine(ctx, spPlane, x1, -1.25, x2, -1.25, { color: m2Color, lineWidth: 2 });
-        c.drawLabel(ctx, `d = ${r.toFixed(2)}*lambda`, 0.5 * (spPlane.toPxX(x1) + spPlane.toPxX(x2)) - 32, spPlane.toPxY(-1.55), { color: m2Color, font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$d = ${r.toFixed(2)}\\,\\lambda$`, 0.5 * (spPlane.toPxX(x1) + spPlane.toPxX(x2)), spPlane.toPxY(-1.55), { color: m2Color, font: 'bold 10.5px monospace', align: 'center' });
 
         // Bottom: Dual Oscilloscope traces over 2 periods
         const T = 1 / N;
         const tpPlane = c.createPlane(W, H, { originX: 52, originY: 292, scaleX: (W - 92) / (2.2 * T), scaleY: 50 });
         c.drawLine(ctx, tpPlane, 0, 0, 2.2 * T, 0, { color: '#475569' });
-        c.drawLabel(ctx, 'Oscillogrammes y_M1(t) [cyan] vs y_M2(t) [pointilles]', 52, 214, { color: '#cbd5e1', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, 'Oscillogrammes $y_{M_1}(t)$ [cyan] vs $y_{M_2}(t)$ [pointillés]', 52, 214, { color: '#cbd5e1', font: 'bold 11.5px monospace' });
         c.plotCurve(ctx, tpPlane, (tt) => Math.sin(omega * tt - k * x1), 0, 2.2 * T, { color: '#22d3ee', lineWidth: 2.8, step: T / 70 });
         c.plotCurve(ctx, tpPlane, (tt) => Math.sin(omega * tt - k * x2), 0, 2.2 * T, { color: m2Color, lineWidth: 2.4, dash: [6, 5], step: T / 70 });
 
-        probeLabel.textContent = `d = ${r.toFixed(2)} λ`;
+        api.renderTex(probeLabel, `d = ${r.toFixed(2)}\\,\\lambda`);
         const elD = hostEl.querySelector('#p2Val_d');
         const elR = hostEl.querySelector('#p2Val_ratio');
         const elT = hostEl.querySelector('#p2Val_tauT');
         const elS = hostEl.querySelector('#p2Val_state');
         const banner = hostEl.querySelector('#p2PhaseBannerInner');
-        if (elD) elD.textContent = `${d.toFixed(3)} m`;
-        if (elR) elR.textContent = `${r.toFixed(2)}`;
-        if (elT) elT.textContent = `${r.toFixed(2)} T`;
+        if (elD) api.renderTex(elD, `${d.toFixed(3)}\\text{ m}`);
+        if (elR) api.renderTex(elR, `${r.toFixed(2)}`);
+        if (elT) api.renderTex(elT, `${r.toFixed(2)}\\,T`);
         if (elS) {
-          elS.textContent = isInPhase ? 'توافق في الطور' : (isOpposite ? 'تعاكس في الطور' : 'حالة وسطى');
-          elS.className = `font-mono font-bold text-xs ${isInPhase ? 'text-emerald-400' : (isOpposite ? 'text-rose-400' : 'text-amber-300')}`;
+          elS.className = `font-bold text-xs ${isInPhase ? 'text-emerald-400' : (isOpposite ? 'text-rose-400' : 'text-amber-300')}`;
+          api.setMathHtml(elS, isInPhase ? 'توافق في الطور' : (isOpposite ? 'تعاكس في الطور' : 'حالة وسطى'));
         }
         if (banner) {
           if (isInPhase) {
             banner.className = 'p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2';
-            banner.textContent = `✅ d = ${Math.round(r)}·λ : توافق في الطور — المنحنيان متطابقان تماماً!`;
+            api.setMathHtml(banner, `<span>✅</span> <span>$d = ${Math.round(r)}\\,\\lambda$ : توافق في الطور — المنحنيان متطابقان تماماً!</span>`);
           } else if (isOpposite) {
             banner.className = 'p-3 rounded-xl bg-rose-500/15 border border-rose-500/40 text-rose-300 font-bold text-xs flex items-center gap-2';
-            banner.textContent = `🔁 d = ${r.toFixed(1)}·λ : تعاكس في الطور — القمة توافق القعر تماماً!`;
+            api.setMathHtml(banner, `<span>🔁</span> <span>$d = ${r.toFixed(1)}\\,\\lambda$ : تعاكس في الطور — القمة توافق القعر تماماً!</span>`);
           } else {
             banner.className = 'p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2';
-            banner.textContent = `〰️ d = ${r.toFixed(2)}·λ : لا توافق ولا تعاكس (فرق الطور بين 0 و π).`;
+            api.setMathHtml(banner, `<span>〰️</span> <span>$d = ${r.toFixed(2)}\\,\\lambda$ : لا توافق ولا تعاكس (فرق الطور بين $0$ و $\\pi$).</span>`);
           }
         }
       } else if (state.mode === 'stroboscope') {
@@ -513,8 +510,8 @@
         ctx.fill();
         ctx.stroke();
         ctx.restore();
-        c.drawLabel(ctx, `Flash Ne=${Ne.toFixed(1)}Hz`, W - 190, 44, { color: '#d8b4fe', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `Onde reelle: N = 20.0 Hz  (v_reelle ->)`, 56, 36, { color: '#67e8f9', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `Flash $N_e = ${Ne.toFixed(1)}\\text{ Hz}$`, W - 80, 44, { color: '#d8b4fe', font: 'bold 11px monospace', align: 'right' });
+        c.drawLabel(ctx, 'Onde réelle : $N = 20.0\\text{ Hz}\\; (\\rightarrow)$', 56, 36, { color: '#67e8f9', font: 'bold 11.5px monospace' });
 
         // True subtle ghost wave moving forward fast
         c.plotCurve(ctx, plane, (x) => Math.sin(2 * Math.PI * (trueN * state.t * 0.25 - x)), 0, 3.0, {
@@ -526,37 +523,37 @@
         if (isDoubled) {
           c.plotCurve(ctx, plane, (x) => Math.sin(phaseApp - 2 * Math.PI * x), 0, 3.0, { color: '#c084fc', lineWidth: 2.8 });
           c.plotCurve(ctx, plane, (x) => -Math.sin(phaseApp - 2 * Math.PI * x), 0, 3.0, { color: '#f472b6', lineWidth: 2.4, dash: [5, 4] });
-          c.drawLabel(ctx, 'DEDOUBLEMENT (Ne = 2N)', 220, 92, { color: '#f472b6', font: 'bold 12px monospace' });
+          c.drawLabel(ctx, 'Dédoublement ($N_e = 2N$)', W / 2, 92, { color: '#f472b6', font: 'bold 12px monospace', align: 'center' });
         } else {
           c.plotCurve(ctx, plane, (x) => Math.sin(phaseApp - 2 * Math.PI * x), 0, 3.0, { color: '#c084fc', lineWidth: 3.4 });
           if (isSubharmonicStop) {
-            c.drawLabel(ctx, kInt === 1 ? 'IMMOBILITE APPARENTE UNIQUE (N = Ne)' : `IMMOBILITE APPARENTE (k = ${kInt}, Ne = N/${kInt})`, 165, 92, { color: '#34d399', font: 'bold 12px monospace' });
+            c.drawLabel(ctx, kInt === 1 ? 'Immobilité apparente unique ($N = N_e$)' : `Immobilité apparente ($k = ${kInt},\\; N_e = N/${kInt}$)`, W / 2, 92, { color: '#34d399', font: 'bold 12px monospace', align: 'center' });
           } else if (freqApp > 0) {
             c.drawHalfTangentArrow(ctx, plane, 0.8, 1.32, 1.9, 1.32, '#34d399');
-            c.drawLabel(ctx, 'Mouvement lent DIRECT ->', plane.toPxX(0.85), plane.toPxY(1.48), { color: '#34d399', font: 'bold 11.5px monospace' });
+            c.drawLabel(ctx, 'Mouvement lent direct $\\rightarrow$', plane.toPxX(1.35), plane.toPxY(1.48), { color: '#34d399', font: 'bold 11.5px monospace', align: 'center' });
           } else {
             c.drawHalfTangentArrow(ctx, plane, 1.9, 1.32, 0.8, 1.32, '#fb7185');
-            c.drawLabel(ctx, '<- Mouvement lent INVERSE', plane.toPxX(0.82), plane.toPxY(1.48), { color: '#fb7185', font: 'bold 11.5px monospace' });
+            c.drawLabel(ctx, '$\\leftarrow$ Mouvement lent inverse', plane.toPxX(1.35), plane.toPxY(1.48), { color: '#fb7185', font: 'bold 11.5px monospace', align: 'center' });
           }
         }
 
-        probeLabel.textContent = `N = 20 Hz | N_e = ${Ne.toFixed(1)} Hz`;
+        api.renderTex(probeLabel, `N = 20\\text{ Hz} \\;\\mid\\; N_e = ${Ne.toFixed(1)}\\text{ Hz}`);
         const elN = hostEl.querySelector('#p2Val_strN');
         const elNe = hostEl.querySelector('#p2Val_strNe');
         const elK = hostEl.querySelector('#p2Val_strK');
         const elObs = hostEl.querySelector('#p2Val_strObs');
         const banner = hostEl.querySelector('#p2StrobeBannerInner');
-        if (elN) elN.textContent = '20.0 Hz';
-        if (elNe) elNe.textContent = `${Ne.toFixed(1)} Hz`;
-        if (elK) elK.textContent = `${ratio.toFixed(2)}`;
-        let obsTxt = '';
-        if (isDoubled) obsTxt = 'مضاعفة الشكل (Ne=2N)';
-        else if (isSubharmonicStop && kInt === 1) obsTxt = 'توقف مطابق (k=1)';
-        else if (isSubharmonicStop) obsTxt = `توقف ظاهري (k=${kInt})`;
-        else if (freqApp > 0) obsTxt = 'بطيئة في المنحى الحقيقي →';
-        else obsTxt = '← بطيئة في المنحى المعاكس';
-        if (elObs) elObs.textContent = obsTxt;
-        if (banner) banner.textContent = `🔦 ${obsTxt} (N/N_e = ${ratio.toFixed(2)})`;
+        if (elN) api.renderTex(elN, '20.0\\text{ Hz}');
+        if (elNe) api.renderTex(elNe, `${Ne.toFixed(1)}\\text{ Hz}`);
+        if (elK) api.renderTex(elK, `${ratio.toFixed(2)}`);
+        let obsHtml = '';
+        if (isDoubled) obsHtml = 'مضاعفة الشكل ($N_e = 2N$)';
+        else if (isSubharmonicStop && kInt === 1) obsHtml = 'توقف مطابق ($k = 1$)';
+        else if (isSubharmonicStop) obsHtml = `توقف ظاهري ($k = ${kInt}$)`;
+        else if (freqApp > 0) obsHtml = 'بطيئة في المنحى الحقيقي $\\rightarrow$';
+        else obsHtml = '$\\leftarrow$ بطيئة في المنحى المعاكس';
+        if (elObs) api.setMathHtml(elObs, obsHtml);
+        if (banner) api.setMathHtml(banner, `<span>🔦</span> <span>${obsHtml} ($N/N_e = ${ratio.toFixed(2)}$)</span>`);
       } else {
         // Mode 4: Diffraction + Dispersion ripple tank
         const N = state.diffFreqN;
@@ -600,8 +597,8 @@
         ctx.fillRect(slitX - 4, 36, 8, Math.max(8, slitCenterY - slitHalfPx - 36));
         ctx.fillRect(slitX - 4, slitCenterY + slitHalfPx, 8, Math.max(8, H - 32 - (slitCenterY + slitHalfPx)));
         ctx.restore();
-        c.drawLabel(ctx, `a = ${aCm.toFixed(1)} cm`, slitX - 30, 24, { color: '#fde68a', font: 'bold 11.5px monospace' });
-        c.drawLabel(ctx, `lambda = ${lamCm.toFixed(2)} cm`, 50, 24, { color: '#67e8f9', font: 'bold 11.5px monospace' });
+        c.drawLabel(ctx, `$a = ${aCm.toFixed(1)}\\text{ cm}$`, slitX, 24, { color: '#fde68a', font: 'bold 11.5px monospace', align: 'center' });
+        c.drawLabel(ctx, `$\\lambda = ${lamCm.toFixed(2)}\\text{ cm}$`, 50, 24, { color: '#67e8f9', font: 'bold 11.5px monospace' });
 
         // Transmitted waves to the right of slitX
         ctx.save();
@@ -621,7 +618,7 @@
             ctx.arc(slitX + 4, slitCenterY, r, -spreadAngle, spreadAngle);
             ctx.stroke();
           }
-          c.drawLabel(ctx, "Diffraction nette (lambda' = lambda)", slitX + 75, H - 46, { color: '#6ee7b7', font: 'bold 11.5px monospace' });
+          c.drawLabel(ctx, "Diffraction nette ($\\lambda' = \\lambda$)", slitX + 75, H - 46, { color: '#6ee7b7', font: 'bold 11.5px monospace' });
         } else {
           // Rectilinear propagation within geometric slit shadow
           ctx.strokeStyle = '#fbbf24';
@@ -641,30 +638,30 @@
           ctx.moveTo(slitX + 4, slitCenterY + slitHalfPx);
           ctx.lineTo(W - 30, slitCenterY + slitHalfPx);
           ctx.stroke();
-          c.drawLabel(ctx, 'Propagation rectiligne (a > lambda)', slitX + 75, H - 46, { color: '#fde68a', font: 'bold 11.5px monospace' });
+          c.drawLabel(ctx, 'Propagation rectiligne ($a \\gt \\lambda$)', slitX + 75, H - 46, { color: '#fde68a', font: 'bold 11.5px monospace' });
         }
         ctx.restore();
 
-        probeLabel.textContent = `a/λ = ${ratio.toFixed(2)} | v = ${(vCm / 100).toFixed(2)} m/s`;
+        api.renderTex(probeLabel, `a/\\lambda = ${ratio.toFixed(2)} \\;\\mid\\; v = ${(vCm / 100).toFixed(2)}\\text{ m/s}`);
         const elDv = hostEl.querySelector('#p2Val_dv');
         const elDlam = hostEl.querySelector('#p2Val_dlam');
         const elDrat = hostEl.querySelector('#p2Val_drat');
         const elDinv = hostEl.querySelector('#p2Val_dinv');
         const banner = hostEl.querySelector('#p2DiffBannerInner');
-        if (elDv) elDv.textContent = `${vCm.toFixed(1)} cm/s`;
-        if (elDlam) elDlam.textContent = `${lamCm.toFixed(2)} cm`;
+        if (elDv) api.renderTex(elDv, `${vCm.toFixed(1)}\\text{ cm/s}`);
+        if (elDlam) api.renderTex(elDlam, `${lamCm.toFixed(2)}\\text{ cm}`);
         if (elDrat) {
-          elDrat.textContent = `${ratio.toFixed(2)}`;
-          elDrat.className = `font-mono font-bold text-sm ${hasDiff ? 'text-emerald-400' : 'text-amber-300'}`;
+          elDrat.className = `font-bold text-sm ${hasDiff ? 'text-emerald-400' : 'text-amber-300'}`;
+          api.renderTex(elDrat, `${ratio.toFixed(2)}`);
         }
-        if (elDinv) elDinv.textContent = `${lamCm.toFixed(2)} cm (λ'=λ)`;
+        if (elDinv) api.renderTex(elDinv, `${lamCm.toFixed(2)}\\text{ cm}\\; (\\lambda' = \\lambda)`);
         if (banner) {
           if (hasDiff) {
             banner.className = 'p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2';
-            banner.textContent = `🌊 a/λ = ${ratio.toFixed(2)} ≤ 1 : حيود واضح وموجات دائرية (λ' = λ = ${lamCm.toFixed(2)} cm)!`;
+            api.setMathHtml(banner, `<span>🌊</span> <span>$a/\\lambda = ${ratio.toFixed(2)} \\le 1$ : حيود واضح وموجات دائرية ($\\lambda' = \\lambda = ${lamCm.toFixed(2)}\\text{ cm}$)!</span>`);
           } else {
             banner.className = 'p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2';
-            banner.textContent = `➡️ a/λ = ${ratio.toFixed(2)} > 1 : لا يحدث حيود واضح — انتشار مستقيم!`;
+            api.setMathHtml(banner, `<span>➡️</span> <span>$a/\\lambda = ${ratio.toFixed(2)} \\gt 1$ : لا يحدث حيود واضح — انتشار مستقيم!</span>`);
           }
         }
       }

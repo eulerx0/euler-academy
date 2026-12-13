@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardLnLimitsAndBranches">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 الفروع اللانهائية لـ $\\ln$ ومقارنة التزايد البطئ لـ $\\ln x$ أمام $x$ و $\\sqrt{x}$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Asymptote x=0 | Branche parabolique (Ox)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Asymptote} x=0 \\;\\mid\\; \\text{Branche parabolique} (\\mathrm{Ox})$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,25 +50,25 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax2', `
 
                         <line x1="42" y1="168" x2="380" y2="168" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM5Ax2)"/>
                         <line x1="68" y1="216" x2="68" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM5Ax2)"/>
-                        <text x="384" y="172" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace">x</text>
-                        <text x="58" y="28" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="384" y="158.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="8" y="14.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Vertical Asymptote x=0 Highlight -->
                         <line x1="72" y1="168" x2="72" y2="216" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"/>
-                        <text x="80" y="212" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace">x=0 (-inf)</text>
+                        <foreignObject x="80" y="199.8" width="91.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="x=0 (-\\infty )"></div></foreignObject>
 
                         <!-- y = x reference line -->
                         <line x1="68" y1="168" x2="216" y2="26" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
-                        <text x="220" y="34" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace">y = x</text>
+                        <foreignObject x="220" y="21.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="y = x"></div></foreignObject>
 
                         <!-- y = sqrt(x) curve -->
                         <path d="M 68 168 Q 140 100 364 62" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4,2"/>
-                        <text x="315" y="56" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace">sqrt(x)</text>
+                        <foreignObject x="315" y="39.7" width="74.0" height="24" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9px;font-weight:700;" data-svg-math="\\sqrt{x}"></div></foreignObject>
 
                         <!-- y = ln(x) curve: crosses x axis at (104, 168), parabolic along Ox -->
                         <path d="M 76 214 C 84 188, 92 175, 104 168 C 148 144, 232 124, 368 112" fill="none" stroke="#22d3ee" stroke-width="2.8"/>
-                        <text x="325" y="106" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace">ln(x)</text>
-                        <text x="255" y="142" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">Branche (Ox)</text>
+                        <foreignObject x="325" y="92.4" width="62.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="\\ln (x)"></div></foreignObject>
+                        <foreignObject x="255" y="129.8" width="104.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Branche} (\\mathrm{Ox})"></div></foreignObject>
 
                         <!-- Point (1,0) -->
                         <circle cx="104" cy="168" r="4" fill="#fbbf24"/>
@@ -76,15 +76,15 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax2', `
 
                         <!-- Right Panel: 6 Standard Limits Cheat Sheet -->
                         <rect x="414" y="12" width="254" height="216" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
-                        <text x="541" y="36" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Limites Usuelles (ln)</text>
+                        <foreignObject x="447.5" y="21.7" width="187.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Limites Usuelles} (\\ln )"></div></foreignObject>
                         <line x1="428" y1="48" x2="654" y2="48" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="72" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">x -&gt; +inf : ln(x)/x^n = 0</text>
-                        <text x="541" y="96" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">x -&gt; 0+   : x^n ln(x) = 0-</text>
+                        <foreignObject x="441" y="59.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="x \\to +\\infty : \\ln (x)/x^n = 0"></div></foreignObject>
+                        <foreignObject x="437.5" y="83.1" width="207.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="x \\to 0+ : x^n \\ln (x) = 0-"></div></foreignObject>
                         <line x1="428" y1="112" x2="654" y2="112" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="136" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">x -&gt; 1    : ln(x)/(x-1) = 1</text>
-                        <text x="541" y="160" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">h -&gt; 0    : ln(1+h)/h = 1</text>
+                        <foreignObject x="434" y="123.1" width="214.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="x \\to 1 : \\ln (x)/(x-1) = 1"></div></foreignObject>
+                        <foreignObject x="441" y="147.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="h \\to 0 : \\ln (1+h)/h = 1"></div></foreignObject>
                         <line x1="428" y1="176" x2="654" y2="176" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="200" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">x -&gt; +inf : +inf | x-&gt;0+ : -inf</text>
+                        <foreignObject x="426" y="187.8" width="230.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="x \\to +\\infty : +\\infty \\;\\mid\\; x \\to 0+ : -\\infty"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

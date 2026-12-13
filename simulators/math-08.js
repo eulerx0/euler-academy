@@ -104,7 +104,7 @@
                   <button type="button" id="m8PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="m8ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="m8StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">|1 + e^(i.60°)| = 1.732</span>
+                <span id="m8StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">$|1 + e^{i60^\circ}| = 1.732$</span>
               </div>
 
               <div>
@@ -205,12 +205,12 @@
         `;
         legend.innerHTML = `
           <span>التعميل بزاوية المنتصف في المستوى العقدي: راقب تغيّر إشارة $\\cos(\\theta/2)$ عند $\\theta \\gt 180^\\circ$!</span>
-          <span class="font-mono text-cyan-300" dir="ltr">theta in [20°, 340°]</span>
+          <span class="text-cyan-300" dir="ltr">$\\theta \\in [20^\\circ, 340^\\circ]$</span>
         `;
         sliderLabel.innerHTML = 'الزاوية $\\theta$ بالدرجات ($^\\circ$):';
         metricsGrid.innerHTML = [
           metricCard('المعيار الصارم $|z| \\gt 0$:', 'm8Val_mod', '1.732', 'text-cyan-300'),
-          metricCard('العمدة الأساسي $\\arg(z)$:', 'm8Val_arg', '+30.0°', 'text-emerald-300'),
+          metricCard('العمدة الأساسي $\\arg(z)$:', 'm8Val_arg', '$+30.0^\\circ$', 'text-emerald-300'),
           metricCard('قيمة العامل المثلثي:', 'm8Val_fac', '+0.866', 'text-amber-300'),
           metricCard('الربع وفخ الإشارة:', 'm8Val_trap', 'سليم (+)', 'text-purple-300')
         ].join('');
@@ -233,13 +233,13 @@
         `;
         legend.innerHTML = `
           <span>تطابق تام بين الدالة الأصلية (الخط المتصل) وبين مجموعها المخطط بصيغتي أويلر (النقط المتقطعة)!</span>
-          <span class="font-mono text-emerald-300" dir="ltr">x in [0, 2pi]</span>
+          <span class="text-emerald-300" dir="ltr">$x \\in [0, 2\\pi]$</span>
         `;
         sliderLabel.innerHTML = 'نقطة الاختبار العددي $x$ (راديان):';
         metricsGrid.innerHTML = [
           metricCard('قيمة الأصلية $f(x)$:', 'm8Val_orig', '0.338', 'text-emerald-300'),
           metricCard('قيمة المخططة $f_{\\text{lin}}(x)$:', 'm8Val_lin', '0.338', 'text-cyan-300'),
-          metricCard('الترددات المكونة:', 'm8Val_freq', 'x , 3x', 'text-amber-300'),
+          metricCard('الترددات المكونة:', 'm8Val_freq', '$x, 3x$', 'text-amber-300'),
           metricCard('الفرق الجبري:', 'm8Val_err', '0.00e+0', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
@@ -263,13 +263,13 @@
           <button type="button" data-m8-eq="param" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.eqKind === 'param' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">الوسيطية $\\Delta = -4\\sin^2\\theta$</button>
         `;
         legend.innerHTML = state.eqKind === 'conj'
-          ? `<span>المعادلة $z^2 - 2\\alpha z + 5 = 0$: تتحول من حلين مترافقين ($|\\alpha|\\lt\\sqrt{5}$) إلى حقيقيين ($|\\alpha|\\gt\\sqrt{5}$)</span><span class="font-mono text-amber-300" dir="ltr">Delta = 4(alpha^2 - 5)</span>`
-          : `<span>المعادلة $z^2 - 2(1-\\cos\\theta)z + 2(1-\\cos\\theta) = 0$: الحلان $1 - e^{\\mp i\\theta}$</span><span class="font-mono text-cyan-300" dir="ltr">z1,2 = 1 - e^(+-it)</span>`;
+          ? `<span>المعادلة $z^2 - 2\\alpha z + 5 = 0$: تتحول من حلين مترافقين ($|\\alpha|\\lt\\sqrt{5}$) إلى حقيقيين ($|\\alpha|\\gt\\sqrt{5}$)</span><span class="text-amber-300" dir="ltr">$\\Delta = 4(\\alpha^2 - 5)$</span>`
+          : `<span>المعادلة $z^2 - 2(1-\\cos\\theta)z + 2(1-\\cos\\theta) = 0$: الحلان $1 - e^{\\mp i\\theta}$</span><span class="text-cyan-300" dir="ltr">$z_{1,2} = 1 - e^{\\mp i\\theta}$</span>`;
         sliderLabel.innerHTML = state.eqKind === 'conj' ? 'الوسيط الحقيقي $\\alpha$:' : 'الزاوية $\\theta$ (بالراديان في $]0, \\pi[$):';
         metricsGrid.innerHTML = [
           metricCard('المميز $\\Delta$:', 'm8Val_del', '-11.00', 'text-amber-300'),
-          metricCard('الجذر الأول $z_1$:', 'm8Val_z1', '1.50 + 1.66i', 'text-cyan-300'),
-          metricCard('الجذر الثاني $z_2$:', 'm8Val_z2', '1.50 - 1.66i', 'text-rose-300'),
+          metricCard('الجذر الأول $z_1$:', 'm8Val_z1', '$1.50 + 1.66i$', 'text-cyan-300'),
+          metricCard('الجذر الثاني $z_2$:', 'm8Val_z2', '$1.50 - 1.66i$', 'text-rose-300'),
           metricCard('الطبيعة (مترافقان/حقيقيان):', 'm8Val_nature', 'عقديان مترافقان', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
@@ -295,10 +295,10 @@
         `;
         sliderLabel.innerHTML = state.trKind === 'rot' ? 'زاوية الدوران $\\theta$ ($^\\circ$):' : state.trKind === 'hom' ? 'نسبة التحاكي $k$:' : 'إزاحة المتجهة $\\text{Re}(b)$:';
         metricsGrid.innerHTML = [
-          metricCard('الصيغة العقدية $z\'$:', 'm8Val_trEq', 'z\'-(1+i) = e^i60°(z-1-i)', 'text-purple-300'),
+          metricCard('الصيغة العقدية $z\'$:', 'm8Val_trEq', '$z\'-(1+i) = e^{i60^\\circ}(z-1-i)$', 'text-purple-300'),
           metricCard('صورة النقطة $A(2.5+i)$:', 'm8Val_trA', '...', 'text-cyan-300'),
           metricCard('تغيّر الأطوال:', 'm8Val_trLen', 'متقايس ($1\\times$)', 'text-emerald-300'),
-          metricCard('النقطة الصامدة $\\Omega$:', 'm8Val_trFix', '1 + i', 'text-amber-300')
+          metricCard('النقطة الصامدة $\\Omega$:', 'm8Val_trFix', '$1 + i$', 'text-amber-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
@@ -334,8 +334,8 @@
         const halfFactor = isPlus ? Math.cos(rad / 2) : Math.sin(rad / 2);
         const negTrap = isPlus && halfFactor < 0;
 
-        statusEq.textContent = `|z| = ${modZ.toFixed(3)} | arg = ${argDeg >= 0 ? '+' : ''}${argDeg.toFixed(1)}°`;
-        sliderVal.textContent = `theta = ${Math.round(state.thetaDeg)}° (${(state.thetaDeg / 180).toFixed(2)} pi)`;
+        api.renderTex(statusEq, `|z| = ${modZ.toFixed(3)} \\;\\mid\\; \\arg(z) = ${argDeg >= 0 ? '+' : ''}${argDeg.toFixed(1)}^\\circ`);
+        api.renderTex(sliderVal, `\\theta = ${Math.round(state.thetaDeg)}^\\circ \\;(${(state.thetaDeg / 180).toFixed(2)}\\pi)`);
 
         const plane = c.createPlane(W, H, { originX: 250, originY: 195, scaleX: 72, scaleY: 72 });
         c.drawGrid(ctx, plane, { xMin: -3, xMax: 4, xStep: 1, yMin: -2.2, yMax: 2.2, yStep: 1 });
@@ -358,13 +358,13 @@
         c.drawPoint(ctx, plane, zx, zy, { fill: negTrap ? '#f43f5e' : '#22d3ee', radius: 6.5 });
 
         c.drawLabel(ctx, '1', plane.toPxX(1) + 6, plane.toPxY(0) + 14, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'e^(i.t)', plane.toPxX(cosT) + 8, plane.toPxY(sinT) - 6, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, isPlus ? '1 + e^(i.t)' : '1 - e^(i.t)', plane.toPxX(zx) + 8, plane.toPxY(zy) - 8, { color: negTrap ? '#fda4af' : '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$e^{i\\theta}$', plane.toPxX(cosT) + 8, plane.toPxY(sinT) - 6, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, isPlus ? '$1 + e^{i\\theta}$' : '$1 - e^{i\\theta}$', plane.toPxX(zx) + 8, plane.toPxY(zy) - 8, { color: negTrap ? '#fda4af' : '#67e8f9', font: 'bold 11px monospace' });
 
         hostEl.querySelector('#m8Val_mod').textContent = modZ.toFixed(3);
-        hostEl.querySelector('#m8Val_arg').textContent = `${argDeg >= 0 ? '+' : ''}${argDeg.toFixed(1)}°`;
+        api.renderTex(hostEl.querySelector('#m8Val_arg'), `${argDeg >= 0 ? '+' : ''}${argDeg.toFixed(1)}^\\circ`);
         hostEl.querySelector('#m8Val_fac').textContent = halfFactor.toFixed(3);
-        hostEl.querySelector('#m8Val_trap').textContent = negTrap ? 'فخ المعيار السالب (+pi) !' : 'موجب مباشر';
+        api.setMathHtml(hostEl.querySelector('#m8Val_trap'), negTrap ? 'فخ المعيار السالب ($+\\pi$) !' : 'موجب مباشر');
       } else if (state.mode === 'moivre-lin') {
         const evalPair = (x) => {
           if (state.linKind === 'cos3') return [Math.pow(Math.cos(x), 3), (Math.cos(3 * x) + 3 * Math.cos(x)) / 4];
@@ -374,8 +374,8 @@
         const [fVal, lVal] = evalPair(state.linX);
         const amp = state.linKind === 'cs23' ? 0.35 : 1.15;
 
-        statusEq.textContent = `f(${state.linX.toFixed(2)}) = ${fVal.toFixed(4)} == f_lin`;
-        sliderVal.textContent = `x = ${state.linX.toFixed(2)} rad (${(state.linX * 180 / Math.PI).toFixed(0)}°)`;
+        api.renderTex(statusEq, `f(${state.linX.toFixed(2)}) = ${fVal.toFixed(4)} = f_{\\text{lin}}`);
+        api.renderTex(sliderVal, `x = ${state.linX.toFixed(2)}\\text{ rad } (${(state.linX * 180 / Math.PI).toFixed(0)}^\\circ)`);
 
         const plane = c.createPlane(W, H, { originX: 70, originY: 195, scaleX: 90, scaleY: state.linKind === 'cs23' ? 420 : 130 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 6.4, xStep: 1, yMin: -amp, yMax: amp, yStep: state.linKind === 'cs23' ? 0.1 : 0.5 });
@@ -386,12 +386,12 @@
         c.drawProjections(ctx, plane, state.linX, fVal, { color: 'rgba(34,211,238,0.5)', dash: [3, 3] });
         c.drawPoint(ctx, plane, state.linX, fVal, { fill: '#22d3ee', radius: 6.5 });
 
-        c.drawLabel(ctx, 'Originale (vert) = Lineaire (or pointille)', 16, 24, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'x (rad)', W - 58, plane.originY + 20, { color: '#94a3b8', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, 'الأصلية (أخضر) $=$ المخططة (ذهبي متقطع)', 16, 24, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$x\\;(\\text{rad})$', W - 12, plane.originY + 20, { color: '#94a3b8', font: 'bold 10px monospace', align: 'right' });
 
         hostEl.querySelector('#m8Val_orig').textContent = fVal.toFixed(4);
         hostEl.querySelector('#m8Val_lin').textContent = lVal.toFixed(4);
-        hostEl.querySelector('#m8Val_freq').textContent = state.linKind === 'cs23' ? 'sin(x, 3x, 5x)' : state.linKind === 'cos3' ? 'cos(x, 3x)' : 'sin(x, 3x)';
+        api.renderTex(hostEl.querySelector('#m8Val_freq'), state.linKind === 'cs23' ? '\\sin(x, 3x, 5x)' : state.linKind === 'cos3' ? '\\cos(x, 3x)' : '\\sin(x, 3x)');
         hostEl.querySelector('#m8Val_err').textContent = Math.abs(fVal - lVal).toExponential(1);
       } else if (state.mode === 'roots-eq') {
         const isParam = state.eqKind === 'param';
@@ -409,16 +409,16 @@
             r1x = al; r1y = sd;
             r2x = al; r2y = -sd;
           }
-          sliderVal.textContent = `alpha = ${al.toFixed(2)}  (|alpha|_crit = 2.24)`;
+          api.renderTex(sliderVal, `\\alpha = ${al.toFixed(2)} \\;(|\\alpha|_{\\text{crit}} \\approx 2.24)`);
         } else {
           const th = Math.max(0.15, Math.min(2.99, Math.abs(state.eqAlpha)));
           delta = -4 * Math.pow(Math.sin(th), 2);
           r1x = 1 - Math.cos(th); r1y = Math.sin(th);
           r2x = 1 - Math.cos(th); r2y = -Math.sin(th);
-          sliderVal.textContent = `theta = ${th.toFixed(2)} rad (${(th * 180 / Math.PI).toFixed(0)}°)`;
+          api.renderTex(sliderVal, `\\theta = ${th.toFixed(2)}\\text{ rad } (${(th * 180 / Math.PI).toFixed(0)}^\\circ)`);
         }
 
-        statusEq.textContent = `Delta = ${delta.toFixed(2)} (${delta < 0 ? '< 0 : Conjugues' : '>= 0 : Reels'})`;
+        api.setMathHtml(statusEq, `$\\Delta = ${delta.toFixed(2)}$ (${delta < 0 ? '$\\lt 0$ مترافقان' : '$\\ge 0$ حقيقيان'})`);
 
         const plane = c.createPlane(W, H, { originX: 340, originY: 195, scaleX: 52, scaleY: 52 });
         c.drawGrid(ctx, plane, { xMin: -5.5, xMax: 5.5, xStep: 1, yMin: -3.2, yMax: 3.2, yStep: 1 });
@@ -438,14 +438,14 @@
         c.drawLine(ctx, plane, r1x, r1y, r2x, r2y, { color: 'rgba(148,163,184,0.45)', dash: [3, 3] });
         c.drawPoint(ctx, plane, r1x, r1y, { fill: '#22d3ee', radius: 6.5 });
         c.drawPoint(ctx, plane, r2x, r2y, { fill: '#f43f5e', radius: 6.5 });
-        c.drawLabel(ctx, 'z1', plane.toPxX(r1x) + 8, plane.toPxY(r1y) - 8, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'z2', plane.toPxX(r2x) + 8, plane.toPxY(r2y) + 14, { color: '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$z_1$', plane.toPxX(r1x) + 8, plane.toPxY(r1y) - 8, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$z_2$', plane.toPxX(r2x) + 8, plane.toPxY(r2y) + 14, { color: '#fda4af', font: 'bold 11px monospace' });
 
         const fmtRoot = (x, y) => Math.abs(y) < 1e-4 ? x.toFixed(2) : `${x.toFixed(2)} ${y >= 0 ? '+' : '-'} ${Math.abs(y).toFixed(2)}i`;
         hostEl.querySelector('#m8Val_del').textContent = delta.toFixed(2);
-        hostEl.querySelector('#m8Val_z1').textContent = fmtRoot(r1x, r1y);
-        hostEl.querySelector('#m8Val_z2').textContent = fmtRoot(r2x, r2y);
-        hostEl.querySelector('#m8Val_nature').textContent = delta < -1e-4 ? 'مترافقان في C' : delta > 1e-4 ? 'حقيقيان متمايزان' : 'حقيقي مزدوج';
+        api.renderTex(hostEl.querySelector('#m8Val_z1'), fmtRoot(r1x, r1y));
+        api.renderTex(hostEl.querySelector('#m8Val_z2'), fmtRoot(r2x, r2y));
+        api.setMathHtml(hostEl.querySelector('#m8Val_nature'), delta < -1e-4 ? 'مترافقان في $\\mathbb{C}$' : delta > 1e-4 ? 'حقيقيان متمايزان' : 'حقيقي مزدوج');
       } else {
         // Mode 4: Transformations around Omega(1, 1) acting on A(2.5, 1) and B(2, 2.3)
         const ox = 1.0, oy = 1.0;
@@ -460,31 +460,31 @@
           apy = oy + (ax - ox) * si + (ay - oy) * co;
           bpx = ox + (bx - ox) * co - (by - oy) * si;
           bpy = oy + (bx - ox) * si + (by - oy) * co;
-          sliderVal.textContent = `theta = ${Math.round(state.trParam)}°`;
-          statusEq.textContent = `R(1+i, ${Math.round(state.trParam)}°)`;
-          hostEl.querySelector('#m8Val_trEq').textContent = `e^(i.${Math.round(state.trParam)}°)`;
-          hostEl.querySelector('#m8Val_trLen').textContent = 'متقايس (1.0x)';
-          hostEl.querySelector('#m8Val_trFix').textContent = 'Omega(1 + i)';
+          api.renderTex(sliderVal, `\\theta = ${Math.round(state.trParam)}^\\circ`);
+          api.renderTex(statusEq, `R(1+i,\\; ${Math.round(state.trParam)}^\\circ)`);
+          api.renderTex(hostEl.querySelector('#m8Val_trEq'), `e^{i(${Math.round(state.trParam)}^\\circ)}`);
+          api.setMathHtml(hostEl.querySelector('#m8Val_trLen'), 'متقايس ($1.0\\times$)');
+          api.renderTex(hostEl.querySelector('#m8Val_trFix'), '\\Omega(1 + i)');
         } else if (state.trKind === 'hom') {
           const k = Math.abs(state.trParam) < 0.2 ? 0.5 : state.trParam;
           apx = ox + k * (ax - ox);
           apy = oy + k * (ay - oy);
           bpx = ox + k * (bx - ox);
           bpy = oy + k * (by - oy);
-          sliderVal.textContent = `k = ${k.toFixed(2)}`;
-          statusEq.textContent = `h(1+i, k = ${k.toFixed(2)})`;
-          hostEl.querySelector('#m8Val_trEq').textContent = `z'-w = ${k.toFixed(2)}(z-w)`;
-          hostEl.querySelector('#m8Val_trLen').textContent = `|k| = ${Math.abs(k).toFixed(2)}x`;
-          hostEl.querySelector('#m8Val_trFix').textContent = 'Omega(1 + i)';
+          api.renderTex(sliderVal, `k = ${k.toFixed(2)}`);
+          api.renderTex(statusEq, `h(1+i,\\; k = ${k.toFixed(2)})`);
+          api.renderTex(hostEl.querySelector('#m8Val_trEq'), `z' - \\omega = ${k.toFixed(2)}(z - \\omega)`);
+          api.renderTex(hostEl.querySelector('#m8Val_trLen'), `|k| = ${Math.abs(k).toFixed(2)}\\times`);
+          api.renderTex(hostEl.querySelector('#m8Val_trFix'), '\\Omega(1 + i)');
         } else {
           const dx = state.trParam;
           const dy = 0.6;
           opx = ox + dx; opy = oy + dy;
           apx = ax + dx; apy = ay + dy;
           bpx = bx + dx; bpy = by + dy;
-          sliderVal.textContent = `u = ${dx.toFixed(2)} + 0.60i`;
-          statusEq.textContent = `T_u : z' = z + (${dx.toFixed(1)}+0.6i)`;
-          hostEl.querySelector('#m8Val_trEq').textContent = `z' = z + ${dx.toFixed(1)}+0.6i`;
+          api.renderTex(sliderVal, `\\vec{u} = ${dx.toFixed(2)} + 0.60i`);
+          api.renderTex(statusEq, `T_{\\vec{u}} : z' = z + (${dx.toFixed(1)} + 0.6i)`);
+          api.renderTex(hostEl.querySelector('#m8Val_trEq'), `z' = z + ${dx.toFixed(1)} + 0.6i`);
           hostEl.querySelector('#m8Val_trLen').textContent = 'متقايس + توازي';
           hostEl.querySelector('#m8Val_trFix').textContent = 'لا نقطة صامدة';
         }
@@ -520,11 +520,11 @@
         c.drawPoint(ctx, plane, ox, oy, { fill: '#f43f5e', radius: 5.5 });
         c.drawPoint(ctx, plane, ax, ay, { fill: '#cbd5e1', radius: 4.5 });
         c.drawPoint(ctx, plane, apx, apy, { fill: '#22d3ee', radius: 5.5 });
-        c.drawLabel(ctx, 'Omega', plane.toPxX(ox) - 36, plane.toPxY(oy) + 14, { color: '#fda4af', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'A', plane.toPxX(ax) + 6, plane.toPxY(ay) + 12, { color: '#cbd5e1', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, "A'", plane.toPxX(apx) + 6, plane.toPxY(apy) - 6, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$\\Omega$', plane.toPxX(ox) - 8, plane.toPxY(oy) + 14, { color: '#fda4af', font: 'bold 10px monospace', align: 'right' });
+        c.drawLabel(ctx, '$A$', plane.toPxX(ax) + 6, plane.toPxY(ay) + 12, { color: '#cbd5e1', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, "$A'$", plane.toPxX(apx) + 6, plane.toPxY(apy) - 6, { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
-        hostEl.querySelector('#m8Val_trA').textContent = `${apx.toFixed(2)} ${apy >= 0 ? '+' : '-'} ${Math.abs(apy).toFixed(2)}i`;
+        api.renderTex(hostEl.querySelector('#m8Val_trA'), `${apx.toFixed(2)} ${apy >= 0 ? '+' : '-'} ${Math.abs(apy).toFixed(2)}i`);
       }
     }
 

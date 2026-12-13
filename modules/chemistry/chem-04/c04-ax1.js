@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardQuotientAndK">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 تقارب خارج التفاعل $Q_r(t)$ من تراكيز بدئية مختلفة ($C_1, C_2$) نحو نفس ثابتة التوازن $K(T)$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Qr,eq = K (independante de C)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$Q_{r,\\text{éq}} = K (\\text{independante de} C)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,16 +47,16 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax1', `
 
                         <!-- Left Panel: Qr(t) -> K -->
                         <rect x="12" y="14" width="388" height="206" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="206" y="34" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Invariance de K = Qr,eq a T fixe</text>
+                        <foreignObject x="71.5" y="19.7" width="269.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Invariance de} K = Q_{r,\\text{éq}} a T \\text{fixe}"></div></foreignObject>
 
                         <line x1="56" y1="194" x2="380" y2="194" stroke="#475569" stroke-width="1.6" marker-end="url(#arrC4Q)"/>
                         <line x1="66" y1="204" x2="66" y2="48" stroke="#475569" stroke-width="1.6" marker-end="url(#arrC4Q)"/>
-                        <text x="380" y="210" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
-                        <text x="58" y="54" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">Qr</text>
+                        <foreignObject x="330" y="196.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="8" y="40.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="Q_r"></div></foreignObject>
 
                         <!-- Horizontal Ceiling K(T) -->
                         <line x1="66" y1="86" x2="368" y2="86" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,4"/>
-                        <text x="58" y="90" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">K(T)</text>
+                        <foreignObject x="2" y="75.7" width="56.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="K(T)"></div></foreignObject>
 
                         <!-- Curve 1: from C1 (Qr starts 0) -->
                         <path d="M 66 194 C 110 116, 175 90, 275 86 L 368 86" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
@@ -66,18 +66,18 @@ window.EulerAcademy.registerAxis('chem-04', 'c04-ax1', `
                         <path d="M 66 194 C 132 152, 200 100, 305 86 L 368 86" fill="none" stroke="#34d399" stroke-width="2.4" stroke-dasharray="4,2"/>
                         <text x="234" y="142" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="start">Essai C2</text>
 
-                        <text x="220" y="182" fill="#cbd5e1" font-size="9.5" font-family="monospace" text-anchor="middle">Meme limite K malgre C1 != C2</text>
+                        <foreignObject x="111.5" y="169.8" width="217.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;" data-svg-math="\\text{Meme limite} K \\text{malgre} C_{1} \\neq C_{2}"></div></foreignObject>
 
                         <!-- Right Panel: Rules & Equation Transformation -->
                         <rect x="414" y="14" width="254" height="206" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                         <text x="541" y="38" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Regles d'ecriture</text>
                         <line x1="428" y1="50" x2="654" y2="50" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="74" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Aqueux (aq) : IN [mol/L]</text>
-                        <text x="541" y="96" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Solide (s), Solvant H2O : 1</text>
+                        <foreignObject x="440.5" y="60.4" width="201.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Aqueux} (aq) : IN [mol/L]"></div></foreignObject>
+                        <foreignObject x="429.5" y="82.4" width="223.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Solide} (s), \\text{Solvant} \\mathrm{H_2O} : 1"></div></foreignObject>
                         <line x1="428" y1="112" x2="654" y2="112" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="136" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Sens inverse : K' = 1 / K</text>
-                        <text x="541" y="158" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Eq x n : K'' = K^n</text>
-                        <text x="541" y="196" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">K sans unite (depend de T)</text>
+                        <foreignObject x="441" y="123.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Sens inverse} : K' = 1 / K"></div></foreignObject>
+                        <foreignObject x="465" y="145.1" width="152.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="Eq x \\cap : K'' = K^n"></div></foreignObject>
+                        <foreignObject x="442" y="183.8" width="198.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="K \\text{sans unite} (\\text{depend de} T)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

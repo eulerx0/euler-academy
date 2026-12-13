@@ -40,7 +40,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRedoxTransfer">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚡ آلية انتقال الإلكترونات بين المزدوجتين $\\text{Ox}_1/\\text{Réd}_1$ و $\\text{Ox}_2/\\text{Réd}_2$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Ox₁ + Réd₂ → Réd₁ + Ox₂</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\mathrm{\\mathrm{Ox}}_{1} + \\mathrm{\\mathrm{R\\text{é}d}}_{2} \\to \\mathrm{\\mathrm{R\\text{é}d}}_{1} + \\mathrm{\\mathrm{Ox}}_{2}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -65,30 +65,30 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax1', `
 
                         <!-- Left box: Reactants (Ox1 and Réd2) -->
                         <rect x="35" y="28" width="130" height="44" rx="10" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.8"/>
-                        <text x="100" y="55" fill="#22d3ee" font-size="15" font-weight="bold" font-family="monospace" text-anchor="middle">Ox₁</text>
+                        <foreignObject x="60" y="35.3" width="80.0" height="29" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:14.4px;font-weight:700;" data-svg-math="\\mathrm{\\mathrm{Ox}}_{1}"></div></foreignObject>
 
                         <rect x="35" y="102" width="130" height="44" rx="10" fill="rgba(251,191,36,0.12)" stroke="#fbbf24" stroke-width="1.8"/>
-                        <text x="100" y="129" fill="#fbbf24" font-size="15" font-weight="bold" font-family="monospace" text-anchor="middle">Réd₂</text>
+                        <foreignObject x="60" y="109.3" width="80.0" height="29" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:14.4px;font-weight:700;" data-svg-math="\\mathrm{\\mathrm{R\\text{é}d}}_{2}"></div></foreignObject>
 
                         <!-- Right box: Products (Réd1 and Ox2) -->
                         <rect x="515" y="28" width="130" height="44" rx="10" fill="rgba(34,211,238,0.06)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4,3"/>
-                        <text x="580" y="55" fill="#7dd3fc" font-size="15" font-weight="bold" font-family="monospace" text-anchor="middle">Réd₁</text>
+                        <foreignObject x="540" y="35.3" width="80.0" height="29" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#7dd3fc;font-size:14.4px;font-weight:700;" data-svg-math="\\mathrm{\\mathrm{R\\text{é}d}}_{1}"></div></foreignObject>
 
                         <rect x="515" y="102" width="130" height="44" rx="10" fill="rgba(251,191,36,0.06)" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"/>
-                        <text x="580" y="129" fill="#fde68a" font-size="15" font-weight="bold" font-family="monospace" text-anchor="middle">Ox₂</text>
+                        <foreignObject x="540" y="109.3" width="80.0" height="29" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:14.4px;font-weight:700;" data-svg-math="\\mathrm{\\mathrm{Ox}}_{2}"></div></foreignObject>
 
                         <!-- Top reaction arrow: Ox1 -> Réd1 (Réduction) -->
                         <line x1="172" y1="50" x2="505" y2="50" stroke="#22d3ee" stroke-width="2.2" marker-end="url(#arrOxRed1)"/>
-                        <text x="340" y="40" fill="#22d3ee" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Réduction (+ n e⁻)</text>
+                        <foreignObject x="257.5" y="25.7" width="165.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Réduction} (+ \\cap e^{-})"></div></foreignObject>
 
                         <!-- Bottom reaction arrow: Réd2 -> Ox2 (Oxydation) -->
                         <line x1="172" y1="124" x2="505" y2="124" stroke="#fbbf24" stroke-width="2.2" marker-end="url(#arrOxRed2)"/>
-                        <text x="340" y="143" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Oxydation (- n e⁻)</text>
+                        <foreignObject x="257.5" y="128.7" width="165.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Oxydation} (- \\cap e^{-})"></div></foreignObject>
 
                         <!-- Electron transfer curved arrow from Réd2 to Ox1 -->
                         <path d="M 185 112 C 255 96, 255 78, 185 62" fill="none" stroke="#34d399" stroke-width="2.6" marker-end="url(#arrRedoxE)"/>
                         <rect x="242" y="76" width="108" height="22" rx="6" fill="#050811" stroke="rgba(52,211,153,0.45)" stroke-width="1"/>
-                        <text x="296" y="91" fill="#34d399" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Transfert n e⁻</text>
+                        <foreignObject x="228.5" y="76.7" width="135.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Transfert} \\cap e^{-}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>
@@ -108,7 +108,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRedoxChecklist">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🧭 التسلسل الإجباري لموازنة نصف معادلة الأكسدة-اختزال</span>
-                      <span class="text-[11px] font-mono text-cyan-400">1. Atomes → 2. O (H₂O) → 3. H (H⁺ / H₃O⁺) → 4. Charge (e⁻)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$1. \\text{Atomes} \\to 2. O (H_{2}O) \\to 3. H (H^{+} / H_{3}O^{+}) \\to 4. \\text{Charge} (e^{-})$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 96" class="w-full h-auto">
@@ -127,21 +127,21 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax1', `
                         <!-- Step 2 -->
                         <rect x="182" y="16" width="144" height="62" rx="10" fill="rgba(52,211,153,0.10)" stroke="#34d399" stroke-width="1.5"/>
                         <text x="254" y="39" fill="#34d399" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">2) Élément O</text>
-                        <text x="254" y="61" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="middle">+ k H₂O</text>
+                        <foreignObject x="213" y="46.7" width="82.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.56px;" data-svg-math="+ k H_{2}O"></div></foreignObject>
 
                         <line x1="328" y1="47" x2="348" y2="47" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrStep)"/>
 
                         <!-- Step 3 -->
                         <rect x="352" y="16" width="144" height="62" rx="10" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" stroke-width="1.5"/>
                         <text x="424" y="39" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">3) Élément H</text>
-                        <text x="424" y="61" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="middle">+ m H⁺ (ou H₃O⁺)</text>
+                        <foreignObject x="349" y="46.7" width="150.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.56px;" data-svg-math="+ m H^{+} (\\text{ou} H_{3}O^{+})"></div></foreignObject>
 
                         <line x1="498" y1="47" x2="518" y2="47" stroke="#64748b" stroke-width="1.8" marker-end="url(#arrStep)"/>
 
                         <!-- Step 4 -->
                         <rect x="522" y="16" width="146" height="62" rx="10" fill="rgba(192,132,252,0.10)" stroke="#c084fc" stroke-width="1.5"/>
                         <text x="595" y="39" fill="#c084fc" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">4) Charge</text>
-                        <text x="595" y="61" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="middle">+ n e⁻ (côté Ox)</text>
+                        <foreignObject x="520" y="46.7" width="150.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.56px;" data-svg-math="+ \\cap e^{-} (\\text{côté} \\mathrm{Ox})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>
@@ -151,7 +151,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax1', `
                       <b class="text-cyan-400 block mb-1.5">🔄 الانتقال الفوري من كتابة $\\text{H}^+$ إلى كتابة $\\text{H}_3\\text{O}^+$ (مطلوبة بكثرة في الوطني):</b>
                       أيون الهيدروجين $\\text{H}^+$ في المحلول المائي يكون مميّهاً على شكل أيون الأوكسونيوم $\\text{H}_3\\text{O}^+$ وفق العلاقة $\\text{H}^+ + \\text{H}_2\\text{O} = \\text{H}_3\\text{O}^+$.<br/>
                       • <b>القاعدة العملية المضمونة:</b> وازِن أولاً باستعمال $m\\,\\text{H}^+$ (لسهولة الحساب)، ثم استبدل كل $m\\,\\text{H}^+$ بـ $m\\,\\text{H}_3\\text{O}^+$ وأضِف <b>نفس العدد $m\\,\\text{H}_2\\text{O}$ إلى الطرف المقابل</b>!<br/>
-                      <span class="text-emerald-300 font-mono block mt-1" dir="ltr">Exemple (MnO₄⁻ / Mn²⁺): MnO₄⁻ + 8 H⁺ + 5 e⁻ = Mn²⁺ + 4 H₂O ⟹ MnO₄⁻ + 8 H₃O⁺ + 5 e⁻ = Mn²⁺ + 12 H₂O</span>
+                      <span class="text-emerald-300 font-mono block mt-1" dir="ltr">$\\text{Exemple }(\\mathrm{MnO_4^-/Mn^{2+}}):\\; \\mathrm{MnO_4^-} + 8\\mathrm{H^+} + 5e^- = \\mathrm{Mn^{2+}} + 4\\mathrm{H_2O} \\implies \\mathrm{MnO_4^-} + 8\\mathrm{H_3O^+} + 5e^- = \\mathrm{Mn^{2+}} + 12\\mathrm{H_2O}$</span>
                     </div>
 
                     <div class="bg-slate-950 p-4 rounded-xl border border-emerald-500/30">

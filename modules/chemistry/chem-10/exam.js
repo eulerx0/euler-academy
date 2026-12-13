@@ -57,7 +57,7 @@ window.EulerAcademy.registerExam('chem-10', `
 
                     <!-- Chauffe-ballon + Ballon -->
                     <path d="M 46 160 L 106 160 L 112 184 L 40 184 Z" fill="#1e293b" stroke="#475569" stroke-width="1.4" />
-                    <text x="76" y="175" fill="#f87171" font-size="7.2" font-weight="bold" font-family="monospace" text-anchor="middle">Chauffe-ballon</text>
+                    <foreignObject x="26.5" y="165.5" width="99.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f87171;font-size:6.91px;font-weight:700;" data-svg-math="\\text{Chauffe}-ballon"></div></foreignObject>
                     <circle cx="76" cy="144" r="22" fill="rgba(16,185,129,0.16)" stroke="#34d399" stroke-width="1.5" />
                     <path d="M 57 151 A 20 20 0 0 0 95 151 Z" fill="rgba(16,185,129,0.40)" />
 
@@ -162,7 +162,7 @@ window.EulerAcademy.registerExam('chem-10', `
                     <line x1="42" y1="158" x2="346" y2="158" stroke="#475569" stroke-width="1.3" />
                     <line x1="48" y1="22" x2="48" y2="168" stroke="#475569" stroke-width="1.3" />
                     <text x="348" y="149" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="end">t(min)</text>
-                    <text x="53" y="27" fill="#67e8f9" font-size="9" font-family="monospace" text-anchor="start">sigma(mS/m)</text>
+                    <foreignObject x="53" y="15.4" width="93.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.64px;" data-svg-math="\\sigma (mS/m)"></div></foreignObject>
 
                     <!-- Y scale: 0 -> y=158, 498 -> y=34 (dy = 124/498 ~ 0.249 px/(mS/m)) -->
                     <!-- sigma_0=498 (y=34), sigma(t1/2)=354 (y=69.9), sigma_f=210 (y=105.7) -->

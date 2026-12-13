@@ -53,7 +53,7 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSourceVsPoint">
       <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
         <span>⏱️ الإزاحة الزمنية بين حركة المنبع $y_S(t)$ وحركة النقطة $y_M(t) = y_S(t - \\tau)$</span>
-        <span class="text-[11px] font-mono text-purple-300">τ = SM / v</span>
+        <span class="text-[11px] text-purple-300" dir="ltr">$\\tau = SM / v$</span>
       </div>
       <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
         <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -61,7 +61,7 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
             <span class="flex items-center gap-1.5 text-cyan-300"><span class="inline-block w-5 h-0.5 bg-cyan-400"></span> المنبع y_S(t)</span>
             <span class="flex items-center gap-1.5 text-emerald-300"><span class="inline-block w-5 h-0.5 bg-emerald-400"></span> النقطة y_M(t) = y_S(t - τ)</span>
           </div>
-          <span class="text-purple-300 font-mono">Δt_pert (S) = Δt_pert (M)</span>
+          <span class="text-purple-300 font-mono">$\\Delta t_{\\text{pert}}(S) = \\Delta t_{\\text{pert}}(M)$</span>
         </div>
         <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 165" class="w-full h-auto">
           <defs>
@@ -81,16 +81,16 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
 
           <!-- Delay arrow between peaks (135 -> 415 at y=48) and onsets (55 -> 335 at y=98) -->
           <line x1="138" y1="46" x2="412" y2="46" stroke="#c084fc" stroke-width="2" stroke-dasharray="5,4" marker-end="url(#arrTau)"/>
-          <text x="275" y="36" fill="#c084fc" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">+ τ</text>
+          <foreignObject x="235" y="21.7" width="80.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c084fc;font-size:10.56px;font-weight:700;" data-svg-math="+ \\tau"></div></foreignObject>
 
           <!-- Guides & Ticks -->
           <line x1="135" y1="58" x2="135" y2="126" stroke="rgba(34,211,238,0.3)" stroke-dasharray="3,3"/>
           <line x1="415" y1="58" x2="415" y2="126" stroke="rgba(52,211,153,0.3)" stroke-dasharray="3,3"/>
 
           <text x="55" y="146" fill="#22d3ee" font-size="10" font-family="monospace" text-anchor="middle">0</text>
-          <text x="215" y="146" fill="#22d3ee" font-size="10" font-family="monospace" text-anchor="middle">Δt_S</text>
-          <text x="335" y="146" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">τ</text>
-          <text x="495" y="146" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">τ + Δt_S</text>
+          <foreignObject x="175" y="133.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:9.6px;" data-svg-math="\\Delta t_S"></div></foreignObject>
+          <foreignObject x="295" y="133.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:9.6px;" data-svg-math="\\tau"></div></foreignObject>
+          <foreignObject x="453" y="133.1" width="84.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:9.6px;" data-svg-math="\\tau + \\Delta t_S"></div></foreignObject>
         </svg>
       </div>
     </div>
@@ -136,8 +136,8 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
       <!-- Axes -->
       <line x1="40" y1="100" x2="305" y2="100" stroke="#475569" stroke-width="1.8" marker-end="url(#arrAxL)"/>
       <line x1="45" y1="108" x2="45" y2="18" stroke="#475569" stroke-width="1.8" marker-end="url(#arrAxL)"/>
-      <text x="315" y="104" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">x(m)</text>
-      <text x="24" y="24" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">y(cm)</text>
+      <foreignObject x="300" y="91.1" width="30.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="x(m)"></div></foreignObject>
+      <foreignObject x="2" y="11.1" width="44.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="y(cm)"></div></foreignObject>
 
       <!-- Pulse at t1 = 0.30s: flat [0, 0.90], slope [0.90 -> 1.50], vertical drop at 1.50, flat [1.50, 2.00] -->
       <path d="M 45,100 L 153,100 L 225,36 L 225,100 L 295,100" fill="none" stroke="#22d3ee" stroke-width="2.8" stroke-linejoin="round"/>
@@ -145,18 +145,18 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
 
       <!-- Propagation arrow -->
       <line x1="235" y1="44" x2="285" y2="44" stroke="#34d399" stroke-width="2" marker-end="url(#arrPropL)"/>
-      <text x="260" y="34" fill="#34d399" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">v →</text>
+      <foreignObject x="220" y="21.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:9.6px;font-weight:700;" data-svg-math="\\vec{v}"></div></foreignObject>
 
       <!-- Ticks & points -->
       <circle cx="45" cy="100" r="3" fill="#e2e8f0"/>
-      <text x="45" y="118" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">S(0)</text>
+      <foreignObject x="5" y="105.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;" data-svg-math="S(0)"></div></foreignObject>
 
       <circle cx="153" cy="100" r="3.5" fill="#fbbf24"/>
       <text x="153" y="118" fill="#fbbf24" font-size="10" font-family="monospace" text-anchor="middle">Q(0.90)</text>
 
       <circle cx="225" cy="100" r="3.5" fill="#34d399"/>
       <text x="225" y="118" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">F(1.50)</text>
-      <text x="225" y="25" fill="#22d3ee" font-size="10" font-family="monospace" text-anchor="middle">+2cm</text>
+      <foreignObject x="185" y="12.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#22d3ee;font-size:9.6px;" data-svg-math="+2cm"></div></foreignObject>
     </svg>
         </div>
         <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
@@ -174,7 +174,7 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
       <line x1="40" y1="100" x2="305" y2="100" stroke="#475569" stroke-width="1.8" marker-end="url(#arrAxR)"/>
       <line x1="45" y1="108" x2="45" y2="18" stroke="#475569" stroke-width="1.8" marker-end="url(#arrAxR)"/>
       <text x="315" y="104" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">t(s)</text>
-      <text x="24" y="24" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">y_M</text>
+      <foreignObject x="2" y="11.1" width="44.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="y_M"></div></foreignObject>
 
       <!-- y_M(t): flat 0 until 0.50s (201), sharp vertical jump to +2cm at 0.50s, linear fall to 0 at 0.62s (239), flat after -->
       <path d="M 45,100 L 201,100 L 201,36 L 239,100 L 295,100" fill="none" stroke="#fbbf24" stroke-width="2.8" stroke-linejoin="round"/>
@@ -182,7 +182,7 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
 
       <!-- Delay bracket [0 .. 0.50] -->
       <line x1="47" y1="68" x2="198" y2="68" stroke="#a855f7" stroke-width="1.6" stroke-dasharray="3,3"/>
-      <text x="122" y="61" fill="#c084fc" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">τ = 0.50 s</text>
+      <foreignObject x="73" y="48.1" width="98.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c084fc;font-size:9.6px;font-weight:700;" data-svg-math="\\tau = 0.50 s"></div></foreignObject>
 
       <!-- Ticks -->
       <text x="45" y="118" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">0</text>
@@ -190,7 +190,7 @@ window.EulerAcademy.registerAxis('phys-01', 'p01-ax3', `
       <text x="195" y="118" fill="#34d399" font-size="10" font-family="monospace" text-anchor="middle">0.50</text>
       <circle cx="239" cy="100" r="3.5" fill="#fbbf24"/>
       <text x="245" y="118" fill="#fbbf24" font-size="10" font-family="monospace" text-anchor="middle">0.62</text>
-      <text x="201" y="25" fill="#fbbf24" font-size="10" font-family="monospace" text-anchor="middle">+2cm</text>
+      <foreignObject x="161" y="12.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:9.6px;" data-svg-math="+2cm"></div></foreignObject>
     </svg>
         </div>
       </div>

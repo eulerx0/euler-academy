@@ -32,7 +32,7 @@ window.EulerAcademy.registerAxis('chem-03', 'c03-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardTauEquilibrium">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 مقارنة منحنى تطور التقدم لـ تحول كلي ($\\tau = 1$) وتحول غير كلي ($\\tau \\lt 1$) والتوازن الديناميكي</span>
-                      <span class="text-[11px] font-mono text-amber-400">tau = x_f / x_max</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\tau = x_f / x_{\\max}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 235" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -45,37 +45,37 @@ window.EulerAcademy.registerAxis('chem-03', 'c03-ax2', `
                         <!-- Axes -->
                         <line x1="68" y1="194" x2="432" y2="194" stroke="#475569" stroke-width="1.6" marker-end="url(#arrEqAx)"/>
                         <line x1="68" y1="204" x2="68" y2="24" stroke="#475569" stroke-width="1.6" marker-end="url(#arrEqAx)"/>
-                        <text x="438" y="198" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">t</text>
-                        <text x="58" y="24" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">x(t)</text>
+                        <foreignObject x="438" y="183.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="2" y="9.7" width="56.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="x(t)"></div></foreignObject>
 
                         <!-- Asymptotes x_max and x_f -->
                         <line x1="68" y1="54" x2="418" y2="54" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="5,4"/>
-                        <text x="56" y="58" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">x_max</text>
+                        <foreignObject x="2" y="44.4" width="54.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="x_{\\max}"></div></foreignObject>
 
                         <line x1="68" y1="136" x2="418" y2="136" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="5,4"/>
-                        <text x="56" y="140" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">x_f</text>
+                        <foreignObject x="6" y="126.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="x_f"></div></foreignObject>
 
                         <!-- Total Reaction Curve (tau = 1) -->
                         <path d="M 68 194 C 102 82, 165 56, 268 54 L 418 54" fill="none" stroke="#22d3ee" stroke-width="2.8"/>
-                        <text x="330" y="42" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Total : tau = 1</text>
+                        <foreignObject x="259" y="27.7" width="142.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Total} : \\tau = 1"></div></foreignObject>
 
                         <!-- Limited Equilibrium Curve (tau < 1) -->
                         <path d="M 68 194 C 115 150, 175 137, 260 136 L 418 136" fill="none" stroke="#fbbf24" stroke-width="2.8"/>
-                        <text x="322" y="124" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Limite : tau &lt; 1</text>
+                        <foreignObject x="247" y="109.7" width="150.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Limite} : \\tau \\lt 1"></div></foreignObject>
 
                         <!-- Equilibrium zone highlight -->
                         <line x1="260" y1="136" x2="260" y2="194" stroke="#64748b" stroke-width="1.2" stroke-dasharray="3,3"/>
-                        <text x="260" y="212" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">t_eq</text>
+                        <foreignObject x="220" y="199.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;" data-svg-math="t_{\\text{éq}}"></div></foreignObject>
 
                         <!-- Right Panel: Dynamic Microscopic Equilibrium -->
                         <rect x="462" y="24" width="202" height="186" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.4"/>
                         <text x="563" y="48" fill="#34d399" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Equilibre Dynamique</text>
                         <line x1="478" y1="62" x2="648" y2="62" stroke="#334155" stroke-width="1"/>
-                        <text x="563" y="88" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">v(1) = v(2)</text>
+                        <foreignObject x="507" y="73.7" width="112.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="v(1) = v(2)"></div></foreignObject>
                         <text x="563" y="114" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Chocs efficaces egaux</text>
                         <text x="563" y="136" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">dans les 2 sens</text>
                         <line x1="478" y1="154" x2="648" y2="154" stroke="#334155" stroke-width="1"/>
-                        <text x="563" y="178" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Quantites n_eq ctes</text>
+                        <foreignObject x="480" y="164.4" width="166.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Quantites} n_{\\text{éq}} \\text{ctes}"></div></foreignObject>
                         <text x="563" y="198" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Coexistence A &amp; B</text>
                       </svg>
                     </div>

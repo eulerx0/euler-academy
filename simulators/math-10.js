@@ -12,9 +12,9 @@
 
   const MODES_META = [
     { id: 'signed-area', label: '1. المساحة الجبرية وعلاقة شال', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
-    { id: 'mean-value', label: '2. القيمة المتوسطة والتأطير [m, M]', activeCls: 'bg-emerald-500 text-slate-950 shadow' },
-    { id: 'between-curves', label: '3. المساحة بين منحنيين ووحدة u.a', activeCls: 'bg-amber-500 text-slate-950 shadow' },
-    { id: 'revolution', label: '4. مجسم الدوران والحجم V حول (Ox)', activeCls: 'bg-purple-500 text-slate-950 shadow' }
+    { id: 'mean-value', label: '2. القيمة المتوسطة والتأطير $[m, M]$', activeCls: 'bg-emerald-500 text-slate-950 shadow' },
+    { id: 'between-curves', label: '3. المساحة بين منحنيين ووحدة $\\text{u.a}$', activeCls: 'bg-amber-500 text-slate-950 shadow' },
+    { id: 'revolution', label: '4. مجسم الدوران والحجم $V$ حول $(Ox)$', activeCls: 'bg-purple-500 text-slate-950 shadow' }
   ];
 
   const SIGNED_PRESETS = {
@@ -62,7 +62,7 @@
   const PAIR_PRESETS = {
     xexp: {
       title: '$f(x) = x e^{-0.35x}$ و $g(x) = 0.38 x^2 e^{-0.35x}$',
-      tag: 'Cf & Cg (crossing c = 2.63)',
+      tag: '$(C_f)$ و $(C_g)$ (تقاطع $c \\approx 2.63$)',
       a: 0.0,
       b: 4.0,
       f: (x) => x * Math.exp(-0.35 * x),
@@ -70,7 +70,7 @@
     },
     trig: {
       title: '$f(x) = 1.6 + 0.9\\cos(0.85x)$ و $g(x) = 0.55x + 0.45$',
-      tag: 'Cf: cos vs Cg: affine',
+      tag: '$(C_f): \\cos$ مقابل $(C_g):$ تآلفي',
       a: 0.2,
       b: 4.0,
       f: (x) => 1.6 + 0.9 * Math.cos(0.85 * x),
@@ -78,7 +78,7 @@
     },
     sqrt: {
       title: '$f(x) = \\sqrt{x}$ و $g(x) = 0.52 x$',
-      tag: 'Cf: sqrt(x) vs Cg: 0.52x',
+      tag: '$(C_f): \\sqrt{x}$ مقابل $(C_g): 0.52x$',
       a: 0.0,
       b: 4.4,
       f: (x) => Math.sqrt(Math.max(0, x)),
@@ -249,7 +249,7 @@
                   <button type="button" id="m10PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="m10ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="m10StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">b = 3.80 | Int = +2.74</span>
+                <span id="m10StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">$b = 3.80 \;\mid\; \int = +2.74$</span>
               </div>
 
               <div>
@@ -349,7 +349,7 @@
         `;
         legend.innerHTML = `
           <span>الفرق بين التكامل الجبري <bdi class="math-inline" dir="ltr">$\\int_a^b f(x)\\,dx$</bdi> والمساحة الهندسية <bdi class="math-inline" dir="ltr">$\\int_a^b |f(x)|\\,dx$</bdi></span>
-          <span class="font-mono text-cyan-300" dir="ltr">${p.tag}</span>
+          <span class="text-cyan-300" dir="ltr">${p.title}</span>
         `;
         sliderLabel.innerHTML = 'الحد العلوي للمجال $b \\in [0.6,\\; 4.4]$:';
         metricsGrid.innerHTML = [
@@ -373,7 +373,7 @@
         `;
         legend.innerHTML = `
           <span>المستطيل الذهبي ذو الارتفاع <bdi class="math-inline" dir="ltr">$\\mu$</bdi> يكافئ مساحة التكامل <bdi class="math-inline" dir="ltr">$\\mu(b-a) = \\int_a^b f(x)\\,dx$</bdi></span>
-          <span class="font-mono text-emerald-300" dir="ltr">${p.tag}</span>
+          <span class="text-emerald-300" dir="ltr">${p.title}</span>
         `;
         sliderLabel.innerHTML = 'نهاية القطعة $[a, b]$ حيث $b \\in [1.2,\\; 4.4]$:';
         metricsGrid.innerHTML = [
@@ -397,13 +397,13 @@
         `;
         legend.innerHTML = `
           <span>حساب $\\mathcal{A} = (\\int_a^b |f(x)-g(x)|\\,dx)\\cdot \\text{u.a}$ مع تقسيم شال عند تقاطع $(C_f)$ و $(C_g)$</span>
-          <span class="font-mono text-amber-300" dir="ltr">${p.tag}</span>
+          <span class="text-amber-300" dir="ltr">${p.tag}</span>
         `;
         sliderLabel.innerHTML = 'وحدة المعلم $\\|\\vec{i}\\| = \\|\\vec{j}\\| \\in [1.0,\\; 3.0]\\text{ cm}$:';
         metricsGrid.innerHTML = [
           metricCard('التكامل العددي $\\int_a^b |f - g|\\,dx$', 'm10M1', '0.000', 'text-cyan-300'),
-          metricCard('المساحة الفعلية بـ $\\text{cm}^2$', 'm10M2', '0.00 cm^2', 'text-amber-300'),
-          metricCard('وحدة المساحة $\\text{u.a} = k^2$', 'm10M3', '4.00 cm^2', 'text-emerald-300'),
+          metricCard('المساحة الفعلية بـ $\\text{cm}^2$', 'm10M2', '$0.00\\text{ cm}^2$', 'text-amber-300'),
+          metricCard('وحدة المساحة $\\text{u.a} = k^2$', 'm10M3', '$4.00\\text{ cm}^2$', 'text-emerald-300'),
           metricCard('التكامل الجبري $\\int_a^b (f - g)\\,dx$', 'm10M4', '0.000', 'text-purple-300')
         ].join('');
         ruleBox.innerHTML = `
@@ -421,13 +421,13 @@
         `;
         legend.innerHTML = `
           <span>دوران القوس حول $(Ox)$: تجميع أقراص مساحة مقطعها <bdi class="math-inline" dir="ltr">$S(x) = \\pi [f(x)]^2$</bdi></span>
-          <span class="font-mono text-purple-300" dir="ltr">${p.tag}</span>
+          <span class="text-purple-300" dir="ltr">${p.title}</span>
         `;
         sliderLabel.innerHTML = 'الحد العلوي للمجسم $b \\in [0.8,\\; 3.8]$:';
         metricsGrid.innerHTML = [
           metricCard('معامل $\\int_a^b [f(x)]^2\\,dx$', 'm10M1', '0.000', 'text-purple-300'),
-          metricCard('الحجم بوحدة $\\text{u.v}$', 'm10M2', '0.000 u.v', 'text-cyan-300'),
-          metricCard('الحجم بالـ $\\text{cm}^3$ (بمعلم $2\\text{ cm}$)', 'm10M3', '0.00 cm^3', 'text-amber-300'),
+          metricCard('الحجم بوحدة $\\text{u.v}$', 'm10M2', '$0.000\\text{ u.v}$', 'text-cyan-300'),
+          metricCard('الحجم بالـ $\\text{cm}^3$ (بمعلم $2\\text{ cm}$)', 'm10M3', '$0.00\\text{ cm}^3$', 'text-amber-300'),
           metricCard('شعاع القرص الأخير $r = f(b)$', 'm10M4', '0.000', 'text-emerald-300')
         ].join('');
         ruleBox.innerHTML = `
@@ -470,21 +470,21 @@
         const valPos = simpson((x) => Math.max(0, p.fn(x)), a, b);
         const valNeg = -simpson((x) => Math.max(0, -p.fn(x)), a, b);
 
-        c.drawLabel(ctx, `a = ${a.toFixed(1)}`, plane.toPxX(a) - 12, plane.originY + 18, { color: '#cbd5e1' });
-        c.drawLabel(ctx, `b = ${b.toFixed(2)}`, plane.toPxX(b) - 18, plane.originY + 18, { color: '#fde68a' });
-        c.drawLabel(ctx, 'O', plane.originX - 16, plane.originY + 16, { color: '#64748b' });
-        c.drawLabel(ctx, '+ Aire (> 0)', 95, 34, { color: '#67e8f9' });
-        c.drawLabel(ctx, '- Aire (< 0)', 95, 52, { color: '#fda4af' });
+        c.drawLabel(ctx, `$a = ${a.toFixed(1)}$`, plane.toPxX(a), plane.originY + 18, { color: '#cbd5e1', align: 'center' });
+        c.drawLabel(ctx, `$b = ${b.toFixed(2)}$`, plane.toPxX(b), plane.originY + 18, { color: '#fde68a', align: 'center' });
+        c.drawLabel(ctx, '$O$', plane.originX - 16, plane.originY + 16, { color: '#64748b' });
+        c.drawLabel(ctx, 'مساحة موجبة ($\\gt 0$)', 95, 34, { color: '#67e8f9' });
+        c.drawLabel(ctx, 'مساحة سالبة ($\\lt 0$)', 95, 52, { color: '#fda4af' });
 
-        sliderVal.textContent = `b = ${b.toFixed(2)}`;
-        statusEq.textContent = `a = ${a.toFixed(1)}, b = ${b.toFixed(2)} | Int = ${valSigned >= 0 ? '+' : ''}${valSigned.toFixed(3)}`;
+        api.renderTex(sliderVal, `b = ${b.toFixed(2)}`);
+        api.renderTex(statusEq, `a = ${a.toFixed(1)},\\; b = ${b.toFixed(2)} \\;\\mid\\; \\int = ${valSigned >= 0 ? '+' : ''}${valSigned.toFixed(3)}`);
         if (m1) m1.textContent = `${valSigned >= 0 ? '+' : ''}${valSigned.toFixed(3)}`;
-        if (m2) m2.textContent = `${valAbs.toFixed(3)} u.a`;
+        if (m2) api.renderTex(m2, `${valAbs.toFixed(3)}\\text{ u.a}`);
         if (m3) m3.textContent = `+${valPos.toFixed(3)}`;
         if (m4) m4.textContent = `${valNeg.toFixed(3)}`;
-        banner.innerHTML = Math.abs(valNeg) > 0.05
-          ? `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">⚖️ تنبيه شال: توجد منطقة سالبة (${valNeg.toFixed(3)}) تقلّص التكامل الجبري مقارنة بالمساحة ${valAbs.toFixed(3)}!</div>`
-          : `<div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300 font-bold">✅ الدالة موجبة بالكامل على [${a.toFixed(1)}, ${b.toFixed(2)}]: التكامل الجبري يتطابق مع المساحة الهندسية.</div>`;
+        api.setMathHtml(banner, Math.abs(valNeg) > 0.05
+          ? `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">⚖️ تنبيه شال: توجد منطقة سالبة ($ ${valNeg.toFixed(3)}$) تقلّص التكامل الجبري مقارنة بالمساحة $ ${valAbs.toFixed(3)}$!</div>`
+          : `<div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300 font-bold">✅ الدالة موجبة بالكامل على $[${a.toFixed(1)}, ${b.toFixed(2)}]$: التكامل الجبري يتطابق مع المساحة الهندسية.</div>`);
       } else if (state.mode === 'mean-value') {
         const p = MV_PRESETS[state.mvKey];
         const a = p.a;
@@ -522,19 +522,19 @@
         c.drawPoint(ctx, plane, cxPt, mu, { fill: '#fbbf24', radius: 6.5 });
         c.drawPoint(ctx, plane, cxPt, 0, { fill: '#22d3ee', radius: 4.5 });
 
-        c.drawLabel(ctx, `M = ${M.toFixed(2)}`, 14, plane.toPxY(M) + 4, { color: '#fda4af' });
-        c.drawLabel(ctx, `mu = ${mu.toFixed(2)}`, 12, plane.toPxY(mu) + 4, { color: '#fde68a' });
-        c.drawLabel(ctx, `m = ${m.toFixed(2)}`, 14, plane.toPxY(m) + 4, { color: '#6ee7b7' });
-        c.drawLabel(ctx, `c = ${cxPt.toFixed(2)}`, plane.toPxX(cxPt) - 16, plane.originY + 20, { color: '#67e8f9' });
-        c.drawLabel(ctx, `b = ${b.toFixed(2)}`, plane.toPxX(b) - 14, plane.originY + 20, { color: '#cbd5e1' });
+        c.drawLabel(ctx, `$M = ${M.toFixed(2)}$`, 14, plane.toPxY(M) + 4, { color: '#fda4af' });
+        c.drawLabel(ctx, `$\\mu = ${mu.toFixed(2)}$`, 12, plane.toPxY(mu) + 4, { color: '#fde68a' });
+        c.drawLabel(ctx, `$m = ${m.toFixed(2)}$`, 14, plane.toPxY(m) + 4, { color: '#6ee7b7' });
+        c.drawLabel(ctx, `$c = ${cxPt.toFixed(2)}$`, plane.toPxX(cxPt), plane.originY + 20, { color: '#67e8f9', align: 'center' });
+        c.drawLabel(ctx, `$b = ${b.toFixed(2)}$`, plane.toPxX(b), plane.originY + 20, { color: '#cbd5e1', align: 'center' });
 
-        sliderVal.textContent = `b = ${b.toFixed(2)}`;
-        statusEq.textContent = `mu = ${mu.toFixed(3)} | Int = ${integral.toFixed(3)} | c = ${cxPt.toFixed(2)}`;
+        api.renderTex(sliderVal, `b = ${b.toFixed(2)}`);
+        api.renderTex(statusEq, `\\mu = ${mu.toFixed(3)} \\;\\mid\\; \\int = ${integral.toFixed(3)} \\;\\mid\\; c = ${cxPt.toFixed(2)}`);
         if (m1) m1.textContent = mu.toFixed(3);
-        if (m2) m2.textContent = `c = ${cxPt.toFixed(2)}`;
+        if (m2) api.renderTex(m2, `c = ${cxPt.toFixed(2)}`);
         if (m3) m3.textContent = (m * (b - a)).toFixed(3);
         if (m4) m4.textContent = (M * (b - a)).toFixed(3);
-        banner.innerHTML = `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">📐 الحصر متحقق: ${(m * (b - a)).toFixed(2)} &le; ${integral.toFixed(2)} &le; ${(M * (b - a)).toFixed(2)} و f(${cxPt.toFixed(2)}) = ${mu.toFixed(2)}</div>`;
+        api.setMathHtml(banner, `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">📐 الحصر متحقق: $ ${(m * (b - a)).toFixed(2)} \\le ${integral.toFixed(2)} \\le ${(M * (b - a)).toFixed(2)}$ و $f(${cxPt.toFixed(2)}) = ${mu.toFixed(2)}$</div>`);
       } else if (state.mode === 'between-curves') {
         const p = PAIR_PRESETS[state.pairKey];
         const k = state.pairScaleCm;
@@ -555,18 +555,18 @@
         const ua = k * k;
         const areaCm2 = intAbs * ua;
 
-        c.drawLabel(ctx, 'Cf (f)', plane.toPxX(p.b) - 45, plane.toPxY(p.f(p.b)) - 14, { color: '#67e8f9' });
-        c.drawLabel(ctx, 'Cg (g)', plane.toPxX(p.b) - 45, plane.toPxY(p.g(p.b)) - 12, { color: '#fde68a' });
-        c.drawLabel(ctx, `c = ${cCross.toFixed(2)}`, plane.toPxX(cCross) - 18, plane.originY + 20, { color: '#fde68a' });
-        c.drawLabel(ctx, `u.a = ${ua.toFixed(2)} cm^2`, 495, 32, { color: '#6ee7b7' });
+        c.drawLabel(ctx, '$(C_f)$', plane.toPxX(p.b) - 45, plane.toPxY(p.f(p.b)) - 14, { color: '#67e8f9' });
+        c.drawLabel(ctx, '$(C_g)$', plane.toPxX(p.b) - 45, plane.toPxY(p.g(p.b)) - 12, { color: '#fde68a' });
+        c.drawLabel(ctx, `$c = ${cCross.toFixed(2)}$`, plane.toPxX(cCross), plane.originY + 20, { color: '#fde68a', align: 'center' });
+        c.drawLabel(ctx, `$\\text{u.a} = ${ua.toFixed(2)}\\text{ cm}^2$`, W - 16, 32, { color: '#6ee7b7', align: 'right' });
 
-        sliderVal.textContent = `||i|| = ||j|| = ${k.toFixed(2)} cm`;
-        statusEq.textContent = `u.a = ${ua.toFixed(2)} cm^2 | Aire = ${areaCm2.toFixed(2)} cm^2`;
-        if (m1) m1.textContent = `${intAbs.toFixed(3)} u.a`;
-        if (m2) m2.textContent = `${areaCm2.toFixed(2)} cm^2`;
-        if (m3) m3.textContent = `${ua.toFixed(2)} cm^2`;
+        api.renderTex(sliderVal, `\\|\\vec{i}\\| = \\|\\vec{j}\\| = ${k.toFixed(2)}\\text{ cm}`);
+        api.renderTex(statusEq, `\\text{u.a} = ${ua.toFixed(2)}\\text{ cm}^2 \\;\\mid\\; \\mathcal{A} = ${areaCm2.toFixed(2)}\\text{ cm}^2`);
+        if (m1) api.renderTex(m1, `${intAbs.toFixed(3)}\\text{ u.a}`);
+        if (m2) api.renderTex(m2, `${areaCm2.toFixed(2)}\\text{ cm}^2`);
+        if (m3) api.renderTex(m3, `${ua.toFixed(2)}\\text{ cm}^2`);
         if (m4) m4.textContent = `${intRaw >= 0 ? '+' : ''}${intRaw.toFixed(3)}`;
-        banner.innerHTML = `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 font-bold">📏 بوحدة رسم ${k.toFixed(2)} cm: المساحة = ${intAbs.toFixed(3)} &times; ${ua.toFixed(2)} = ${areaCm2.toFixed(2)} cm&sup2; (تقسيم شال عند c = ${cCross.toFixed(2)})</div>`;
+        api.setMathHtml(banner, `<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 font-bold">📏 بوحدة رسم $ ${k.toFixed(2)}\\text{ cm}$: المساحة $= ${intAbs.toFixed(3)} \\times ${ua.toFixed(2)} = ${areaCm2.toFixed(2)}\\text{ cm}^2$ (تقسيم شال عند $c = ${cCross.toFixed(2)}$)</div>`);
       } else {
         const p = REV_PRESETS[state.revKey];
         const a = p.a;
@@ -624,19 +624,18 @@
         const volCm3 = volUv * 8;
         const rEnd = p.fn(b);
 
-        c.drawLabel(ctx, `a = ${a.toFixed(1)}`, plane.toPxX(a) - 12, plane.originY + 20, { color: '#cbd5e1' });
-        c.drawLabel(ctx, `b = ${b.toFixed(2)}`, plane.toPxX(b) - 12, plane.originY + 20, { color: '#fde68a' });
-        c.drawLabel(ctx, `r = ${rEnd.toFixed(2)}`, plane.toPxX(b) + 8, plane.toPxY(0.5 * rEnd), { color: '#fde68a' });
-        c.drawLabel(ctx, '(Ox) Axe de revolution', 480, plane.originY - 12, { color: '#94a3b8' });
+        c.drawLabel(ctx, `$a = ${a.toFixed(1)}$`, plane.toPxX(a), plane.originY + 20, { color: '#cbd5e1', align: 'center' });
+        c.drawLabel(ctx, `$b = ${b.toFixed(2)}$`, plane.toPxX(b), plane.originY + 20, { color: '#fde68a', align: 'center' });
+        c.drawLabel(ctx, `$r = ${rEnd.toFixed(2)}$`, plane.toPxX(b) + 8, plane.toPxY(0.5 * rEnd), { color: '#fde68a' });
+        c.drawLabel(ctx, '$(Ox)$ محور الدوران', W - 16, plane.originY - 12, { color: '#94a3b8', align: 'right' });
 
-        sliderVal.textContent = `b = ${b.toFixed(2)}`;
-        statusEq.textContent = `V = ${volUv.toFixed(2)} u.v | ${volCm3.toFixed(1)} cm^3 (2 cm)`;
+        api.renderTex(sliderVal, `b = ${b.toFixed(2)}`);
+        api.renderTex(statusEq, `V = ${volUv.toFixed(2)}\\text{ u.v} \\;\\mid\\; ${volCm3.toFixed(1)}\\text{ cm}^3\\;(2\\text{ cm})`);
         if (m1) m1.textContent = intF2.toFixed(3);
-        if (m2) m2.textContent = `${volUv.toFixed(3)} u.v`;
-        if (m3) m3.textContent = `${volCm3.toFixed(2)} cm^3`;
+        if (m2) api.renderTex(m2, `${volUv.toFixed(3)}\\text{ u.v}`);
+        if (m3) api.renderTex(m3, `${volCm3.toFixed(2)}\\text{ cm}^3`);
         if (m4) m4.textContent = rEnd.toFixed(3);
-        banner.innerHTML = `<div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-xs text-purple-300 font-bold">🌀 الحجم المولد حول $(Ox)$: $V = \\pi(${intF2.toFixed(2)})\\cdot 8 = ${volCm3.toFixed(1)}\\text{ cm}^3$ (عند $\\|\\vec{i}\\|=2\\text{ cm}$)</div>`;
-        api.renderMath(banner);
+        api.setMathHtml(banner, `<div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-xs text-purple-300 font-bold">🌀 الحجم المولد حول $(Ox)$: $V = \\pi(${intF2.toFixed(2)})\\cdot 8 = ${volCm3.toFixed(1)}\\text{ cm}^3$ (عند $\\|\\vec{i}\\|=2\\text{ cm}$)</div>`);
       }
     }
 

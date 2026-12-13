@@ -121,13 +121,13 @@
                     ↺ ضبط افتراضي
                   </button>
                 </div>
-                <span id="m3StatusEq" class="text-[11px] text-cyan-300 font-mono" dir="ltr">u0 = 0.25</span>
+                <span id="m3StatusEq" class="text-[11px] text-cyan-300 font-mono" dir="ltr">$u_0 = 0.25$</span>
               </div>
 
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
                   <span id="m3SliderLabel" class="text-slate-300">الحد البدئي $u_0$:</span>
-                  <span id="m3SliderVal" class="font-mono text-cyan-300" dir="ltr">0.25</span>
+                  <span id="m3SliderVal" class="font-mono text-cyan-300" dir="ltr">$0.25$</span>
                 </div>
                 <input id="m3MainSlider" type="range" min="-1.5" max="4.5" step="0.05" value="0.25" class="w-full accent-cyan-400 cursor-pointer" />
               </div>
@@ -288,12 +288,7 @@
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -323,7 +318,7 @@
 
         // Fixed point
         c.drawPoint(ctx, plane, cp.fixedPoint, cp.fixedPoint, { fill: '#fbbf24', radius: 5.5 });
-        c.drawLabel(ctx, `L(${cp.fixedPoint}, ${cp.fixedPoint})`, plane.toPxX(cp.fixedPoint) + 8, plane.toPxY(cp.fixedPoint) - 10, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$L(${cp.fixedPoint}, ${cp.fixedPoint})$`, plane.toPxX(cp.fixedPoint) + 8, plane.toPxY(cp.fixedPoint) - 10, { color: '#fde68a', font: 'bold 11px monospace' });
 
         // Cobweb trajectory
         const terms = [state.u0];
@@ -350,25 +345,28 @@
 
         // Mark u0, u1 on x-axis
         c.drawPoint(ctx, plane, state.u0, 0, { fill: '#22d3ee', radius: 5.5 });
-        c.drawLabel(ctx, `u0=${state.u0.toFixed(2)}`, plane.toPxX(state.u0) - 20, plane.toPxY(0) + 18, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$u_0 = ${state.u0.toFixed(2)}$`, plane.toPxX(state.u0), plane.toPxY(0) + 18, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
         if (terms[1] != null && Math.abs(terms[1]) <= cp.xMax + 0.5) {
           c.drawPoint(ctx, plane, terms[1], 0, { fill: '#34d399', radius: 4.5 });
         }
 
-        sliderVal.textContent = `u₀ = ${state.u0.toFixed(2)}`;
-        statusEq.textContent = `u₀ = ${state.u0.toFixed(2)}  |  ℓ = ${cp.fixedPoint}`;
+        api.renderTex(sliderVal, `u_0 = ${state.u0.toFixed(2)}`);
+        api.renderTex(statusEq, `u_0 = ${state.u0.toFixed(2)} \\;\\mid\\; \\ell = ${cp.fixedPoint}`);
 
         const elC1 = hostEl.querySelector('#m3Val_c1');
         const elC6 = hostEl.querySelector('#m3Val_c6');
         const elBeh = hostEl.querySelector('#m3Val_beh');
         if (elC1) elC1.textContent = terms[1] != null ? terms[1].toFixed(3) : 'غير معرف';
-        if (elC6) elC6.textContent = escaped ? '+∞' : (terms[6] != null ? terms[6].toFixed(4) : terms[terms.length - 1].toFixed(4));
+        if (elC6) {
+          if (escaped) api.renderTex(elC6, '+\\infty');
+          else elC6.textContent = terms[6] != null ? terms[6].toFixed(4) : terms[terms.length - 1].toFixed(4);
+        }
         if (elBeh) {
           if (escaped || (state.cobIdx === 2 && state.u0 > 1.001)) {
-            elBeh.textContent = 'متباعدة (+∞)';
+            api.setMathHtml(elBeh, 'متباعدة ($+\\infty$)');
             elBeh.className = 'font-mono font-bold text-rose-400 text-sm';
           } else if (state.cobIdx === 1) {
-            elBeh.textContent = 'متقاربة متناوبة إلى 2';
+            api.setMathHtml(elBeh, 'متقاربة متناوبة إلى $2$');
             elBeh.className = 'font-mono font-bold text-amber-300 text-sm';
           } else {
             const mono = terms[1] != null && terms[1] >= state.u0 ? 'تزايدية' : 'تناقصية';
@@ -378,8 +376,8 @@
         }
       } else if (state.mode === 'geometric') {
         const q = state.qVal;
-        sliderVal.textContent = `q = ${q.toFixed(2)}`;
-        statusEq.textContent = `q = ${q.toFixed(2)}  |  |q| ${Math.abs(q) < 1 ? '< 1' : '>= 1'}`;
+        api.renderTex(sliderVal, `q = ${q.toFixed(2)}`);
+        api.renderTex(statusEq, `q = ${q.toFixed(2)} \\;\\mid\\; |q| ${Math.abs(q) < 1 ? '\\lt 1' : '\\ge 1'}`);
 
         let yAbsMax = 1.6;
         const vals = [];
@@ -395,7 +393,7 @@
 
         // Reference y = 1
         c.drawLine(ctx, plane, 0, 1, 12.2, 1, { color: '#475569', lineWidth: 1.4, dash: [4, 4] });
-        c.drawLabel(ctx, 'y = 1', plane.toPxX(0) - 42, plane.toPxY(1) + 4, { color: '#94a3b8', font: '10px monospace' });
+        c.drawLabel(ctx, '$y = 1$', plane.toPxX(0) - 10, plane.toPxY(1) + 4, { color: '#94a3b8', font: '10px monospace', align: 'right' });
 
         // Exponential envelope if alternating or converging
         if (Math.abs(q) > 0.01 && Math.abs(q) < 1.3) {
@@ -427,13 +425,13 @@
         if (elSum) elSum.textContent = Math.abs(sum10) > 999 ? sum10.toExponential(2) : sum10.toFixed(3);
         if (elLim) {
           if (q > 1.001) {
-            elLim.textContent = '+∞ (متباعدة)';
+            api.setMathHtml(elLim, '$+\\infty$ (متباعدة)');
             elLim.className = 'font-mono font-bold text-rose-400 text-sm';
           } else if (Math.abs(q - 1) <= 0.001) {
-            elLim.textContent = '1 (ثابتة)';
+            api.setMathHtml(elLim, '$1$ (ثابتة)');
             elLim.className = 'font-mono font-bold text-cyan-300 text-sm';
           } else if (q > -1.001 + 0.002) {
-            elLim.textContent = '0 (متقاربة)';
+            api.setMathHtml(elLim, '$0$ (متقاربة)');
             elLim.className = 'font-mono font-bold text-emerald-400 text-sm';
           } else {
             elLim.textContent = 'بلا نهاية (متباعدة)';
@@ -442,8 +440,8 @@
         }
       } else if (state.mode === 'squeeze') {
         const N = Math.round(state.squeezeN);
-        sliderVal.textContent = `N = ${N}`;
-        statusEq.textContent = `N = ${N}  |  ℓ = 2`;
+        api.renderTex(sliderVal, `N = ${N}`);
+        api.renderTex(statusEq, `N = ${N} \\;\\mid\\; \\ell = 2`);
 
         const plane = c.createPlane(W, H, { originX: 55, originY: H - 45, scaleX: 24, scaleY: 72 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 25, xStep: 5, yMin: 0, yMax: 4.5, yStep: 1 });
@@ -451,7 +449,7 @@
 
         // Limit line y = 2
         c.drawLine(ctx, plane, 0, 2, 24.5, 2, { color: '#38bdf8', lineWidth: 1.8, dash: [6, 4] });
-        c.drawLabel(ctx, 'y = 2', plane.toPxX(21.5), plane.toPxY(2) - 8, { color: '#7dd3fc', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$y = 2$', plane.toPxX(21.5), plane.toPxY(2) - 8, { color: '#7dd3fc', font: 'bold 11px monospace' });
 
         // Upper & lower envelope curves
         const wFn = (x) => 2 + 2.2 / (x + 1);
@@ -488,8 +486,8 @@
         if (elGap) elGap.textContent = (wN - vN).toFixed(4);
       } else {
         const k = state.kVal;
-        sliderVal.textContent = `k = ${k.toFixed(2)}`;
-        statusEq.textContent = `k = ${k.toFixed(2)}  |  ℓ = 3`;
+        api.renderTex(sliderVal, `k = ${k.toFixed(2)}`);
+        api.renderTex(statusEq, `k = ${k.toFixed(2)} \\;\\mid\\; \\ell = 3`);
 
         const plane = c.createPlane(W, H, { originX: 60, originY: H - 45, scaleX: 46, scaleY: 58 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 12, xStep: 2, yMin: 0, yMax: 5.5, yStep: 1 });
@@ -497,7 +495,7 @@
 
         // Fixed point line y = 3
         c.drawLine(ctx, plane, 0, 3, 12.2, 3, { color: '#34d399', lineWidth: 2, dash: [6, 4] });
-        c.drawLabel(ctx, 'L = 3', plane.toPxX(10.5), plane.toPxY(3) - 8, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$\\ell = 3$', plane.toPxX(10.5), plane.toPxY(3) - 8, { color: '#6ee7b7', font: 'bold 11px monospace' });
 
         // Envelope curves 3 +- 2.2 * k^n
         const errAmp = 2.2;
@@ -519,7 +517,7 @@
         const elNreq = hostEl.querySelector('#m3Val_nreq');
         if (elK) elK.textContent = k.toFixed(2);
         if (elErr8) elErr8.textContent = err8.toFixed(4);
-        if (elNreq) elNreq.textContent = `n >= ${Math.max(1, nReq)}`;
+        if (elNreq) api.renderTex(elNreq, `n \\ge ${Math.max(1, nReq)}`);
       }
     }
 

@@ -84,13 +84,13 @@
                   <button type="button" id="c8PlayBtn" class="px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold transition">▶ تشغيل المحاكاة</button>
                   <button type="button" id="c8ResetBtn" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition">↺ إعادة ضبط</button>
                 </div>
-                <span id="c8StatusEq" class="text-xs font-mono text-emerald-300" dir="ltr">Anode (+) = Ox | Cathode (-) = Red</span>
+                <span id="c8StatusEq" class="text-xs font-bold text-emerald-300" dir="ltr"></span>
               </div>
 
               <div>
                 <div class="flex items-center justify-between text-xs mb-1">
                   <span id="c8SliderLabel" class="text-slate-300 font-semibold"></span>
-                  <span id="c8SliderVal" class="font-mono text-cyan-300 font-bold" dir="ltr"></span>
+                  <span id="c8SliderVal" class="text-cyan-300 font-bold" dir="ltr"></span>
                 </div>
                 <input type="range" id="c8Slider" min="0" max="1" step="0.02" value="0.45" class="w-full accent-emerald-400 cursor-pointer" dir="ltr" />
               </div>
@@ -125,12 +125,7 @@
 
     function renderDynamicMath() {
       if (api && typeof api.renderMath === 'function') {
-        api.renderMath(subBar);
-        api.renderMath(legend);
-        api.renderMath(sliderLabel);
-        api.renderMath(metricsGrid);
-        api.renderMath(banner);
-        api.renderMath(ruleBox);
+        api.renderMath(hostEl);
       }
     }
 
@@ -189,21 +184,21 @@
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">المحلول:</span>
-          <button type="button" data-c8-sol="cubr2" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.solKind === 'cubr2' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\text{CuBr}_2$ (غرافيت)</button>
-          <button type="button" data-c8-sol="nacl" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.solKind === 'nacl' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\text{NaCl}$ + كاشف $pH$</button>
-          <button type="button" data-c8-sol="cuso4-cu" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.solKind === 'cuso4-cu' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\text{CuSO}_4$ (نحاس قابل للتآكل)</button>
+          <button type="button" data-c8-sol="cubr2" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.solKind === 'cubr2' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\mathrm{CuBr_2}$ (غرافيت)</button>
+          <button type="button" data-c8-sol="nacl" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.solKind === 'nacl' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\mathrm{NaCl}$ + كاشف $\\mathrm{pH}$</button>
+          <button type="button" data-c8-sol="cuso4-cu" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.solKind === 'cuso4-cu' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\mathrm{CuSO_4}$ (نحاس قابل للتآكل)</button>
           <button type="button" data-c8-pol="flip" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">⇄ عكس قطبي المولد ($\\oplus \\leftrightarrow \\ominus$)</button>
         `;
         legend.innerHTML = `
           <span>حركة الإلكترونات $e^-$ خارجياً نحو $\\oplus$ ومن $\\ominus$، وهجرة الأيونات في المحلول</span>
-          <span class="font-mono text-emerald-300" dir="ltr">Anode = (+), Ox | Cathode = (-), Red</span>
+          <span class="text-emerald-300 font-semibold">الأنود ($\\oplus$): أكسدة $\\mid$ الكاثود ($\\ominus$): اختزال</span>
         `;
-        sliderLabel.innerHTML = 'نسبة التقدم الزمني للتحليل ($Q / Q_{\\text{ref}}$):';
+        sliderLabel.innerHTML = 'نسبة التقدم الزمني للتحليل ($Q / Q_{\\mathrm{ref}}$):';
         metricsGrid.innerHTML = [
-          metricCard('الإلكترود الأيسر:', 'c8Val_left', 'Anode (+)', 'text-rose-300'),
-          metricCard('الإلكترود الأيمن:', 'c8Val_right', 'Cathode (-)', 'text-emerald-300'),
-          metricCard('التفاعل الأنودي (أكسدة):', 'c8Val_ox', '2Br- -> Br2 + 2e-', 'text-amber-300'),
-          metricCard('التفاعل الكاثودي (اختزال):', 'c8Val_red', 'Cu2+ + 2e- -> Cu', 'text-cyan-300')
+          metricCard('الإلكترود الأيسر:', 'c8Val_left', 'أنود ($\\oplus$)', 'text-rose-300'),
+          metricCard('الإلكترود الأيمن:', 'c8Val_right', 'كاثود ($\\ominus$)', 'text-emerald-300'),
+          metricCard('التفاعل الأنودي (أكسدة):', 'c8Val_ox', '$2\\mathrm{Br^-} = \\mathrm{Br_2} + 2e^-$', 'text-amber-300'),
+          metricCard('التفاعل الكاثودي (اختزال):', 'c8Val_red', '$\\mathrm{Cu^{2+}} + 2e^- = \\mathrm{Cu}$', 'text-cyan-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
@@ -213,94 +208,94 @@
         ruleBox.innerHTML = `
           <b>المعادلة الحصيلة بسهم وحيد ($\\longrightarrow$):</b><br/>
           ${state.solKind === 'cubr2'
-            ? '$\\text{Cu}^{2+}(aq) + 2\\text{Br}^-(aq) \\longrightarrow \\text{Cu}(s) + \\text{Br}_2(aq)$'
+            ? '$\\mathrm{Cu^{2+}}(aq) + 2\\mathrm{Br^-}(aq) \\longrightarrow \\mathrm{Cu}(s) + \\mathrm{Br_2}(aq)$'
             : state.solKind === 'nacl'
-              ? '$2\\text{Cl}^-(aq) + 2\\text{H}_2\\text{O}(\\ell) \\longrightarrow \\text{Cl}_2(g) + \\text{H}_2(g) + 2\\text{HO}^-(aq)$'
-              : '$\\text{Cu}_{\\text{anode}}(s) \\longrightarrow \\text{Cu}_{\\text{cathode}}(s)$ ($[\\text{Cu}^{2+}] = \\text{cte}$)'}
+              ? '$2\\mathrm{Cl^-}(aq) + 2\\mathrm{H_2O}(\\ell) \\longrightarrow \\mathrm{Cl_2}(g) + \\mathrm{H_2}(g) + 2\\mathrm{HO^-}(aq)$'
+              : '$\\mathrm{Cu}_{\\mathrm{anode}}(s) \\longrightarrow \\mathrm{Cu}_{\\mathrm{cathode}}(s)$ ($[\\mathrm{Cu^{2+}}] = \\mathrm{cte}$)'}
         `;
       } else if (state.mode === 'galvano') {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">معدن الطلاء ($S = 40.0\\text{ cm}^2$):</span>
-          <button type="button" data-c8-metal="ag" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.metalKind === 'ag' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">الفضة $\\text{Ag}$ ($z=1$)</button>
-          <button type="button" data-c8-metal="cu" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.metalKind === 'cu' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">النحاس $\\text{Cu}$ ($z=2$)</button>
-          <button type="button" data-c8-gi="cycle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">التيار $I = ${state.galvCurrent.toFixed(3)}\\text{ A}$</button>
+          <span class="text-xs text-slate-400 font-semibold px-1">معدن الطلاء ($S = 40.0\\,\\mathrm{cm^2}$):</span>
+          <button type="button" data-c8-metal="ag" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.metalKind === 'ag' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">الفضة $\\mathrm{Ag}$ ($z=1$)</button>
+          <button type="button" data-c8-metal="cu" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.metalKind === 'cu' ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">النحاس $\\mathrm{Cu}$ ($z=2$)</button>
+          <button type="button" data-c8-gi="cycle" class="px-2.5 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-emerald-300 border border-emerald-500/30 hover:bg-slate-700 transition">التيار $I = ${state.galvCurrent.toFixed(3)}\\,\\mathrm{A}$</button>
         `;
         legend.innerHTML = `
           <span>توضع الفلز على الميدالية المربوطة دوماً بالـ <b>كاثود ($\\ominus$)</b> خطياً مع الزمن</span>
-          <span class="font-mono text-cyan-300" dir="ltr">m = (I.dt/(z.F)).M | e = m/(rho.S)</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$m = \\frac{I\\cdot\\Delta t}{z\\cdot F}M \\;\\mid\\; e = \\frac{m}{\\rho\\cdot S}$</span>
         `;
-        sliderLabel.innerHTML = 'مدة الطلاء الكهربائي $\\Delta t$ ($\\text{min}$):';
+        sliderLabel.innerHTML = 'مدة الطلاء الكهربائي $\\Delta t$ ($\\mathrm{min}$):';
         metricsGrid.innerHTML = [
-          metricCard('كمية الإلكترونات $n(e^-)$:', 'c8Val_ne', '0.0300 mol', 'text-cyan-300'),
-          metricCard('الكتلة المتوضعة $m$:', 'c8Val_mass', '3.24 g', 'text-emerald-300'),
-          metricCard('سُمك الطبقة $e$ ($\\mu\\text{m}$):', 'c8Val_thick', '77.1 um', 'text-amber-300'),
-          metricCard('ربط القطعة المراد طلاؤها:', 'c8Val_wire', 'Cathode (-)', 'text-purple-300')
+          metricCard('كمية الإلكترونات $n(e^-)$:', 'c8Val_ne', '$0.0300\\,\\mathrm{mol}$', 'text-cyan-300'),
+          metricCard('الكتلة المتوضعة $m$:', 'c8Val_mass', '$3.24\\,\\mathrm{g}$', 'text-emerald-300'),
+          metricCard('سُمك الطبقة $e$ ($\\mu\\mathrm{m}$):', 'c8Val_thick', '$77.1\\,\\mu\\mathrm{m}$', 'text-amber-300'),
+          metricCard('ربط القطعة المراد طلاؤها:', 'c8Val_wire', 'الكاثود ($\\ominus$)', 'text-purple-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>🏅</span> <span>ربط القطعة بـ <b>الكاثود ($\\ominus$)</b> إجباري لاختزال الكاتيونات فوقها؛ قارن $z=1$ (فضة) مقابل $z=2$ (نحاس): نفس $Q$ ترسب مولاً كاملاً من $\\text{Ag}$ مقابل نصف مول من $\\text{Cu}$!</span>
+            <span>🏅</span> <span>ربط القطعة بـ <b>الكاثود ($\\ominus$)</b> إجباري لاختزال الكاتيونات فوقها؛ قارن $z=1$ (فضة) مقابل $z=2$ (نحاس): نفس $Q$ ترسب مولاً كاملاً من $\\mathrm{Ag}$ مقابل نصف مول من $\\mathrm{Cu}$!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>علاقات الطلاء الكهربائي:</b><br/>
-          $n(M) = \\frac{I\\cdot\\Delta t}{z\\cdot F}$، ثم $m = n(M)\\cdot M$، وأخيراً السُّمك $e = \\frac{m}{\\rho\\cdot S}$ مع الانتباه لتجانس $\\text{cm}^2$ و$\\text{g}\\cdot\\text{cm}^{-3}$.
+          $n(M) = \\frac{I\\cdot\\Delta t}{z\\cdot F}$، ثم $m = n(M)\\cdot M$، وأخيراً السُّمك $e = \\frac{m}{\\rho\\cdot S}$ مع الانتباه لتجانس $\\mathrm{cm^2}$ و$\\mathrm{g\\cdot cm^{-3}}$.
         `;
       } else if (state.mode === 'water-gas') {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">المدة الزمنية ($V_m = 24.0\\text{ L}\\cdot\\text{mol}^{-1}$):</span>
-          <button type="button" data-c8-wdt="2500" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.waterDt === 2500 ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\Delta t = 2500\\text{ s}$</button>
-          <button type="button" data-c8-wdt="5000" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.waterDt === 5000 ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\Delta t = 5000\\text{ s}$</button>
+          <span class="text-xs text-slate-400 font-semibold px-1">المدة الزمنية ($V_m = 24.0\\,\\mathrm{L\\cdot mol^{-1}}$):</span>
+          <button type="button" data-c8-wdt="2500" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.waterDt === 2500 ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\Delta t = 2500\\,\\mathrm{s}$</button>
+          <button type="button" data-c8-wdt="5000" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.waterDt === 5000 ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">$\\Delta t = 5000\\,\\mathrm{s}$</button>
         `;
         legend.innerHTML = `
-          <span>مقارنة حجمي غازي التحليل الكهربائي للماء المحمض: يرتفع عمود $\\text{H}_2$ دائماً بـ <b>ضعف</b> ارتفاع $\\text{O}_2$!</span>
-          <span class="font-mono text-amber-300" dir="ltr">V(H2) = 2 V(O2) | z(H2)=2, z(O2)=4</span>
+          <span>مقارنة حجمي غازي التحليل الكهربائي للماء المحمض: يرتفع عمود $\\mathrm{H_2}$ دائماً بـ <b>ضعف</b> ارتفاع $\\mathrm{O_2}$!</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$V(\\mathrm{H_2}) = 2\\,V(\\mathrm{O_2}) \\;\\mid\\; z_{\\mathrm{H_2}}=2,\\; z_{\\mathrm{O_2}}=4$</span>
         `;
-        sliderLabel.innerHTML = 'شدة التيار الثابتة $I$ ($\\text{A}$):';
+        sliderLabel.innerHTML = 'شدة التيار الثابتة $I$ ($\\mathrm{A}$):';
         metricsGrid.innerHTML = [
-          metricCard('كمية الكهرباء $Q = I\\cdot\\Delta t$:', 'c8Val_wq', '4825 C', 'text-amber-300'),
-          metricCard('حجم $\\text{H}_2$ (عند الكاثود $\\ominus$):', 'c8Val_vh2', '600 mL', 'text-cyan-300'),
-          metricCard('حجم $\\text{O}_2$ (عند الأنود $\\oplus$):', 'c8Val_vo2', '300 mL', 'text-rose-300'),
-          metricCard('النسبة $V(\\text{H}_2) / V(\\text{O}_2)$:', 'c8Val_ratio', '2.00 (ثابتة)', 'text-emerald-300')
+          metricCard('كمية الكهرباء $Q = I\\cdot\\Delta t$:', 'c8Val_wq', '$4825\\,\\mathrm{C}$', 'text-amber-300'),
+          metricCard('حجم $\\mathrm{H_2}$ (عند الكاثود $\\ominus$):', 'c8Val_vh2', '$600\\,\\mathrm{mL}$', 'text-cyan-300'),
+          metricCard('حجم $\\mathrm{O_2}$ (عند الأنود $\\oplus$):', 'c8Val_vo2', '$300\\,\\mathrm{mL}$', 'text-rose-300'),
+          metricCard('النسبة $V(\\mathrm{H_2}) / V(\\mathrm{O_2})$:', 'c8Val_ratio', '$2.00$ (ثابتة)', 'text-emerald-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-            <span>⚗️</span> <span>فخ شائع في الامتحان: الحجمان غير متساويين! تكوّن $1\\text{ mol}$ من $\\text{O}_2$ يستهلك $4\\text{ mol}$ إلكترون، بينما $1\\text{ mol}$ من $\\text{H}_2$ يستهلك $2\\text{ mol}$ فقط!</span>
+            <span>⚗️</span> <span>فخ شائع في الامتحان: الحجمان غير متساويين! تكوّن $1\\,\\mathrm{mol}$ من $\\mathrm{O_2}$ يستهلك $4\\,\\mathrm{mol}$ إلكترون، بينما $1\\,\\mathrm{mol}$ من $\\mathrm{H_2}$ يستهلك $2\\,\\mathrm{mol}$ فقط!</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>أنصاف المعادلات لغازي الماء:</b><br/>
-          • كاثود ($\\ominus$): $2\\text{H}^+ + 2e^- \\rightleftharpoons \\text{H}_2(g) \\implies n(\\text{H}_2)=\\frac{n(e^-)}{2}$<br/>
-          • أنود ($\\oplus$): $2\\text{H}_2\\text{O} \\rightleftharpoons \\text{O}_2(g) + 4\\text{H}^+ + 4e^- \\implies n(\\text{O}_2)=\\frac{n(e^-)}{4}$.
+          • كاثود ($\\ominus$): $2\\mathrm{H^+} + 2e^- \\rightleftharpoons \\mathrm{H_2}(g) \\implies n(\\mathrm{H_2})=\\frac{n(e^-)}{2}$<br/>
+          • أنود ($\\oplus$): $2\\mathrm{H_2O} \\rightleftharpoons \\mathrm{O_2}(g) + 4\\mathrm{H^+} + 4e^- \\implies n(\\mathrm{O_2})=\\frac{n(e^-)}{4}$.
         `;
       } else {
         subBar.classList.remove('hidden');
         subBar.innerHTML = `
-          <span class="text-xs text-slate-400 font-semibold px-1">وضع اشتغال مركم الرصاص ($\\text{Pb}/\\text{PbO}_2$):</span>
+          <span class="text-xs text-slate-400 font-semibold px-1">وضع اشتغال مركم الرصاص ($\\mathrm{Pb}/\\mathrm{PbO_2}$):</span>
           <button type="button" data-c8-acc="discharge" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.accMode === 'discharge' ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">تفريغ (عمود تلقائي)</button>
           <button type="button" data-c8-acc="recharge" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.accMode === 'recharge' ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">شحن (تحليل كهربائي قسري)</button>
         `;
         legend.innerHTML = `
-          <span>تتبع شحن مركم الرصاص: استرجاع $\\text{Pb}(s)$ و$\\text{PbO}_2(s)$ وارتفاع تركيز $[\\text{H}^+]$ أثناء الشحن</span>
-          <span class="font-mono text-purple-300" dir="ltr">Recharge: 2PbSO4 + 2H2O -&gt; Pb + PbO2 + 4H+ + 2SO4^2-</span>
+          <span>تتبع شحن مركم الرصاص: استرجاع $\\mathrm{Pb}(s)$ و$\\mathrm{PbO_2}(s)$ وارتفاع تركيز $[\\mathrm{H^+}]$ أثناء الشحن</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$2\\mathrm{PbSO_4} + 2\\mathrm{H_2O} \\longrightarrow \\mathrm{Pb} + \\mathrm{PbO_2} + 4\\mathrm{H^+} + 2\\mathrm{SO_4^{2-}}$</span>
         `;
-        sliderLabel.innerHTML = 'حالة الشحن الحالية (State of Charge %):';
+        sliderLabel.innerHTML = 'حالة الشحن الحالية ($\\mathrm{SoC}\\,\\%$):';
         metricsGrid.innerHTML = [
-          metricCard('نوع التحول الحالي:', 'c8Val_acckind', 'قسري (إلكتروليزور)', 'text-purple-300'),
-          metricCard('كتلة $\\text{PbO}_2$ عند الموجب:', 'c8Val_pbo2', '14.3 g', 'text-amber-300'),
-          metricCard('منحى تطور تركيز $[\\text{H}^+]$:', 'c8Val_hconc', 'يرتفع (pH ينخفض)', 'text-cyan-300'),
-          metricCard('وظيفة القطب الموجب ($+$):', 'c8Val_posrole', 'Anode (Ox)', 'text-rose-300')
+          metricCard('نوع التحول الحالي:', 'c8Val_acckind', 'قسري (محلل)', 'text-purple-300'),
+          metricCard('كتلة $\\mathrm{PbO_2}$ عند الموجب:', 'c8Val_pbo2', '$14.3\\,\\mathrm{g}$', 'text-amber-300'),
+          metricCard('منحى تطور تركيز $[\\mathrm{H^+}]$:', 'c8Val_hconc', 'يرتفع ($\\mathrm{pH}$ ينخفض)', 'text-cyan-300'),
+          metricCard('وظيفة القطب الموجب ($\\oplus$):', 'c8Val_posrole', 'أنود (أكسدة)', 'text-rose-300')
         ].join('');
         banner.innerHTML = `
           <div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
-            <span>🔋</span> <span>${state.accMode === 'recharge' ? 'أثناء <b>الشحن</b>، يتحوّل القطب الموجب ($\\oplus$) لمركم الرصاص إلى <b>أنود</b> تتجدد عليه $\\text{PbO}_2(s)$ ويُحرَّر $\\text{H}^+$ ليعود الحمض قوياً!' : 'أثناء <b>التفريغ</b> (تلقائي)، يعمل القطب الموجب ($\\oplus$) كـ <b>كاثود</b> فتُستهلك $\\text{PbO}_2$ وأيونات $\\text{H}^+$ وتترسب $\\text{PbSO}_4$!'}</span>
+            <span>🔋</span> <span>${state.accMode === 'recharge' ? 'أثناء <b>الشحن</b>، يتحوّل القطب الموجب ($\\oplus$) لمركم الرصاص إلى <b>أنود</b> تتجدد عليه $\\mathrm{PbO_2}(s)$ ويُحرَّر $\\mathrm{H^+}$ ليعود الحمض قوياً!' : 'أثناء <b>التفريغ</b> (تلقائي)، يعمل القطب الموجب ($\\oplus$) كـ <b>كاثود</b> فتُستهلك $\\mathrm{PbO_2}$ وأيونات $\\mathrm{H^+}$ وتترسب $\\mathrm{PbSO_4}$!'}</span>
           </div>
         `;
         ruleBox.innerHTML = `
           <b>التحول العكوس لمركم الرصاص:</b><br/>
-          • شحن: $\\text{2PbSO}_4 + 2\\text{H}_2\\text{O} \\longrightarrow \\text{Pb} + \\text{PbO}_2 + 4\\text{H}^+ + 2\\text{SO}_4^{2-}$<br/>
-          • تفريغ: $\\text{Pb} + \\text{PbO}_2 + 4\\text{H}^+ + 2\\text{SO}_4^{2-} \\longrightarrow 2\\text{PbSO}_4 + 2\\text{H}_2\\text{O}$.
+          • شحن: $2\\mathrm{PbSO_4} + 2\\mathrm{H_2O} \\longrightarrow \\mathrm{Pb} + \\mathrm{PbO_2} + 4\\mathrm{H^+} + 2\\mathrm{SO_4^{2-}}$<br/>
+          • تفريغ: $\\mathrm{Pb} + \\mathrm{PbO_2} + 4\\mathrm{H^+} + 2\\mathrm{SO_4^{2-}} \\longrightarrow 2\\mathrm{PbSO_4} + 2\\mathrm{H_2O}$.
         `;
       }
       renderDynamicMath();
@@ -316,10 +311,13 @@
         const leftIsAnode = state.polDir === 'left-pos';
         const phase = state.progress;
 
-        statusEq.textContent = leftIsAnode
-          ? 'Left (+) = Anode Ox | Right (-) = Cathode Red'
-          : 'Left (-) = Cathode Red | Right (+) = Anode Ox';
-        sliderVal.textContent = `Q / Q_ref = ${(phase * 100).toFixed(0)} %`;
+        api.setMathHtml(
+          statusEq,
+          leftIsAnode
+            ? 'يسار ($\\oplus$) = أنود (أكسدة) $\\mid$ يمين ($\\ominus$) = كاثود (اختزال)'
+            : 'يسار ($\\ominus$) = كاثود (اختزال) $\\mid$ يمين ($\\oplus$) = أنود (أكسدة)'
+        );
+        api.renderTex(sliderVal, `\\frac{Q}{Q_{\\mathrm{ref}}} = ${(phase * 100).toFixed(0)}\\%`);
 
         // Draw Top DC Generator
         ctx.strokeStyle = '#94a3b8';
@@ -340,9 +338,9 @@
         ctx.arc(340, 62, 26, 0, Math.PI * 2);
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, 'G', 334, 68, { color: '#6ee7b7', font: 'bold 16px monospace' });
-        c.drawLabel(ctx, leftIsAnode ? '(+)' : '(-)', 282, 54, { color: leftIsAnode ? '#fda4af' : '#67e8f9', font: 'bold 13px monospace' });
-        c.drawLabel(ctx, leftIsAnode ? '(-)' : '(+)', 374, 54, { color: leftIsAnode ? '#67e8f9' : '#fda4af', font: 'bold 13px monospace' });
+        c.drawLabel(ctx, '$\\mathrm{G}$', 340, 68, { color: '#6ee7b7', font: 'bold 16px monospace', align: 'center' });
+        c.drawLabel(ctx, leftIsAnode ? '$(\\oplus)$' : '$(\\ominus)$', 292, 54, { color: leftIsAnode ? '#fda4af' : '#67e8f9', font: 'bold 13px monospace', align: 'center' });
+        c.drawLabel(ctx, leftIsAnode ? '$(\\ominus)$' : '$(\\oplus)$', 388, 54, { color: leftIsAnode ? '#67e8f9' : '#fda4af', font: 'bold 13px monospace', align: 'center' });
 
         // Animated electrons e- in wires: always from Anode(+) -> Gen(+) and Gen(-) -> Cathode(-)
         const dir = leftIsAnode ? 1 : -1; // +1 means left->right across top wires
@@ -356,8 +354,8 @@
           ctx.arc(xTopR, 62, 4, 0, Math.PI * 2);
           ctx.fill();
         }
-        c.drawLabel(ctx, dir === 1 ? 'e- -->' : '<-- e-', 222, 42, { color: '#fde68a', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, dir === 1 ? '<-- I' : 'I -->', 406, 42, { color: '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, dir === 1 ? '$e^- \\longrightarrow$' : '$\\longleftarrow e^-$', 245, 42, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
+        c.drawLabel(ctx, dir === 1 ? '$\\longleftarrow I$' : '$I \\longrightarrow$', 435, 42, { color: '#fda4af', font: 'bold 11px monospace', align: 'center' });
 
         // Beaker
         const bgCol = state.solKind === 'cubr2'
@@ -426,19 +424,19 @@
           }
         }
 
-        c.drawLabel(ctx, leftIsAnode ? 'Anode (+) [Ox]' : 'Cathode (-) [Red]', 118, 150, { color: leftIsAnode ? '#fda4af' : '#6ee7b7', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, leftIsAnode ? 'Cathode (-) [Red]' : 'Anode (+) [Ox]', 420, 150, { color: leftIsAnode ? '#6ee7b7' : '#fda4af', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, leftIsAnode ? 'أنود $(\\oplus)$ [أكسدة]' : 'كاثود $(\\ominus)$ [اختزال]', 185, 148, { color: leftIsAnode ? '#fda4af' : '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, leftIsAnode ? 'كاثود $(\\ominus)$ [اختزال]' : 'أنود $(\\oplus)$ [أكسدة]', 495, 148, { color: leftIsAnode ? '#6ee7b7' : '#fda4af', font: 'bold 11px Cairo, sans-serif', align: 'center' });
 
         // Ion migration arrows inside middle of electrolyte
-        const anSideDir = leftIsAnode ? '<--' : '-->';
-        const catSideDir = leftIsAnode ? '-->' : '<--';
-        c.drawLabel(ctx, `${anSideDir} Anions (vers Anode +)`, 250, 250, { color: '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `${catSideDir} Cations (vers Cathode -)`, 245, 295, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        const anArrow = leftIsAnode ? '$\\longleftarrow$' : '$\\longrightarrow$';
+        const catArrow = leftIsAnode ? '$\\longrightarrow$' : '$\\longleftarrow$';
+        c.drawLabel(ctx, `${anArrow} أنيونات (نحو الأنود $\\oplus$)`, 340, 250, { color: '#fde68a', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
+        c.drawLabel(ctx, `${catArrow} كاتيونات (نحو الكاثود $\\ominus$)`, 340, 295, { color: '#67e8f9', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
-        hostEl.querySelector('#c8Val_left').textContent = leftIsAnode ? 'Anode (+) [Oxydation]' : 'Cathode (-) [Reduction]';
-        hostEl.querySelector('#c8Val_right').textContent = leftIsAnode ? 'Cathode (-) [Reduction]' : 'Anode (+) [Oxydation]';
-        hostEl.querySelector('#c8Val_ox').textContent = state.solKind === 'cubr2' ? '2Br- = Br2 + 2e-' : state.solKind === 'nacl' ? '2Cl- = Cl2 + 2e-' : 'Cu(s) = Cu2+ + 2e-';
-        hostEl.querySelector('#c8Val_red').textContent = state.solKind === 'nacl' ? '2H2O+2e- = H2+2HO-' : 'Cu2+ + 2e- = Cu(s)';
+        api.setMathHtml(hostEl.querySelector('#c8Val_left'), leftIsAnode ? 'أنود ($\\oplus$) [أكسدة]' : 'كاثود ($\\ominus$) [اختزال]');
+        api.setMathHtml(hostEl.querySelector('#c8Val_right'), leftIsAnode ? 'كاثود ($\\ominus$) [اختزال]' : 'أنود ($\\oplus$) [أكسدة]');
+        api.renderTex(hostEl.querySelector('#c8Val_ox'), state.solKind === 'cubr2' ? '2\\mathrm{Br^-} = \\mathrm{Br_2} + 2e^-' : state.solKind === 'nacl' ? '2\\mathrm{Cl^-} = \\mathrm{Cl_2} + 2e^-' : '\\mathrm{Cu}(s) = \\mathrm{Cu^{2+}} + 2e^-');
+        api.renderTex(hostEl.querySelector('#c8Val_red'), state.solKind === 'nacl' ? '2\\mathrm{H_2O} + 2e^- = \\mathrm{H_2} + 2\\mathrm{HO^-}' : '\\mathrm{Cu^{2+}} + 2e^- = \\mathrm{Cu}(s)');
       } else if (state.mode === 'galvano') {
         const isAg = state.metalKind === 'ag';
         const z = isAg ? 1 : 2;
@@ -451,8 +449,8 @@
         const mNow = (neNow / z) * M;
         const e_um = ((mNow / rho) / S) * 1e4;
 
-        statusEq.textContent = `m(t) = ${mNow.toFixed(2)} g | e = ${e_um.toFixed(1)} um (${isAg ? 'Ag z=1' : 'Cu z=2'})`;
-        sliderVal.textContent = `Delta t = ${state.galvMins.toFixed(0)} min (${dtNow_s} s)`;
+        api.renderTex(statusEq, `m(t) = ${mNow.toFixed(2)}\\,\\mathrm{g} \\;\\mid\\; e = ${e_um.toFixed(1)}\\,\\mu\\mathrm{m}\\;(${isAg ? '\\mathrm{Ag}\\;z=1' : '\\mathrm{Cu}\\;z=2'})`);
+        api.renderTex(sliderVal, `\\Delta t = ${state.galvMins.toFixed(0)}\\,\\mathrm{min}\\;(${dtNow_s}\\,\\mathrm{s})`);
 
         const plane = c.createPlane(W, H, { originX: 60, originY: 334, scaleX: 5.8, scaleY: 22.0 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 95, xStep: 15, yMin: 0, yMax: 13, yStep: 2 });
@@ -470,19 +468,19 @@
         ctx.fillRect(410, 26, 240, 82);
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(410, 26, 240, 82);
-        c.drawLabel(ctx, `Depot Cathodique (${isAg ? 'Ag' : 'Cu'}):`, 422, 46, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `ترسب كاثودي ($\\mathrm{${isAg ? 'Ag' : 'Cu'}}$):`, 422, 46, { color: '#cbd5e1', font: 'bold 10.5px Cairo, sans-serif' });
         const barW = Math.min(210, (e_um / 260) * 210);
         ctx.fillStyle = isAg ? '#22d3ee' : '#d97706';
         ctx.fillRect(422, 58, Math.max(4, barW), 16);
-        c.drawLabel(ctx, `e = ${e_um.toFixed(1)} um | m = ${mNow.toFixed(2)} g`, 422, 94, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$e = ${e_um.toFixed(1)}\\,\\mu\\mathrm{m} \\;\\mid\\; m = ${mNow.toFixed(2)}\\,\\mathrm{g}$`, 422, 94, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
 
-        c.drawLabel(ctx, `m (${isAg ? 'Ag' : 'Cu'})`, 10, 22, { color: isAg ? '#67e8f9' : '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (min)', W - 62, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `$m\\;(\\mathrm{${isAg ? 'Ag' : 'Cu'}})$`, 10, 22, { color: isAg ? '#67e8f9' : '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{min})$', W - 20, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#c8Val_ne').textContent = `${neNow.toFixed(4)} mol`;
-        hostEl.querySelector('#c8Val_mass').textContent = `${mNow.toFixed(2)} g`;
-        hostEl.querySelector('#c8Val_thick').textContent = `${e_um.toFixed(1)} um`;
-        hostEl.querySelector('#c8Val_wire').textContent = 'Cathode (-)';
+        api.renderTex(hostEl.querySelector('#c8Val_ne'), `${neNow.toFixed(4)}\\,\\mathrm{mol}`);
+        api.renderTex(hostEl.querySelector('#c8Val_mass'), `${mNow.toFixed(2)}\\,\\mathrm{g}`);
+        api.renderTex(hostEl.querySelector('#c8Val_thick'), `${e_um.toFixed(1)}\\,\\mu\\mathrm{m}`);
+        api.setMathHtml(hostEl.querySelector('#c8Val_wire'), 'الكاثود ($\\ominus$)');
       } else if (state.mode === 'water-gas') {
         const I = state.waterCurrent;
         const dt = state.waterDt;
@@ -492,8 +490,8 @@
         const VH2_mL = (ne / 2) * Vm * 1000;
         const VO2_mL = (ne / 4) * Vm * 1000;
 
-        statusEq.textContent = `V(H2) = ${VH2_mL.toFixed(0)} mL | V(O2) = ${VO2_mL.toFixed(0)} mL`;
-        sliderVal.textContent = `I = ${I.toFixed(2)} A  (Q = ${Q.toFixed(0)} C)`;
+        api.renderTex(statusEq, `V(\\mathrm{H_2}) = ${VH2_mL.toFixed(0)}\\,\\mathrm{mL} \\;\\mid\\; V(\\mathrm{O_2}) = ${VO2_mL.toFixed(0)}\\,\\mathrm{mL}`);
+        api.renderTex(sliderVal, `I = ${I.toFixed(2)}\\,\\mathrm{A} \\;\\mid\\; Q = ${Q.toFixed(0)}\\,\\mathrm{C}`);
 
         // Plot V(H2) and V(O2) vs time on left half + Burettes visual on right half
         const plane = c.createPlane(390, H, { originX: 56, originY: 334, scaleX: 0.062, scaleY: 0.14 });
@@ -504,15 +502,15 @@
         c.plotCurve(ctx, plane, (tSec) => (((I * tSec) / FARADAY) / 4) * Vm * 1000, 0, dt, { color: '#f43f5e', lineWidth: 3, step: 100 });
         c.drawPoint(ctx, plane, dt, VH2_mL, { fill: '#22d3ee', radius: 5.5 });
         c.drawPoint(ctx, plane, dt, VO2_mL, { fill: '#f43f5e', radius: 5.5 });
-        c.drawLabel(ctx, 'V (mL)', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (s)', 346, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$V\\;(\\mathrm{mL})$', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\mathrm{s})$', 366, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
         // Twin Hofman tubes on right side (x = 430..650)
         ctx.fillStyle = 'rgba(15,23,42,0.85)';
         ctx.fillRect(420, 26, 240, 326);
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(420, 26, 240, 326);
-        c.drawLabel(ctx, 'Voltametre (V(H2) = 2 V(O2))', 436, 46, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'فولطامتر ($V(\\mathrm{H_2}) = 2\\,V(\\mathrm{O_2})$)', 540, 46, { color: '#fde68a', font: 'bold 10.5px Cairo, sans-serif', align: 'center' });
 
         const maxGasBar = 210;
         const norm = Math.min(1.0, VH2_mL / 2000);
@@ -524,20 +522,20 @@
         ctx.strokeRect(462, 72, 48, 228);
         ctx.fillStyle = 'rgba(34,211,238,0.28)';
         ctx.fillRect(464, 74, 44, hH2);
-        c.drawLabel(ctx, 'H2 (-)', 464, 318, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `${VH2_mL.toFixed(0)}mL`, 464, 336, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\mathrm{H_2}\\;(\\ominus)$', 486, 318, { color: '#67e8f9', font: 'bold 10.5px monospace', align: 'center' });
+        c.drawLabel(ctx, `$ ${VH2_mL.toFixed(0)}\\,\\mathrm{mL}$`, 486, 336, { color: '#67e8f9', font: 'bold 10px monospace', align: 'center' });
 
         // Tube O2 (x=560, y=72..300)
         ctx.strokeRect(560, 72, 48, 228);
         ctx.fillStyle = 'rgba(244,63,94,0.28)';
         ctx.fillRect(562, 74, 44, hO2);
-        c.drawLabel(ctx, 'O2 (+)', 562, 318, { color: '#fda4af', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, `${VO2_mL.toFixed(0)}mL`, 562, 336, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\mathrm{O_2}\\;(\\oplus)$', 584, 318, { color: '#fda4af', font: 'bold 10.5px monospace', align: 'center' });
+        c.drawLabel(ctx, `$ ${VO2_mL.toFixed(0)}\\,\\mathrm{mL}$`, 584, 336, { color: '#fda4af', font: 'bold 10px monospace', align: 'center' });
 
-        hostEl.querySelector('#c8Val_wq').textContent = `${Q.toFixed(0)} C (${ne.toFixed(3)} mol e-)`;
-        hostEl.querySelector('#c8Val_vh2').textContent = `${VH2_mL.toFixed(0)} mL`;
-        hostEl.querySelector('#c8Val_vo2').textContent = `${VO2_mL.toFixed(0)} mL`;
-        hostEl.querySelector('#c8Val_ratio').textContent = '2.00 (ثابتة)';
+        api.renderTex(hostEl.querySelector('#c8Val_wq'), `${Q.toFixed(0)}\\,\\mathrm{C}\\;(${ne.toFixed(3)}\\,\\mathrm{mol}\\;e^-)`);
+        api.renderTex(hostEl.querySelector('#c8Val_vh2'), `${VH2_mL.toFixed(0)}\\,\\mathrm{mL}`);
+        api.renderTex(hostEl.querySelector('#c8Val_vo2'), `${VO2_mL.toFixed(0)}\\,\\mathrm{mL}`);
+        api.setMathHtml(hostEl.querySelector('#c8Val_ratio'), '$2.00$ (ثابتة)');
       } else {
         const isRech = state.accMode === 'recharge';
         const soc = state.socPct;
@@ -545,8 +543,8 @@
         const mPbO2 = frac * 23.9; // max 0.10 mol * 239 g/mol = 23.9 g
         const hConc = 0.50 + frac * 1.50; // rises 0.50 -> 2.00 M with SoC
 
-        statusEq.textContent = `${isRech ? 'Charge (+ -> Anode)' : 'Decharge (+ -> Cathode)'} | [H+] = ${hConc.toFixed(2)} mol/L`;
-        sliderVal.textContent = `SoC = ${soc.toFixed(0)} % (m(PbO2) = ${mPbO2.toFixed(1)} g)`;
+        api.setMathHtml(statusEq, `${isRech ? 'شحن ($\\oplus \\to$ أنود)' : 'تفريغ ($\\oplus \\to$ كاثود)'} $\\mid [\\mathrm{H^+}] = ${hConc.toFixed(2)}\\,\\mathrm{mol/L}$`);
+        api.renderTex(sliderVal, `\\mathrm{SoC} = ${soc.toFixed(0)}\\% \\;\\mid\\; m(\\mathrm{PbO_2}) = ${mPbO2.toFixed(1)}\\,\\mathrm{g}`);
 
         const plane = c.createPlane(W, H, { originX: 60, originY: 334, scaleX: 5.6, scaleY: 110.0 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 105, xStep: 20, yMin: 0, yMax: 2.5, yStep: 0.5 });
@@ -558,14 +556,14 @@
         c.drawProjections(ctx, plane, soc, hConc, { color: isRech ? 'rgba(168,85,247,0.55)' : 'rgba(52,211,153,0.55)', dash: [3, 3] });
         c.drawPoint(ctx, plane, soc, hConc, { fill: '#22d3ee', radius: 6 });
 
-        c.drawLabel(ctx, '[H+] (mol/L) & PbO2', 10, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'Etat de charge (%)', W - 120, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, isRech ? 'Sense Recharge --> ([H+] augmente)' : '<-- Sens Decharge ([H+] diminue)', 170, 44, { color: isRech ? '#d8b4fe' : '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$[\\mathrm{H^+}]\\;(\\mathrm{mol/L})$ و $\\mathrm{PbO_2}$', 10, 22, { color: '#67e8f9', font: 'bold 10.5px Cairo, sans-serif' });
+        c.drawLabel(ctx, 'حالة الشحن ($\\%$)', W - 20, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px Cairo, sans-serif', align: 'right' });
+        c.drawLabel(ctx, isRech ? 'منحى الشحن $\\longrightarrow$ ($[\\mathrm{H^+}]$ يرتفع)' : '$\\longleftarrow$ منحى التفريغ ($[\\mathrm{H^+}]$ ينخفض)', 340, 44, { color: isRech ? '#d8b4fe' : '#6ee7b7', font: 'bold 11px Cairo, sans-serif', align: 'center' });
 
-        hostEl.querySelector('#c8Val_acckind').textContent = isRech ? 'قسري (إلكتروليزور)' : 'تلقائي (عمود)';
-        hostEl.querySelector('#c8Val_pbo2').textContent = `${mPbO2.toFixed(1)} g`;
-        hostEl.querySelector('#c8Val_hconc').textContent = isRech ? 'يرتفع (pH ينخفض)' : 'ينخفض (pH يرتفع)';
-        hostEl.querySelector('#c8Val_posrole').textContent = isRech ? 'Anode (+, Ox)' : 'Cathode (+, Red)';
+        hostEl.querySelector('#c8Val_acckind').textContent = isRech ? 'قسري (محلل)' : 'تلقائي (عمود)';
+        api.renderTex(hostEl.querySelector('#c8Val_pbo2'), `${mPbO2.toFixed(1)}\\,\\mathrm{g}`);
+        api.setMathHtml(hostEl.querySelector('#c8Val_hconc'), isRech ? 'يرتفع ($\\mathrm{pH}$ ينخفض)' : 'ينخفض ($\\mathrm{pH}$ يرتفع)');
+        api.setMathHtml(hostEl.querySelector('#c8Val_posrole'), isRech ? 'أنود ($\\oplus$، أكسدة)' : 'كاثود ($\\oplus$، اختزال)');
       }
     }
 

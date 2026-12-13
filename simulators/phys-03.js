@@ -186,7 +186,7 @@
           <div class="flex flex-wrap items-center gap-3">
             <span>التركيب التجريبي يساراً + صورة الشاشة المعاينة يميناً</span>
           </div>
-          <span class="font-mono text-amber-300" dir="ltr">L = 2 λ D / a</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$L = \\frac{2\\lambda D}{a}$</span>
         `;
         s1Label.innerHTML = 'عرض الشق (أو قطر الخيط) $a$:';
         s2Wrap.classList.remove('hidden');
@@ -217,7 +217,7 @@
         `;
         legend.innerHTML = `
           <span>منحنى التناسب الخطي $\\theta = \\lambda \\cdot \\frac{1}{a}$ (الميل $k = \\lambda$)</span>
-          <span class="font-mono text-emerald-300" dir="ltr">theta = f(1/a)</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$\\theta = f\\!\\left(\\frac{1}{a}\\right)$</span>
         `;
         s1Label.innerHTML = 'نقطة الاختبار $\\frac{1}{a}$ ($\\times 10^3\\text{ m}^{-1}$):';
         s2Wrap.classList.add('hidden');
@@ -279,7 +279,7 @@
         `;
         legend.innerHTML = `
           <span>حدود الطيف المرئي ($400\\text{ nm} \\le \\lambda_0 \\le 800\\text{ nm}$) وتبدد الموشور</span>
-          <span class="font-mono text-purple-300" dir="ltr">Milieu dispersif</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">Milieu dispersif</span>
         `;
         s1Label.innerHTML = 'طول موجة المجس الطيفي $\\lambda_0$:';
         s2Wrap.classList.add('hidden');
@@ -300,13 +300,7 @@
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(s1Label);
-      api.renderMath(s2Label);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -324,9 +318,9 @@
         const thetaRad = lamM / aM;
         const Lmm = (2 * thetaRad * D) * 1e3;
 
-        s1Val.textContent = `a = ${aMm.toFixed(2)} mm`;
-        s2Val.textContent = `D = ${D.toFixed(2)} m`;
-        statusEq.textContent = `λ = ${lamNm} nm | θ = ${(thetaRad * 1e3).toFixed(2)} mrad | L = ${Lmm.toFixed(1)} mm`;
+        api.renderTex(s1Val, `a = ${aMm.toFixed(2)}\\text{ mm}`);
+        api.renderTex(s2Val, `D = ${D.toFixed(2)}\\text{ m}`);
+        api.renderTex(statusEq, `\\lambda = ${lamNm}\\text{ nm} \\;\\mid\\; \\theta = ${(thetaRad * 1e3).toFixed(2)}\\text{ mrad} \\;\\mid\\; L = ${Lmm.toFixed(1)}\\text{ mm}`);
 
         // Left side: Bench View (x=20..420)
         ctx.save();
@@ -356,7 +350,7 @@
         ctx.fillStyle = '#94a3b8';
         ctx.fillRect(138, 65, 5, 191 - gapPx / 2 - 65);
         ctx.fillRect(138, 191 + gapPx / 2, 5, 315 - (191 + gapPx / 2));
-        c.drawLabel(ctx, `a=${aMm.toFixed(2)}mm`, 114, 54, { color: '#cbd5e1', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$a = ${aMm.toFixed(2)}\\text{ mm}$`, 140, 54, { color: '#cbd5e1', font: 'bold 10px monospace', align: 'center' });
 
         // Screen position x=220 + D * 60 (scales smoothly 280..400)
         const scrX = 215 + (D - 1.0) * 85;
@@ -399,7 +393,7 @@
         ctx.moveTo(140, 340);
         ctx.lineTo(scrX, 340);
         ctx.stroke();
-        c.drawLabel(ctx, `D = ${D.toFixed(2)} m`, (140 + scrX) / 2 - 34, 356, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$D = ${D.toFixed(2)}\\text{ m}$`, (140 + scrX) / 2, 356, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
 
         // Right side: Live Front View of Screen Spots (x=440..666)
         ctx.fillStyle = '#020617';
@@ -407,7 +401,7 @@
         ctx.strokeStyle = '#334155';
         ctx.lineWidth = 1.5;
         ctx.strokeRect(440, 14, 226, H - 28);
-        c.drawLabel(ctx, 'Vue de face (Ecran)', 488, 36, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'Vue de face (Écran)', 553, 36, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'center' });
 
         const cxScr = 553;
         const cyScr = 191;
@@ -436,10 +430,10 @@
 
         c.drawLabel(
           ctx,
-          state.orient === 'vertical' ? 'Bande horizontale (<->)' : 'Bande verticale (^v)',
-          482,
+          state.orient === 'vertical' ? 'Bande horizontale ($\\leftrightarrow$)' : 'Bande verticale ($\\updownarrow$)',
+          553,
           354,
-          { color: '#fde68a', font: 'bold 11px monospace' }
+          { color: '#fde68a', font: 'bold 11px monospace', align: 'center' }
         );
         ctx.restore();
 
@@ -447,9 +441,9 @@
         const elL = hostEl.querySelector('#p3Val_L');
         const elLs = hostEl.querySelector('#p3Val_Lsec');
         const elDir = hostEl.querySelector('#p3Val_dir');
-        if (elTh) elTh.textContent = `${(thetaRad * 1e3).toFixed(2)} mrad`;
-        if (elL) elL.textContent = `${Lmm.toFixed(1)} mm`;
-        if (elLs) elLs.textContent = `${(Lmm / 2).toFixed(1)} mm`;
+        if (elTh) api.renderTex(elTh, `${(thetaRad * 1e3).toFixed(2)}\\text{ mrad}`);
+        if (elL) api.renderTex(elL, `${Lmm.toFixed(1)}\\text{ mm}`);
+        if (elLs) api.renderTex(elLs, `${(Lmm / 2).toFixed(1)}\\text{ mm}`);
         if (elDir) elDir.textContent = state.orient === 'vertical' ? 'أفقي (شق رأسي)' : 'عمودي (شق أفقي)';
       } else if (state.mode === 'calibration') {
         const lz = LASERS[state.laserIdx];
@@ -459,8 +453,8 @@
         const thetaMrad = invAk * (lamNm * 1e-3); // invA(10^3)*lam(10^-9) rad -> *10^3 = mrad! Exact!
         const dUm = 1000 / invAk; // a in m = 1/(invAk*1e3) -> in um = 1e6/(invAk*1e3) = 1000/invAk!
 
-        s1Val.textContent = `1/a = ${invAk.toFixed(1)}×10³ m⁻¹`;
-        statusEq.textContent = `θ = λ·(1/a) = ${thetaMrad.toFixed(2)} mrad  |  d = ${dUm.toFixed(1)} μm`;
+        api.renderTex(s1Val, `\\frac{1}{a} = ${invAk.toFixed(1)}\\times 10^3\\text{ m}^{-1}`);
+        api.renderTex(statusEq, `\\theta = \\lambda\\cdot\\frac{1}{a} = ${thetaMrad.toFixed(2)}\\text{ mrad} \\;\\mid\\; d = ${dUm.toFixed(1)}\\;\\mu\\text{m}`);
 
         const plane = c.createPlane(W, H, { originX: 75, originY: H - 55, scaleX: 20, scaleY: 16 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 28, xStep: 5, yMin: 0, yMax: 18, yStep: 3 });
@@ -476,18 +470,18 @@
 
         c.drawProjections(ctx, plane, invAk, thetaMrad, { color: '#34d399', dash: [4, 4] });
         c.drawPoint(ctx, plane, invAk, thetaMrad, { fill: '#ffffff', radius: 6 });
-        c.drawLabel(ctx, `(${invAk.toFixed(1)}, ${thetaMrad.toFixed(2)})`, plane.toPxX(invAk) + 10, plane.toPxY(thetaMrad) - 10, { color: '#6ee7b7', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'theta (mrad)', 18, 26, { color: '#cbd5e1', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, '1/a (10^3 m^-1)', W - 120, H - 16, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$(${invAk.toFixed(1)},\\; ${thetaMrad.toFixed(2)})$`, plane.toPxX(invAk) + 10, plane.toPxY(thetaMrad) - 10, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$\\theta\\;(\\text{mrad})$', 18, 26, { color: '#cbd5e1', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$1/a\\;(10^3\\text{ m}^{-1})$', W - 18, H - 16, { color: '#cbd5e1', font: 'bold 11px monospace', align: 'right' });
 
         const elInvA = hostEl.querySelector('#p3Val_invA');
         const elThC = hostEl.querySelector('#p3Val_thCal');
         const elDC = hostEl.querySelector('#p3Val_dCal');
         const elSl = hostEl.querySelector('#p3Val_slope');
-        if (elInvA) elInvA.textContent = `${invAk.toFixed(1)}×10³ m⁻¹`;
-        if (elThC) elThC.textContent = `${thetaMrad.toFixed(2)} mrad`;
-        if (elDC) elDC.textContent = `${dUm.toFixed(1)} μm`;
-        if (elSl) elSl.textContent = `${lamNm} nm`;
+        if (elInvA) api.renderTex(elInvA, `${invAk.toFixed(1)}\\times 10^3\\text{ m}^{-1}`);
+        if (elThC) api.renderTex(elThC, `${thetaMrad.toFixed(2)}\\text{ mrad}`);
+        if (elDC) api.renderTex(elDC, `${dUm.toFixed(1)}\\;\\mu\\text{m}`);
+        if (elSl) api.renderTex(elSl, `${lamNm}\\text{ nm}`);
       } else if (state.mode === 'refractive') {
         const med = MEDIA[state.medIdx];
         const nVal = med.n;
@@ -497,9 +491,9 @@
         const nu = 3.00e8 / (lam0 * 1e-9);
         const waveCol = nmToColor(lam0);
 
-        s1Val.textContent = `n = ${nVal.toFixed(2)}`;
-        s2Val.textContent = `λ₀ = ${lam0.toFixed(0)} nm`;
-        statusEq.textContent = `v = ${(vMed / 1e8).toFixed(2)}×10⁸ m/s  |  λ = ${lamMed.toFixed(1)} nm  |  ν = cte`;
+        api.renderTex(s1Val, `n = ${nVal.toFixed(2)}`);
+        api.renderTex(s2Val, `\\lambda_0 = ${lam0.toFixed(0)}\\text{ nm}`);
+        api.renderTex(statusEq, `v = ${(vMed / 1e8).toFixed(2)}\\times 10^8\\text{ m/s} \\;\\mid\\; \\lambda = ${lamMed.toFixed(1)}\\text{ nm} \\;\\mid\\; \\nu = \\text{cte}`);
 
         const splitX = Math.round(W / 2);
         ctx.save();
@@ -516,8 +510,8 @@
         ctx.stroke();
         ctx.setLineDash([]);
 
-        c.drawLabel(ctx, 'Air / Vide (n = 1.00)', 95, 42, { color: '#67e8f9', font: 'bold 12px monospace' });
-        c.drawLabel(ctx, `Milieu (n = ${nVal.toFixed(2)})`, splitX + 75, 42, { color: '#fde68a', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, 'Air / Vide ($n = 1.00$)', splitX / 2, 42, { color: '#67e8f9', font: 'bold 12px monospace', align: 'center' });
+        c.drawLabel(ctx, `Milieu ($n = ${nVal.toFixed(2)}$)`, splitX + (W - splitX) / 2, 42, { color: '#fde68a', font: 'bold 12px monospace', align: 'center' });
 
         // Continuous sine wave oscillating with SAME frequency omega at x=splitX,
         // spatial wavenumber k_left = 2*pi / L0px, k_right = n * k_left!
@@ -546,26 +540,26 @@
         ctx.stroke();
 
         // Wavelength brackets above crests
-        c.drawLabel(ctx, `lambda_0 = ${lam0} nm`, 95, H - 36, { color: '#7dd3fc', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `lambda = lambda_0/n = ${lamMed.toFixed(1)} nm`, splitX + 55, H - 36, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$\\lambda_0 = ${lam0}\\text{ nm}$`, splitX / 2, H - 36, { color: '#7dd3fc', font: 'bold 11px monospace', align: 'center' });
+        c.drawLabel(ctx, `$\\lambda = \\frac{\\lambda_0}{n} = ${lamMed.toFixed(1)}\\text{ nm}$`, splitX + (W - splitX) / 2, H - 36, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
         ctx.restore();
 
         const elV = hostEl.querySelector('#p3Val_v');
         const elLm = hostEl.querySelector('#p3Val_lamM');
         const elNu = hostEl.querySelector('#p3Val_nu');
         const elCol = hostEl.querySelector('#p3Val_color');
-        if (elV) elV.textContent = `${(vMed / 1e8).toFixed(2)}×10⁸ m/s`;
-        if (elLm) elLm.textContent = `${lamMed.toFixed(1)} nm`;
-        if (elNu) elNu.textContent = `${(nu / 1e14).toFixed(2)}×10¹⁴ Hz`;
-        if (elCol) elCol.textContent = 'لا يتغير (ν ثابت)';
+        if (elV) api.renderTex(elV, `${(vMed / 1e8).toFixed(2)}\\times 10^8\\text{ m/s}`);
+        if (elLm) api.renderTex(elLm, `${lamMed.toFixed(1)}\\text{ nm}`);
+        if (elNu) api.renderTex(elNu, `${(nu / 1e14).toFixed(2)}\\times 10^{14}\\text{ Hz}`);
+        if (elCol) api.setMathHtml(elCol, 'لا يتغير ($\\nu$ ثابت)');
       } else {
         const lamNm = state.probeNm;
         const nVal = 1.50 + 0.012 / Math.pow(lamNm / 1000, 2);
         const vVal = 3.00e8 / nVal;
         const col = nmToColor(lamNm);
 
-        s1Val.textContent = `λ₀ = ${lamNm.toFixed(0)} nm`;
-        statusEq.textContent = `n(λ₀) = ${nVal.toFixed(3)}  |  v = ${(vVal / 1e8).toFixed(2)}×10⁸ m/s`;
+        api.renderTex(s1Val, `\\lambda_0 = ${lamNm.toFixed(0)}\\text{ nm}`);
+        api.renderTex(statusEq, `n(\\lambda_0) = ${nVal.toFixed(3)} \\;\\mid\\; v = ${(vVal / 1e8).toFixed(2)}\\times 10^8\\text{ m/s}`);
 
         // Top bar: Visible spectrum scale (340..860 nm)
         const barX = 70;
@@ -587,10 +581,10 @@
         ctx.strokeStyle = '#64748b';
         ctx.strokeRect(barX, barY, barW, barH);
 
-        c.drawLabel(ctx, 'UV (<400)', barX + 6, barY + 23, { color: '#a78bfa', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'IR (>800)', barX + barW - 58, barY + 23, { color: '#fca5a5', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, '400 nm', barX + 46, barY + 56, { color: '#c4b5fd', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, '800 nm', barX + barW - 84, barY + 56, { color: '#fca5a5', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, 'UV ($\\lt 400$)', barX + 6, barY + 23, { color: '#a78bfa', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, 'IR ($\\gt 800$)', barX + barW - 6, barY + 23, { color: '#fca5a5', font: 'bold 10px monospace', align: 'right' });
+        c.drawLabel(ctx, '$400\\text{ nm}$', barX + 62, barY + 56, { color: '#c4b5fd', font: 'bold 10px monospace', align: 'center' });
+        c.drawLabel(ctx, '$800\\text{ nm}$', barX + barW - 62, barY + 56, { color: '#fca5a5', font: 'bold 10px monospace', align: 'center' });
 
         // Probe marker on spectrum
         const pxProbe = barX + ((lamNm - 340) / 520) * barW;
@@ -629,14 +623,14 @@
           ctx.moveTo(45, 268);
           ctx.lineTo(234, 232);
           ctx.stroke();
-          c.drawLabel(ctx, 'Lumiere blanche', 68, 222, { color: '#f8fafc', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, 'Lumière blanche', 68, 222, { color: '#f8fafc', font: 'bold 11px monospace' });
 
           const bands = [
-            { col: '#ef4444', yExit: 226, yScr: 215, lbl: 'Rouge (n min)' },
+            { col: '#ef4444', yExit: 226, yScr: 215, lbl: 'Rouge ($n_{\\min}$)' },
             { col: '#eab308', yExit: 238, yScr: 245, lbl: '' },
             { col: '#22c55e', yExit: 250, yScr: 274, lbl: '' },
             { col: '#38bdf8', yExit: 262, yScr: 300, lbl: '' },
-            { col: '#8b5cf6', yExit: 274, yScr: 326, lbl: 'Violet (n max)' }
+            { col: '#8b5cf6', yExit: 274, yScr: 326, lbl: 'Violet ($n_{\\max}$)' }
           ];
           bands.forEach((b) => {
             ctx.strokeStyle = b.col;
@@ -661,7 +655,7 @@
           ctx.lineTo(306 + frac * 22, yExit);
           ctx.lineTo(558, yScr);
           ctx.stroke();
-          c.drawLabel(ctx, `Laser (${lamNm.toFixed(0)} nm)`, 65, 222, { color: col, font: 'bold 11px monospace' });
+          c.drawLabel(ctx, `Laser ($ ${lamNm.toFixed(0)}\\text{ nm}$)`, 65, 222, { color: col, font: 'bold 11px monospace' });
           c.drawLabel(ctx, 'Tache unique (Pas de dispersion)', 388, yScr - 14, { color: col, font: 'bold 10px monospace' });
         }
         ctx.restore();
@@ -670,13 +664,13 @@
         const elBand = hostEl.querySelector('#p3Val_band');
         const elNF = hostEl.querySelector('#p3Val_nF');
         const elVF = hostEl.querySelector('#p3Val_vF');
-        if (elNm) elNm.textContent = `${lamNm.toFixed(0)} nm`;
+        if (elNm) api.renderTex(elNm, `${lamNm.toFixed(0)}\\text{ nm}`);
         if (elBand) {
           elBand.textContent = lamNm < 400 ? 'UV (غير مرئي)' : (lamNm > 800 ? 'IR (غير مرئي)' : 'الطيف المرئي');
-          elBand.className = `font-mono font-bold text-sm ${lamNm >= 400 && lamNm <= 800 ? 'text-emerald-300' : 'text-rose-400'}`;
+          elBand.className = `font-bold text-sm ${lamNm >= 400 && lamNm <= 800 ? 'text-emerald-300' : 'text-rose-400'}`;
         }
-        if (elNF) elNF.textContent = nVal.toFixed(3);
-        if (elVF) elVF.textContent = `${(vVal / 1e8).toFixed(2)}×10⁸ m/s`;
+        if (elNF) api.renderTex(elNF, nVal.toFixed(3));
+        if (elVF) api.renderTex(elVF, `${(vVal / 1e8).toFixed(2)}\\times 10^8\\text{ m/s}`);
       }
     }
 

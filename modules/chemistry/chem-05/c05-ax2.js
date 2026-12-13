@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardAcidBaseTitrationCurve">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 منحنى معايرة حمض ضعيف بقاعدة قوية: المماسات المتوازية، نصف التكافؤ $pK_A$، ذروة $\\frac{dpH}{dV}$ ومنطقة الكاشف</span>
-                      <span class="text-[11px] font-mono text-emerald-400">E(V_BE, pH_E) | V = V_BE/2 =&gt; pH = pKa</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$E(V_{BE}, \\mathrm{\\mathrm{pH}}_E) \\;\\mid\\; V = V_{BE}/2 \\implies \\mathrm{pH} = \\mathrm{p}K_A$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 250" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax2', `
                         <line x1="48" y1="214" x2="410" y2="214" stroke="#475569" stroke-width="1.5" marker-end="url(#arrC5Tit)"/>
                         <line x1="60" y1="226" x2="60" y2="22" stroke="#475569" stroke-width="1.5" marker-end="url(#arrC5Tit)"/>
                         <text x="418" y="218" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">Vb</text>
-                        <text x="50" y="28" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">pH</text>
+                        <foreignObject x="0" y="14.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="\\mathrm{pH}"></div></foreignObject>
 
                         <!-- Indicator Virage Band around pH_E (y=80..108) -->
                         <rect x="60" y="76" width="340" height="32" fill="rgba(168,85,247,0.12)" stroke="rgba(192,132,252,0.35)" stroke-width="1" stroke-dasharray="3,3"/>
@@ -69,20 +69,20 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax2', `
                         <line x1="260" y1="42" x2="260" y2="214" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"/>
                         <line x1="60" y1="92" x2="260" y2="92" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <circle cx="260" cy="92" r="5" fill="#34d399"/>
-                        <text x="272" y="96" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace">E(V_BE, pH_E)</text>
-                        <text x="260" y="229" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">V_BE</text>
-                        <text x="52" y="96" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">pH_E</text>
+                        <foreignObject x="272" y="83.1" width="114.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="E(V_{BE}, \\mathrm{\\mathrm{pH}}_E)"></div></foreignObject>
+                        <foreignObject x="220" y="216.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="V_{BE}"></div></foreignObject>
+                        <foreignObject x="2" y="83.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="\\mathrm{\\mathrm{pH}}_E"></div></foreignObject>
 
                         <!-- Half-equivalence Point (160, 152) -->
                         <line x1="160" y1="152" x2="160" y2="214" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <line x1="60" y1="152" x2="160" y2="152" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <circle cx="160" cy="152" r="4.5" fill="#f43f5e"/>
-                        <text x="160" y="229" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">V_BE/2</text>
-                        <text x="52" y="156" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">pKa</text>
+                        <foreignObject x="120" y="216.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="V_{BE}/2"></div></foreignObject>
+                        <foreignObject x="2" y="143.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\mathrm{p}K_A"></div></foreignObject>
 
                         <!-- Right Panel: Derivative Peak & Rules -->
                         <rect x="444" y="12" width="224" height="226" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
-                        <text x="556" y="34" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Pic dpH/dV &amp; Protocole</text>
+                        <foreignObject x="462.5" y="20.4" width="187.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="Pic dpH/dV \\&amp; \\text{Protocole}"></div></foreignObject>
                         <line x1="458" y1="46" x2="654" y2="46" stroke="#334155" stroke-width="1"/>
 
                         <!-- Mini Derivative Peak Sketch -->
@@ -90,12 +90,12 @@ window.EulerAcademy.registerAxis('chem-05', 'c05-ax2', `
                         <path d="M 472 126 Q 535 124, 548 64 Q 556 54, 564 64 Q 577 124, 636 126" fill="none" stroke="#c084fc" stroke-width="2.2"/>
                         <line x1="556" y1="58" x2="556" y2="128" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <circle cx="556" cy="58" r="3.5" fill="#34d399"/>
-                        <text x="556" y="142" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">V_BE (Pic max)</text>
+                        <foreignObject x="496" y="129.8" width="120.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="V_{BE} (Pic \\max )"></div></foreignObject>
 
                         <line x1="458" y1="152" x2="654" y2="152" stroke="#334155" stroke-width="1"/>
-                        <text x="556" y="174" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">1. Fleche simple (-&gt;) !</text>
-                        <text x="556" y="196" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">2. Ca.Va = Cb.V_BE</text>
-                        <text x="556" y="218" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">3. pH_E in [Zone virage]</text>
+                        <foreignObject x="466.5" y="161.8" width="179.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="1. \\text{Fleche simple} ( \\to ) !"></div></foreignObject>
+                        <foreignObject x="483" y="183.8" width="146.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="2. Ca.Va = Cb.V_{BE}"></div></foreignObject>
+                        <foreignObject x="463.5" y="205.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="3. \\mathrm{\\mathrm{pH}}_E in [Zone \\text{virage}]"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

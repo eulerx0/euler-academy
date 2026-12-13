@@ -55,7 +55,7 @@ window.EulerAcademy.registerExam('phys-11', `
                     <circle cx="102" cy="44" r="3" fill="#fb7185" />
                     <circle cx="102" cy="84.5" r="2.8" fill="#22d3ee" />
 
-                    <text x="56" y="25" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="start">v(m/s)</text>
+                    <foreignObject x="56" y="13.4" width="63.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="v(m/s)"></div></foreignObject>
                     <text x="348" y="168" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="end">t(s)</text>
                     <text x="44" y="47" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">2.60</text>
                     <text x="44" y="166" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="end">0</text>
@@ -63,7 +63,7 @@ window.EulerAcademy.registerExam('phys-11', `
                     <text x="206" y="170" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">1.20</text>
                     <text x="310" y="170" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="middle">2.00</text>
                     <text x="82" y="64" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">(T)</text>
-                    <text x="242" y="34" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">v_lim = 2.60 m/s</text>
+                    <foreignObject x="181" y="23.1" width="122.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="v_{\\lim} = 2.60 m/s"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -133,11 +133,11 @@ window.EulerAcademy.registerExam('phys-11', `
                     <line x1="80" y1="80" x2="80" y2="48" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP11Ex3V0)" />
                     <line x1="94" y1="90" x2="94" y2="126" stroke="#fb7185" stroke-width="2" marker-end="url(#arrP11Ex3P)" />
 
-                    <text x="53" y="25" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">z</text>
-                    <text x="53" y="160" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="end">O</text>
-                    <text x="54" y="130" fill="#a7f3d0" font-size="8" font-family="monospace" text-anchor="end">z0=20m</text>
+                    <foreignObject x="3" y="13.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="z"></div></foreignObject>
+                    <foreignObject x="3" y="149.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.16px;" data-svg-math="O"></div></foreignObject>
+                    <foreignObject x="2" y="119.8" width="52.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#a7f3d0;font-size:7.68px;" data-svg-math="z_{0}=20m"></div></foreignObject>
                     <text x="88" y="54" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">v0</text>
-                    <text x="102" y="122" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">P</text>
+                    <foreignObject x="102" y="111.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="P"></div></foreignObject>
 
                     <!-- Right: z(t) trajectory plot -->
                     <line x1="190" y1="166" x2="346" y2="166" stroke="#475569" stroke-width="1.3" />
@@ -148,7 +148,7 @@ window.EulerAcademy.registerExam('phys-11', `
                     <circle cx="246" cy="41" r="3.4" fill="#22d3ee" />
                     <circle cx="326" cy="166" r="3.2" fill="#fb7185" />
 
-                    <text x="246" y="29" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">S (z_S=31.25)</text>
+                    <foreignObject x="193.5" y="18.1" width="105.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="S (z_S=31.25)"></div></foreignObject>
                     <text x="192" y="88" fill="#fde68a" font-size="8" font-family="monospace" text-anchor="end">20</text>
                     <text x="198" y="180" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">0</text>
                     <text x="246" y="180" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">tS</text>

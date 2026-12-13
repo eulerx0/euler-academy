@@ -9,7 +9,7 @@
 
   const MODES_META = [
     { id: 'redox-beaker', label: '1. الأكسدة-اختزال ($x_{\\max}$)', activeCls: 'bg-emerald-500 text-slate-950 shadow' },
-    { id: 'metal-acid', label: '2. الزنك والحمض ($\\text{H}_2$)', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
+    { id: 'metal-acid', label: '2. الزنك والحمض ($\\mathrm{H_2}$)', activeCls: 'bg-cyan-500 text-slate-950 shadow' },
     { id: 'dosage-redox', label: '3. المعايرة اللونية ($V_E$)', activeCls: 'bg-purple-500 text-slate-950 shadow' },
     { id: 'kinetics-factors', label: '4. الحركية والسقي ($T, C_0$)', activeCls: 'bg-amber-500 text-slate-950 shadow' }
   ];
@@ -119,10 +119,10 @@
         <div id="chemRxnSub" class="mb-4 flex flex-wrap gap-2 items-center bg-slate-950/70 p-3 rounded-2xl border border-slate-800/80">
           <span class="text-xs text-slate-400 font-semibold px-2">اختر التفاعل المدروس في الكأس:</span>
           <button type="button" data-chem-rxn="iodide" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 transition">
-            1) $\\text{S}_2\\text{O}_8^{2-} + 2\\,\\text{I}^- \\longrightarrow 2\\,\\text{SO}_4^{2-} + \\text{I}_2$ (تكوّن البني)
+            1) $\\mathrm{S_2O_8^{2-}} + 2\\,\\mathrm{I^-} \\longrightarrow 2\\,\\mathrm{SO_4^{2-}} + \\mathrm{I_2}$ (تكوّن البني)
           </button>
           <button type="button" data-chem-rxn="permanganate" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
-            2) $2\\,\\text{MnO}_4^- + 5\\,\\text{H}_2\\text{C}_2\\text{O}_4 + 6\\,\\text{H}^+ \\longrightarrow 2\\,\\text{Mn}^{2+} + 10\\,\\text{CO}_2\\uparrow + 8\\,\\text{H}_2\\text{O}$
+            2) $2\\,\\mathrm{MnO_4^-} + 5\\,\\mathrm{H_2C_2O_4} + 6\\,\\mathrm{H^+} \\longrightarrow 2\\,\\mathrm{Mn^{2+}} + 10\\,\\mathrm{CO_2}\\uparrow + 8\\,\\mathrm{H_2O}$
           </button>
         </div>
 
@@ -141,13 +141,13 @@
                     ↺ تصفير ($x = 0$)
                   </button>
                 </div>
-                <span id="chemEqLabel" class="text-[11px] text-emerald-300 font-mono" dir="ltr">x = 2.75 mmol / x_max = 5.00 mmol</span>
+                <span id="chemEqLabel" class="text-[11px] text-emerald-300 font-bold" dir="ltr"></span>
               </div>
 
               <div id="chemProgWrap">
                 <div class="flex justify-between text-xs font-bold mb-1">
                   <span class="text-slate-300">التقدم التفاعلي النسبي $x / x_{\\max}$:</span>
-                  <span id="chemProgDisplay" class="font-mono text-emerald-300" dir="ltr">55%</span>
+                  <span id="chemProgDisplay" class="text-emerald-300 font-bold" dir="ltr">55%</span>
                 </div>
                 <input id="chemProgSlider" type="range" min="0" max="1" step="0.01" value="0.55" class="w-full accent-emerald-400 cursor-pointer" />
               </div>
@@ -155,15 +155,15 @@
               <div id="chemRedoxSliders" class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span id="chemN1Label" class="text-slate-300">كمية المادة $n_0(\\text{I}^-)$:</span>
-                    <span id="chemN1Display" class="font-mono text-cyan-300" dir="ltr">10.0 mmol</span>
+                    <span id="chemN1Label" class="text-slate-300">كمية المادة $n_0(\\mathrm{I^-})$:</span>
+                    <span id="chemN1Display" class="text-cyan-300 font-bold" dir="ltr">$10.0\\,\\mathrm{mmol}$</span>
                   </div>
                   <input id="chemN1Slider" type="range" min="4" max="20" step="1" value="10" class="w-full accent-cyan-400 cursor-pointer" />
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span id="chemN2Label" class="text-slate-300">كمية المادة $n_0(\\text{S}_2\\text{O}_8^{2-})$:</span>
-                    <span id="chemN2Display" class="font-mono text-amber-300" dir="ltr">6.0 mmol</span>
+                    <span id="chemN2Label" class="text-slate-300">كمية المادة $n_0(\\mathrm{S_2O_8^{2-}})$:</span>
+                    <span id="chemN2Display" class="text-amber-300 font-bold" dir="ltr">$6.0\\,\\mathrm{mmol}$</span>
                   </div>
                   <input id="chemN2Slider" type="range" min="2" max="12" step="0.5" value="6" class="w-full accent-amber-400 cursor-pointer" />
                 </div>
@@ -172,15 +172,15 @@
               <div id="chemMetalSliders" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800/80">
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-slate-300">كتلة الزنك البدئية $m_0(\\text{Zn})$:</span>
-                    <span id="chemMznDisplay" class="font-mono text-slate-200" dir="ltr">0.65 g (10.0 mmol)</span>
+                    <span class="text-slate-300">كتلة الزنك البدئية $m_0(\\mathrm{Zn})$:</span>
+                    <span id="chemMznDisplay" class="text-slate-200 font-bold" dir="ltr">$0.65\\,\\mathrm{g}$</span>
                   </div>
                   <input id="chemMznSlider" type="range" min="0.20" max="1.00" step="0.05" value="0.65" class="w-full accent-slate-300 cursor-pointer" />
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
-                    <span class="text-slate-300">كمية $\\text{H}_3\\text{O}^+$ البدئية:</span>
-                    <span id="chemH3oDisplay" class="font-mono text-cyan-300" dir="ltr">16.0 mmol</span>
+                    <span class="text-slate-300">كمية $\\mathrm{H_3O^+}$ البدئية:</span>
+                    <span id="chemH3oDisplay" class="text-cyan-300 font-bold" dir="ltr">$16.0\\,\\mathrm{mmol}$</span>
                   </div>
                   <input id="chemH3oSlider" type="range" min="6" max="28" step="1" value="16" class="w-full accent-cyan-400 cursor-pointer" />
                 </div>
@@ -190,14 +190,14 @@
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
                     <span class="text-slate-300">الحجم المضاف من البرمنغنات $V$:</span>
-                    <span id="chemDosageVDisplay" class="font-mono text-purple-300" dir="ltr">V = 6.0 mL</span>
+                    <span id="chemDosageVDisplay" class="text-purple-300 font-bold" dir="ltr">$V = 6.0\\,\\mathrm{mL}$</span>
                   </div>
                   <input id="chemDosageVSlider" type="range" min="0" max="20" step="0.2" value="6.0" class="w-full accent-purple-400 cursor-pointer" />
                 </div>
                 <div>
                   <div class="flex justify-between text-xs font-bold mb-1">
                     <span class="text-slate-300">التركيز $C_1$ لمحلول الحديد II:</span>
-                    <span id="chemDosageC1Display" class="font-mono text-emerald-300" dir="ltr">C₁ = 0.12 mol/L</span>
+                    <span id="chemDosageC1Display" class="text-emerald-300 font-bold" dir="ltr">$C_1 = 0.12\\,\\mathrm{mol/L}$</span>
                   </div>
                   <input id="chemDosageC1Slider" type="range" min="0.08" max="0.16" step="0.01" value="0.12" class="w-full accent-emerald-400 cursor-pointer" />
                 </div>
@@ -208,30 +208,30 @@
                   <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                       <span class="text-slate-300">درجة الحرارة $T$:</span>
-                      <span id="chemTempDisplay" class="font-mono text-rose-300" dir="ltr">25 °C</span>
+                      <span id="chemTempDisplay" class="text-rose-300 font-bold" dir="ltr">$25^\\circ\\mathrm{C}$</span>
                     </div>
                     <input id="chemTempSlider" type="range" min="10" max="60" step="5" value="25" class="w-full accent-rose-400 cursor-pointer" />
                   </div>
                   <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
-                      <span class="text-slate-300">التركيز $[\\text{I}^-]_0$ (بوفرة):</span>
-                      <span id="chemConcDisplay" class="font-mono text-cyan-300" dir="ltr">0.15 mol/L</span>
+                      <span class="text-slate-300">التركيز $[\\mathrm{I^-}]_0$ (بوفرة):</span>
+                      <span id="chemConcDisplay" class="text-cyan-300 font-bold" dir="ltr">$0.15\\,\\mathrm{mol/L}$</span>
                     </div>
                     <input id="chemConcSlider" type="range" min="0.05" max="0.30" step="0.05" value="0.15" class="w-full accent-cyan-400 cursor-pointer" />
                   </div>
                   <div>
                     <div class="flex justify-between text-xs font-bold mb-1">
                       <span class="text-slate-300">الزمن $t$ (دقيقة):</span>
-                      <span id="chemTimeDisplay" class="font-mono text-amber-300" dir="ltr">t = 8.0 min</span>
+                      <span id="chemTimeDisplay" class="text-amber-300 font-bold" dir="ltr">$t = 8.0\\,\\mathrm{min}$</span>
                     </div>
                     <input id="chemTimeSlider" type="range" min="0" max="30" step="0.5" value="8.0" class="w-full accent-amber-400 cursor-pointer" />
                   </div>
                 </div>
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                   <button type="button" id="chemTrempeBtn" class="px-3.5 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-400/50 text-sky-300 text-xs font-bold transition">
-                    🧊 تطبيق السقي الكيميائي عند $t$ الحالي (ماء مثلج $0^\\circ\\text{C}$)
+                    🧊 تطبيق السقي الكيميائي عند $t$ الحالي (ماء مثلج $0^\\circ\\mathrm{C}$)
                   </button>
-                  <span class="text-[11px] text-slate-400 font-mono">Limiting S₂O₈²⁻ fixed: x_max = 2.00 mmol</span>
+                  <span class="text-[11px] text-slate-400">المحد $\\mathrm{S_2O_8^{2-}}$ ثابت: <bdi class="math-inline" dir="ltr">$x_{\\max} = 2.00\\,\\mathrm{mmol}$</bdi></span>
                 </div>
               </div>
             </div>
@@ -296,135 +296,130 @@
       if (state.mode === 'redox-beaker') {
         const isIodide = state.rxn === 'iodide';
         n1Label.innerHTML = isIodide
-          ? 'كمية المادة $n_0(\\text{I}^-)$:'
-          : 'كمية المادة $n_0(\\text{H}_2\\text{C}_2\\text{O}_4)$:';
+          ? 'كمية المادة $n_0(\\mathrm{I^-})$:'
+          : 'كمية المادة $n_0(\\mathrm{H_2C_2O_4})$:';
         n2Label.innerHTML = isIodide
-          ? 'كمية المادة $n_0(\\text{S}_2\\text{O}_8^{2-})$:'
-          : 'كمية المادة $n_0(\\text{MnO}_4^-)$:';
+          ? 'كمية المادة $n_0(\\mathrm{S_2O_8^{2-}})$:'
+          : 'كمية المادة $n_0(\\mathrm{MnO_4^-})$:';
 
         legend.innerHTML = isIodide
           ? `<div class="flex flex-wrap items-center gap-3">
-               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-600/80 inline-block"></span> تشكل $\\text{I}_2$ البني</span>
+               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-600/80 inline-block"></span> تشكل $\\mathrm{I_2}$ البني</span>
                <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400 inline-block"></span> استهلاك المتفاعلات</span>
              </div>
-             <span class="text-amber-300 font-mono">S₂O₈²⁻ + 2 I⁻ → 2 SO₄²⁻ + I₂</span>`
+             <span class="text-amber-300 font-semibold" dir="ltr">$\\mathrm{S_2O_8^{2-}} + 2\\,\\mathrm{I^-} \\longrightarrow 2\\,\\mathrm{SO_4^{2-}} + \\mathrm{I_2}$</span>`
           : `<div class="flex flex-wrap items-center gap-3">
-               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> اختفاء $\\text{MnO}_4^-$ البنفسجي</span>
-               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span> تصاعد فقاعات $\\text{CO}_2$</span>
+               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> اختفاء $\\mathrm{MnO_4^-}$ البنفسجي</span>
+               <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span> تصاعد فقاعات $\\mathrm{CO_2}$</span>
              </div>
-             <span class="text-purple-300 font-mono">2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ → 2 Mn²⁺ + 10 CO₂ + 8 H₂O</span>`;
+             <span class="text-purple-300 font-semibold" dir="ltr">$2\\,\\mathrm{MnO_4^-} + 5\\,\\mathrm{H_2C_2O_4} + 6\\,\\mathrm{H^+} \\longrightarrow 2\\,\\mathrm{Mn^{2+}} + 10\\,\\mathrm{CO_2} + 8\\,\\mathrm{H_2O}$</span>`;
 
         metricsGrid.innerHTML = [
-          metricCard('التقدم الأقصى $x_{\\max}$:', 'cVal_xmax', '5.00 mmol', 'text-emerald-400'),
-          metricCard('التقدم اللحظي $x$:', 'cVal_x', '2.75 mmol', 'text-cyan-300'),
-          metricCard('المتفاعل المحد:', 'cVal_lim', 'I⁻', 'text-rose-400'),
-          metricCard(isIodide ? 'الناتج المتكون $n(\\text{I}_2)$:' : 'الناتج المتكون $n(\\text{Mn}^{2+})$:', 'cVal_prod', '2.75 mmol', 'text-amber-300')
+          metricCard('التقدم الأقصى $x_{\\max}$:', 'cVal_xmax', '$5.00\\,\\mathrm{mmol}$', 'text-emerald-400'),
+          metricCard('التقدم اللحظي $x$:', 'cVal_x', '$2.75\\,\\mathrm{mmol}$', 'text-cyan-300'),
+          metricCard('المتفاعل المحد:', 'cVal_lim', '$\\mathrm{I^-}$', 'text-rose-400'),
+          metricCard(isIodide ? 'الناتج المتكون $n(\\mathrm{I_2})$:' : 'الناتج المتكون $n(\\mathrm{Mn^{2+}})$:', 'cVal_prod', '$2.75\\,\\mathrm{mmol}$', 'text-amber-300')
         ].join('');
 
         statusBanner.innerHTML = isIodide
           ? `<div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-               <span>🧪</span> <span>مع تزايد التقدم $x$، يتلون المزيج تدريجياً بالأصفر فالبني لتكون ثنائي اليود $\\text{I}_2$.</span>
+               <span>🧪</span> <span>مع تزايد التقدم $x$، يتلون المزيج تدريجياً بالأصفر فالبني لتكون ثنائي اليود $\\mathrm{I_2}$.</span>
              </div>`
           : `<div class="p-3 rounded-xl bg-purple-500/15 border border-purple-500/40 text-purple-300 font-bold text-xs flex items-center gap-2">
-               <span>🫧</span> <span>إذا كانت $\\text{MnO}_4^-$ هي المحد يزول البنفسجي كلياً عند $x=x_{\\max}$؛ وإن كانت في وفرة يبقى لون وردي باهت!</span>
+               <span>🫧</span> <span>إذا كانت $\\mathrm{MnO_4^-}$ هي المحد يزول البنفسجي كلياً عند $x=x_{\\max}$؛ وإن كانت في وفرة يبقى لون وردي باهت!</span>
              </div>`;
 
         ruleBox.innerHTML = `
           <b>اختبار الحالة الستوكيومترية:</b><br/>
-          • حرّك المنزلقين حتى تتطابق النسبتان المتكافئتان (مثلاً في تفاعل اليودور: $n_0(\\text{I}^-) = 12\\text{ mmol}$ و $n_0(\\text{S}_2\\text{O}_8^{2-}) = 6.0\\text{ mmol}$ لأن $\\frac{12}{2} = \\frac{6}{1}$) ستلاحظ في المخطط اختفاء المتفاعلين معاً عند $x = x_{\\max}$!<br/>
-          • الأيونات $\\text{K}^+$ و $\\text{SO}_4^{2-}$ (الناتجة عن التحميض) متفرجة ولا تدخل في الموازنة.
+          • حرّك المنزلقين حتى تتطابق النسبتان المتكافئتان (مثلاً في تفاعل اليودور: $n_0(\\mathrm{I^-}) = 12\\,\\mathrm{mmol}$ و $n_0(\\mathrm{S_2O_8^{2-}}) = 6.0\\,\\mathrm{mmol}$ لأن $\\frac{12}{2} = \\frac{6}{1}$) ستلاحظ في المخطط اختفاء المتفاعلين معاً عند $x = x_{\\max}$!<br/>
+          • الأيونات $\\mathrm{K^+}$ و $\\mathrm{SO_4^{2-}}$ (الناتجة عن التحميض) متفرجة ولا تدخل في الموازنة.
         `;
       } else if (state.mode === 'metal-acid') {
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-300 inline-block"></span> فلز الزنك $\\text{Zn}(\\text{s})$</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400 inline-block"></span> غاز $\\text{H}_2(\\text{g})$ في المحقنة</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-300 inline-block"></span> فلز الزنك $\\mathrm{Zn}(s)$</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-cyan-400 inline-block"></span> غاز $\\mathrm{H_2}(g)$ في المحقنة</span>
           </div>
-          <span class="text-cyan-300 font-mono">Zn(s) + 2 H₃O⁺ → Zn²⁺ + H₂↑ + 2 H₂O</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$\\mathrm{Zn}(s) + 2\\,\\mathrm{H_3O^+} \\longrightarrow \\mathrm{Zn^{2+}} + \\mathrm{H_2}\\uparrow + 2\\,\\mathrm{H_2O}$</span>
         `;
 
         metricsGrid.innerHTML = [
-          metricCard('التقدم الأقصى $x_{\\max}$:', 'cVal_xmax', '8.00 mmol', 'text-emerald-400'),
-          metricCard('حجم غاز $\\text{H}_2$ المتجمع:', 'cVal_vh2', '105.6 mL', 'text-cyan-300'),
-          metricCard('المتفاعل المحد:', 'cVal_lim', 'H₃O⁺', 'text-rose-400'),
-          metricCard('الكتلة المتبقية $m(\\text{Zn})$:', 'cVal_mrem', '0.37 g', 'text-slate-200')
+          metricCard('التقدم الأقصى $x_{\\max}$:', 'cVal_xmax', '$8.00\\,\\mathrm{mmol}$', 'text-emerald-400'),
+          metricCard('حجم غاز $\\mathrm{H_2}$ المتجمع:', 'cVal_vh2', '$105.6\\,\\mathrm{mL}$', 'text-cyan-300'),
+          metricCard('المتفاعل المحد:', 'cVal_lim', '$\\mathrm{H_3O^+}$', 'text-rose-400'),
+          metricCard('الكتلة المتبقية $m(\\mathrm{Zn})$:', 'cVal_mrem', '$0.37\\,\\mathrm{g}$', 'text-slate-200')
         ].join('');
 
         statusBanner.innerHTML = `
           <div class="p-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2">
-            <span>📏</span> <span>يتناسب حجم غاز الهيدروجين في المحقنة طردياً مع التقدم: $V(\\text{H}_2) = x \\cdot V_m$ ($V_m = 24\\text{ L/mol}$).</span>
+            <span>📏</span> <span>يتناسب حجم غاز الهيدروجين في المحقنة طردياً مع التقدم: $V(\\mathrm{H_2}) = x \\cdot V_m$ ($V_m = 24\\,\\mathrm{L/mol}$).</span>
           </div>
         `;
 
         ruleBox.innerHTML = `
           <b>منهجية الامتحان الوطني لتفاعلات فلز-حمض:</b><br/>
-          • إذا كان فلز الزنك $\\text{Zn}$ في <b>وفرة</b> (مثلاً $m_0 = 0.80\\text{ g} \\approx 12.2\\text{ mmol}$ مع $n_0(\\text{H}_3\\text{O}^+) = 16\\text{ mmol}$)، يتوقف تصاعد الغاز رغم بقاء قطعة الزنك غير ذائبة جزئياً!<br/>
-          • تذكر أن $\\text{Cl}^-$ في حمض الكلوريدريك $(\\text{H}_3\\text{O}^+ + \\text{Cl}^-)$ <b>أيون متفرج</b>.
+          • إذا كان فلز الزنك $\\mathrm{Zn}$ في <b>وفرة</b> (مثلاً $m_0 = 0.80\\,\\mathrm{g} \\approx 12.2\\,\\mathrm{mmol}$ مع $n_0(\\mathrm{H_3O^+}) = 16\\,\\mathrm{mmol}$)، يتوقف تصاعد الغاز رغم بقاء قطعة الزنك غير ذائبة جزئياً!<br/>
+          • تذكر أن $\\mathrm{Cl^-}$ في حمض الكلوريدريك $(\\mathrm{H_3O^+} + \\mathrm{Cl^-})$ <b>أيون متفرج</b>.
         `;
       } else if (state.mode === 'dosage-redox') {
         // Mode 3: Volumetric Colorimetric Redox Titration MnO4- + 5 Fe2+ + 8 H+ -> Mn2+ + 5 Fe3+ + 4 H2O
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> المحلول المعايِر $\\text{MnO}_4^-$ ($C_2 = 0.04\\text{ mol/L}$)</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span> المعايَر $\\text{Fe}^{2+}$ ($V_1 = 20\\text{ mL}$)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> المحلول المعايِر $\\mathrm{MnO_4^-}$ ($C_2 = 0.04\\,\\mathrm{mol/L}$)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-400 inline-block"></span> المعايَر $\\mathrm{Fe^{2+}}$ ($V_1 = 20\\,\\mathrm{mL}$)</span>
           </div>
-          <span class="text-purple-300 font-mono">MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$\\mathrm{MnO_4^-} + 5\\,\\mathrm{Fe^{2+}} + 8\\,\\mathrm{H^+} \\longrightarrow \\mathrm{Mn^{2+}} + 5\\,\\mathrm{Fe^{3+}} + 4\\,\\mathrm{H_2O}$</span>
         `;
 
         metricsGrid.innerHTML = [
-          metricCard('حجم التكافؤ $V_E = \\frac{C_1 V_1}{5 C_2}$:', 'cVal_ve', '12.0 mL', 'text-purple-300'),
-          metricCard('حجم البرمنغنات المضاف $V$:', 'cVal_vadd', '6.0 mL', 'text-cyan-300'),
-          metricCard('كمية $\\text{Fe}^{2+}$ المتبقية:', 'cVal_nfe', '1.20 mmol', 'text-emerald-300'),
-          metricCard('حالة الكأس:', 'cVal_eqstate', 'قبل التكافؤ (V < V_E)', 'text-amber-300')
+          metricCard('حجم التكافؤ $V_E = \\frac{C_1 V_1}{5 C_2}$:', 'cVal_ve', '$12.0\\,\\mathrm{mL}$', 'text-purple-300'),
+          metricCard('حجم البرمنغنات المضاف $V$:', 'cVal_vadd', '$6.0\\,\\mathrm{mL}$', 'text-cyan-300'),
+          metricCard('كمية $\\mathrm{Fe^{2+}}$ المتبقية:', 'cVal_nfe', '$1.20\\,\\mathrm{mmol}$', 'text-emerald-300'),
+          metricCard('حالة الكأس:', 'cVal_eqstate', 'قبل التكافؤ ($V \\lt V_E$)', 'text-amber-300')
         ].join('');
 
         statusBanner.innerHTML = `
           <div id="cVal_bannerBox" class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center gap-2">
-            <span>💧</span> <span>تفاعل المعايرة <b>سريع وتام</b>: يزول لون $\\text{MnO}_4^-$ فوراً مادام $V < V_E$، ويثبت الوردي-البنفسجي لحظة بلوغ $V_E$!</span>
+            <span>💧</span> <span>تفاعل المعايرة <b>سريع وتام</b>: يزول لون $\\mathrm{MnO_4^-}$ فوراً مادام $V \\lt V_E$، ويثبت الوردي-البنفسجي لحظة بلوغ $V_E$!</span>
           </div>
         `;
 
         ruleBox.innerHTML = `
-          <b>علاقة التكافؤ الحاسمة في معايرة $\\text{Fe}^{2+}$ بالبرمنغنات:</b><br/>
-          $$\\frac{n_i(\\text{Fe}^{2+})}{5} = \\frac{n_E(\\text{MnO}_4^-)}{1} \\implies C_1 \\cdot V_1 = 5 \\cdot C_2 \\cdot V_E$$
-          • <b>فخ شائع في البكالوريا:</b> نسيان المعامل الستوكيومتري $5$ في علاقة التكافؤ! لاحظ أن كل أيون $\\text{MnO}_4^-$ يلتهم $5$ أيونات $\\text{Fe}^{2+}$.
+          <b>علاقة التكافؤ الحاسمة في معايرة $\\mathrm{Fe^{2+}}$ بالبرمنغنات:</b><br/>
+          $$\\frac{n_i(\\mathrm{Fe^{2+}})}{5} = \\frac{n_E(\\mathrm{MnO_4^-})}{1} \\implies C_1 \\cdot V_1 = 5 \\cdot C_2 \\cdot V_E$$
+          • <b>فخ شائع في البكالوريا:</b> نسيان المعامل الستوكيومتري $5$ في علاقة التكافؤ! لاحظ أن كل أيون $\\mathrm{MnO_4^-}$ يلتهم $5$ أيونات $\\mathrm{Fe^{2+}}$.
         `;
       } else {
         // Mode 4: Facteurs Cinétiques (T, [I-]0) & Trempe Chimique
         legend.innerHTML = `
           <div class="flex flex-wrap items-center gap-3">
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> منحنى التجربة المختارة $x(t)$</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-500 inline-block"></span> المنحنى المرجعي ($25^\\circ\\text{C}, 0.15\\text{ mol/L}$)</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-500 inline-block"></span> المنحنى المرجعي ($25^\\circ\\mathrm{C},\\; 0.15\\,\\mathrm{mol/L}$)</span>
           </div>
-          <span class="text-amber-300 font-mono">S₂O₈²⁻ (limitant) + 2 I⁻ (excès) → 2 SO₄²⁻ + I₂</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$\\mathrm{S_2O_8^{2-}}$ (limitant) $+\\; 2\\,\\mathrm{I^-}$ (excès) $\\longrightarrow 2\\,\\mathrm{SO_4^{2-}} + \\mathrm{I_2}$</span>
         `;
 
         metricsGrid.innerHTML = [
-          metricCard('التقدم الأقصى الثابت $x_{\\max}$:', 'cVal_k_xmax', '2.00 mmol', 'text-emerald-400'),
-          metricCard('التقدم اللحظي $x(t)$:', 'cVal_kx', '1.35 mmol', 'text-amber-300'),
-          metricCard('المدة التقديرية $t_f$:', 'cVal_ktf', '21.4 min', 'text-cyan-300'),
-          metricCard('الحالة الحركية:', 'cVal_kstate', 'التفاعل نشط (تحت تأثير T و C₀)', 'text-rose-300')
+          metricCard('التقدم الأقصى الثابت $x_{\\max}$:', 'cVal_k_xmax', '$2.00\\,\\mathrm{mmol}$', 'text-emerald-400'),
+          metricCard('التقدم اللحظي $x(t)$:', 'cVal_kx', '$1.35\\,\\mathrm{mmol}$', 'text-amber-300'),
+          metricCard('المدة التقديرية $t_f$:', 'cVal_ktf', '$21.4\\,\\mathrm{min}$', 'text-cyan-300'),
+          metricCard('الحالة الحركية:', 'cVal_kstate', 'التفاعل نشط (تحت تأثير $T$ و $C_0$)', 'text-rose-300')
         ].join('');
 
         statusBanner.innerHTML = `
           <div class="p-3 rounded-xl bg-amber-500/15 border border-amber-500/40 text-amber-300 font-bold text-xs flex items-center gap-2">
-            <span>🌡️</span> <span>رفع $T$ أو $[\\text{I}^-]_0$ يضاعف <b>التصادمات الفعالة</b> فيُقلّص $t_f$، بينما يظل <b>$x_{\\max}$ ثابتاً</b> ($2.00\\text{ mmol}$)!</span>
+            <span>🌡️</span> <span>رفع $T$ أو $[\\mathrm{I^-}]_0$ يضاعف <b>التصادمات الفعالة</b> فيُقلّص $t_f$، بينما يظل <b>$x_{\\max}$ ثابتاً</b> ($2.00\\,\\mathrm{mmol}$)!</span>
           </div>
         `;
 
         ruleBox.innerHTML = `
           <b>المبدأ الذهبي للعوامل الحركية والسقي الكيميائي:</b><br/>
-          • حرّك منزلق الحرارة $T$ أو التركيز $[\\text{I}^-]_0$ (الموجود بوفرة): يتغيّر الميل عند الأصل وزمن النهاية $t_f$ فقط، بينما تؤول كل المنحنيات لنفس السقف <b>$x_{\\max} = 2.00\\text{ mmol}$</b>!<br/>
-          • اضغط <b>السقي الكيميائي</b> فتجمد العينة عند $0^\\circ\\text{C}$ مع التخفيف، فيتوقف التطور أفقياً لتسهيل المعايرة.
+          • حرّك منزلق الحرارة $T$ أو التركيز $[\\mathrm{I^-}]_0$ (الموجود بوفرة): يتغيّر الميل عند الأصل وزمن النهاية $t_f$ فقط، بينما تؤول كل المنحنيات لنفس السقف <b>$x_{\\max} = 2.00\\,\\mathrm{mmol}$</b>!<br/>
+          • اضغط <b>السقي الكيميائي</b> فتجمد العينة عند $0^\\circ\\mathrm{C}$ مع التخفيف، فيتوقف التطور أفقياً لتسهيل المعايرة.
         `;
       }
 
-      api.renderMath(legend);
-      api.renderMath(metricsGrid);
-      api.renderMath(statusBanner);
-      api.renderMath(ruleBox);
-      api.renderMath(n1Label);
-      api.renderMath(n2Label);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -432,7 +427,7 @@
       ctx.clearRect(0, 0, W, H);
 
       const f = state.progFrac;
-      progDisplay.textContent = `${Math.round(f * 100)}%`;
+      api.renderTex(progDisplay, `${Math.round(f * 100)}\\%`);
 
       if (state.mode === 'redox-beaker') {
         const isIodide = state.rxn === 'iodide';
@@ -441,8 +436,8 @@
         const n10 = state.n1;
         const n20 = state.n2;
 
-        n1Display.textContent = `${n10.toFixed(1)} mmol`;
-        n2Display.textContent = `${n20.toFixed(1)} mmol`;
+        api.renderTex(n1Display, `${n10.toFixed(1)}\\,\\mathrm{mmol}`);
+        api.renderTex(n2Display, `${n20.toFixed(1)}\\,\\mathrm{mmol}`);
 
         const r1 = n10 / aCoeff;
         const r2 = n20 / bCoeff;
@@ -452,14 +447,14 @@
         const isStoich = Math.abs(r1 - r2) < 1e-6;
         const limText = isStoich
           ? 'مزيج ستوكيومتري'
-          : (r1 < r2 ? (isIodide ? 'I⁻ (اليودور)' : 'H₂C₂O₄') : (isIodide ? 'S₂O₈²⁻' : 'MnO₄⁻'));
+          : (r1 < r2 ? (isIodide ? '$\\mathrm{I^-}$ (اليودور)' : '$\\mathrm{H_2C_2O_4}$') : (isIodide ? '$\\mathrm{S_2O_8^{2-}}$' : '$\\mathrm{MnO_4^-}$'));
 
         const n1Rem = Math.max(0, n10 - aCoeff * x);
         const n2Rem = Math.max(0, n20 - bCoeff * x);
         const nProd1 = isIodide ? x : 2 * x;
         const nProd2 = isIodide ? 2 * x : 10 * x;
 
-        eqLabel.textContent = `x = ${x.toFixed(2)} mmol / x_max = ${xMax.toFixed(2)} mmol`;
+        api.renderTex(eqLabel, `x = ${x.toFixed(2)}\\,\\mathrm{mmol} \\;/\\; x_{\\max} = ${xMax.toFixed(2)}\\,\\mathrm{mmol}`);
 
         let liqColor;
         if (isIodide) {
@@ -470,7 +465,7 @@
           liqColor = lerpColor([203, 213, 225, 0.14], [168, 85, 247, 0.82], mno4Intensity);
         }
 
-        c.drawLabel(ctx, 'وسط التفاعل (Bécher)', 62, 34, { color: '#cbd5e1', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, 'وسط التفاعل (Bécher)', 141, 34, { color: '#cbd5e1', font: 'bold 12px Cairo, sans-serif', align: 'center' });
         drawBeaker(ctx, 56, 70, 170, 230, 0.72, liqColor, '#94a3b8');
 
         if (!isIodide && f > 0.02 && f < 0.995) {
@@ -484,16 +479,16 @@
             ctx.fill();
           }
           ctx.restore();
-          c.drawLabel(ctx, 'CO₂ ↑', 120, 56, { color: '#34d399', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, '$\\mathrm{CO_2}\\uparrow$', 141, 56, { color: '#34d399', font: 'bold 11px monospace', align: 'center' });
         } else if (isIodide) {
-          const lbl = f < 0.05 ? 'عديم اللون' : (f < 0.45 ? 'أصفر باهت (I₂)' : 'بني داكن (I₂)');
-          c.drawLabel(ctx, lbl, 98, 326, { color: f < 0.05 ? '#94a3b8' : '#fbbf24', font: 'bold 11px Cairo, sans-serif' });
+          const lbl = f < 0.05 ? 'عديم اللون' : (f < 0.45 ? 'أصفر باهت ($\\mathrm{I_2}$)' : 'بني داكن ($\\mathrm{I_2}$)');
+          c.drawLabel(ctx, lbl, 141, 326, { color: f < 0.05 ? '#94a3b8' : '#fbbf24', font: 'bold 11px Cairo, sans-serif', align: 'center' });
         } else {
-          const lbl = n2Rem < 0.05 ? 'اختفاء البنفسجي (عديم اللون)' : 'لون بنفسجي (MnO₄⁻ متبقٍ)';
-          c.drawLabel(ctx, lbl, 76, 326, { color: n2Rem < 0.05 ? '#34d399' : '#c084fc', font: 'bold 11px Cairo, sans-serif' });
+          const lbl = n2Rem < 0.05 ? 'اختفاء البنفسجي (عديم اللون)' : 'لون بنفسجي ($\\mathrm{MnO_4^-}$ متبقٍ)';
+          c.drawLabel(ctx, lbl, 141, 326, { color: n2Rem < 0.05 ? '#34d399' : '#c084fc', font: 'bold 11px Cairo, sans-serif', align: 'center' });
         }
 
-        c.drawLabel(ctx, 'تطور كميات المادة n(t) [mmol]', 335, 34, { color: '#34d399', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, 'تطور كميات المادة $n(t)\\;[\\mathrm{mmol}]$', 465, 34, { color: '#34d399', font: 'bold 12px Cairo, sans-serif', align: 'center' });
         const chartX = 285;
         const chartY = 300;
         const chartW = 360;
@@ -511,16 +506,16 @@
         const maxScale = Math.max(20, n10, n20, isIodide ? 2 * xMax : 10 * xMax);
         const bars = isIodide
           ? [
-              { label: 'I⁻', val: n1Rem, color: '#22d3ee' },
-              { label: 'S₂O₈²⁻', val: n2Rem, color: '#fbbf24' },
-              { label: 'I₂', val: nProd1, color: '#d97706' },
-              { label: 'SO₄²⁻', val: nProd2, color: '#34d399' }
+              { label: '$\\mathrm{I^-}$', val: n1Rem, color: '#22d3ee' },
+              { label: '$\\mathrm{S_2O_8^{2-}}$', val: n2Rem, color: '#fbbf24' },
+              { label: '$\\mathrm{I_2}$', val: nProd1, color: '#d97706' },
+              { label: '$\\mathrm{SO_4^{2-}}$', val: nProd2, color: '#34d399' }
             ]
           : [
-              { label: 'H₂C₂O₄', val: n1Rem, color: '#22d3ee' },
-              { label: 'MnO₄⁻', val: n2Rem, color: '#c084fc' },
-              { label: 'Mn²⁺', val: nProd1, color: '#34d399' },
-              { label: 'CO₂', val: nProd2, color: '#fbbf24' }
+              { label: '$\\mathrm{H_2C_2O_4}$', val: n1Rem, color: '#22d3ee' },
+              { label: '$\\mathrm{MnO_4^-}$', val: n2Rem, color: '#c084fc' },
+              { label: '$\\mathrm{Mn^{2+}}$', val: nProd1, color: '#34d399' },
+              { label: '$\\mathrm{CO_2}$', val: nProd2, color: '#fbbf24' }
             ];
 
         const barW = 54;
@@ -533,8 +528,8 @@
           ctx.roundRect(x0, chartY - hPx, barW, hPx, [6, 6, 0, 0]);
           ctx.fill();
 
-          c.drawLabel(ctx, `${b.val.toFixed(1)}`, x0 + 12, chartY - hPx - 8, { color: '#f8fafc', font: 'bold 11px monospace' });
-          c.drawLabel(ctx, b.label, x0 + 6, chartY + 20, { color: b.color, font: 'bold 11px monospace' });
+          c.drawLabel(ctx, `${b.val.toFixed(1)}`, x0 + barW / 2, chartY - hPx - 8, { color: '#f8fafc', font: 'bold 11px monospace', align: 'center' });
+          c.drawLabel(ctx, b.label, x0 + barW / 2, chartY + 22, { color: b.color, font: 'bold 11px monospace', align: 'center' });
         });
         ctx.restore();
 
@@ -542,18 +537,18 @@
         const elX = hostEl.querySelector('#cVal_x');
         const elLim = hostEl.querySelector('#cVal_lim');
         const elProd = hostEl.querySelector('#cVal_prod');
-        if (elXmax) elXmax.textContent = `${xMax.toFixed(2)} mmol`;
-        if (elX) elX.textContent = `${x.toFixed(2)} mmol`;
-        if (elLim) elLim.textContent = limText;
-        if (elProd) elProd.textContent = `${nProd1.toFixed(2)} mmol`;
+        if (elXmax) api.renderTex(elXmax, `${xMax.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elX) api.renderTex(elX, `${x.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elLim) api.setMathHtml(elLim, limText);
+        if (elProd) api.renderTex(elProd, `${nProd1.toFixed(2)}\\,\\mathrm{mmol}`);
       } else if (state.mode === 'metal-acid') {
         const MZn = 65.4;
         const Vm = 24.0;
         const nZn0 = (state.mZn / MZn) * 1000.0;
         const nH3O0 = state.nH3O;
 
-        mZnDisplay.textContent = `${state.mZn.toFixed(2)} g (${nZn0.toFixed(1)} mmol)`;
-        h3oDisplay.textContent = `${nH3O0.toFixed(1)} mmol`;
+        api.renderTex(mZnDisplay, `${state.mZn.toFixed(2)}\\,\\mathrm{g}\\;(${nZn0.toFixed(1)}\\,\\mathrm{mmol})`);
+        api.renderTex(h3oDisplay, `${nH3O0.toFixed(1)}\\,\\mathrm{mmol}`);
 
         const rZn = nZn0 / 1.0;
         const rH3O = nH3O0 / 2.0;
@@ -564,11 +559,11 @@
         const mZnRem = (nZnRem * MZn) / 1000.0;
 
         const isStoich = Math.abs(rZn - rH3O) < 0.05;
-        const limText = isStoich ? 'مزيج ستوكيومتري' : (rZn < rH3O ? 'Zn (فلز الزنك)' : 'H₃O⁺ (الحمض)');
+        const limText = isStoich ? 'مزيج ستوكيومتري' : (rZn < rH3O ? '$\\mathrm{Zn}$ (فلز الزنك)' : '$\\mathrm{H_3O^+}$ (الحمض)');
 
-        eqLabel.textContent = `x = ${x.toFixed(2)} mmol | V(H₂) = ${vh2Ml.toFixed(1)} mL`;
+        api.renderTex(eqLabel, `x = ${x.toFixed(2)}\\,\\mathrm{mmol} \\;\\mid\\; V(\\mathrm{H_2}) = ${vh2Ml.toFixed(1)}\\,\\mathrm{mL}`);
 
-        c.drawLabel(ctx, 'حوجلة التفاعل (Erlenmeyer)', 55, 34, { color: '#cbd5e1', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, 'حوجلة التفاعل (Erlenmeyer)', 138, 34, { color: '#cbd5e1', font: 'bold 12px Cairo, sans-serif', align: 'center' });
         drawBeaker(ctx, 56, 95, 165, 205, 0.65, 'rgba(34,211,238,0.14)', '#94a3b8');
 
         const znFrac = Math.max(0, nZnRem / nZn0);
@@ -579,9 +574,9 @@
           const zh = 18 * Math.sqrt(znFrac);
           ctx.fillRect(138 - zw / 2, 294 - zh, zw, zh);
           ctx.restore();
-          c.drawLabel(ctx, 'Zn(s)', 122, 274, { color: '#e2e8f0', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, '$\\mathrm{Zn}(s)$', 138, 274, { color: '#e2e8f0', font: 'bold 11px monospace', align: 'center' });
         } else {
-          c.drawLabel(ctx, 'اختفاء Zn كلياً', 94, 286, { color: '#fb7185', font: 'bold 11px Cairo, sans-serif' });
+          c.drawLabel(ctx, 'اختفاء $\\mathrm{Zn}$ كلياً', 138, 286, { color: '#fb7185', font: 'bold 11px Cairo, sans-serif', align: 'center' });
         }
 
         if (f > 0.02 && f < 0.995) {
@@ -607,7 +602,7 @@
         ctx.lineTo(310, 145);
         ctx.stroke();
 
-        c.drawLabel(ctx, 'محقنة مدرجة لقياس حجم H₂ المنطلق (Seringue à gaz)', 315, 96, { color: '#22d3ee', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, 'محقنة مدرجة لقياس حجم $\\mathrm{H_2}$ المنطلق', 455, 96, { color: '#22d3ee', font: 'bold 12px Cairo, sans-serif', align: 'center' });
         const maxVolMl = 360;
         const barrelX = 310;
         const barrelY = 115;
@@ -630,9 +625,9 @@
           ctx.moveTo(gx, barrelY);
           ctx.lineTo(gx, barrelY + 12);
           ctx.stroke();
-          c.drawLabel(ctx, `${m * 60}`, gx - 8, barrelY + barrelH + 18, { color: '#64748b', font: '10px monospace' });
+          c.drawLabel(ctx, `${m * 60}`, gx, barrelY + barrelH + 18, { color: '#64748b', font: '10px monospace', align: 'center' });
         }
-        c.drawLabel(ctx, 'mL', barrelX + barrelW - 22, barrelY + barrelH + 18, { color: '#94a3b8', font: '10px monospace' });
+        c.drawLabel(ctx, '$\\mathrm{mL}$', barrelX + barrelW - 14, barrelY + barrelH + 18, { color: '#94a3b8', font: '10px monospace' });
 
         const px = barrelX + pistonOffset;
         ctx.fillStyle = '#38bdf8';
@@ -649,18 +644,18 @@
         ctx.roundRect(310, 230, 310, 74, 12);
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, `V(H₂) = ${vh2Ml.toFixed(1)} mL`, 335, 260, { color: '#22d3ee', font: 'bold 16px monospace' });
-        c.drawLabel(ctx, `n(H₂) = x = ${x.toFixed(2)} mmol  |  x_max = ${xMax.toFixed(2)} mmol`, 335, 286, { color: '#cbd5e1', font: '11px monospace' });
+        c.drawLabel(ctx, `$V(\\mathrm{H_2}) = ${vh2Ml.toFixed(1)}\\,\\mathrm{mL}$`, 335, 260, { color: '#22d3ee', font: 'bold 15px monospace' });
+        c.drawLabel(ctx, `$n(\\mathrm{H_2}) = x = ${x.toFixed(2)}\\,\\mathrm{mmol} \\;\\mid\\; x_{\\max} = ${xMax.toFixed(2)}\\,\\mathrm{mmol}$`, 335, 286, { color: '#cbd5e1', font: '10.5px monospace' });
         ctx.restore();
 
         const elXmax = hostEl.querySelector('#cVal_xmax');
         const elVh2 = hostEl.querySelector('#cVal_vh2');
         const elLim = hostEl.querySelector('#cVal_lim');
         const elMrem = hostEl.querySelector('#cVal_mrem');
-        if (elXmax) elXmax.textContent = `${xMax.toFixed(2)} mmol`;
-        if (elVh2) elVh2.textContent = `${vh2Ml.toFixed(1)} mL`;
-        if (elLim) elLim.textContent = limText;
-        if (elMrem) elMrem.textContent = `${mZnRem.toFixed(2)} g`;
+        if (elXmax) api.renderTex(elXmax, `${xMax.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elVh2) api.renderTex(elVh2, `${vh2Ml.toFixed(1)}\\,\\mathrm{mL}`);
+        if (elLim) api.setMathHtml(elLim, limText);
+        if (elMrem) api.renderTex(elMrem, `${mZnRem.toFixed(2)}\\,\\mathrm{g}`);
       } else if (state.mode === 'dosage-redox') {
         // Mode 3: Volumetric Colorimetric Redox Titration MnO4- (C2=0.04) into Fe2+ (V1=20 mL, C1)
         const C2 = 0.04;
@@ -675,12 +670,12 @@
         const nMnExc = Math.max(0, nMnAdded - nFe0 / 5);
         const atOrPastEq = V >= Ve - 0.05;
 
-        dosageVDisplay.textContent = `V = ${V.toFixed(1)} mL`;
-        dosageC1Display.textContent = `C₁ = ${C1.toFixed(2)} mol/L`;
-        eqLabel.textContent = `V = ${V.toFixed(1)} mL  |  V_E = ${Ve.toFixed(1)} mL`;
+        api.renderTex(dosageVDisplay, `V = ${V.toFixed(1)}\\,\\mathrm{mL}`);
+        api.renderTex(dosageC1Display, `C_1 = ${C1.toFixed(2)}\\,\\mathrm{mol/L}`);
+        api.renderTex(eqLabel, `V = ${V.toFixed(1)}\\,\\mathrm{mL} \\;\\mid\\; V_E = ${Ve.toFixed(1)}\\,\\mathrm{mL}`);
 
         // Left side: Burette + Beaker + Magnetic Stirrer
-        c.drawLabel(ctx, 'سحاحة (MnO₄⁻)', 82, 24, { color: '#c084fc', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'سحاحة ($\\mathrm{MnO_4^-}$)', 127, 24, { color: '#c084fc', font: 'bold 11px Cairo, sans-serif', align: 'center' });
         const burX = 115;
         const burY = 38;
         const burW = 24;
@@ -746,10 +741,10 @@
 
         c.drawLabel(
           ctx,
-          atOrPastEq ? 'ثبات اللون الوردي-البنفسجي (V ≥ V_E)' : 'زوال فوري للون (V < V_E)',
-          48,
+          atOrPastEq ? 'ثبات اللون الوردي ($V \\ge V_E$)' : 'زوال فوري للون ($V \\lt V_E$)',
+          129,
           382,
-          { color: atOrPastEq ? '#c084fc' : '#34d399', font: 'bold 11px Cairo, sans-serif' }
+          { color: atOrPastEq ? '#c084fc' : '#34d399', font: 'bold 11px Cairo, sans-serif', align: 'center' }
         );
 
         // Right side: Quantitative curves n(Fe2+) and n(MnO4-) vs V(mL)
@@ -757,10 +752,10 @@
         c.drawGrid(ctx, plot, { xMin: 0, xMax: 20, xStep: 2, yMin: 0, yMax: 3.5, yStep: 0.5 });
         c.drawAxes(ctx, plot);
         for (let vk = 0; vk <= 20; vk += 4) {
-          c.drawLabel(ctx, `${vk}`, plot.toPxX(vk) - 6, plot.originY + 16, { color: '#64748b', font: '10px monospace' });
+          c.drawLabel(ctx, `${vk}`, plot.toPxX(vk), plot.originY + 16, { color: '#64748b', font: '10px monospace', align: 'center' });
         }
-        c.drawLabel(ctx, 'V [mL]', plot.toPxX(20.2), plot.originY + 16, { color: '#94a3b8', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'تطور كميات المادة خلال المعايرة [mmol]', 300, 34, { color: '#c084fc', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, '$V\\;[\\mathrm{mL}]$', plot.toPxX(19.5), plot.originY + 32, { color: '#94a3b8', font: 'bold 10px monospace', align: 'right' });
+        c.drawLabel(ctx, 'تطور كميات المادة خلال المعايرة $[\\mathrm{mmol}]$', 465, 34, { color: '#c084fc', font: 'bold 12px Cairo, sans-serif', align: 'center' });
 
         // n(Fe2+) curve (drops linearly from nFe0 to 0 at Ve, then 0)
         c.plotCurve(ctx, plot, (vv) => Math.max(0, nFe0 - 5 * C2 * vv), 0, 20, { color: '#34d399', lineWidth: 3 });
@@ -770,7 +765,7 @@
         // Equivalence vertical marker
         c.drawLine(ctx, plot, Ve, 0, Ve, 3.3, { color: 'rgba(192,132,252,0.55)', dash: [5, 4] });
         c.drawPoint(ctx, plot, Ve, 0, { fill: '#c084fc', radius: 5.5 });
-        c.drawLabel(ctx, `V_E=${Ve.toFixed(1)}`, plot.toPxX(Ve) - 22, plot.toPxY(3.4), { color: '#c084fc', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$V_E=${Ve.toFixed(1)}$`, plot.toPxX(Ve), plot.toPxY(3.4), { color: '#c084fc', font: 'bold 11px monospace', align: 'center' });
 
         // Current volume cursor V
         c.drawLine(ctx, plot, V, 0, V, 3.0, { color: 'rgba(34,211,238,0.45)', dash: [3, 3] });
@@ -781,19 +776,19 @@
         const elVadd = hostEl.querySelector('#cVal_vadd');
         const elNfe = hostEl.querySelector('#cVal_nfe');
         const elState = hostEl.querySelector('#cVal_eqstate');
-        if (elVe) elVe.textContent = `${Ve.toFixed(1)} mL`;
-        if (elVadd) elVadd.textContent = `${V.toFixed(1)} mL`;
-        if (elNfe) elNfe.textContent = `${nFeRem.toFixed(2)} mmol`;
+        if (elVe) api.renderTex(elVe, `${Ve.toFixed(1)}\\,\\mathrm{mL}`);
+        if (elVadd) api.renderTex(elVadd, `${V.toFixed(1)}\\,\\mathrm{mL}`);
+        if (elNfe) api.renderTex(elNfe, `${nFeRem.toFixed(2)}\\,\\mathrm{mmol}`);
         if (elState) {
           if (Math.abs(V - Ve) <= 0.15) {
-            elState.textContent = 'نقطة التكافؤ بالضبط (V = V_E)';
-            elState.className = 'font-mono font-bold text-purple-300 text-xs';
+            api.setMathHtml(elState, 'نقطة التكافؤ بالضبط ($V = V_E$)');
+            elState.className = 'font-bold text-purple-300 text-xs';
           } else if (V < Ve) {
-            elState.textContent = 'قبل التكافؤ (Fe²⁺ متبقٍ)';
-            elState.className = 'font-mono font-bold text-emerald-300 text-xs';
+            api.setMathHtml(elState, 'قبل التكافؤ ($\\mathrm{Fe^{2+}}$ متبقٍ)');
+            elState.className = 'font-bold text-emerald-300 text-xs';
           } else {
-            elState.textContent = 'بعد التكافؤ (MnO₄⁻ في وفرة)';
-            elState.className = 'font-mono font-bold text-rose-400 text-xs';
+            api.setMathHtml(elState, 'بعد التكافؤ ($\\mathrm{MnO_4^-}$ في وفرة)');
+            elState.className = 'font-bold text-rose-400 text-xs';
           }
         }
       } else {
@@ -816,19 +811,24 @@
         const xVal = xAtTime(tCur);
         const tfEst = 3.0 / kCur; // 95% completion time ~ 3/k
 
-        tempDisplay.textContent = isQuenched ? '0 °C (مسقي!)' : `${T} °C`;
-        concDisplay.textContent = `${C0.toFixed(2)} mol/L`;
-        timeDisplay.textContent = `t = ${tCur.toFixed(1)} min`;
-        eqLabel.textContent = `x(t) = ${xVal.toFixed(2)} mmol  |  x_max = ${xMaxKin.toFixed(2)} mmol`;
-        trempeBtn.textContent = isQuenched
-          ? '🔥 إلغاء السقي الكيميائي والعودة للتفاعل'
-          : '🧊 تطبيق السقي الكيميائي عند t الحالي (ماء مثلج 0°C)';
+        if (isQuenched) api.setMathHtml(tempDisplay, '$0^\\circ\\mathrm{C}$ (مسقي!)');
+        else api.renderTex(tempDisplay, `${T}^\\circ\\mathrm{C}`);
+        api.renderTex(concDisplay, `${C0.toFixed(2)}\\,\\mathrm{mol/L}`);
+        api.renderTex(timeDisplay, `t = ${tCur.toFixed(1)}\\,\\mathrm{min}`);
+        api.renderTex(eqLabel, `x(t) = ${xVal.toFixed(2)}\\,\\mathrm{mmol} \\;\\mid\\; x_{\\max} = ${xMaxKin.toFixed(2)}\\,\\mathrm{mmol}`);
+        api.setMathHtml(
+          trempeBtn,
+          isQuenched
+            ? '🔥 إلغاء السقي الكيميائي والعودة للتفاعل'
+            : '🧊 تطبيق السقي الكيميائي عند $t$ الحالي (ماء مثلج $0^\\circ\\mathrm{C}$)'
+        );
 
         // Left side: Kinetic beaker + Thermometer + molecular collisions
         const dispTemp = isQuenched ? 0 : T;
-        c.drawLabel(ctx, isQuenched ? 'السقي الكيميائي (0°C + تخفيف)' : `مفاعل حركي (${T}°C)`, 48, 30, {
+        c.drawLabel(ctx, isQuenched ? 'السقي الكيميائي ($0^\\circ\\mathrm{C}$ + تخفيف)' : `مفاعل حركي ($ ${T}^\\circ\\mathrm{C}$)`, 136, 30, {
           color: isQuenched ? '#38bdf8' : '#fbbf24',
-          font: 'bold 12px monospace'
+          font: 'bold 12px Cairo, sans-serif',
+          align: 'center'
         });
 
         // Thermometer bar on far left
@@ -847,7 +847,7 @@
         ctx.beginPath();
         ctx.arc(35, 244, 10, 0, Math.PI * 2);
         ctx.fill();
-        c.drawLabel(ctx, `${dispTemp}°`, 24, 272, { color: isQuenched ? '#38bdf8' : '#f8fafc', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$ ${dispTemp}^\\circ$`, 35, 272, { color: isQuenched ? '#38bdf8' : '#f8fafc', font: 'bold 11px monospace', align: 'center' });
         ctx.restore();
 
         const liqFill = isQuenched
@@ -871,10 +871,10 @@
 
         c.drawLabel(
           ctx,
-          isQuenched ? '❄️ التفاعل متوقف عند n_p ثابت' : `شدة I₂: ${Math.round((xVal / xMaxKin) * 100)}%`,
-          66,
+          isQuenched ? '❄️ التفاعل متوقف ($n_p$ ثابت)' : `شدة $\\mathrm{I_2}$: ${Math.round((xVal / xMaxKin) * 100)}%`,
+          140,
           286,
-          { color: isQuenched ? '#38bdf8' : '#fbbf24', font: 'bold 11px Cairo, sans-serif' }
+          { color: isQuenched ? '#38bdf8' : '#fbbf24', font: 'bold 11px Cairo, sans-serif', align: 'center' }
         );
 
         // Right side: x(t) plot vs t [0..30 min]
@@ -882,14 +882,14 @@
         c.drawGrid(ctx, plot, { xMin: 0, xMax: 30, xStep: 5, yMin: 0, yMax: 2.4, yStep: 0.5 });
         c.drawAxes(ctx, plot);
         for (let tk = 0; tk <= 30; tk += 5) {
-          c.drawLabel(ctx, `${tk}`, plot.toPxX(tk) - 6, plot.originY + 16, { color: '#64748b', font: '10px monospace' });
+          c.drawLabel(ctx, `${tk}`, plot.toPxX(tk), plot.originY + 16, { color: '#64748b', font: '10px monospace', align: 'center' });
         }
-        c.drawLabel(ctx, 't [min]', plot.toPxX(27.0), plot.originY + 32, { color: '#94a3b8', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'تطور التقدم x(t) [mmol] عند تغيير العوامل الحركية', 284, 30, { color: '#34d399', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, '$t\\;[\\mathrm{min}]$', plot.toPxX(29.5), plot.originY + 32, { color: '#94a3b8', font: 'bold 10px monospace', align: 'right' });
+        c.drawLabel(ctx, 'تطور التقدم $x(t)\\;[\\mathrm{mmol}]$ عند تغيير العوامل الحركية', 460, 30, { color: '#34d399', font: 'bold 11.5px Cairo, sans-serif', align: 'center' });
 
         // Asymptote x_max = 2.00 mmol
         c.drawLine(ctx, plot, 0, xMaxKin, 30, xMaxKin, { color: '#34d399', dash: [6, 4] });
-        c.drawLabel(ctx, 'x_max=2.0', plot.toPxX(0.3), plot.toPxY(xMaxKin) - 8, { color: '#34d399', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$x_{\\max}=2.0$', plot.toPxX(0.5), plot.toPxY(xMaxKin) - 8, { color: '#34d399', font: 'bold 10px monospace' });
 
         // Baseline Ref curve (25°C, 0.15 mol/L)
         c.plotCurve(ctx, plot, (tt) => xMaxKin * (1 - Math.exp(-kRef * tt)), 0, 30, { color: 'rgba(148,163,184,0.45)', lineWidth: 2, dash: [4, 4] });
@@ -902,7 +902,7 @@
           const xq = xAtTime(tQuench);
           c.drawLine(ctx, plot, tQuench, 0, tQuench, 2.3, { color: 'rgba(56,189,248,0.55)', dash: [4, 3] });
           c.drawPoint(ctx, plot, tQuench, xq, { fill: '#38bdf8', radius: 5.5 });
-          c.drawLabel(ctx, `Trempe t=${tQuench.toFixed(1)}`, plot.toPxX(Math.min(22, tQuench)) + 4, plot.toPxY(xq) - 10, { color: '#38bdf8', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `سقي عند $t=${tQuench.toFixed(1)}$`, plot.toPxX(Math.min(20, tQuench)) + 4, plot.toPxY(xq) - 10, { color: '#38bdf8', font: 'bold 10px Cairo, sans-serif' });
         }
 
         // Time marker cursor
@@ -913,14 +913,20 @@
         const elKx = hostEl.querySelector('#cVal_kx');
         const elKtf = hostEl.querySelector('#cVal_ktf');
         const elKstate = hostEl.querySelector('#cVal_kstate');
-        if (elKxmax) elKxmax.textContent = `${xMaxKin.toFixed(2)} mmol`;
-        if (elKx) elKx.textContent = `${xVal.toFixed(2)} mmol`;
-        if (elKtf) elKtf.textContent = isQuenched ? 'موقوف ∞' : `${tfEst.toFixed(1)} min`;
+        if (elKxmax) api.renderTex(elKxmax, `${xMaxKin.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elKx) api.renderTex(elKx, `${xVal.toFixed(2)}\\,\\mathrm{mmol}`);
+        if (elKtf) {
+          if (isQuenched) api.setMathHtml(elKtf, 'موقوف ($\\infty$)');
+          else api.renderTex(elKtf, `${tfEst.toFixed(1)}\\,\\mathrm{min}`);
+        }
         if (elKstate) {
-          elKstate.textContent = isQuenched
-            ? `السقي مفعّل عند t = ${tQuench.toFixed(1)} min`
-            : (kCur > kRef * 1.15 ? 'متسارع مقارنة بالمرجع' : (kCur < kRef * 0.85 ? 'مُبطّأ مقارنة بالمرجع' : 'سرعة مرجعية'));
-          elKstate.className = isQuenched ? 'font-mono font-bold text-sky-300 text-xs' : 'font-mono font-bold text-rose-300 text-xs';
+          api.setMathHtml(
+            elKstate,
+            isQuenched
+              ? `السقي مفعّل عند $t = ${tQuench.toFixed(1)}\\,\\mathrm{min}$`
+              : (kCur > kRef * 1.15 ? 'متسارع مقارنة بالمرجع' : (kCur < kRef * 0.85 ? 'مُبطّأ مقارنة بالمرجع' : 'سرعة مرجعية'))
+          );
+          elKstate.className = isQuenched ? 'font-bold text-sky-300 text-xs' : 'font-bold text-rose-300 text-xs';
         }
       }
     }

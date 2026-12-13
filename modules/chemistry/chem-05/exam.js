@@ -50,7 +50,7 @@ window.EulerAcademy.registerExam('chem-05', `
                 <div class="my-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem5Dist">
                   <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                     <span>📊 مخطط التوزيع المئوي للنوعين $\\text{HA}$ و $\\text{A}^-$ للمزدوجة $(\\text{HA}/\\text{A}^-)$</span>
-                    <span class="text-[11px] font-mono text-emerald-400">Intersection 50% =&gt; pKa</span>
+                    <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Intersection} 50\\% \\implies \\mathrm{p}K_A$</span>
                   </div>
                   <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                     <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 215" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -62,7 +62,7 @@ window.EulerAcademy.registerExam('chem-05', `
 
                       <line x1="60" y1="170" x2="625" y2="170" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC5_1)"/>
                       <line x1="70" y1="184" x2="70" y2="20" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC5_1)"/>
-                      <text x="660" y="174" fill="#94a3b8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">pH</text>
+                      <foreignObject x="610" y="159.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.56px;font-weight:700;" data-svg-math="\\mathrm{pH}"></div></foreignObject>
                       <text x="60" y="24" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">%</text>
 
                       <!-- Horizontal 100% and 50% guides -->
@@ -77,7 +77,7 @@ window.EulerAcademy.registerExam('chem-05', `
 
                       <!-- Curve %A- ascending through (265, 102) -->
                       <path d="M 74 169 L 155 166 C 205 160, 235 132, 265 102 C 295 72, 325 44, 375 38 L 596 35" fill="none" stroke="#34d399" stroke-width="2.8"/>
-                      <text x="415" y="68" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace">Courbe 2 (% A-)</text>
+                      <foreignObject x="415" y="53.7" width="138.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Courbe} 2 (\\% A-)"></div></foreignObject>
 
                       <!-- Stomach (pH=1.80 -> x=187) & Intersection pKa=3.00 (x=265) & Intestine (pH=7.20 -> x=538) -->
                       <line x1="187" y1="34" x2="187" y2="170" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3,3"/>
@@ -86,7 +86,7 @@ window.EulerAcademy.registerExam('chem-05', `
                       <line x1="265" y1="30" x2="265" y2="170" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="4,3"/>
                       <circle cx="265" cy="102" r="5" fill="#fbbf24"/>
                       <text x="265" y="190" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">3.00</text>
-                      <text x="282" y="96" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace">50% (pH = pKa)</text>
+                      <foreignObject x="282" y="83.1" width="121.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="50\\% (\\mathrm{pH} = \\mathrm{p}K_A)"></div></foreignObject>
 
                       <line x1="538" y1="34" x2="538" y2="170" stroke="#a855f7" stroke-width="1.2" stroke-dasharray="3,3"/>
                       <text x="538" y="190" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">7.2</text>
@@ -117,7 +117,7 @@ window.EulerAcademy.registerExam('chem-05', `
                 <div class="my-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem5Titration">
                   <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                     <span>📈 منحنى معايرة الخل المخفف $(S)$ بالصودا: المماسات المتوازية، التكافؤ $E$، ونصف التكافؤ</span>
-                    <span class="text-[11px] font-mono text-amber-400">V_BE = 16.0 mL | pH_E = 8.55</span>
+                    <span class="text-[11px] text-amber-400" dir="ltr">$V_{BE} = 16.0 mL \\;\\mid\\; \\mathrm{\\mathrm{pH}}_E = 8.55$</span>
                   </div>
                   <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                     <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 225" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -130,11 +130,11 @@ window.EulerAcademy.registerExam('chem-05', `
                       <line x1="64" y1="188" x2="622" y2="188" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC5_2)"/>
                       <line x1="76" y1="198" x2="76" y2="20" stroke="#475569" stroke-width="1.6" marker-end="url(#arrExC5_2)"/>
                       <text x="668" y="192" fill="#94a3b8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">Vb (mL)</text>
-                      <text x="66" y="24" fill="#cbd5e1" font-size="11" font-weight="bold" font-family="monospace" text-anchor="end">pH</text>
+                      <foreignObject x="16" y="9.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;font-weight:700;" data-svg-math="\\mathrm{pH}"></div></foreignObject>
 
                       <!-- Phenolphthalein Band pH in [8.2, 10.0] -> y=74..94 -->
                       <rect x="76" y="74" width="510" height="20" fill="rgba(192,132,252,0.14)" stroke="rgba(192,132,252,0.38)" stroke-width="1" stroke-dasharray="3,3"/>
-                      <text x="86" y="88" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace">Zone Phenolphtaleine [8.2 - 10.0]</text>
+                      <foreignObject x="86" y="75.8" width="239.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Zone Phenolphtaleine} [8.2 - 10.0]"></div></foreignObject>
 
                       <!-- Titration Curve: (76,153) -> half(236,134) -> E(396,90) -> plateau y=44 -->
                       <path d="M 76 153 C 125 142, 185 138, 236 134 C 315 128, 365 122, 386 106 L 406 72 C 425 50, 475 45, 580 42" fill="none" stroke="#22d3ee" stroke-width="2.8"/>
@@ -142,21 +142,21 @@ window.EulerAcademy.registerExam('chem-05', `
                       <!-- Parallel Tangents T1 and T2 -->
                       <line x1="335" y1="130" x2="430" y2="108" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4,3"/>
                       <line x1="358" y1="68" x2="453" y2="46" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="4,3"/>
-                      <text x="462" y="54" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace">(T1) // (T2)</text>
+                      <foreignObject x="462" y="41.1" width="108.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="(T_{1}) // (T_{2})"></div></foreignObject>
 
                       <!-- Equivalence E(396, 90) -->
                       <line x1="396" y1="42" x2="396" y2="188" stroke="#34d399" stroke-width="1.4" stroke-dasharray="4,3"/>
                       <line x1="76" y1="90" x2="396" y2="90" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
                       <circle cx="396" cy="90" r="5" fill="#34d399"/>
                       <text x="412" y="95" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace">E(16.0 mL, 8.55)</text>
-                      <text x="396" y="206" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">V_BE = 16.0</text>
+                      <foreignObject x="343.5" y="193.1" width="105.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="V_{BE} = 16.0"></div></foreignObject>
                       <text x="68" y="94" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">8.55</text>
 
                       <!-- Half Equivalence (236, 134) -->
                       <line x1="236" y1="134" x2="236" y2="188" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3,3"/>
                       <line x1="76" y1="134" x2="236" y2="134" stroke="#f43f5e" stroke-width="1.2" stroke-dasharray="3,3"/>
                       <circle cx="236" cy="134" r="4.5" fill="#f43f5e"/>
-                      <text x="236" y="206" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">V_BE/2 = 8.0</text>
+                      <foreignObject x="180" y="193.1" width="112.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="V_{BE}/2 = 8.0"></div></foreignObject>
                       <text x="68" y="138" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">4.75</text>
                     </svg>
                   </div>

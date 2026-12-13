@@ -407,15 +407,17 @@ async function runBrowserAudit() {
             }
           });
 
-          // Check visible SVGs inside lessonView for text clipping or text-to-text overlaps
+          // Check visible SVGs inside lessonView for text / KaTeX foreignObject clipping or overlaps
           const svgIssues = [];
           const lessonView = document.getElementById('lessonView');
           if (lessonView && !lessonView.classList.contains('hidden')) {
             lessonView.querySelectorAll('svg').forEach((svg, idx) => {
               const sr = svg.getBoundingClientRect();
               if (sr.width === 0 || sr.height === 0) return;
-              const texts = Array.from(svg.querySelectorAll('text')).map((t) => {
+              const items = [];
+              svg.querySelectorAll('text').forEach((t) => {
                 const r = t.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) return;
                 const info = {
                   txt: t.textContent.trim(),
                   l: r.left - sr.left,
@@ -426,11 +428,27 @@ async function runBrowserAudit() {
                 if (info.l < -2 || info.r > sr.width + 2 || info.t < -2 || info.b > sr.height + 2) {
                   svgIssues.push(`svg[${idx}] clipped text ${JSON.stringify(info.txt)}`);
                 }
-                return info;
+                items.push(info);
               });
-              for (let i = 0; i < texts.length; i++) {
-                for (let j = i + 1; j < texts.length; j++) {
-                  const a = texts[i], b = texts[j];
+              svg.querySelectorAll('.euler-svg-fo-inner').forEach((div) => {
+                const k = div.querySelector('.katex') || div;
+                const r = k.getBoundingClientRect();
+                if (r.width === 0 || r.height === 0) return;
+                const info = {
+                  txt: (div.getAttribute('data-svg-math') || div.textContent || '').trim().slice(0, 48),
+                  l: r.left - sr.left,
+                  r: r.right - sr.left,
+                  t: r.top - sr.top,
+                  b: r.bottom - sr.top
+                };
+                if (info.l < -2 || info.r > sr.width + 2 || info.t < -2 || info.b > sr.height + 2) {
+                  svgIssues.push(`svg[${idx}] clipped katex ${JSON.stringify(info.txt)}`);
+                }
+                items.push(info);
+              });
+              for (let i = 0; i < items.length; i++) {
+                for (let j = i + 1; j < items.length; j++) {
+                  const a = items[i], b = items[j];
                   const ix = Math.max(0, Math.min(a.r, b.r) - Math.max(a.l, b.l));
                   const iy = Math.max(0, Math.min(a.b, b.b) - Math.max(a.t, b.t));
                   if (ix > 2 && iy > 2) {
@@ -619,7 +637,7 @@ async function runBrowserAudit() {
             mEl.dispatchEvent(new Event('input'));
           });
           await page.waitForTimeout(100);
-          const vTxt = await page.textContent('#mVal_v');
+          const vTxt = (await page.textContent('#mVal_v') || '').replace(/[\u00a0\u2009\s]+/g, ' ');
           if (!vTxt.includes('4.00 m/s')) {
             issues.push(`[${vp.name}] phys-sim-tension expected 4.00 m/s, got ${vTxt}`);
           }
@@ -635,7 +653,7 @@ async function runBrowserAudit() {
             xEl.dispatchEvent(new Event('input'));
           });
           await page.waitForTimeout(100);
-          const tauTxt = await page.textContent('#mVal_tau');
+          const tauTxt = (await page.textContent('#mVal_tau') || '').replace(/[\u00a0\u2009\s]+/g, ' ');
           if (!tauTxt.includes('1.50 s')) {
             issues.push(`[${vp.name}] phys-sim-delay expected 1.50 s, got ${tauTxt}`);
           }
@@ -699,7 +717,7 @@ async function runBrowserAudit() {
             p.dispatchEvent(new Event('input'));
           });
           await page.waitForTimeout(100);
-          const vH2 = await page.textContent('#cVal_vh2');
+          const vH2 = (await page.textContent('#cVal_vh2') || '').replace(/[\u00a0\u2009\s]+/g, ' ');
           if (!vH2.includes('192.0 mL')) {
             issues.push(`[${vp.name}] chem-sim-metal-acid expected 192.0 mL at full progress, got ${vH2}`);
           }
@@ -711,7 +729,7 @@ async function runBrowserAudit() {
             vEl.dispatchEvent(new Event('input'));
           });
           await page.waitForTimeout(100);
-          const veTxt = await page.textContent('#cVal_ve');
+          const veTxt = (await page.textContent('#cVal_ve') || '').replace(/[\u00a0\u2009\s]+/g, ' ');
           const eqTxt = await page.textContent('#cVal_eqstate');
           if (!veTxt.includes('12.0 mL') || !eqTxt.includes('V = V_E')) {
             issues.push(`[${vp.name}] chem-sim-dosage expected V_E = 12.0 mL at equivalence, got ${veTxt} / ${eqTxt}`);

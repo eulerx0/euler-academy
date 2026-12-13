@@ -32,7 +32,7 @@ window.EulerAcademy.registerAxis('chem-06', 'c06-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSpontaneousEvolutionAxis">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🧭 محور معيار التطور التلقائي ($Q_{r,i}$ مقارنة مع $K$) وقواعد الحساب الدقيق</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Qr,i &lt; K : Direct | Qr,i = K : Equilibre | Qr,i &gt; K : Inverse</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$Q_{r,i} \\lt K : \\text{Direct} \\;\\mid\\; Q_{r,i} = K : \\text{Equilibre} \\;\\mid\\; Q_{r,i} \\gt K : \\text{Inverse}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 230" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,32 +47,32 @@ window.EulerAcademy.registerAxis('chem-06', 'c06-ax1', `
 
                         <!-- Left Zone: Direct (Qr,i < K) -->
                         <rect x="20" y="22" width="230" height="114" rx="10" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="1.3"/>
-                        <text x="135" y="44" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Qr,i &lt; K</text>
-                        <text x="135" y="66" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Sens direct (--&gt;)</text>
+                        <foreignObject x="90" y="29.7" width="90.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="Q_{r,i} \\lt K"></div></foreignObject>
+                        <foreignObject x="65" y="53.8" width="140.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Sens direct} (- \\to )"></div></foreignObject>
                         <line x1="72" y1="84" x2="212" y2="84" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrC6Cyan)"/>
-                        <text x="135" y="114" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Qr augmente vers K</text>
+                        <foreignObject x="62" y="101.8" width="146.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="Q_r \\text{augmente vers} K"></div></foreignObject>
 
                         <!-- Center Equilibrium Tick: Qr = K -->
                         <line x1="340" y1="44" x2="340" y2="112" stroke="#34d399" stroke-width="2.6"/>
                         <circle cx="340" cy="84" r="5" fill="#34d399"/>
-                        <text x="340" y="32" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Qr,i = K (Equilibre)</text>
+                        <foreignObject x="253.5" y="18.4" width="173.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="Q_{r,i} = K (\\text{Equilibre})"></div></foreignObject>
                         <text x="340" y="130" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Pas d'evolution</text>
 
                         <!-- Right Zone: Inverse (Qr,i > K) -->
                         <rect x="430" y="22" width="230" height="114" rx="10" fill="rgba(244,63,94,0.08)" stroke="#f43f5e" stroke-width="1.3"/>
-                        <text x="545" y="44" fill="#fda4af" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Qr,i &gt; K</text>
-                        <text x="545" y="66" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Sens inverse (&lt;--)</text>
+                        <foreignObject x="500" y="29.7" width="90.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;font-weight:700;" data-svg-math="Q_{r,i} \\gt K"></div></foreignObject>
+                        <foreignObject x="472" y="53.8" width="146.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Sens inverse} ( \\leftarrow -)"></div></foreignObject>
                         <line x1="608" y1="84" x2="468" y2="84" stroke="#f43f5e" stroke-width="2.4" marker-end="url(#arrC6Rose)"/>
-                        <text x="545" y="114" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Qr diminue vers K</text>
+                        <foreignObject x="475" y="101.8" width="140.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="Q_r \\text{diminue vers} K"></div></foreignObject>
 
                         <!-- Bottom Rule Pills -->
                         <rect x="20" y="152" width="308" height="62" rx="9" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.2"/>
-                        <text x="174" y="175" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Regle d'exclusion dans Qr</text>
-                        <text x="174" y="198" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Solides (s) -&gt; 1  |  Solvant H2O(l) -&gt; 1</text>
+                        <foreignObject x="74" y="162.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Regle} d'exclusion \\text{dans} Q_r"></div></foreignObject>
+                        <foreignObject x="30" y="185.8" width="288.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Solides} (s) \\to 1 \\;\\mid\\; \\text{Solvant} H2O(l) \\to 1"></div></foreignObject>
 
                         <rect x="352" y="152" width="308" height="62" rx="9" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.2"/>
                         <text x="506" y="175" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Dilution du melange initial</text>
-                        <text x="506" y="198" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">[X]_i = (Ck . Vk) / V_tot  (V_tot = Sum Vk)</text>
+                        <foreignObject x="352" y="185.8" width="308.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="[X]_i = (Ck . Vk) / V_{tot} (V_{tot} = Sum Vk)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

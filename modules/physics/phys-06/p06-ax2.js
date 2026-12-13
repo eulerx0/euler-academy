@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRCStepChargeDischarge">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 استجابة الشحن والتفريغ في دارة $RC$ (تحديد $\\tau$ و$5\\tau$) والتركيب التجريبي لراسم التذبذب</span>
-                      <span class="text-[11px] font-mono text-cyan-400">tau = RC | 0.63E / 0.37E | Regime permanent t &gt;= 5tau</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\tau = RC \\;\\mid\\; 0.63E / 0.37E \\;\\mid\\; \\text{Regime permanent} t \\ge 5tau$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -52,12 +52,12 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax2', `
                         <rect x="12" y="12" width="328" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <line x1="48" y1="200" x2="324" y2="200" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP6Ax2)"/>
                         <line x1="56" y1="212" x2="56" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrP6Ax2)"/>
-                        <text x="324" y="216" fill="#94a3b8" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="274" y="203.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:9.12px;font-weight:700;" data-svg-math="t"></div></foreignObject>
                         <text x="48" y="30" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">uC</text>
 
                         <!-- Asymptote E, 0.63E, 0.37E -->
                         <line x1="56" y1="54" x2="310" y2="54" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4,3"/>
-                        <text x="48" y="58" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">E</text>
+                        <foreignObject x="-2" y="45.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="E"></div></foreignObject>
 
                         <line x1="56" y1="108" x2="114" y2="108" stroke="#22d3ee" stroke-width="1" stroke-dasharray="3,3"/>
                         <text x="48" y="112" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">0.63E</text>
@@ -70,18 +70,18 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax2', `
                         <line x1="56" y1="54" x2="114" y2="200" stroke="#c084fc" stroke-width="1.4" stroke-dasharray="4,3"/>
                         <line x1="114" y1="54" x2="114" y2="200" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <line x1="292" y1="54" x2="292" y2="200" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
-                        <text x="114" y="216" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">tau</text>
-                        <text x="292" y="216" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">5.tau</text>
+                        <foreignObject x="74" y="203.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
+                        <foreignObject x="252" y="203.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="5.\\tau"></div></foreignObject>
 
                         <!-- Charge Curve -->
                         <path d="M 56 200 C 78 142, 96 122, 114 108 C 154 78, 210 58, 292 55 L 310 54" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
                         <circle cx="114" cy="108" r="4" fill="#22d3ee"/>
-                        <text x="166" y="44" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace">Charge: E(1-e^-t/tau)</text>
+                        <foreignObject x="166" y="31.8" width="162.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Charge}: E(1-e^-t/\\tau )"></div></foreignObject>
 
                         <!-- Discharge Curve -->
                         <path d="M 56 54 C 78 112, 96 132, 114 146 C 154 176, 210 196, 292 199 L 310 200" fill="none" stroke="#f43f5e" stroke-width="2.4"/>
                         <circle cx="114" cy="146" r="4" fill="#f43f5e"/>
-                        <text x="166" y="176" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace">Decharge: E.e^-t/tau</text>
+                        <foreignObject x="166" y="163.8" width="155.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Decharge}: E.e^-t/\\tau"></div></foreignObject>
 
                         <!-- Right Panel: Circuit & Oscilloscope Setup -->
                         <rect x="354" y="12" width="314" height="220" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
@@ -92,29 +92,29 @@ window.EulerAcademy.registerAxis('phys-06', 'p06-ax2', `
                         <rect x="394" y="76" width="214" height="96" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
                         <!-- Generator G(E) -->
                         <circle cx="394" cy="124" r="14" fill="#050811" stroke="#22d3ee" stroke-width="1.8"/>
-                        <text x="394" y="128" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
+                        <foreignObject x="354" y="115.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="E"></div></foreignObject>
                         <!-- Switch K -->
                         <rect x="424" y="68" width="26" height="16" fill="#050811"/>
                         <line x1="424" y1="76" x2="446" y2="66" stroke="#fbbf24" stroke-width="2"/>
-                        <text x="436" y="62" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">K</text>
+                        <foreignObject x="396" y="50.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="K"></div></foreignObject>
                         <!-- Resistor R -->
                         <rect x="478" y="68" width="44" height="16" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
-                        <text x="500" y="62" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">R</text>
+                        <foreignObject x="460" y="49.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="R"></div></foreignObject>
                         <!-- Capacitor C -->
                         <rect x="600" y="116" width="16" height="16" fill="#050811"/>
                         <line x1="598" y1="116" x2="618" y2="116" stroke="#cbd5e1" stroke-width="2.4"/>
                         <line x1="598" y1="126" x2="618" y2="126" stroke="#cbd5e1" stroke-width="2.4"/>
-                        <text x="628" y="126" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace">C</text>
+                        <foreignObject x="628" y="113.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="C"></div></foreignObject>
 
                         <!-- Channel Y1 & Masse -->
                         <circle cx="570" cy="76" r="4" fill="#22d3ee"/>
-                        <text x="570" y="62" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Y1(uC)</text>
+                        <foreignObject x="530" y="50.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="Y1(u_C)"></div></foreignObject>
                         <circle cx="608" cy="172" r="4" fill="#f43f5e"/>
-                        <text x="608" y="192" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Masse (0V)</text>
+                        <foreignObject x="562.5" y="180.4" width="91.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Masse} (0V)"></div></foreignObject>
 
                         <!-- Summary line -->
                         <line x1="368" y1="202" x2="654" y2="202" stroke="#334155" stroke-width="1"/>
-                        <text x="511" y="220" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">t &lt; 5tau: Transitoire | t &gt;= 5tau: Permanent</text>
+                        <foreignObject x="354" y="207.8" width="314.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="t \\lt 5tau: \\text{Transitoire} \\;\\mid\\; t \\ge 5tau: \\text{Permanent}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

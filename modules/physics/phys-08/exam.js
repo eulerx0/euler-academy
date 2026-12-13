@@ -60,31 +60,31 @@ window.EulerAcademy.registerExam('phys-08', `
                     <polyline points="56,172 56,56 86,56" fill="none" stroke="#94a3b8" stroke-width="1.9"/>
                     <circle cx="56" cy="116" r="16" fill="#0f172a" stroke="#34d399" stroke-width="1.9"/>
                     <line x1="56" y1="100" x2="56" y2="132" stroke="#34d399" stroke-width="1.9"/>
-                    <text x="24" y="120" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">E</text>
-                    <text x="42" y="92" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace">+</text>
+                    <foreignObject x="2" y="105.7" width="44.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="E"></div></foreignObject>
+                    <foreignObject x="42" y="79.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="+"></div></foreignObject>
 
                     <!-- Switch K & pos 1/2 -->
                     <circle cx="86" cy="56" r="2.8" fill="#34d399"/>
                     <text x="86" y="44" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">1</text>
                     <circle cx="126" cy="48" r="2.8" fill="#fbbf24"/>
-                    <text x="115" y="34" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">K</text>
+                    <foreignObject x="65" y="21.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="K"></div></foreignObject>
                     <circle cx="166" cy="56" r="2.8" fill="#22d3ee"/>
                     <text x="166" y="44" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">2</text>
                     <line x1="126" y1="48" x2="162" y2="55" stroke="#fbbf24" stroke-width="2.1"/>
 
                     <!-- Node A & Vertical Capacitor C at x=126 -->
                     <circle cx="126" cy="70" r="3" fill="#22d3ee"/>
-                    <text x="142" y="75" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace">A</text>
-                    <text x="136" y="21" fill="#22d3ee" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="start">Y1 (A)</text>
+                    <foreignObject x="142" y="62.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="A"></div></foreignObject>
+                    <foreignObject x="136" y="8.8" width="65.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#22d3ee;font-size:9.12px;font-weight:700;" data-svg-math="Y1 (A)"></div></foreignObject>
                     <polyline points="126,48 126,102" fill="none" stroke="#94a3b8" stroke-width="1.9"/>
                     <line x1="110" y1="102" x2="142" y2="102" stroke="#22d3ee" stroke-width="2.4"/>
                     <line x1="110" y1="112" x2="142" y2="112" stroke="#22d3ee" stroke-width="2.4"/>
-                    <text x="102" y="111" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">C</text>
+                    <foreignObject x="52" y="97.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="C"></div></foreignObject>
                     <polyline points="126,112 126,172 56,172" fill="none" stroke="#94a3b8" stroke-width="1.9"/>
 
                     <!-- Top Current arrow i pointing left (entering A via pos 2) + Coil (L,r) -->
                     <line x1="220" y1="56" x2="192" y2="56" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrExP8)"/>
-                    <text x="206" y="42" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">i</text>
+                    <foreignObject x="166" y="29.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="i"></div></foreignObject>
                     <polyline points="166,56 235,56" fill="none" stroke="#94a3b8" stroke-width="1.9"/>
                     <path d="M 235 56 A 11 13 0 0 1 257 56 A 11 13 0 0 1 279 56 A 11 13 0 0 1 301 56 A 11 13 0 0 1 323 56" fill="none" stroke="#38bdf8" stroke-width="2.3"/>
                     <text x="279" y="32" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">(L, r)</text>
@@ -92,10 +92,10 @@ window.EulerAcademy.registerExam('phys-08', `
                     <!-- Right node B, Y2(B) and vertical Resistor R -->
                     <polyline points="323,56 360,56 360,86" fill="none" stroke="#94a3b8" stroke-width="1.9"/>
                     <circle cx="360" cy="70" r="3" fill="#a855f7"/>
-                    <text x="378" y="75" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace">B</text>
-                    <text x="382" y="46" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Y2 (B)</text>
+                    <foreignObject x="378" y="62.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="B"></div></foreignObject>
+                    <foreignObject x="346" y="33.8" width="72.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="Y2 (B)"></div></foreignObject>
                     <rect x="348" y="86" width="24" height="50" rx="3" fill="#0f172a" stroke="#fbbf24" stroke-width="1.9"/>
-                    <text x="336" y="115" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">R</text>
+                    <foreignObject x="286" y="101.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="R"></div></foreignObject>
                     <polyline points="360,136 360,172 126,172" fill="none" stroke="#94a3b8" stroke-width="1.9"/>
 
                     <!-- Bottom Ground Masse M -->
@@ -103,7 +103,7 @@ window.EulerAcademy.registerExam('phys-08', `
                     <line x1="242" y1="172" x2="242" y2="188" stroke="#94a3b8" stroke-width="1.7"/>
                     <line x1="230" y1="188" x2="254" y2="188" stroke="#94a3b8" stroke-width="2"/>
                     <line x1="235" y1="193" x2="249" y2="193" stroke="#94a3b8" stroke-width="1.6"/>
-                    <text x="266" y="191" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="monospace">M</text>
+                    <foreignObject x="266" y="178.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e2e8f0;font-size:9.6px;font-weight:700;" data-svg-math="M"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -160,11 +160,11 @@ window.EulerAcademy.registerExam('phys-08', `
                     <line x1="40" y1="180" x2="398" y2="180" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExP8C)"/>
                     <line x1="46" y1="188" x2="46" y2="26" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExP8C)"/>
 
-                    <text x="40" y="28" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">E(mJ)</text>
+                    <foreignObject x="-10" y="16.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="E(mJ)"></div></foreignObject>
                     <text x="40" y="57" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="end">1.25</text>
                     <text x="40" y="102" fill="#fde68a" font-size="8.5" font-family="monospace" text-anchor="end">0.80</text>
                     <text x="40" y="128" fill="#67e8f9" font-size="8.5" font-family="monospace" text-anchor="end">0.55</text>
-                    <text x="400" y="195" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">t(ms)</text>
+                    <foreignObject x="345" y="184.1" width="55.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="t(ms)"></div></foreignObject>
 
                     <!-- Curves (1) Ee cyan and (2) ET amber -->
                     <polyline points="46.0,54.1 52.3,57.1 58.5,65.6 64.8,78.6 71.0,94.9 77.3,112.8 83.5,130.7 89.8,147.3 96.0,161.2 102.3,171.6 108.5,177.9 114.8,180.0 121.1,178.3 127.3,173.2 133.6,165.8 139.8,156.9 146.1,147.7 152.3,139.2 158.6,132.2 164.8,127.3 171.1,124.9 177.3,125.3 183.6,128.1 189.9,133.2 196.1,139.9 202.4,147.5 208.6,155.5 214.9,163.1 221.1,169.6 227.4,174.8 233.6,178.3 239.9,179.9 246.1,179.7 252.4,178.0 258.7,175.1 264.9,171.4 271.2,167.3 277.4,163.4 283.7,160.1 289.9,157.5 296.2,156.1 302.4,155.8 308.7,156.7 314.9,158.5 321.2,161.2 327.5,164.5 333.7,168.0 340.0,171.4 346.2,174.5 352.5,177.0 358.7,178.8 365.0,179.8 371.2,180.0 377.5,179.5 383.7,178.4 390.0,176.8" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
@@ -186,8 +186,8 @@ window.EulerAcademy.registerExam('phys-08', `
                     <text x="300.8" y="195" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">6.28ms</text>
 
                     <!-- Clean sky legend top right -->
-                    <text x="332" y="38" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">(2) ET(t)</text>
-                    <text x="332" y="54" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">(1) Ee(t)</text>
+                    <foreignObject x="289.5" y="26.4" width="85.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="(2) \\text{ET}(t)"></div></foreignObject>
+                    <foreignObject x="289.5" y="42.4" width="85.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="(1) Ee(t)"></div></foreignObject>
                   </svg>
                 </div>
               </div>

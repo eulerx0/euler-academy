@@ -36,9 +36,9 @@
   };
 
   const ISO_PRESETS = {
-    cl: { m1: 35, m2: 37, n1: '35Cl-', n2: '37Cl-', q: -1, label: 'الكلور $^{35}\\text{Cl}^- / ^{37}\\text{Cl}^-$' },
-    ne: { m1: 20, m2: 22, n1: '20Ne+', n2: '22Ne+', q: 1, label: 'النيون $^{20}\\text{Ne}^+ / ^{22}\\text{Ne}^+$' },
-    li: { m1: 6, m2: 7, n1: '6Li+', n2: '7Li+', q: 1, label: 'الليثيوم $^6\\text{Li}^+ / ^7\\text{Li}^+$' }
+    cl: { m1: 35, m2: 37, n1Tex: '{}^{35}\\text{Cl}^-', n2Tex: '{}^{37}\\text{Cl}^-', q: -1, label: 'الكلور $^{35}\\text{Cl}^- / ^{37}\\text{Cl}^-$' },
+    ne: { m1: 20, m2: 22, n1Tex: '{}^{20}\\text{Ne}^+', n2Tex: '{}^{22}\\text{Ne}^+', q: 1, label: 'النيون $^{20}\\text{Ne}^+ / ^{22}\\text{Ne}^+$' },
+    li: { m1: 6, m2: 7, n1Tex: '{}^{6}\\text{Li}^+', n2Tex: '{}^{7}\\text{Li}^+', q: 1, label: 'الليثيوم $^6\\text{Li}^+ / ^7\\text{Li}^+$' }
   };
 
   function metricCard(labelHtml, valId, initVal, valueCls = 'text-cyan-300') {
@@ -230,7 +230,7 @@
         `;
         legend.innerHTML = `
           <span>المسار الشلجمي $y(x)$، إحداثيات الذروة $S$ ($v_y=0$ فقط)، والمدى الأفقي $x_P$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">xP max at alpha = 45 deg</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$x_P$ max at $\\alpha = 45^\\circ$</span>
         `;
         sliderLabel.innerHTML = 'زاوية الإطلاق $\\alpha$ (درجة):';
         metricsGrid.innerHTML = [
@@ -257,7 +257,7 @@
         `;
         legend.innerHTML = `
           <span>حركة دائرية منتظمة في أساس فريني ($\\vec{v} \\perp \\vec{F}_{T/S}$): السرعة المدارية والدور المداري</span>
-          <span class="font-mono text-purple-300" dir="ltr">T^2 / r^3 = 4 pi^2 / (G*MT) = 9.85e-14</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$\\frac{T^2}{r^3} = \\frac{4\\pi^2}{G M_T} = 9.85\\times 10^{-14}\\text{ s}^2/\\text{m}^3$</span>
         `;
         sliderLabel.innerHTML = 'الارتفاع عن سطح الأرض $h$ ($\\text{km}$):';
         metricsGrid.innerHTML = [
@@ -284,7 +284,7 @@
         `;
         legend.innerHTML = `
           <span>انحراف الدقيقة حسب إشارة الشحنة $q$: $\\vec{F} = q(\\vec{v} \\wedge \\vec{B})$ عمودية دوماً على $\\vec{v}$ ($v = v_0$)</span>
-          <span class="font-mono text-amber-300" dir="ltr">B (.) vers l'avant | aT = 0</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$\\vec{B}\\;(\\odot)$ vers l'avant $\\mid a_T = 0$</span>
         `;
         sliderLabel.innerHTML = 'شدة المجال المغناطيسي $B$ ($\\text{mT}$):';
         metricsGrid.innerHTML = [
@@ -311,7 +311,7 @@
         `;
         legend.innerHTML = `
           <span>حيز مجال ضيق $\\ell \\ll R$ وشاشة استقبال على بعد $L$: الانحراف $D_m \\propto \\frac{1}{m}$ يفصل النظائر</span>
-          <span class="font-mono text-emerald-300" dir="ltr">Dm = (ell * L) / R = |q|*B*ell*L / (m*v0)</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$D_m = \\frac{\\ell\\cdot L}{R} = \\frac{|q|\\,B\\,\\ell\\,L}{m\\,v_0}$</span>
         `;
         sliderLabel.innerHTML = 'شدة المجال المغناطيسي $B$ ($\\text{mT}$):';
         metricsGrid.innerHTML = [
@@ -359,9 +359,9 @@
 
         c.plotCurve(ctx, plane, (x) => (-g / (2 * vx0 * vx0)) * x * x + Math.tan(rad) * x, 0, xP, { color: '#34d399', lineWidth: 2.8, step: 0.4 });
         c.drawPoint(ctx, plane, xS, yS, { fill: '#fbbf24', radius: 4.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `S(${xS.toFixed(1)}, ${yS.toFixed(1)})`, plane.toPxX(xS) - 24, plane.toPxY(yS) - 12, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$S(${xS.toFixed(1)},\\; ${yS.toFixed(1)})$`, plane.toPxX(xS), plane.toPxY(yS) - 12, { color: '#fde68a', font: 'bold 10px monospace', align: 'center' });
         c.drawPoint(ctx, plane, xP, 0, { fill: '#fb7185', radius: 4.5, stroke: '#ffffff' });
-        c.drawLabel(ctx, `xP=${xP.toFixed(1)}m`, Math.min(plane.toPxX(xP) - 20, W - 90), plane.toPxY(0) + 18, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$x_P = ${xP.toFixed(1)}\\text{ m}$`, Math.min(plane.toPxX(xP), W - 55), plane.toPxY(0) + 18, { color: '#fda4af', font: 'bold 10px monospace', align: 'center' });
 
         // Moving projectile with vx & vy vectors
         const xt = vx0 * t;
@@ -382,14 +382,14 @@
         drawArrow2d(ctx, px, py, px + vx0 * 2.2, py, '#22d3ee', 2.2);
         drawArrow2d(ctx, px, py, px, py - vyt * 2.2, '#fbbf24', 2.0);
         drawArrow2d(ctx, px, py, px, py + 28, '#f43f5e', 2.0);
-        c.drawLabel(ctx, 'vx', px + vx0 * 2.2 + 4, py + 4, { color: '#67e8f9', font: 'bold 9.5px monospace' });
+        c.drawLabel(ctx, '$\\vec{v}_x$', px + vx0 * 2.2 + 4, py + 4, { color: '#67e8f9', font: 'bold 9.5px monospace' });
 
-        sliderVal.textContent = `alpha = ${state.alphaDeg} deg`;
-        statusEq.textContent = `yS=${yS.toFixed(2)} m | xP=${xP.toFixed(2)} m | vS=${vx0.toFixed(2)} m/s`;
-        hostEl.querySelector('#p12Val_ts').textContent = `${tS.toFixed(2)} s`;
-        hostEl.querySelector('#p12Val_ys').textContent = `${yS.toFixed(2)} m`;
-        hostEl.querySelector('#p12Val_xp').textContent = `${xP.toFixed(2)} m`;
-        hostEl.querySelector('#p12Val_vs').textContent = `${vx0.toFixed(2)} m/s`;
+        api.renderTex(sliderVal, `\\alpha = ${state.alphaDeg}^\\circ`);
+        api.renderTex(statusEq, `y_S = ${yS.toFixed(2)}\\text{ m} \\;\\mid\\; x_P = ${xP.toFixed(2)}\\text{ m} \\;\\mid\\; v_S = ${vx0.toFixed(2)}\\text{ m/s}`);
+        api.renderTex(hostEl.querySelector('#p12Val_ts'), `${tS.toFixed(2)}\\text{ s}`);
+        api.renderTex(hostEl.querySelector('#p12Val_ys'), `${yS.toFixed(2)}\\text{ m}`);
+        api.renderTex(hostEl.querySelector('#p12Val_xp'), `${xP.toFixed(2)}\\text{ m}`);
+        api.renderTex(hostEl.querySelector('#p12Val_vs'), `${vx0.toFixed(2)}\\text{ m/s}`);
       } else if (state.mode === 'kepler-orbit') {
         const RT = 6400e3;
         const hM = state.hKm * 1e3;
@@ -420,7 +420,7 @@
         ctx.strokeStyle = '#38bdf8';
         ctx.lineWidth = 2;
         ctx.stroke();
-        c.drawLabel(ctx, 'Terre', cx - 18, cy + 4, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'Terre', cx, cy + 4, { color: '#67e8f9', font: 'bold 10.5px monospace', align: 'center' });
 
         // Satellite position on circle
         const ang = state.orbAngle;
@@ -447,24 +447,24 @@
         const tx = -Math.sin(ang);
         const ty = -Math.cos(ang);
         drawArrow2d(ctx, sx, sy, sx + tx * vScale, sy + ty * vScale, '#22d3ee', 2.4);
-        c.drawLabel(ctx, 'v // u', sx + tx * (vScale + 12) - 10, sy + ty * (vScale + 12), { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\vec{v} \\parallel \\vec{u}$', sx + tx * (vScale + 12), sy + ty * (vScale + 12), { color: '#67e8f9', font: 'bold 10px monospace', align: 'center' });
 
         // Centripetal gravitational force along -r_hat
         const rx = -Math.cos(ang);
         const ry = Math.sin(ang);
         drawArrow2d(ctx, sx, sy, sx + rx * 42, sy + ry * 42, '#fb7185', 2.4);
-        c.drawLabel(ctx, 'F // n', sx + rx * 48 - 12, sy + ry * 48 + 4, { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\vec{F} \\parallel \\vec{n}$', sx + rx * 48, sy + ry * 48 + 4, { color: '#fda4af', font: 'bold 10px monospace', align: 'center' });
 
         // Top-left & bottom labels
         c.drawLabel(ctx, ORB_PRESETS[state.orbKey].tag, 26, 32, { color: '#e9d5ff', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, `T = ${(TOrb / 3600).toFixed(2)} h (${Math.round(TOrb / 60)} min)`, 26, 366, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `$T = ${(TOrb / 3600).toFixed(2)}\\text{ h}\\; (${Math.round(TOrb / 60)}\\text{ min})$`, 26, 366, { color: '#6ee7b7', font: 'bold 11px monospace' });
 
-        sliderVal.textContent = `h = ${Math.round(state.hKm)} km`;
-        statusEq.textContent = `r=${Math.round(rM / 1e3)} km | v=${(vOrb / 1e3).toFixed(2)} km/s | T=${(TOrb / 3600).toFixed(2)} h`;
-        hostEl.querySelector('#p12Val_rorb').textContent = `${Math.round(rM / 1e3)} km`;
-        hostEl.querySelector('#p12Val_vorb').textContent = `${(vOrb / 1e3).toFixed(3)} km/s`;
-        hostEl.querySelector('#p12Val_torb').textContent = `${(TOrb / 3600).toFixed(2)} h`;
-        hostEl.querySelector('#p12Val_gh').textContent = `${gh.toFixed(3)} m/s^2`;
+        api.renderTex(sliderVal, `h = ${Math.round(state.hKm)}\\text{ km}`);
+        api.renderTex(statusEq, `r = ${Math.round(rM / 1e3)}\\text{ km} \\;\\mid\\; v = ${(vOrb / 1e3).toFixed(2)}\\text{ km/s} \\;\\mid\\; T = ${(TOrb / 3600).toFixed(2)}\\text{ h}`);
+        api.renderTex(hostEl.querySelector('#p12Val_rorb'), `${Math.round(rM / 1e3)}\\text{ km}`);
+        api.renderTex(hostEl.querySelector('#p12Val_vorb'), `${(vOrb / 1e3).toFixed(3)}\\text{ km/s}`);
+        api.renderTex(hostEl.querySelector('#p12Val_torb'), `${(TOrb / 3600).toFixed(2)}\\text{ h}`);
+        api.renderTex(hostEl.querySelector('#p12Val_gh'), `${gh.toFixed(3)}\\text{ m/s}^2`);
       } else if (state.mode === 'lorentz-circle') {
         const pt = PART_PRESETS[state.partKey];
         const eCharge = 1.60e-19;
@@ -482,7 +482,7 @@
         ctx.roundRect(120, 34, 520, 322, 14);
         ctx.fill();
         ctx.stroke();
-        c.drawLabel(ctx, `Champ B uniforme (.) : B = ${state.bMt} mT`, 140, 24, { color: '#fde68a', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `Champ $\\vec{B}$ uniforme ($\\odot$) : $B = ${state.bMt}\\text{ mT}$`, 140, 24, { color: '#fde68a', font: 'bold 11px monospace' });
 
         for (let gx = 165; gx <= 610; gx += 65) {
           for (let gy = 65; gy <= 325; gy += 65) {
@@ -506,7 +506,7 @@
 
         // Entry velocity arrow
         drawArrow2d(ctx, 42, oy, ox - 8, oy, '#22d3ee', 2.6);
-        c.drawLabel(ctx, 'v0', 64, oy - 12, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$\\vec{v}_0$', 64, oy - 12, { color: '#67e8f9', font: 'bold 11px monospace' });
 
         // Circular arc inside B
         ctx.beginPath();
@@ -521,7 +521,7 @@
         ctx.arc(ox, cyC, 3.5, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
-        c.drawLabel(ctx, `C (R=${(R * 100).toFixed(2)}cm)`, ox + 8, cyC + 4, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$C\\;(R = ${(R * 100).toFixed(2)}\\text{ cm})$`, ox + 8, cyC + 4, { color: '#fde68a', font: 'bold 10px monospace' });
 
         // Particle angular position from entry point O:
         // If q > 0 (cyC = oy + rPx), entry O is at angle -pi/2 relative to C, sweeping clockwise (+phase) on screen!
@@ -543,15 +543,15 @@
         const vyU = pt.qSign > 0 ? Math.cos(th) : -Math.cos(th);
         drawArrow2d(ctx, px, py, px + vxU * 48, py + vyU * 48, '#22d3ee', 2.4);
         drawArrow2d(ctx, px, py, px + (ox - px) * (42 / rPx), py + (cyC - py) * (42 / rPx), '#fb7185', 2.4);
-        c.drawLabel(ctx, 'v', px + vxU * 54, py + vyU * 54, { color: '#67e8f9', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'F', px + (ox - px) * (48 / rPx), py + (cyC - py) * (48 / rPx), { color: '#fda4af', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\vec{v}$', px + vxU * 54, py + vyU * 54, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$\\vec{F}$', px + (ox - px) * (48 / rPx), py + (cyC - py) * (48 / rPx), { color: '#fda4af', font: 'bold 10px monospace' });
 
-        sliderVal.textContent = `B = ${state.bMt} mT`;
-        statusEq.textContent = `R=${(R * 100).toFixed(2)} cm | T=${(T * 1e6).toFixed(2)} us | q=${pt.qSign > 0 ? '+e' : '-e'}`;
-        hostEl.querySelector('#p12Val_qsign').textContent = pt.qSign > 0 ? '+e (انحراف نحو الأسفل)' : '-e (انعكاس نحو الأعلى)';
-        hostEl.querySelector('#p12Val_rcirc').textContent = `${(R * 100).toFixed(2)} cm`;
-        hostEl.querySelector('#p12Val_tcyc').textContent = `${(T * 1e6).toFixed(2)} us`;
-        hostEl.querySelector('#p12Val_vchg').textContent = '0 (v = v0 ثابتة)';
+        api.renderTex(sliderVal, `B = ${state.bMt}\\text{ mT}`);
+        api.renderTex(statusEq, `R = ${(R * 100).toFixed(2)}\\text{ cm} \\;\\mid\\; T = ${(T * 1e6).toFixed(2)}\\;\\mu\\text{s} \\;\\mid\\; q = ${pt.qSign > 0 ? '+e' : '-e'}`);
+        api.setMathHtml(hostEl.querySelector('#p12Val_qsign'), pt.qSign > 0 ? '$+e$ (انحراف نحو الأسفل)' : '$-e$ (انعكاس نحو الأعلى)');
+        api.renderTex(hostEl.querySelector('#p12Val_rcirc'), `${(R * 100).toFixed(2)}\\text{ cm}`);
+        api.renderTex(hostEl.querySelector('#p12Val_tcyc'), `${(T * 1e6).toFixed(2)}\\;\\mu\\text{s}`);
+        api.setMathHtml(hostEl.querySelector('#p12Val_vchg'), '$0$ ($v = v_0$ ثابتة)');
       } else {
         const iso = ISO_PRESETS[state.isoKey];
         const uKg = 1.66e-27;
@@ -583,7 +583,7 @@
         ctx.lineWidth = 1.4;
         ctx.fillRect(110, 62, 100, 260);
         ctx.strokeRect(110, 62, 100, 260);
-        c.drawLabel(ctx, `Zone B (ell=4cm, B=${Math.round(state.bDefMt)}mT)`, 110, 50, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, `Zone $\\vec{B}$ ($\\ell = 4\\text{ cm},\\; B = ${Math.round(state.bDefMt)}\\text{ mT}$)`, 110, 50, { color: '#fde68a', font: 'bold 10.5px monospace' });
 
         // Screen at x=608
         const scrX = 608;
@@ -593,11 +593,11 @@
         ctx.moveTo(scrX, 42);
         ctx.lineTo(scrX, 340);
         ctx.stroke();
-        c.drawLabel(ctx, "O'", scrX + 8, oy + 4, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, "$O'$", scrX + 8, oy + 4, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
 
         // Entry beam
         drawArrow2d(ctx, 42, oy, 106, oy, '#22d3ee', 2.4);
-        c.drawLabel(ctx, 'O', 96, oy + 18, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$O$', 96, oy + 18, { color: '#cbd5e1', font: 'bold 10.5px monospace' });
 
         // Visual deflection scaled cleanly so pixel impacts stay within [62 .. 270]
         const pxPerCm = 34;
@@ -629,22 +629,22 @@
         ctx.arc(scrX, iy1, 5, 0, Math.PI * 2);
         ctx.fillStyle = '#22d3ee';
         ctx.fill();
-        c.drawLabel(ctx, `${iso.n1}: ${(Dm1 * 100).toFixed(2)}cm`, scrX - 115, iy1 - 8, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$ ${iso.n1Tex} : ${(Dm1 * 100).toFixed(2)}\\text{ cm}$`, scrX - 8, iy1 - 8, { color: '#67e8f9', font: 'bold 10px monospace', align: 'right' });
 
         ctx.beginPath();
         ctx.arc(scrX, iy2, 5, 0, Math.PI * 2);
         ctx.fillStyle = '#fbbf24';
         ctx.fill();
-        c.drawLabel(ctx, `${iso.n2}: ${(Dm2 * 100).toFixed(2)}cm`, scrX - 115, iy2 + 16, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, `$ ${iso.n2Tex} : ${(Dm2 * 100).toFixed(2)}\\text{ cm}$`, scrX - 8, iy2 + 16, { color: '#fde68a', font: 'bold 10px monospace', align: 'right' });
 
-        c.drawLabel(ctx, 'L = 45 cm', 370, 316, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$L = 45\\text{ cm}$', 409, 316, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'center' });
 
-        sliderVal.textContent = `B = ${Math.round(state.bDefMt)} mT`;
-        statusEq.textContent = `Dm1=${(Dm1 * 100).toFixed(2)} cm | Dm2=${(Dm2 * 100).toFixed(2)} cm`;
-        hostEl.querySelector('#p12Val_dm1').textContent = `${(Dm1 * 100).toFixed(2)} cm`;
-        hostEl.querySelector('#p12Val_dm2').textContent = `${(Dm2 * 100).toFixed(2)} cm`;
-        hostEl.querySelector('#p12Val_ddm').textContent = `${Math.abs((Dm1 - Dm2) * 1000).toFixed(2)} mm`;
-        hostEl.querySelector('#p12Val_rat').textContent = `m2/m1 = ${(iso.m2 / iso.m1).toFixed(3)}`;
+        api.renderTex(sliderVal, `B = ${Math.round(state.bDefMt)}\\text{ mT}`);
+        api.renderTex(statusEq, `D_{m,1} = ${(Dm1 * 100).toFixed(2)}\\text{ cm} \\;\\mid\\; D_{m,2} = ${(Dm2 * 100).toFixed(2)}\\text{ cm}`);
+        api.renderTex(hostEl.querySelector('#p12Val_dm1'), `${(Dm1 * 100).toFixed(2)}\\text{ cm}`);
+        api.renderTex(hostEl.querySelector('#p12Val_dm2'), `${(Dm2 * 100).toFixed(2)}\\text{ cm}`);
+        api.renderTex(hostEl.querySelector('#p12Val_ddm'), `${Math.abs((Dm1 - Dm2) * 1000).toFixed(2)}\\text{ mm}`);
+        api.renderTex(hostEl.querySelector('#p12Val_rat'), `\\frac{m_2}{m_1} = ${(iso.m2 / iso.m1).toFixed(3)}`);
       }
     }
 

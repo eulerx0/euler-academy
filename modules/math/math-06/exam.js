@@ -47,7 +47,7 @@ window.EulerAcademy.registerExam('math-06', `
               <div class="my-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamMath6Locus">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>⭕ الشكل الإرشادي للتمرين 1 (س 3): الدائرة المحيطة بالقطر $[AB]$ واستثناء $B(2i)$</span>
-                  <span class="text-[11px] font-mono text-rose-400">Z in iR &lt;=&gt; Re(Z)=0, z != 2i</span>
+                  <span class="text-[11px] text-rose-400" dir="ltr">$Z in iR \\iff Re(Z)=0, z \\neq 2i$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 215" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -63,30 +63,30 @@ window.EulerAcademy.registerExam('math-06', `
                     <line x1="290" y1="192" x2="290" y2="20" stroke="#475569" stroke-width="1.4" marker-end="url(#arrExM6_1)"/>
                     <text x="372" y="170" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">Re</text>
                     <text x="304" y="28" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace">Im</text>
-                    <text x="302" y="168" fill="#94a3b8" font-size="9.5" font-weight="bold" font-family="monospace">O</text>
+                    <foreignObject x="302" y="155.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:9.12px;font-weight:700;" data-svg-math="O"></div></foreignObject>
 
                     <!-- Circle centered W(264, 77), r = 36.8 -->
                     <circle cx="264" cy="77" r="36.8" fill="rgba(34,211,238,0.10)" stroke="#22d3ee" stroke-width="2.2"/>
                     <line x1="238" y1="103" x2="290" y2="51" stroke="#475569" stroke-width="1.2" stroke-dasharray="3,3"/>
                     <circle cx="264" cy="77" r="3.5" fill="#fbbf24"/>
-                    <text x="255" y="73" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">W</text>
+                    <foreignObject x="205" y="60.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="W"></div></foreignObject>
 
                     <!-- Included A(-1+i) at (238, 103) -->
                     <circle cx="238" cy="103" r="4.5" fill="#34d399"/>
-                    <text x="222" y="114" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">A(-1+i)</text>
+                    <foreignObject x="151" y="101.8" width="71.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A(-1+i)"></div></foreignObject>
 
                     <!-- Excluded hollow point B(2i) at (290, 51) -->
                     <circle cx="290" cy="51" r="5" fill="#050811" stroke="#f43f5e" stroke-width="2.2"/>
-                    <text x="304" y="50" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace">B(2i) exclu</text>
+                    <foreignObject x="304" y="37.8" width="97.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="B(2i) \\text{exclu}"></div></foreignObject>
 
                     <!-- Right Info Box -->
                     <rect x="408" y="12" width="260" height="190" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                     <text x="538" y="38" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Equation du Cercle</text>
                     <line x1="422" y1="50" x2="654" y2="50" stroke="#334155" stroke-width="1"/>
-                    <text x="538" y="82" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">(x+1/2)^2 + (y-3/2)^2 = 1/2</text>
-                    <text x="538" y="114" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Centre W(-1/2; 3/2), R=sqrt(2)/2</text>
-                    <text x="538" y="148" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">A(-1+i) inclus (Z = 0 in iR)</text>
-                    <text x="538" y="176" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">B(2i) EXCLU (Denom = 0 !)</text>
+                    <foreignObject x="436" y="69.8" width="204.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.12px;font-weight:700;" data-svg-math="(x+1/2)^{2} + (y-3/2)^{2} = 1/2"></div></foreignObject>
+                    <foreignObject x="419.5" y="98.4" width="237.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.55px;font-weight:700;" data-svg-math="\\text{Centre} W(-1/2; 3/2), R=\\sqrt{2}/2"></div></foreignObject>
+                    <foreignObject x="432.5" y="135.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A(-1+i) \\text{inclus} (Z = 0 in iR)"></div></foreignObject>
+                    <foreignObject x="442" y="163.8" width="192.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="B(2i) \\text{EXCLU} (\\text{Denom} = 0 !)"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -122,7 +122,7 @@ window.EulerAcademy.registerExam('math-06', `
               <div class="my-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamMath6Geo">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>🧭 الهندسة العقدية للتمرين 3: تداور $A, B, C, D$ حول $\\Omega(2+i)$ والمثلث القائم في $B$</span>
-                  <span class="text-[11px] font-mono text-purple-300">Omega = Milieu[AC] = 2+i | R = sqrt(10)</span>
+                  <span class="text-[11px] text-purple-300" dir="ltr">$\\Omega = \\text{Milieu}[AC] = 2+i \\;\\mid\\; R = \\sqrt{10}$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -135,28 +135,28 @@ window.EulerAcademy.registerExam('math-06', `
 
                     <!-- Center Omega & Points A, B, C, D -->
                     <circle cx="226" cy="111" r="4" fill="#fbbf24"/>
-                    <text x="234" y="120" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace">W(2+i)</text>
+                    <foreignObject x="234" y="107.8" width="65.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="W(2+i)"></div></foreignObject>
 
                     <circle cx="295" cy="88" r="4.5" fill="#34d399"/>
-                    <text x="306" y="88" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">A(5+2i)</text>
+                    <foreignObject x="306" y="75.8" width="71.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A(5+2i)"></div></foreignObject>
 
                     <circle cx="203" cy="42" r="4.5" fill="#22d3ee"/>
-                    <text x="203" y="30" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">B(1+4i)</text>
+                    <foreignObject x="163" y="17.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="B(1+4i)"></div></foreignObject>
 
                     <circle cx="157" cy="134" r="4.5" fill="#34d399"/>
-                    <text x="146" y="140" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">C(-1)</text>
+                    <foreignObject x="88" y="127.8" width="58.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="C(-1)"></div></foreignObject>
 
                     <circle cx="249" cy="180" r="4.5" fill="#c084fc"/>
-                    <text x="262" y="186" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace">D(3-2i)</text>
+                    <foreignObject x="262" y="173.8" width="71.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="D(3-2i)"></div></foreignObject>
 
                     <!-- Right Legend Box -->
                     <rect x="408" y="12" width="260" height="196" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                     <text x="538" y="38" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Synthese Geometrique</text>
                     <line x1="422" y1="50" x2="654" y2="50" stroke="#334155" stroke-width="1"/>
-                    <text x="538" y="82" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">(c - b)/(a - b) = -i</text>
+                    <foreignObject x="458.5" y="69.8" width="159.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="(c - b)/(a - b) = -i"></div></foreignObject>
                     <text x="538" y="114" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">ABC Rec. Isocele en B</text>
-                    <text x="538" y="148" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Cross-ratio = 1/2 in R*</text>
-                    <text x="538" y="178" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">W = Milieu[AC], R = sqrt(10)</text>
+                    <foreignObject x="448.5" y="135.8" width="179.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Cross}-ratio = 1/2 \\in \\mathbb{R} \\cdot"></div></foreignObject>
+                    <foreignObject x="432.5" y="162.4" width="211.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.55px;font-weight:700;" data-svg-math="W = \\text{Milieu}[AC], R = \\sqrt{10}"></div></foreignObject>
                   </svg>
                 </div>
               </div>

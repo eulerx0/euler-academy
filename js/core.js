@@ -15,6 +15,25 @@
   const pendingMathNodes = new Set();
   let mathFlushTimer = null;
 
+  function renderSvgMathNodes(root) {
+    if (!root || !global.katex || typeof global.katex.render !== 'function') return;
+    const nodes = root.querySelectorAll('[data-svg-math], [data-katex]');
+    for (const node of nodes) {
+      const tex = node.getAttribute('data-svg-math') || node.getAttribute('data-katex');
+      if (!tex) continue;
+      if (node.dataset.eulerRenderedTex === tex && node.querySelector('.katex')) continue;
+      try {
+        global.katex.render(tex, node, {
+          throwOnError: false,
+          displayMode: node.hasAttribute('data-katex-display')
+        });
+        node.dataset.eulerRenderedTex = tex;
+      } catch (err) {
+        console.warn('KaTeX SVG render warning:', err);
+      }
+    }
+  }
+
   function flushMathQueue() {
     if (!global.renderMathInElement) return;
     const nodes = Array.from(pendingMathNodes);
@@ -29,6 +48,7 @@
           ],
           throwOnError: false
         });
+        renderSvgMathNodes(el);
       } catch (err) {
         console.warn('KaTeX render warning:', err);
       }
@@ -161,6 +181,28 @@
 
     loadScript,
     renderMath,
+    setMathHtml(el, html) {
+      if (!el) return;
+      const next = String(html == null ? '' : html);
+      if (el.dataset && el.dataset.eulerMathHtml === next) return;
+      el.innerHTML = next;
+      if (el.dataset) el.dataset.eulerMathHtml = next;
+      renderMath(el);
+    },
+    renderTex(el, tex, displayMode = false) {
+      if (!el) return;
+      const next = String(tex == null ? '' : tex);
+      const key = `${displayMode ? 'D' : 'I'}:${next}`;
+      if (el.dataset && el.dataset.eulerTexKey === key && el.querySelector('.katex')) return;
+      if (global.katex && typeof global.katex.render === 'function') {
+        try {
+          global.katex.render(next, el, { throwOnError: false, displayMode: Boolean(displayMode) });
+          if (el.dataset) el.dataset.eulerTexKey = key;
+          return;
+        } catch (_) {}
+      }
+      el.textContent = next;
+    },
     escapeHtml,
     toggleCollapsible,
     getLessonModuleBase,

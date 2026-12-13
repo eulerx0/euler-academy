@@ -609,7 +609,7 @@ window.EulerAcademy.registerAxis('math-01', 'm01-ax4', `
                       <div class="bg-slate-900/80 p-3 rounded-lg border border-slate-800">
                         <span class="text-cyan-300 font-bold block mb-1">التأويل الهندسي المبياني:</span>
                         <p class="leading-relaxed text-slate-300">
-                          المنحنى $(C_{f^{-1}})$ يقبل <strong>مماساً عمودياً</strong> (أو نصف مماس عمودي) في النقطة $M'(y_0, x_0)$ معادلته الديكارتية: <span class="font-mono text-cyan-400 font-bold">x = y₀</span>.
+                          المنحنى $(C_{f^{-1}})$ يقبل <strong>مماساً عمودياً</strong> (أو نصف مماس عمودي) في النقطة $M'(y_0, x_0)$ معادلته الديكارتية: <span class="font-mono text-cyan-400 font-bold">$x = y_0$</span>.
                         </p>
                       </div>
                     </div>

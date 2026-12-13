@@ -35,43 +35,43 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardOrganicGroupsAndEsterNomenclature">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔬 بطاقة المجموعات المميزة الأربعة وقواعد ترقيم وتفكيك الإستر ($\\text{R}-\\text{COO}-\\text{R}'$)</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Alcanoate (C=O, #1) + Alkyle (-O-, #1&#39;)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Alcanoate} (C=O, \\#1) + \\text{Alkyle} (-O-, \\#1')$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
                         <!-- Left Panel: 4 Functional Groups -->
                         <rect x="12" y="12" width="290" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="157" y="30" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">4 Groupes caracteristiques (2BAC PC)</text>
+                        <foreignObject x="25.5" y="17.8" width="263.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="4 \\text{Groupes caracteristiques} (2BAC PC)"></div></foreignObject>
                         <line x1="24" y1="40" x2="290" y2="40" stroke="#334155" stroke-width="1"/>
 
                         <text x="26" y="64" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace">1. Alcool:</text>
-                        <text x="120" y="64" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="monospace">R - CH2 - OH</text>
-                        <text x="157" y="80" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">(Hydroxyle -OH sur C tetragonal)</text>
+                        <foreignObject x="120" y="51.8" width="104.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e2e8f0;font-size:9.12px;font-weight:700;" data-svg-math="R - CH2 - OH"></div></foreignObject>
+                        <foreignObject x="57" y="69.8" width="200.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="(\\text{Hydroxyle} -OH \\text{sur} C \\text{tetragonal})"></div></foreignObject>
                         <line x1="24" y1="90" x2="290" y2="90" stroke="#1e293b" stroke-width="1"/>
 
                         <text x="26" y="112" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace">2. Acide:</text>
-                        <text x="120" y="112" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="monospace">R - C(=O) - OH</text>
-                        <text x="157" y="128" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">(Carboxyle -COOH, Carbone #1 toujours)</text>
+                        <foreignObject x="120" y="99.8" width="116.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e2e8f0;font-size:9.12px;font-weight:700;" data-svg-math="R - C(=O) - OH"></div></foreignObject>
+                        <foreignObject x="41" y="117.8" width="232.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="(\\text{Carboxyle} -COOH, \\text{Carbone} \\#1 \\text{toujours})"></div></foreignObject>
                         <line x1="24" y1="138" x2="290" y2="138" stroke="#1e293b" stroke-width="1"/>
 
                         <text x="26" y="160" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace">3. Ester:</text>
-                        <text x="120" y="160" fill="#e2e8f0" font-size="9.5" font-weight="bold" font-family="monospace">R - C(=O) - O - R&#39;</text>
-                        <text x="157" y="176" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">(Alcanoate d&#39;alkyle, R&#39; != H)</text>
+                        <foreignObject x="120" y="147.8" width="142.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e2e8f0;font-size:9.12px;font-weight:700;" data-svg-math="R - C(=O) - O - R'"></div></foreignObject>
+                        <foreignObject x="65" y="165.8" width="184.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="(\\text{Alcanoate} d'alkyle, R' \\neq H)"></div></foreignObject>
                         <line x1="24" y1="186" x2="290" y2="186" stroke="#1e293b" stroke-width="1"/>
 
                         <text x="26" y="206" fill="#d8b4fe" font-size="9" font-weight="bold" font-family="monospace">4. Anhydride:</text>
-                        <text x="120" y="206" fill="#e2e8f0" font-size="9" font-weight="bold" font-family="monospace">R-CO-O-CO-R</text>
-                        <text x="157" y="222" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">(Groupe -CO-O-CO- : vu au cours #10)</text>
+                        <foreignObject x="120" y="194.4" width="93.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e2e8f0;font-size:8.64px;font-weight:700;" data-svg-math="R-CO-O-CO-R"></div></foreignObject>
+                        <foreignObject x="46.5" y="211.8" width="221.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="(\\text{Groupe} -CO-O-CO- : vu \\text{au cours} \\#10)"></div></foreignObject>
 
                         <!-- Right Panel: Splitting Example of propanoate d'ethyle (5 C) & Inverted Ester Trap -->
                         <rect x="314" y="12" width="354" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="491" y="30" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Exemple IUPAC (5 C) &amp; Coupure de l&#39;ester</text>
+                        <foreignObject x="347" y="17.8" width="288.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Exemple IUPAC} (5 C) \\&amp; \\text{Coupure de} l'ester"></div></foreignObject>
                         <line x1="326" y1="40" x2="656" y2="40" stroke="#334155" stroke-width="1"/>
 
                         <!-- Ester structural formula drawn cleanly -->
-                        <text x="352" y="76" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace">CH3 - CH2 - C</text>
-                        <text x="458" y="57" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace">= O</text>
-                        <text x="488" y="76" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace">- O - CH2 - CH3</text>
+                        <foreignObject x="352" y="61.7" width="123.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="CH3 - CH2 - C"></div></foreignObject>
+                        <foreignObject x="458" y="44.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="= O"></div></foreignObject>
+                        <foreignObject x="488" y="61.7" width="138.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="- O - CH2 - CH3"></div></foreignObject>
 
                         <!-- Numbering bubbles -->
                         <text x="364" y="94" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">3</text>
@@ -82,19 +82,19 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax1', `
 
                         <!-- Cleavage dashed red line between C(=O) and O -->
                         <line x1="484" y1="54" x2="484" y2="104" stroke="#f43f5e" stroke-width="2" stroke-dasharray="4,3"/>
-                        <text x="484" y="119" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Coupure C(=O) - O</text>
+                        <foreignObject x="420" y="108.1" width="128.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Coupure} C(=O) - O"></div></foreignObject>
 
                         <!-- Acid vs Alcohol products -->
                         <rect x="330" y="132" width="160" height="44" rx="6" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1"/>
-                        <text x="410" y="149" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Propanoate (3 C)</text>
-                        <text x="410" y="166" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">CH3-CH2-COOH</text>
+                        <foreignObject x="349" y="138.1" width="122.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Propanoate} (3 C)"></div></foreignObject>
+                        <foreignObject x="362.5" y="155.8" width="95.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="CH3-CH2-COOH"></div></foreignObject>
 
                         <rect x="502" y="132" width="152" height="44" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34d399" stroke-width="1"/>
-                        <text x="578" y="149" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">d&#39;ethyle (2 C)</text>
-                        <text x="578" y="166" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">CH3-CH2-OH</text>
+                        <foreignObject x="522.5" y="138.1" width="111.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="d'ethyle (2 C)"></div></foreignObject>
+                        <foreignObject x="536" y="155.8" width="84.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="CH3-CH2-OH"></div></foreignObject>
 
-                        <text x="491" y="202" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Piege inverse: R&#39;-O-CO-R (C=O reste l&#39;acide!)</text>
-                        <text x="491" y="219" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Max 5 atomes C (Programme officiel 2BAC PC)</text>
+                        <foreignObject x="346" y="191.1" width="290.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Piege inverse}: R'-O-CO-R (C=O \\text{reste} l'acide!)"></div></foreignObject>
+                        <foreignObject x="359" y="208.8" width="264.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="Max 5 \\text{atomes} C (\\text{Programme officiel} 2BAC PC)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

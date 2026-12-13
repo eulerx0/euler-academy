@@ -18,27 +18,27 @@
   ];
 
   const FRENET_PRESETS = {
-    'circ-acc': { aT: 2.0, title: 'دائرية متسارعة ($a_T \\gt 0$)', tag: 'R=1.5m | aT=+2.0 m/s^2' },
-    'circ-uni': { aT: 0.0, title: 'دائرية منتظمة ($a_T = 0,\\; a_N \\neq 0$)', tag: 'R=1.5m | aT=0 (Uniforme)' },
-    'circ-dec': { aT: -1.6, title: 'دائرية متباطئة ($a_T \\lt 0$)', tag: 'R=1.5m | aT=-1.6 m/s^2' }
+    'circ-acc': { aT: 2.0, title: 'دائرية متسارعة ($a_T \\gt 0$)', tag: '$R = 1.5\\text{ m} \\;\\mid\\; a_T = +2.0\\text{ m/s}^2$' },
+    'circ-uni': { aT: 0.0, title: 'دائرية منتظمة ($a_T = 0,\\; a_N \\neq 0$)', tag: '$R = 1.5\\text{ m} \\;\\mid\\; a_T = 0\\;(\\text{Uniforme})$' },
+    'circ-dec': { aT: -1.6, title: 'دائرية متباطئة ($a_T \\lt 0$)', tag: '$R = 1.5\\text{ m} \\;\\mid\\; a_T = -1.6\\text{ m/s}^2$' }
   };
 
   const DOT_PRESETS = {
-    bounce: { v0: -6.0, a: 2.0, x0: 10.0, title: 'قذف سالب ثم رجوع ($a_x = +2$)', tag: 'v0 = -6 m/s | ax = +2 m/s^2' },
-    brake: { v0: 8.0, a: -1.8, x0: 1.0, title: 'حركة متباطئة ($v_0 \\gt 0, a_x \\lt 0$)', tag: 'v0 = +8 m/s | ax = -1.8 m/s^2' },
-    boost: { v0: 1.0, a: 1.5, x0: 1.0, title: 'حركة متسارعة ($v_0 \\gt 0, a_x \\gt 0$)', tag: 'v0 = +1 m/s | ax = +1.5 m/s^2' }
+    bounce: { v0: -6.0, a: 2.0, x0: 10.0, title: 'قذف سالب ثم رجوع ($a_x = +2$)', tag: '$v_0 = -6\\text{ m/s} \\;\\mid\\; a_x = +2\\text{ m/s}^2$' },
+    brake: { v0: 8.0, a: -1.8, x0: 1.0, title: 'حركة متباطئة ($v_0 \\gt 0, a_x \\lt 0$)', tag: '$v_0 = +8\\text{ m/s} \\;\\mid\\; a_x = -1.8\\text{ m/s}^2$' },
+    boost: { v0: 1.0, a: 1.5, x0: 1.0, title: 'حركة متسارعة ($v_0 \\gt 0, a_x \\gt 0$)', tag: '$v_0 = +1\\text{ m/s} \\;\\mid\\; a_x = +1.5\\text{ m/s}^2$' }
   };
 
   const INC_PRESETS = {
-    down: { alphaDeg: 28, dir: 'down', title: 'نزول نحو الأسفل ($f$ تصعد)', tag: 'Descente | mg.sin(a) - f' },
-    up: { alphaDeg: 28, dir: 'up', title: 'قذف صاعد ($P_x$ و $f$ تقاومان)', tag: 'Montee | -mg.sin(a) - f' },
-    smooth: { alphaDeg: 30, dir: 'smooth', title: 'انزلاق بدون احتكاك ($f = 0$)', tag: 'Lisse | a = g.sin(30)' }
+    down: { alphaDeg: 28, dir: 'down', title: 'نزول نحو الأسفل ($f$ تصعد)', tag: 'Descente $\\mid mg\\sin\\alpha - f$' },
+    up: { alphaDeg: 28, dir: 'up', title: 'قذف صاعد ($P_x$ و $f$ تقاومان)', tag: 'Montée $\\mid -mg\\sin\\alpha - f$' },
+    smooth: { alphaDeg: 30, dir: 'smooth', title: 'انزلاق بدون احتكاك ($f = 0$)', tag: 'Lisse $\\mid a = g\\sin 30^\\circ$' }
   };
 
   const SYS_PRESETS = {
-    std: { m1: 0.40, m2: 0.60, f: 1.00, tag: 'm1=0.40kg, f=1.0N (g=10)' },
-    heavy: { m1: 0.40, m2: 1.10, f: 1.00, tag: 'm2=1.10kg | Forte acceleration' },
-    rough: { m1: 0.80, m2: 0.60, f: 3.20, tag: 'f=3.20N | Fort frottement' }
+    std: { m1: 0.40, m2: 0.60, f: 1.00, tag: '$m_1 = 0.40\\text{ kg},\\; f = 1.0\\text{ N}\\;(g = 10)$' },
+    heavy: { m1: 0.40, m2: 1.10, f: 1.00, tag: '$m_2 = 1.10\\text{ kg} \\;\\mid\\; \\text{Forte accélération}$' },
+    rough: { m1: 0.80, m2: 0.60, f: 3.20, tag: '$f = 3.20\\text{ N} \\;\\mid\\; \\text{Fort frottement}$' }
   };
 
   function metricCard(labelHtml, valId, initVal, valueCls = 'text-cyan-300') {
@@ -230,7 +230,7 @@
         `;
         legend.innerHTML = `
           <span>تفكيك متجهة التسارع <bdi class="math-inline" dir="ltr">$\\vec{a}_G = a_T\\vec{u} + a_N\\vec{n}$</bdi> على مسار دائري ($R = 1.5\\text{ m}$)</span>
-          <span class="font-mono text-cyan-300" dir="ltr">${p.tag}</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">${p.tag}</span>
         `;
         sliderLabel.innerHTML = 'التسارع المماسي $a_T \\in [-2.5,\\; +2.5]\\text{ m/s}^2$:';
         metricsGrid.innerHTML = [
@@ -254,7 +254,7 @@
         `;
         legend.innerHTML = `
           <span>انقلاب إشارة الجداء السلمي <bdi class="math-inline" dir="ltr">$\\vec{a}_G \\cdot \\vec{v}_G = a_x v_x$</bdi> ومنحنى <bdi class="math-inline" dir="ltr">$v_x(t)$</bdi></span>
-          <span class="font-mono text-emerald-300" dir="ltr">${p.tag}</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">${p.tag}</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t \\in [0,\\; 6.0]\\text{ s}$:';
         metricsGrid.innerHTML = [
@@ -278,7 +278,7 @@
         `;
         legend.innerHTML = `
           <span>إسقاط القوى ($m = 1.0\\text{ kg},\\; \\alpha = ${p.alphaDeg}^\\circ$) وتحوّل زاوية الاحتكاك <bdi class="math-inline" dir="ltr">$\\varphi$</bdi></span>
-          <span class="font-mono text-amber-300" dir="ltr">${p.tag}</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">${p.tag}</span>
         `;
         sliderLabel.innerHTML = 'زاوية الاحتكاك الصلب $\\varphi \\in [0^\\circ,\\; 24^\\circ]$:';
         metricsGrid.innerHTML = [
@@ -296,13 +296,13 @@
         const p = SYS_PRESETS[state.sysKey];
         subBar.innerHTML = `
           <span class="text-xs text-slate-400 font-semibold px-1">الجملة:</span>
-          <button type="button" data-p10-sys="std" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.sysKey === 'std' ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">معيارية ($m_1=0.4, f=1\\text{N}$)</button>
-          <button type="button" data-p10-sys="heavy" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.sysKey === 'heavy' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">ثقل كبير ($m_2 = 1.1\\text{kg}$)</button>
-          <button type="button" data-p10-sys="rough" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.sysKey === 'rough' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">احتكاك قوي ($f = 3.2\\text{N}$)</button>
+          <button type="button" data-p10-sys="std" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.sysKey === 'std' ? 'bg-purple-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">معيارية ($m_1=0.4,\\; f=1\\text{ N}$)</button>
+          <button type="button" data-p10-sys="heavy" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.sysKey === 'heavy' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">ثقل كبير ($m_2 = 1.1\\text{ kg}$)</button>
+          <button type="button" data-p10-sys="rough" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.sysKey === 'rough' ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">احتكاك قوي ($f = 3.2\\text{ N}$)</button>
         `;
         legend.innerHTML = `
           <span>خيط غير مدود يربط $(S_1)$ على طاولة أفقية بـ $(S_2)$ المعلق عبر بكرة مهملة الكتلة</span>
-          <span class="font-mono text-purple-300" dir="ltr">${p.tag}</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">${p.tag}</span>
         `;
         sliderLabel.innerHTML = 'كتلة الجسم المعلق $m_2 \\in [0.20,\\; 1.50]\\text{ kg}$:';
         metricsGrid.innerHTML = [
@@ -406,25 +406,24 @@
         ctx.beginPath(); ctx.arc(cx, cy, 4, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
-        c.drawLabel(ctx, 'C', cx + 8, cy + 14, { color: '#94a3b8' });
-        c.drawLabel(ctx, 'M', mx + 9, my - 8, { color: '#ffffff' });
-        c.drawLabel(ctx, `v = ${v.toFixed(1)} m/s`, mx + ux * vPx + 6, my + uy * vPx, { color: '#67e8f9' });
-        c.drawLabel(ctx, `aN = ${aN.toFixed(1)}`, mx + nx * aNpx - 22, my + ny * aNpx + 14, { color: '#fde68a' });
-        c.drawLabel(ctx, `aG = ${aG.toFixed(1)}`, axEnd + 8, ayEnd + 4, { color: '#d8b4fe' });
-        c.drawLabel(ctx, 'v (cyan) | aT (vert/rose) | aN (or) | aG (violet)', 20, 26, { color: '#cbd5e1' });
+        c.drawLabel(ctx, '$C$', cx + 8, cy + 14, { color: '#94a3b8' });
+        c.drawLabel(ctx, '$M$', mx + 9, my - 8, { color: '#ffffff' });
+        c.drawLabel(ctx, `$v = ${v.toFixed(1)}\\text{ m/s}$`, mx + ux * vPx + 6, my + uy * vPx, { color: '#67e8f9' });
+        c.drawLabel(ctx, `$a_N = ${aN.toFixed(1)}$`, mx + nx * aNpx - 22, my + ny * aNpx + 14, { color: '#fde68a' });
+        c.drawLabel(ctx, `$a_G = ${aG.toFixed(1)}$`, axEnd + 8, ayEnd + 4, { color: '#d8b4fe' });
+        c.drawLabel(ctx, '$\\vec{v}$ (cyan) $\\mid$ $\\vec{a}_T$ (vert/rose) $\\mid$ $\\vec{a}_N$ (or) $\\mid$ $\\vec{a}_G$ (violet)', 20, 26, { color: '#cbd5e1' });
 
-        sliderVal.textContent = `aT = ${aT >= 0 ? '+' : ''}${aT.toFixed(1)} m/s^2`;
-        statusEq.textContent = `t = ${t.toFixed(2)} s | aG = ${aG.toFixed(2)} m/s^2`;
-        if (m1) m1.textContent = `${aT >= 0 ? '+' : ''}${aT.toFixed(2)} m/s^2`;
-        if (m2) m2.textContent = `${aN.toFixed(2)} m/s^2`;
-        if (m3) m3.textContent = `${aG.toFixed(2)} m/s^2`;
-        if (m4) m4.textContent = `${dotAV >= 0 ? '+' : ''}${dotAV.toFixed(2)}`;
-        banner.innerHTML = Math.abs(aT) < 0.05
+        api.renderTex(sliderVal, `a_T = ${aT >= 0 ? '+' : ''}${aT.toFixed(1)}\\text{ m/s}^2`);
+        api.renderTex(statusEq, `t = ${t.toFixed(2)}\\text{ s} \\;\\mid\\; a_G = ${aG.toFixed(2)}\\text{ m/s}^2`);
+        if (m1) api.renderTex(m1, `${aT >= 0 ? '+' : ''}${aT.toFixed(2)}\\text{ m/s}^2`);
+        if (m2) api.renderTex(m2, `${aN.toFixed(2)}\\text{ m/s}^2`);
+        if (m3) api.renderTex(m3, `${aG.toFixed(2)}\\text{ m/s}^2`);
+        if (m4) api.renderTex(m4, `${dotAV >= 0 ? '+' : ''}${dotAV.toFixed(2)}`);
+        api.setMathHtml(banner, Math.abs(aT) < 0.05
           ? '<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 font-bold">⭕ حركة دائرية منتظمة: $a_T = 0$ لكن التسارع المنظمي $a_N = \\frac{v^2}{R}$ غير منعدم!</div>'
           : (dotAV > 0
             ? '<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">🚀 حركة دائرية متسارعة: $\\vec{a}\\cdot\\vec{v} \\gt 0$ لأن $a_T$ في نفس منحى الحركة.</div>'
-            : '<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">🛑 حركة دائرية متباطئة: $\\vec{a}\\cdot\\vec{v} \\lt 0$ لأن $a_T$ تعاكس منحى السرعة.</div>');
-        api.renderMath(banner);
+            : '<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">🛑 حركة دائرية متباطئة: $\\vec{a}\\cdot\\vec{v} \\lt 0$ لأن $a_T$ تعاكس منحى السرعة.</div>'));
       } else if (state.mode === 'dot-sign') {
         const p = DOT_PRESETS[state.dotKey];
         const t = state.dotT;
@@ -457,9 +456,9 @@
         drawVectorArrow(ctx, cxPx, trackY - 40, cxPx + vx * 9, trackY - 40, '#22d3ee', 2.6);
         drawVectorArrow(ctx, cxPx, trackY - 56, cxPx + p.a * 22, trackY - 56, '#fbbf24', 2.4);
 
-        c.drawLabel(ctx, `Mobile M | x(t)=${x.toFixed(1)}m`, 38, 36, { color: '#cbd5e1' });
-        c.drawLabel(ctx, `vx=${vx.toFixed(1)}`, cxPx - 14, trackY - 68, { color: '#67e8f9' });
-        c.drawLabel(ctx, `ax=${p.a >= 0 ? '+' : ''}${p.a.toFixed(1)}`, cxPx + 45, trackY - 68, { color: '#fde68a' });
+        c.drawLabel(ctx, `Mobile $M \\;\\mid\\; x(t) = ${x.toFixed(1)}\\text{ m}$`, 38, 36, { color: '#cbd5e1' });
+        c.drawLabel(ctx, `$v_x = ${vx.toFixed(1)}$`, cxPx - 14, trackY - 68, { color: '#67e8f9' });
+        c.drawLabel(ctx, `$a_x = ${p.a >= 0 ? '+' : ''}${p.a.toFixed(1)}$`, cxPx + 45, trackY - 68, { color: '#fde68a' });
 
         // Bottom Panel: v_x(t) Graph
         const plane = c.createPlane(W, H, { originX: 76, originY: 280, scaleX: 90, scaleY: 14 });
@@ -468,21 +467,20 @@
         c.plotCurve(ctx, plane, (tt) => p.v0 + p.a * tt, 0, 6.0, { color: '#34d399', lineWidth: 2.8 });
         c.drawProjections(ctx, plane, t, vx, { color: '#fbbf24' });
         c.drawPoint(ctx, plane, t, vx, { fill: dotAV >= 0 ? '#34d399' : '#fb7185', radius: 6.5 });
-        c.drawLabel(ctx, 't (s)', 626, 296, { color: '#94a3b8' });
-        c.drawLabel(ctx, 'vx(t)', 32, 174, { color: '#6ee7b7' });
+        c.drawLabel(ctx, '$t\\;(\\text{s})$', 626, 296, { color: '#94a3b8' });
+        c.drawLabel(ctx, '$v_x(t)$', 32, 174, { color: '#6ee7b7' });
 
-        sliderVal.textContent = `t = ${t.toFixed(2)} s`;
-        statusEq.textContent = `vx = ${vx.toFixed(2)} m/s | a.v = ${dotAV >= 0 ? '+' : ''}${dotAV.toFixed(2)}`;
-        if (m1) m1.textContent = `${x.toFixed(2)} m`;
-        if (m2) m2.textContent = `${vx.toFixed(2)} m/s`;
-        if (m3) m3.textContent = `${p.a >= 0 ? '+' : ''}${p.a.toFixed(2)} m/s^2`;
-        if (m4) m4.textContent = `${dotAV >= 0 ? '+' : ''}${dotAV.toFixed(2)}`;
-        banner.innerHTML = Math.abs(vx) < 0.15
+        api.renderTex(sliderVal, `t = ${t.toFixed(2)}\\text{ s}`);
+        api.renderTex(statusEq, `v_x = ${vx.toFixed(2)}\\text{ m/s} \\;\\mid\\; \\vec{a}\\cdot\\vec{v} = ${dotAV >= 0 ? '+' : ''}${dotAV.toFixed(2)}`);
+        if (m1) api.renderTex(m1, `${x.toFixed(2)}\\text{ m}`);
+        if (m2) api.renderTex(m2, `${vx.toFixed(2)}\\text{ m/s}`);
+        if (m3) api.renderTex(m3, `${p.a >= 0 ? '+' : ''}${p.a.toFixed(2)}\\text{ m/s}^2`);
+        if (m4) api.renderTex(m4, `${dotAV >= 0 ? '+' : ''}${dotAV.toFixed(2)}`);
+        api.setMathHtml(banner, Math.abs(vx) < 0.15
           ? '<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 font-bold">🔄 نقطة الانعطاف ($v_x \\approx 0$): يتغيّر منحى الحركة وتنقلب إشارة $\\vec{a}\\cdot\\vec{v}$!</div>'
           : (dotAV > 0
             ? `<div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300 font-bold">⚡ متسارعة: $a_x v_x = +${dotAV.toFixed(2)} \\gt 0$ (نفس المنحى الجبري لـ $v_x$ و $a_x$).</div>`
-            : `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">🛑 متباطئة: $a_x v_x = ${dotAV.toFixed(2)} \\lt 0$ (إشارتا $v_x$ و $a_x$ متعاكستان).</div>`);
-        api.renderMath(banner);
+            : `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">🛑 متباطئة: $a_x v_x = ${dotAV.toFixed(2)} \\lt 0$ (إشارتا $v_x$ و $a_x$ متعاكستان).</div>`));
       } else if (state.mode === 'inclined-plane') {
         const p = INC_PRESETS[state.incKey];
         const m = 1.0;
@@ -564,8 +562,8 @@
           const fy = fDir * f * scaleN * sa;
           drawVectorArrow(ctx, gx, gy, gx + fx, gy + fy, '#fb7185', 2.6); // f
           drawVectorArrow(ctx, gx, gy, gx + Rn * scaleN * sa + fx, gy - Rn * scaleN * ca + fy, '#fbbf24', 2.8); // Total R
-          c.drawLabel(ctx, `f=${f.toFixed(2)}N`, gx + fx + 6, gy + fy - 6, { color: '#fda4af' });
-          c.drawLabel(ctx, `R (phi=${phiDeg.toFixed(0)})`, gx + Rn * scaleN * sa + fx + 8, gy - Rn * scaleN * ca + fy, { color: '#fde68a' });
+          c.drawLabel(ctx, `$f = ${f.toFixed(2)}\\text{ N}$`, gx + fx + 6, gy + fy - 6, { color: '#fda4af' });
+          c.drawLabel(ctx, `$\\vec{R}\\;(\\varphi = ${phiDeg.toFixed(0)}^\\circ)$`, gx + Rn * scaleN * sa + fx + 8, gy - Rn * scaleN * ca + fy, { color: '#fde68a' });
         }
 
         ctx.save();
@@ -573,22 +571,21 @@
         ctx.beginPath(); ctx.arc(gx, gy, 4, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
 
-        c.drawLabel(ctx, 'P = 10 N', gx + 8, gy + m * g * scaleN, { color: '#d8b4fe' });
-        c.drawLabel(ctx, `RN = ${Rn.toFixed(2)}N`, gx + Rn * scaleN * sa + 8, gy - Rn * scaleN * ca, { color: '#6ee7b7' });
-        c.drawLabel(ctx, `alpha = ${p.alphaDeg} deg`, ax0 + 36, by0 - 12, { color: '#cbd5e1' });
+        c.drawLabel(ctx, '$P = 10\\text{ N}$', gx + 8, gy + m * g * scaleN, { color: '#d8b4fe' });
+        c.drawLabel(ctx, `$R_N = ${Rn.toFixed(2)}\\text{ N}$`, gx + Rn * scaleN * sa + 8, gy - Rn * scaleN * ca, { color: '#6ee7b7' });
+        c.drawLabel(ctx, `$\\alpha = ${p.alphaDeg}^\\circ$`, ax0 + 36, by0 - 12, { color: '#cbd5e1' });
 
-        sliderVal.textContent = `phi = ${phiDeg.toFixed(1)} deg`;
-        statusEq.textContent = `ax = ${ax >= 0 ? '+' : ''}${ax.toFixed(2)} m/s^2 | f = ${f.toFixed(2)} N`;
-        if (m1) m1.textContent = `${ax >= 0 ? '+' : ''}${ax.toFixed(2)} m/s^2`;
-        if (m2) m2.textContent = `${Rn.toFixed(2)} N`;
-        if (m3) m3.textContent = `${f.toFixed(2)} N`;
-        if (m4) m4.textContent = `${R.toFixed(2)} N`;
-        banner.innerHTML = p.dir === 'up'
+        api.renderTex(sliderVal, `\\varphi = ${phiDeg.toFixed(1)}^\\circ`);
+        api.renderTex(statusEq, `a_x = ${ax >= 0 ? '+' : ''}${ax.toFixed(2)}\\text{ m/s}^2 \\;\\mid\\; f = ${f.toFixed(2)}\\text{ N}`);
+        if (m1) api.renderTex(m1, `${ax >= 0 ? '+' : ''}${ax.toFixed(2)}\\text{ m/s}^2`);
+        if (m2) api.renderTex(m2, `${Rn.toFixed(2)}\\text{ N}`);
+        if (m3) api.renderTex(m3, `${f.toFixed(2)}\\text{ N}`);
+        if (m4) api.renderTex(m4, `${R.toFixed(2)}\\text{ N}`);
+        api.setMathHtml(banner, p.dir === 'up'
           ? `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">⬆️ في الصعود: قوة الاحتكاك $f$ تتجه نحو الأسفل مع $mg\\sin\\alpha$ لتعطي كبحاً قوياً $a_x = ${ax.toFixed(2)}\\text{ m/s}^2$!</div>`
           : (ax <= 0
             ? '<div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-300 font-bold">🛑 الاحتكاك يتغلب على مركبة الوزن ($mg\\sin\\alpha \\le f$): التوقف/عدم الانزلاق!</div>'
-            : `<div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300 font-bold">⬇️ نزول متسارع: $a_x = g\\sin\\alpha - f/m = +${ax.toFixed(2)}\\text{ m/s}^2$ (تعاكس $\\vec{f}$ النزول).</div>`);
-        api.renderMath(banner);
+            : `<div class="p-3 rounded-xl bg-cyan-500/10 border border-cyan-500/30 text-xs text-cyan-300 font-bold">⬇️ نزول متسارع: $a_x = g\\sin\\alpha - f/m = +${ax.toFixed(2)}\\text{ m/s}^2$ (تعاكس $\\vec{f}$ النزول).</div>`));
       } else {
         const p = SYS_PRESETS[state.sysKey];
         const m1v = p.m1;
@@ -660,22 +657,21 @@
         drawVectorArrow(ctx, px0 + pr, s2y, px0 + pr, s2y - T * 6.5, '#fbbf24', 2.4); // T on S2
         drawVectorArrow(ctx, px0 + pr, s2y + 46, px0 + pr, s2y + 46 + m2v * g * 5.2, '#c084fc', 2.6); // P2
 
-        c.drawLabel(ctx, `S1 (${m1v.toFixed(2)}kg)`, s1x + 4, 134, { color: '#67e8f9' });
-        c.drawLabel(ctx, `S2 (${m2v.toFixed(2)}kg)`, s2x + 52, s2y + 26, { color: '#d8b4fe' });
-        c.drawLabel(ctx, `T=${T.toFixed(2)}N`, s1x + 62, 110, { color: '#fde68a' });
-        c.drawLabel(ctx, `f=${fv.toFixed(1)}N`, Math.max(44, s1x - fv * 9 - 22), 140, { color: '#fda4af' });
-        c.drawLabel(ctx, `P2=${(m2v * g).toFixed(1)}N`, px0 + pr + 10, s2y + 82, { color: '#d8b4fe' });
+        c.drawLabel(ctx, `$S_1\\;(${m1v.toFixed(2)}\\text{ kg})$`, s1x + 28, 134, { color: '#67e8f9', align: 'center' });
+        c.drawLabel(ctx, `$S_2\\;(${m2v.toFixed(2)}\\text{ kg})$`, s2x + 52, s2y + 26, { color: '#d8b4fe' });
+        c.drawLabel(ctx, `$T = ${T.toFixed(2)}\\text{ N}$`, s1x + 62, 110, { color: '#fde68a' });
+        c.drawLabel(ctx, `$f = ${fv.toFixed(1)}\\text{ N}$`, Math.max(44, s1x - fv * 9 - 22), 140, { color: '#fda4af' });
+        c.drawLabel(ctx, `$P_2 = ${(m2v * g).toFixed(1)}\\text{ N}$`, px0 + pr + 10, s2y + 82, { color: '#d8b4fe' });
 
-        sliderVal.textContent = `m2 = ${m2v.toFixed(2)} kg`;
-        statusEq.textContent = `a = ${a.toFixed(2)} m/s^2 | T = ${T.toFixed(2)} N`;
-        if (m1) m1.textContent = `${a.toFixed(2)} m/s^2`;
-        if (m2) m2.textContent = `${T.toFixed(2)} N`;
-        if (m3) m3.textContent = `${d.toFixed(2)} m`;
-        if (m4) m4.textContent = `${v.toFixed(2)} m/s`;
-        banner.innerHTML = moving
+        api.renderTex(sliderVal, `m_2 = ${m2v.toFixed(2)}\\text{ kg}`);
+        api.renderTex(statusEq, `a = ${a.toFixed(2)}\\text{ m/s}^2 \\;\\mid\\; T = ${T.toFixed(2)}\\text{ N}`);
+        if (m1) api.renderTex(m1, `${a.toFixed(2)}\\text{ m/s}^2`);
+        if (m2) api.renderTex(m2, `${T.toFixed(2)}\\text{ N}`);
+        if (m3) api.renderTex(m3, `${d.toFixed(2)}\\text{ m}`);
+        if (m4) api.renderTex(m4, `${v.toFixed(2)}\\text{ m/s}`);
+        api.setMathHtml(banner, moving
           ? `<div class="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-xs text-purple-300 font-bold">⚙️ تتحرك الجملة بتسارع مشترك $a = ${a.toFixed(2)}\\text{ m/s}^2$ لأن $m_2 g (${(m2v * g).toFixed(1)}\\text{ N}) \\gt f (${fv.toFixed(1)}\\text{ N})$.</div>`
-          : `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">🛑 توازن ساكن: $m_2 g (${(m2v * g).toFixed(1)}\\text{ N}) \\le f (${fv.toFixed(1)}\\text{ N})$، لذا تبقى $a = 0$!</div>`;
-        api.renderMath(banner);
+          : `<div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300 font-bold">🛑 توازن ساكن: $m_2 g (${(m2v * g).toFixed(1)}\\text{ N}) \\le f (${fv.toFixed(1)}\\text{ N})$، لذا تبقى $a = 0$!</div>`);
       }
     }
 

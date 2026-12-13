@@ -34,7 +34,7 @@ window.EulerAcademy.registerAxis('phys-14', 'p14-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardP14Ax2TorsionAndPesant">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 المقارنة الهندسية بين نواس اللي ($\\mathcal{M}_C = -C\\theta$) والنواس الوازن ($\\mathcal{M}_P = -mgd\\sin\\theta$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Torsion: T0=2pi*sqrt(J/C) | Pesant (petits angles): T0=2pi*sqrt(J/(mgd)), ell_sync = J/(md)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$T_0 = 2\\pi\\sqrt{\\frac{J_\\Delta}{C}} \\;\\mid\\; T_0 = 2\\pi\\sqrt{\\frac{J_\\Delta}{mgd}},\\; \\ell_{\\text{sync}} = \\frac{J_\\Delta}{md}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -56,14 +56,18 @@ window.EulerAcademy.registerAxis('phys-14', 'p14-ax2', `
                         <!-- Left Panel: Torsion + Compound Pendulum Schematics (x: 12..362) -->
                         <rect x="12" y="12" width="350" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <text x="100" y="30" fill="#67e8f9" font-size="8.6" font-weight="bold" font-family="monospace" text-anchor="middle">Pendule de Torsion</text>
-                        <text x="275" y="30" fill="#fde68a" font-size="8.6" font-weight="bold" font-family="monospace" text-anchor="middle">Pendule Pesant (O, G)</text>
+                        <foreignObject x="200" y="18" width="150" height="18" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.2px;font-weight:700;" data-svg-math="\\text{Pendule Pesant }(O, G)"></div>
+                        </foreignObject>
                         <line x1="187" y1="20" x2="187" y2="225" stroke="#1e293b" stroke-width="1.2"/>
 
                         <!-- Subpanel 1: Torsion Pendulum centered around (100, 140) -->
                         <line x1="68" y1="42" x2="132" y2="42" stroke="#64748b" stroke-width="2.2"/>
                         <!-- Torsion wire vertically to center (100, 140) -->
                         <line x1="100" y1="42" x2="100" y2="140" stroke="#94a3b8" stroke-width="1.8"/>
-                        <text x="108" y="84" fill="#cbd5e1" font-size="7.6" font-family="monospace" text-anchor="start">Fil (C)</text>
+                        <foreignObject x="106" y="74" width="54" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:7.6px;" data-svg-math="\\text{Fil }(C)"></div>
+                        </foreignObject>
                         <!-- Equilibrium horizontal dashed rod -->
                         <line x1="36" y1="140" x2="164" y2="140" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2"/>
                         <!-- Rotated bar at slight 3D tilted ellipse angle (48, 162) to (152, 118) -->
@@ -71,53 +75,83 @@ window.EulerAcademy.registerAxis('phys-14', 'p14-ax2', `
                         <circle cx="100" cy="140" r="3.6" fill="#fbbf24"/>
                         <!-- Angle theta arc -->
                         <path d="M 140 140 A 40 40 0 0 0 137 124" fill="none" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrP14Ax2Amb)"/>
-                        <text x="148" y="136" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">theta</text>
+                        <foreignObject x="146" y="125" width="30" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.2px;font-weight:700;" data-svg-math="\\theta"></div>
+                        </foreignObject>
                         <!-- Restoring couple Mc arrow curving back toward equilibrium -->
                         <path d="M 74 176 A 32 16 0 0 0 124 172" fill="none" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrP14Ax2Em)"/>
-                        <text x="100" y="198" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">Mc = -C * theta</text>
+                        <foreignObject x="40" y="187" width="120" height="18" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.8px;font-weight:700;" data-svg-math="\\mathcal{M}_C = -C\\theta"></div>
+                        </foreignObject>
                         <text x="100" y="218" fill="#94a3b8" font-size="7.2" font-family="monospace" text-anchor="middle">Tout angle elastique</text>
 
                         <!-- Subpanel 2: Compound Pendulum pivoted at O(252, 54) -->
                         <circle cx="252" cy="54" r="4.2" fill="#fbbf24" stroke="#ffffff" stroke-width="1"/>
-                        <text x="242" y="54" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">O</text>
+                        <foreignObject x="220" y="43" width="24" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.2px;font-weight:700;" data-svg-math="O"></div>
+                        </foreignObject>
                         <!-- Vertical equilibrium line -->
                         <line x1="252" y1="54" x2="252" y2="196" stroke="#475569" stroke-width="1.1" stroke-dasharray="3,2"/>
                         <!-- Reaction R upward at O -->
                         <line x1="252" y1="54" x2="252" y2="34" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrP14Ax2Em)"/>
-                        <text x="260" y="43" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="start">R</text>
+                        <foreignObject x="259" y="33" width="24" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8px;font-weight:700;" data-svg-math="\\vec{R}"></div>
+                        </foreignObject>
                         <!-- Tilted Pendulum Body rotated +24 deg: G at (252 + 88*sin24, 54 + 88*cos24) = (288, 134) -->
                         <line x1="252" y1="54" x2="304" y2="170" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
                         <ellipse cx="288" cy="134" rx="18" ry="28" transform="rotate(-24 288 134)" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.4"/>
                         <circle cx="288" cy="134" r="3.4" fill="#ffffff"/>
-                        <text x="300" y="132" fill="#ffffff" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">G</text>
-                        <text x="275" y="96" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="start">d</text>
+                        <foreignObject x="299" y="122" width="24" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#ffffff;font-size:8px;font-weight:700;" data-svg-math="G"></div>
+                        </foreignObject>
+                        <foreignObject x="274" y="86" width="24" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8px;font-weight:700;" data-svg-math="d"></div>
+                        </foreignObject>
                         <!-- Weight P = mg downward from G(288, 134) -> (288, 192) -->
                         <line x1="288" y1="134" x2="288" y2="192" stroke="#fb7185" stroke-width="2.1" marker-end="url(#arrP14Ax2Rose)"/>
-                        <text x="296" y="192" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">P = mg</text>
+                        <foreignObject x="295" y="180" width="60" height="18" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8px;font-weight:700;" data-svg-math="\\vec{P} = m\\vec{g}"></div>
+                        </foreignObject>
                         <!-- Angle theta arc between vertical and OG -->
                         <path d="M 252 94 A 40 40 0 0 0 268 90" fill="none" stroke="#fbbf24" stroke-width="1.4" marker-end="url(#arrP14Ax2Amb)"/>
-                        <text x="261" y="109" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">theta</text>
-                        <text x="275" y="218" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">Bras levier = d sin(theta)</text>
+                        <foreignObject x="249" y="99" width="24" height="16" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8px;font-weight:700;" data-svg-math="\\theta"></div>
+                        </foreignObject>
+                        <foreignObject x="200" y="207" width="150" height="18" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.2px;" data-svg-math="\\text{Bras de levier} = d\\sin\\theta"></div>
+                        </foreignObject>
 
                         <!-- Right Panel: Formula Cards (x: 374..668) -->
                         <rect x="374" y="12" width="294" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <text x="521" y="30" fill="#6ee7b7" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Lois des Oscillateurs Angulaires</text>
 
                         <rect x="386" y="42" width="270" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="521" y="57" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Pendule de Torsion (exact):</text>
-                        <text x="521" y="71" fill="#e2e8f0" font-size="7.2" font-family="monospace" text-anchor="middle">theta'' + (C/J)*theta = 0 =&gt; T0 = 2*pi*sqrt(J/C)</text>
+                        <text x="521" y="55" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Pendule de Torsion (exact):</text>
+                        <foreignObject x="388" y="58" width="266" height="20" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.8px;" data-svg-math="\\ddot{\\theta} + \\frac{C}{J_\\Delta}\\theta = 0 \\implies T_0 = 2\\pi\\sqrt{\\frac{J_\\Delta}{C}}"></div>
+                        </foreignObject>
 
                         <rect x="386" y="88" width="270" height="38" rx="7" fill="#0f172a" stroke="#fbbf24" stroke-width="0.9"/>
-                        <text x="521" y="103" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Pendule Pesant (sin(theta) ~ theta rad):</text>
-                        <text x="521" y="117" fill="#e2e8f0" font-size="7.2" font-family="monospace" text-anchor="middle">theta'' + (mgd/J)*theta = 0 =&gt; T0 = 2pi*sqrt(J/mgd)</text>
+                        <foreignObject x="388" y="90" width="266" height="15" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.4px;font-weight:700;" data-svg-math="\\text{2. Pendule Pesant }(\\sin\\theta \\approx \\theta\\text{ rad}) :"></div>
+                        </foreignObject>
+                        <foreignObject x="388" y="104" width="266" height="20" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.7px;" data-svg-math="\\ddot{\\theta} + \\frac{mgd}{J_\\Delta}\\theta = 0 \\implies T_0 = 2\\pi\\sqrt{\\frac{J_\\Delta}{mgd}}"></div>
+                        </foreignObject>
 
                         <rect x="386" y="134" width="270" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="521" y="149" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Pendule Simple (masse ponctuelle, fil l):</text>
-                        <text x="521" y="163" fill="#e2e8f0" font-size="7.2" font-family="monospace" text-anchor="middle">T0 = 2*pi*sqrt(l/g) (independant de la masse m)</text>
+                        <foreignObject x="388" y="136" width="266" height="15" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.4px;font-weight:700;" data-svg-math="\\text{3. Pendule Simple (masse }m\\text{, fil }\\ell\\text{) :}"></div>
+                        </foreignObject>
+                        <foreignObject x="388" y="150" width="266" height="20" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:6.8px;" data-svg-math="T_0 = 2\\pi\\sqrt{\\frac{\\ell}{g}} \\;(\\text{indép. de }m)"></div>
+                        </foreignObject>
 
                         <rect x="386" y="180" width="270" height="40" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="521" y="195" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Pendule Simple Synchrone (المواقت):</text>
-                        <text x="521" y="209" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">T_simple = T_pesant &lt;=&gt; l_sync = J_Delta / (m*d)</text>
+                        <text x="521" y="193" fill="#fda4af" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Pendule Simple Synchrone (المواقت):</text>
+                        <foreignObject x="388" y="196" width="266" height="22" class="euler-svg-fo">
+                          <div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.8px;" data-svg-math="T_{\\text{simple}} = T_{\\text{pesant}} \\iff \\ell_{\\text{sync}} = \\frac{J_\\Delta}{md}"></div>
+                        </foreignObject>
                       </svg>
                     </div>
                   </div>

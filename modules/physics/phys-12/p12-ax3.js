@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardLorentzCircularAndDeflection">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التأويل الهندسي: المسار الدائري في مجال $\\vec{B}$ والانحراف المغناطيسي $D_m = O'I$ نحو الشاشة</span>
-                      <span class="text-[11px] font-mono text-amber-400">R = m*v0/(|q|*B) | T = 2*pi*m/(|q|*B) | Dm approx (ell*L)/R</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$R = m \\cdot v_{0}/(|q| \\cdot B) \\;\\mid\\; T = 2 \\cdot \\pi \\cdot m/(|q| \\cdot B) \\;\\mid\\; Dm \\text{approx} (ell \\cdot L)/R$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,13 +50,13 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax3', `
 
                         <!-- Left Panel: Deflection inside region ell & tangent flight to screen (x: 12..368) -->
                         <rect x="12" y="12" width="356" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="190" y="30" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Champ B (zone ell) &amp; Deflexion Magnetique Dm</text>
+                        <foreignObject x="40.5" y="18.4" width="299.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Champ} B (\\text{zone} ell) \\&amp; \\text{Deflexion Magnetique} Dm"></div></foreignObject>
 
                         <!-- Optical reference horizontal axis -->
                         <line x1="28" y1="168" x2="340" y2="168" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
                         <!-- B-field zone box width ell (x: 78..162) -->
                         <rect x="78" y="64" width="84" height="140" rx="4" fill="rgba(245,158,11,0.08)" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3,2"/>
-                        <text x="120" y="79" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">B (ell)</text>
+                        <foreignObject x="80" y="68.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="B (ell)"></div></foreignObject>
                         <text x="98" y="102" fill="#f59e0b" font-size="9" font-family="monospace">(.)</text>
                         <text x="136" y="102" fill="#f59e0b" font-size="9" font-family="monospace">(.)</text>
                         <text x="136" y="138" fill="#f59e0b" font-size="9" font-family="monospace">(.)</text>
@@ -65,14 +65,14 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax3', `
                         <line x1="36" y1="168" x2="74" y2="168" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP12Ax3V)"/>
                         <text x="48" y="159" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">v0</text>
                         <circle cx="78" cy="168" r="3" fill="#22d3ee"/>
-                        <text x="72" y="182" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="end">O</text>
+                        <foreignObject x="22" y="171.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.87px;" data-svg-math="O"></div></foreignObject>
 
                         <!-- Lorentz force upward at entry + upward arc to S(162, 148) -->
                         <line x1="78" y1="168" x2="78" y2="128" stroke="#fb7185" stroke-width="1.8" marker-end="url(#arrP12Ax3F)"/>
-                        <text x="72" y="135" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">F</text>
+                        <foreignObject x="22" y="124.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="F"></div></foreignObject>
                         <path d="M 78 168 Q 124 168 162 148" fill="none" stroke="#34d399" stroke-width="2.4"/>
                         <circle cx="162" cy="148" r="3" fill="#34d399"/>
-                        <text x="166" y="160" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="start">S</text>
+                        <foreignObject x="166" y="149.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="S"></div></foreignObject>
 
                         <!-- Tangent continuation line from center of deflection (120, 168) -> S(162, 148) -> Screen I(340, 62) -->
                         <line x1="120" y1="168" x2="162" y2="148" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
@@ -82,35 +82,35 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax3', `
                         <line x1="340" y1="44" x2="340" y2="204" stroke="#e2e8f0" stroke-width="2"/>
                         <circle cx="340" cy="62" r="3.4" fill="#fbbf24" stroke="#ffffff" stroke-width="1"/>
                         <circle cx="340" cy="168" r="3" fill="#94a3b8"/>
-                        <text x="348" y="65" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">I</text>
-                        <text x="348" y="172" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="start">O'</text>
+                        <foreignObject x="348" y="54.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="I"></div></foreignObject>
+                        <foreignObject x="348" y="161.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:7.87px;" data-svg-math="O'"></div></foreignObject>
 
                         <!-- Dm bracket left of screen line cleanly & L distance at bottom -->
                         <line x1="322" y1="62" x2="322" y2="168" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3,2"/>
-                        <text x="316" y="116" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">Dm=O'I</text>
+                        <foreignObject x="257" y="105.1" width="59.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="Dm=O'I"></div></foreignObject>
                         <line x1="120" y1="214" x2="340" y2="214" stroke="#67e8f9" stroke-width="1.2"/>
                         <text x="230" y="227" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">L (du milieu de B a l'ecran)</text>
-                        <text x="216" y="162" fill="#a7f3d0" font-size="7.8" font-weight="bold" font-family="monospace" text-anchor="middle">alpha</text>
+                        <foreignObject x="176" y="151.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.49px;font-weight:700;" data-svg-math="\\alpha"></div></foreignObject>
 
                         <!-- Right Panel: Core Formulas Summary Card (x: 380..668) -->
                         <rect x="380" y="12" width="288" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <text x="524" y="30" fill="#67e8f9" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Lois de Lorentz &amp; Deflexion</text>
 
                         <rect x="394" y="42" width="260" height="38" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
-                        <text x="524" y="57" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Force magnetique (toujours perp a v):</text>
-                        <text x="524" y="71" fill="#e2e8f0" font-size="7.4" font-family="monospace" text-anchor="middle">F = q (v ^ B)  =&gt;  v = v0 = Cte (aT = 0)</text>
+                        <foreignObject x="400" y="46.8" width="248.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="1. \\text{Force magnetique} (\\text{toujours perp} a v):"></div></foreignObject>
+                        <foreignObject x="408.5" y="61.5" width="231.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.1px;" data-svg-math="F = q (v ^ B) \\implies v = v_{0} = Cte (a_T = 0)"></div></foreignObject>
 
                         <rect x="394" y="88" width="260" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
                         <text x="524" y="103" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Rayon &amp; Periode cyclotron:</text>
-                        <text x="524" y="117" fill="#e2e8f0" font-size="7.4" font-family="monospace" text-anchor="middle">R = m*v0 / (|q|*B)  |  T = 2*pi*m / (|q|*B)</text>
+                        <foreignObject x="401" y="107.5" width="246.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.1px;" data-svg-math="R = m \\cdot v_{0} / (|q| \\cdot B) \\;\\mid\\; T = 2 \\cdot \\pi \\cdot m / (|q| \\cdot B)"></div></foreignObject>
 
                         <rect x="394" y="134" width="260" height="40" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="524" y="149" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Deflexion (ell &lt;&lt; R):</text>
-                        <text x="524" y="163" fill="#e2e8f0" font-size="7.4" font-family="monospace" text-anchor="middle">Dm = (ell * L) / R = |q|*B*ell*L / (m*v0)</text>
+                        <foreignObject x="443.5" y="138.8" width="161.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="3. \\text{Deflexion} (ell \\ll R):"></div></foreignObject>
+                        <foreignObject x="406" y="153.5" width="236.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.1px;" data-svg-math="Dm = (ell \\cdot L) / R = |q| \\cdot B \\cdot ell \\cdot L / (m \\cdot v_{0})"></div></foreignObject>
 
                         <rect x="394" y="182" width="260" height="38" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
                         <text x="524" y="197" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Attention au signe de q:</text>
-                        <text x="524" y="211" fill="#cbd5e1" font-size="7.3" font-family="monospace" text-anchor="middle">Si q &lt; 0 (electron), q*v est OPPOSE a v</text>
+                        <foreignObject x="412" y="201.5" width="224.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.01px;" data-svg-math="\\text{Si} q \\lt 0 (\\text{electron}), q \\cdot v est \\text{OPPOSE} a v"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

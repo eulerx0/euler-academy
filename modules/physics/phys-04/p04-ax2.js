@@ -43,7 +43,7 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardDecayCurvesAndDating">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 تمثيل التناقص $N(t)$ وتزايد النوى المتفتتة $N_d(t)$، تحديد $\\tau$ و $t_{1/2}$، والتمثيل الخطي للتأريخ $\\ln(a_0/a)=\\lambda t$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">N(tau) = 0.37 N0 | N(t1/2) = N_d(t1/2) = N0/2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$N(\\tau ) = 0.37 N0 \\;\\mid\\; N(t_{1}/2) = N_d(t_{1}/2) = N0/2$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 265" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +55,7 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax2', `
 
                         <!-- Left Panel: N(t) and Nd(t) -->
                         <rect x="12" y="14" width="388" height="238" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="206" y="34" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">1) Courbes N(t) et N_d(t)</text>
+                        <foreignObject x="97.5" y="19.7" width="217.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="1) \\text{Courbes} N(t) \\text{et} N_d(t)"></div></foreignObject>
 
                         <!-- Grid Left -->
                         <g stroke="#111827" stroke-width="1">
@@ -67,9 +67,9 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax2', `
                         <!-- Axes Left: origin=(60, 222), N0 at y=54 (h=168), t: tau=146 (dx=86), t1/2=120 (0.693*86=60) -->
                         <line x1="48" y1="222" x2="380" y2="222" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrP4Dec)"/>
                         <line x1="60" y1="234" x2="60" y2="42" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrP4Dec)"/>
-                        <text x="382" y="226" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace">t</text>
+                        <foreignObject x="382" y="212.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="t"></div></foreignObject>
                         <text x="52" y="58" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">N0</text>
-                        <text x="52" y="142" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">N0/2</text>
+                        <foreignObject x="2" y="129.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="N0/2"></div></foreignObject>
                         <text x="52" y="164" fill="#f9a8d4" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">0.37N0</text>
 
                         <!-- N0 dashed top ceiling -->
@@ -78,23 +78,23 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax2', `
                         <!-- Tangent at t=0 passing (60,54) -> (146, 222) -->
                         <line x1="60" y1="54" x2="146" y2="222" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,3"/>
                         <circle cx="146" cy="222" r="3.5" fill="#fbbf24"/>
-                        <text x="150" y="238" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">tau</text>
+                        <foreignObject x="110" y="224.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
 
                         <!-- N(t) exponential curve: x = 60 + u*86, y = 222 - 168*exp(-u) -->
                         <!-- u=0:(60,54), u=0.35:(90,104), u=0.693:(120,138), u=1:(146,160), u=1.386:(179,180), u=2:(232,199), u=3:(318,214), u=3.6:(370,217) -->
                         <path d="M 60 54 L 90 104 L 120 138 L 146 160 L 179 180 L 232 199 L 318 214 L 370 217" fill="none" stroke="#22d3ee" stroke-width="2.8" stroke-linecap="round"/>
-                        <text x="348" y="206" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace">N(t)</text>
+                        <foreignObject x="348" y="192.4" width="55.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="N(t)"></div></foreignObject>
 
                         <!-- Nd(t) = N0(1-exp(-u)): y = 222 - 168*(1-exp(-u)) -->
                         <!-- u=0:(60,222), u=0.35:(90,172), u=0.693:(120,138), u=1:(146,116), u=1.386:(179,96), u=2:(232,77), u=3:(318,62), u=3.6:(370,59) -->
                         <path d="M 60 222 L 90 172 L 120 138 L 146 116 L 179 96 L 232 77 L 318 62 L 370 59" fill="none" stroke="#f43f5e" stroke-width="2.3" stroke-dasharray="4,3"/>
-                        <text x="336" y="75" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace">N_d(t)</text>
+                        <foreignObject x="336" y="61.4" width="69.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="N_d(t)"></div></foreignObject>
 
                         <!-- Projections for t1/2 (x=120, y=138) and tau (x=146, y=160) -->
                         <line x1="120" y1="138" x2="120" y2="222" stroke="#34d399" stroke-width="1.3" stroke-dasharray="3,3"/>
                         <line x1="60" y1="138" x2="120" y2="138" stroke="#34d399" stroke-width="1.3" stroke-dasharray="3,3"/>
                         <circle cx="120" cy="138" r="4.5" fill="#34d399" stroke="#020617" stroke-width="1.3"/>
-                        <text x="112" y="238" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">t1/2</text>
+                        <foreignObject x="72" y="225.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="t_{1}/2"></div></foreignObject>
 
                         <line x1="146" y1="160" x2="146" y2="222" stroke="#f472b6" stroke-width="1.1" stroke-dasharray="3,3"/>
                         <line x1="60" y1="160" x2="146" y2="160" stroke="#f472b6" stroke-width="1.1" stroke-dasharray="3,3"/>
@@ -106,15 +106,15 @@ window.EulerAcademy.registerAxis('phys-04', 'p04-ax2', `
 
                         <line x1="444" y1="196" x2="646" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrP4Dec)"/>
                         <line x1="454" y1="208" x2="454" y2="60" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrP4Dec)"/>
-                        <text x="646" y="212" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
-                        <text x="454" y="53" fill="#d8b4fe" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">ln(a0/a)</text>
+                        <foreignObject x="596" y="198.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="410.5" y="39.4" width="87.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.08px;font-weight:700;" data-svg-math="\\ln (a0/a)"></div></foreignObject>
 
                         <line x1="454" y1="196" x2="626" y2="78" stroke="#c084fc" stroke-width="2.6"/>
                         <line x1="510" y1="158" x2="590" y2="158" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3,3"/>
                         <line x1="590" y1="158" x2="590" y2="103" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="3,3"/>
-                        <text x="550" y="176" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">pente = lambda</text>
+                        <foreignObject x="487.5" y="163.1" width="125.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="\\text{pente} = \\lambda"></div></foreignObject>
 
-                        <text x="541" y="236" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">lambda = ln(2) / t1/2</text>
+                        <foreignObject x="451" y="222.4" width="180.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="\\lambda = \\ln (2) / t_{1}/2"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

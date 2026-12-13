@@ -42,34 +42,40 @@
     {
       id: 'fusion',
       btnText: 'اندماج D-T ($-17.6\\text{ MeV}$)',
-      eqFr: 'H-2 + H-3 -> He-4 + n',
+      eqTex: '{}_{1}^{2}\\text{H} + {}_{1}^{3}\\text{H} \\longrightarrow {}_{2}^{4}\\text{He} + {}_{0}^{1}n',
       elReact: 10.70,
       elProd: 28.30,
       scaleMax: 32,
-      nucleonsFr: '2 p + 3 n',
+      nucleonsTex: '2\\,p + 3\\,n',
       formulaHtml: '$\\Delta E = (2.22 + 8.48) - 28.30 = -17.60\\text{ MeV}$'
     },
     {
       id: 'fission',
       btnText: 'انشطار $ {}^{235}\\text{U}$ ($-179.2\\text{ MeV}$)',
-      eqFr: 'U-235 + n -> Sr-94 + Xe-139 + 3n',
+      eqTex: '{}_{92}^{235}\\text{U} + {}_{0}^{1}n \\longrightarrow {}_{38}^{94}\\text{Sr} + {}_{54}^{139}\\text{Xe} + 3\\,{}_{0}^{1}n',
       elReact: 1783.6,
       elProd: 1962.8,
       scaleMax: 2150,
-      nucleonsFr: '92 p + 144 n',
+      nucleonsTex: '92\\,p + 144\\,n',
       formulaHtml: '$\\Delta E = 1783.6 - 1962.8 = -179.2\\text{ MeV}$'
     },
     {
       id: 'alpha',
       btnText: 'تفتت $\\alpha$ ($ {}^{210}\\text{Po}$, $-5.40\\text{ MeV}$)',
-      eqFr: 'Po-210 -> Pb-206 + He-4',
+      eqTex: '{}_{84}^{210}\\text{Po} \\longrightarrow {}_{82}^{206}\\text{Pb} + {}_{2}^{4}\\text{He}',
       elReact: 1644.9,
       elProd: 1650.3,
       scaleMax: 1750,
-      nucleonsFr: '84 p + 126 n',
+      nucleonsTex: '84\\,p + 126\\,n',
       formulaHtml: '$\\Delta E = 1644.9 - (1622.0 + 28.3) = -5.40\\text{ MeV}$'
     }
   ];
+
+  function texSci(val, digits = 2) {
+    const s = val.toExponential(digits);
+    const [mant, exp] = s.split('e');
+    return `${mant}\\times 10^{${parseInt(exp, 10)}}`;
+  }
 
   function metricCard(labelHtml, valId, initVal, valueCls = 'text-cyan-300') {
     return `
@@ -235,7 +241,7 @@
         `;
         legend.innerHTML = `
           <span>منحنى أستون: كلما انخفض الموضع زاد $\\xi = \\frac{E_\\ell}{A}$ وازداد الاستقرار</span>
-          <span class="font-mono text-emerald-300" dir="ltr">Stabilite max : 40 <= A <= 190</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">Stabilité max : $40 \\le A \\le 190$</span>
         `;
         sliderLabel.innerHTML = 'عدد النويات $A$:';
         metricsGrid.innerHTML = [
@@ -263,8 +269,8 @@
           `).join('')}
         `;
         legend.innerHTML = `
-          <span>تفكيك المتفاعلات (+$\\sum E_\\ell(\\text{réact})$) ثم تركيب النواتج (-$\\sum E_\\ell(\\text{prod})$)</span>
-          <span class="font-mono text-emerald-300" dir="ltr">${rx.eqFr}</span>
+          <span>تفكيك المتفاعلات ($+\\sum E_\\ell(\\text{réact})$) ثم تركيب النواتج ($-\\sum E_\\ell(\\text{prod})$)</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$ ${rx.eqTex}$</span>
         `;
         sliderLabel.innerHTML = 'تقدم القراءة التفاعلية على مخطط الطاقة ($\%$):';
         metricsGrid.innerHTML = [
@@ -291,7 +297,7 @@
         `;
         legend.innerHTML = `
           <span>التجسيد المجهري للتفاعل وانحفاظ قانونَي صودي $(A, Z)$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">${state.rxKind === 'fission' ? 'U-235 + n -> Sr-94 + Xe-139 + 3n' : 'H-2 + H-3 -> He-4 + n'}</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$ ${state.rxKind === 'fission' ? '{}_{92}^{235}\\text{U} + {}_{0}^{1}n \\to {}_{38}^{94}\\text{Sr} + {}_{54}^{139}\\text{Xe} + 3\\,{}_{0}^{1}n' : '{}_{1}^{2}\\text{H} + {}_{1}^{3}\\text{H} \\to {}_{2}^{4}\\text{He} + {}_{0}^{1}n'}$</span>
         `;
         sliderLabel.innerHTML = 'الطور الزمني للتفاعل ($\%$):';
         metricsGrid.innerHTML = [
@@ -319,7 +325,7 @@
         `;
         legend.innerHTML = `
           <span>حساب الاستهلاك اليومي للوقود ($\\Delta t = 24\\text{ h}$) انطلاقاً من $P_{\\text{élec}}$ و $\\eta$</span>
-          <span class="font-mono text-purple-300" dir="ltr">m = (P_elec * dt * M) / (eta * N_A * E_lib)</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$m = \\frac{P_{\\text{élec}}\\,\\Delta t\\,M}{\\eta\\,N_A\\,E_{\\text{lib}}}$</span>
         `;
         sliderLabel.innerHTML = 'القدرة الكهربائية للمحطة $P_{\\text{élec}}$ ($\\text{MW}$):';
         metricsGrid.innerHTML = [
@@ -339,12 +345,7 @@
         `;
       }
 
-      api.renderMath(subBar);
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -357,8 +358,8 @@
         const xi = Math.abs(yNeg);
         const El = xi * A;
 
-        sliderVal.textContent = `A = ${A}`;
-        statusEq.textContent = `A = ${A}  |  xi = ${xi.toFixed(2)} MeV/nucl  |  -El/A = ${yNeg.toFixed(2)}`;
+        api.renderTex(sliderVal, `A = ${A}`);
+        api.renderTex(statusEq, `A = ${A} \\;\\mid\\; \\xi = ${xi.toFixed(2)}\\text{ MeV/nucl} \\;\\mid\\; -\\frac{E_\\ell}{A} = ${yNeg.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 68, originY: 44, scaleX: 2.35, scaleY: 32 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 250, xStep: 50, yMin: -10, yMax: 0.5, yStep: 2 });
@@ -377,26 +378,27 @@
 
         c.plotCurve(ctx, plane, (x) => astonNegXi(x), 2, 240, { color: '#cbd5e1', lineWidth: 2.8 });
         c.drawPoint(ctx, plane, 56, astonNegXi(56), { fill: '#34d399', radius: 4.5 });
-        c.drawLabel(ctx, 'Fe-56', plane.toPxX(56) - 14, plane.toPxY(-8.79) + 18, { color: '#6ee7b7', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'FUSION (A<40)', plane.toPxX(6), plane.toPxY(-2.4), { color: '#67e8f9', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 'FISSION (A>190)', plane.toPxX(182), plane.toPxY(-5.6), { color: '#fde68a', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, '-El/A (MeV/n)', 10, H - 16, { color: '#94a3b8', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '${}^{56}\\text{Fe}$', plane.toPxX(56), plane.toPxY(-8.79) + 18, { color: '#6ee7b7', font: 'bold 10px monospace', align: 'center' });
+        c.drawLabel(ctx, 'Fusion ($A \\lt 40$)', plane.toPxX(6), plane.toPxY(-2.4), { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, 'Fission ($A \\gt 190$)', plane.toPxX(182), plane.toPxY(-5.6), { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$-E_\\ell/A\\;(\\text{MeV/n})$', 10, H - 16, { color: '#94a3b8', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$A$', W - 18, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
         // Active Cursor
         const dotCol = A < 40 ? '#22d3ee' : A > 190 ? '#fbbf24' : '#34d399';
         c.drawProjections(ctx, plane, A, yNeg, { color: 'rgba(251,191,36,0.45)', dash: [3, 3] });
         c.drawPoint(ctx, plane, A, yNeg, { fill: dotCol, radius: 6.5 });
 
-        hostEl.querySelector('#p5Val_A').textContent = `${A}`;
-        hostEl.querySelector('#p5Val_xi').textContent = `${xi.toFixed(2)} MeV/n`;
-        hostEl.querySelector('#p5Val_El').textContent = `${El.toFixed(1)} MeV`;
+        api.renderTex(hostEl.querySelector('#p5Val_A'), `${A}`);
+        api.renderTex(hostEl.querySelector('#p5Val_xi'), `${xi.toFixed(2)}\\text{ MeV/n}`);
+        api.renderTex(hostEl.querySelector('#p5Val_El'), `${El.toFixed(1)}\\text{ MeV}`);
         hostEl.querySelector('#p5Val_zone').textContent = A < 40 ? 'خفيفة (اندماج)' : A > 190 ? 'ثقيلة (انشطار)' : 'نواة مستقرة';
       } else if (state.mode === 'diagram') {
         const rx = RX_PRESETS.find((x) => x.id === state.rxId) || RX_PRESETS[0];
         const dE = rx.elReact - rx.elProd;
         const stepPct = state.diagStep;
-        sliderVal.textContent = `${stepPct.toFixed(0)}%`;
-        statusEq.textContent = `${rx.eqFr}  |  Delta E = ${dE.toFixed(2)} MeV`;
+        api.renderTex(sliderVal, `${stepPct.toFixed(0)}\\%`);
+        api.renderTex(statusEq, `${rx.eqTex} \\;\\mid\\; \\Delta E = ${dE.toFixed(2)}\\text{ MeV}`);
 
         ctx.save();
         ctx.fillStyle = '#0f172a';
@@ -411,7 +413,7 @@
         ctx.moveTo(76, 350);
         ctx.lineTo(76, 40);
         ctx.stroke();
-        c.drawLabel(ctx, 'E', 58, 48, { color: '#cbd5e1', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, '$E$', 58, 48, { color: '#cbd5e1', font: 'bold 12px monospace' });
 
         // Levels calibrated inside y = 74 .. 320
         const topY = 74;
@@ -428,7 +430,7 @@
         ctx.lineTo(540, topY);
         ctx.stroke();
         ctx.setLineDash([]);
-        c.drawLabel(ctx, `Nucleons separes : ${rx.nucleonsFr}`, 210, topY - 12, { color: '#f8fafc', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, `Nucléons séparés : $ ${rx.nucleonsTex}$`, 330, topY - 12, { color: '#f8fafc', font: 'bold 11px monospace', align: 'center' });
 
         // Reactants bar
         ctx.strokeStyle = '#22d3ee';
@@ -437,7 +439,7 @@
         ctx.moveTo(120, yReact);
         ctx.lineTo(290, yReact);
         ctx.stroke();
-        c.drawLabel(ctx, `Reactifs (E1)`, 132, yReact + 20, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'Réactifs ($E_1$)', 205, yReact + 20, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
 
         // Products bar
         ctx.strokeStyle = '#34d399';
@@ -446,7 +448,7 @@
         ctx.moveTo(320, yProd);
         ctx.lineTo(520, yProd);
         ctx.stroke();
-        c.drawLabel(ctx, `Produits (E2)`, 355, yProd + 20, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'Produits ($E_2$)', 420, yProd + 20, { color: '#6ee7b7', font: 'bold 11px monospace', align: 'center' });
 
         // Progressive Up Arrow (0..50%)
         const pUp = Math.min(1, stepPct / 50);
@@ -457,7 +459,7 @@
         ctx.moveTo(205, yReact);
         ctx.lineTo(205, curUpY);
         ctx.stroke();
-        if (pUp > 0.2) c.drawLabel(ctx, `+${rx.elReact.toFixed(1)} MeV`, 214, (yReact + topY) / 2, { color: '#fde68a', font: 'bold 11px monospace' });
+        if (pUp > 0.2) c.drawLabel(ctx, `$+${rx.elReact.toFixed(1)}\\text{ MeV}$`, 214, (yReact + topY) / 2, { color: '#fde68a', font: 'bold 11px monospace' });
 
         // Progressive Down Arrow (50..100%)
         if (stepPct >= 50) {
@@ -469,7 +471,7 @@
           ctx.moveTo(380, topY);
           ctx.lineTo(380, curDnY);
           ctx.stroke();
-          if (pDn > 0.2) c.drawLabel(ctx, `-${rx.elProd.toFixed(1)} MeV`, 390, (topY + yProd) / 2, { color: '#6ee7b7', font: 'bold 11px monospace' });
+          if (pDn > 0.2) c.drawLabel(ctx, `$-${rx.elProd.toFixed(1)}\\text{ MeV}$`, 390, (topY + yProd) / 2, { color: '#6ee7b7', font: 'bold 11px monospace' });
 
           if (pDn > 0.85) {
             ctx.strokeStyle = '#f43f5e';
@@ -478,18 +480,18 @@
             ctx.moveTo(500, yReact);
             ctx.lineTo(500, yProd);
             ctx.stroke();
-            c.drawLabel(ctx, `Delta E = ${dE.toFixed(2)} MeV`, 508, (yReact + yProd) / 2 + 4, { color: '#fda4af', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, `$\\Delta E = ${dE.toFixed(2)}\\text{ MeV}$`, 508, (yReact + yProd) / 2 + 4, { color: '#fda4af', font: 'bold 11px monospace' });
           }
         }
         ctx.restore();
 
-        hostEl.querySelector('#p5Val_dE1').textContent = `+${rx.elReact.toFixed(2)} MeV`;
-        hostEl.querySelector('#p5Val_dE2').textContent = `-${rx.elProd.toFixed(2)} MeV`;
-        hostEl.querySelector('#p5Val_dEnet').textContent = `${dE.toFixed(2)} MeV`;
-        hostEl.querySelector('#p5Val_Elib').textContent = `${Math.abs(dE).toFixed(2)} MeV`;
+        api.renderTex(hostEl.querySelector('#p5Val_dE1'), `+${rx.elReact.toFixed(2)}\\text{ MeV}`);
+        api.renderTex(hostEl.querySelector('#p5Val_dE2'), `-${rx.elProd.toFixed(2)}\\text{ MeV}`);
+        api.renderTex(hostEl.querySelector('#p5Val_dEnet'), `${dE.toFixed(2)}\\text{ MeV}`);
+        api.renderTex(hostEl.querySelector('#p5Val_Elib'), `${Math.abs(dE).toFixed(2)}\\text{ MeV}`);
       } else if (state.mode === 'fission-fusion') {
         const p = state.rxProg / 100; // 0..1
-        sliderVal.textContent = `${state.rxProg.toFixed(0)}%`;
+        api.renderTex(sliderVal, `${state.rxProg.toFixed(0)}\\%`);
 
         ctx.save();
         ctx.fillStyle = '#0f172a';
@@ -498,7 +500,7 @@
         ctx.strokeRect(24, 24, 632, 342);
 
         if (state.rxKind === 'fission') {
-          statusEq.textContent = 'U-235 + n -> Sr-94 + Xe-139 + 3n (+179.2 MeV)';
+          api.renderTex(statusEq, '{}_{92}^{235}\\text{U} + {}_{0}^{1}n \\to {}_{38}^{94}\\text{Sr} + {}_{54}^{139}\\text{Xe} + 3\\,{}_{0}^{1}n \\;(+179.2\\text{ MeV})');
           const cx = 340;
           const cy = 195;
           if (p < 0.42) {
@@ -506,11 +508,11 @@
             // U-235 center + incoming neutron
             ctx.fillStyle = '#fbbf24';
             ctx.beginPath(); ctx.arc(cx, cy, 34, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'U-235', cx - 22, cy + 5, { color: '#020617', font: 'bold 12px monospace' });
+            c.drawLabel(ctx, '${}^{235}\\text{U}$', cx, cy + 4, { color: '#020617', font: 'bold 12px monospace', align: 'center' });
             const nx = 90 + k * (cx - 128);
             ctx.fillStyle = '#22d3ee';
             ctx.beginPath(); ctx.arc(nx, cy, 9, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'n (lent)', nx - 20, cy - 16, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+            c.drawLabel(ctx, '$n$ (lent)', nx, cy - 16, { color: '#67e8f9', font: 'bold 10.5px monospace', align: 'center' });
           } else {
             const k = (p - 0.42) / 0.58;
             // Energy flash ring
@@ -521,11 +523,11 @@
             // Sr-94 & Xe-139 moving apart
             ctx.fillStyle = '#34d399';
             ctx.beginPath(); ctx.arc(cx - k * 120, cy - k * 55, 22, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'Sr-94', cx - k * 120 - 18, cy - k * 55 + 4, { color: '#020617', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, '${}^{94}\\text{Sr}$', cx - k * 120, cy - k * 55 + 4, { color: '#020617', font: 'bold 11px monospace', align: 'center' });
 
             ctx.fillStyle = '#a855f7';
             ctx.beginPath(); ctx.arc(cx - k * 110, cy + k * 65, 26, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'Xe-139', cx - k * 110 - 22, cy + k * 65 + 4, { color: '#ffffff', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, '${}^{139}\\text{Xe}$', cx - k * 110, cy + k * 65 + 4, { color: '#ffffff', font: 'bold 11px monospace', align: 'center' });
 
             // 3 Emitted neutrons heading right
             [-55, 0, 55].forEach((dy) => {
@@ -533,27 +535,27 @@
               const ey = cy + k * dy;
               ctx.fillStyle = '#22d3ee';
               ctx.beginPath(); ctx.arc(ex, ey, 8, 0, Math.PI * 2); ctx.fill();
-              c.drawLabel(ctx, 'n', ex + 10, ey + 4, { color: '#67e8f9', font: 'bold 10px monospace' });
+              c.drawLabel(ctx, '$n$', ex + 10, ey + 4, { color: '#67e8f9', font: 'bold 10px monospace' });
             });
-            c.drawLabel(ctx, '+179.2 MeV liberes !', 420, 62, { color: '#fda4af', font: 'bold 13px monospace' });
+            c.drawLabel(ctx, '$+179.2\\text{ MeV}$ libérés !', 420, 62, { color: '#fda4af', font: 'bold 13px monospace' });
           }
-          hostEl.querySelector('#p5Val_sumA').textContent = '235 + 1 = 236';
-          hostEl.querySelector('#p5Val_sumZ').textContent = '92 = 38 + 54';
-          hostEl.querySelector('#p5Val_1rx').textContent = '179.2 MeV';
-          hostEl.querySelector('#p5Val_1kg').textContent = '7.35e13 J/kg';
+          api.renderTex(hostEl.querySelector('#p5Val_sumA'), '235 + 1 = 236');
+          api.renderTex(hostEl.querySelector('#p5Val_sumZ'), '92 = 38 + 54');
+          api.renderTex(hostEl.querySelector('#p5Val_1rx'), '179.2\\text{ MeV}');
+          api.renderTex(hostEl.querySelector('#p5Val_1kg'), '7.35\\times 10^{13}\\text{ J/kg}');
         } else {
-          statusEq.textContent = 'H-2 + H-3 -> He-4 + n (+17.60 MeV)';
+          api.renderTex(statusEq, '{}_{1}^{2}\\text{H} + {}_{1}^{3}\\text{H} \\to {}_{2}^{4}\\text{He} + {}_{0}^{1}n \\;(+17.60\\text{ MeV})');
           const cx = 340;
           const cy = 195;
           if (p < 0.45) {
             const k = p / 0.45;
             ctx.fillStyle = '#22d3ee';
             ctx.beginPath(); ctx.arc(130 + k * 185, cy - 14 + k * 14, 16, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'H-2', 118 + k * 185, cy - 34, { color: '#67e8f9', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, '${}^{2}\\text{H}$', 130 + k * 185, cy - 34, { color: '#67e8f9', font: 'bold 11px monospace', align: 'center' });
 
             ctx.fillStyle = '#fbbf24';
             ctx.beginPath(); ctx.arc(550 - k * 185, cy + 14 - k * 14, 18, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'H-3', 536 - k * 185, cy + 44, { color: '#fde68a', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, '${}^{3}\\text{H}$', 550 - k * 185, cy + 44, { color: '#fde68a', font: 'bold 11px monospace', align: 'center' });
           } else {
             const k = (p - 0.45) / 0.55;
             ctx.strokeStyle = `rgba(34,211,238,${Math.max(0.1, 1 - k)})`;
@@ -562,17 +564,17 @@
 
             ctx.fillStyle = '#34d399';
             ctx.beginPath(); ctx.arc(cx - k * 80, cy, 24, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'He-4', cx - k * 80 - 15, cy + 4, { color: '#020617', font: 'bold 11px monospace' });
+            c.drawLabel(ctx, '${}^{4}\\text{He}$', cx - k * 80, cy + 4, { color: '#020617', font: 'bold 11px monospace', align: 'center' });
 
             ctx.fillStyle = '#f43f5e';
             ctx.beginPath(); ctx.arc(cx + k * 195, cy - k * 45, 9, 0, Math.PI * 2); ctx.fill();
-            c.drawLabel(ctx, 'n (rapide)', cx + k * 195 + 12, cy - k * 45 + 4, { color: '#fda4af', font: 'bold 10.5px monospace' });
-            c.drawLabel(ctx, '+17.60 MeV liberes !', 420, 62, { color: '#6ee7b7', font: 'bold 13px monospace' });
+            c.drawLabel(ctx, '$n$ (rapide)', cx + k * 195 + 12, cy - k * 45 + 4, { color: '#fda4af', font: 'bold 10.5px monospace' });
+            c.drawLabel(ctx, '$+17.60\\text{ MeV}$ libérés !', 420, 62, { color: '#6ee7b7', font: 'bold 13px monospace' });
           }
-          hostEl.querySelector('#p5Val_sumA').textContent = '2 + 3 = 5';
-          hostEl.querySelector('#p5Val_sumZ').textContent = '1 + 1 = 2';
-          hostEl.querySelector('#p5Val_1rx').textContent = '17.60 MeV';
-          hostEl.querySelector('#p5Val_1kg').textContent = '3.39e14 J/kg';
+          api.renderTex(hostEl.querySelector('#p5Val_sumA'), '2 + 3 = 5');
+          api.renderTex(hostEl.querySelector('#p5Val_sumZ'), '1 + 1 = 2');
+          api.renderTex(hostEl.querySelector('#p5Val_1rx'), '17.60\\text{ MeV}');
+          api.renderTex(hostEl.querySelector('#p5Val_1kg'), '3.39\\times 10^{14}\\text{ J/kg}');
         }
         ctx.restore();
       } else {
@@ -587,8 +589,8 @@
         const m_g = (N_day / 6.02e23) * M_mol;
         const m_kg = m_g / 1000;
 
-        sliderVal.textContent = `P_elec = ${state.powerMW.toFixed(0)} MW`;
-        statusEq.textContent = `eta = ${(state.eta * 100).toFixed(0)}%  |  m(24h) = ${m_kg.toFixed(2)} kg (${isU ? 'U-235' : 'D+T'})`;
+        api.renderTex(sliderVal, `P_{\\text{élec}} = ${state.powerMW.toFixed(0)}\\text{ MW}`);
+        api.renderTex(statusEq, `\\eta = ${(state.eta * 100).toFixed(0)}\\% \\;\\mid\\; m(24\\text{h}) = ${m_kg.toFixed(2)}\\text{ kg}\\; (${isU ? '{}^{235}\\text{U}' : '\\text{D}+\\text{T}'})`);
 
         ctx.save();
         ctx.fillStyle = '#0f172a';
@@ -598,9 +600,9 @@
 
         // Energy Flow Diagram (Reactor -> Turbine -> Grid)
         const boxes = [
-          { x: 48, t: isU ? 'Reacteur Fission' : 'Reacteur Fusion', v: `E_tot = ${E_tot.toExponential(2)} J`, col: '#34d399' },
-          { x: 256, t: `Rendement eta = ${(state.eta * 100).toFixed(0)}%`, v: `Pertes th. = ${(E_tot - E_el).toExponential(2)} J`, col: '#fbbf24' },
-          { x: 464, t: 'Reseau Electrique', v: `E_elec = ${E_el.toExponential(2)} J`, col: '#22d3ee' }
+          { x: 48, t: isU ? 'Réacteur Fission' : 'Réacteur Fusion', v: `$E_{\\text{tot}} = ${texSci(E_tot)}\\text{ J}$`, col: '#34d399' },
+          { x: 256, t: `Rendement $\\eta = ${(state.eta * 100).toFixed(0)}\\%$`, v: `Pertes th. $= ${texSci(E_tot - E_el)}\\text{ J}$`, col: '#fbbf24' },
+          { x: 464, t: 'Réseau Électrique', v: `$E_{\\text{élec}} = ${texSci(E_el)}\\text{ J}$`, col: '#22d3ee' }
         ];
         boxes.forEach((bx) => {
           ctx.fillStyle = 'rgba(2,6,23,0.85)';
@@ -613,21 +615,21 @@
         });
 
         // Mass Comparison Gauge (1 day operation)
-        c.drawLabel(ctx, `Masse de combustible consommee en 24h (${isU ? 'U-235' : 'D + T'}) :`, 54, 198, { color: '#e9d5ff', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `Masse de combustible consommée en $24\\text{ h}$ ($ ${isU ? '{}^{235}\\text{U}' : '\\text{D}+\\text{T}'}$) :`, 54, 198, { color: '#e9d5ff', font: 'bold 12px monospace' });
         const barW = Math.min(540, Math.max(20, (m_kg / 6.0) * 540));
         ctx.fillStyle = isU ? '#a855f7' : '#22d3ee';
         ctx.fillRect(54, 222, barW, 38);
-        c.drawLabel(ctx, `${m_kg.toFixed(3)} kg / jour`, 64, 246, { color: '#ffffff', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `$ ${m_kg.toFixed(3)}\\text{ kg/jour}$`, 64, 246, { color: '#ffffff', font: 'bold 12px monospace' });
 
         // Equivalent coal bar readout
         const coalTons = E_tot / 3.0e10; // ~3e7 J/kg -> 3e10 J/ton
-        c.drawLabel(ctx, `Equivalent charbon fossile : ~ ${coalTons.toFixed(0)} tonnes / jour !`, 54, 304, { color: '#fda4af', font: 'bold 12px monospace' });
+        c.drawLabel(ctx, `Équivalent charbon fossile : $\\approx ${coalTons.toFixed(0)}$ tonnes / jour !`, 54, 304, { color: '#fda4af', font: 'bold 12px monospace' });
         ctx.restore();
 
-        hostEl.querySelector('#p5Val_Eel').textContent = `${E_el.toExponential(2)} J`;
-        hostEl.querySelector('#p5Val_Etot').textContent = `${E_tot.toExponential(2)} J`;
-        hostEl.querySelector('#p5Val_Nday').textContent = `${N_day.toExponential(2)}`;
-        hostEl.querySelector('#p5Val_mass').textContent = `${m_kg.toFixed(2)} kg`;
+        api.renderTex(hostEl.querySelector('#p5Val_Eel'), `${texSci(E_el)}\\text{ J}`);
+        api.renderTex(hostEl.querySelector('#p5Val_Etot'), `${texSci(E_tot)}\\text{ J}`);
+        api.renderTex(hostEl.querySelector('#p5Val_Nday'), texSci(N_day));
+        api.renderTex(hostEl.querySelector('#p5Val_mass'), `${m_kg.toFixed(2)}\\text{ kg}`);
       }
     }
 

@@ -34,7 +34,7 @@ window.EulerAcademy.registerAxis('chem-03', 'c03-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardBronstedPh">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔬 تبادل البروتون $\\text{H}^+$ بين مزدوجتين والسلم اللوغاريتمي للـ $pH$ وتركيز $[\\text{H}_3\\text{O}^+]$</span>
-                      <span class="text-[11px] font-mono text-emerald-400">[H3O+] = 10^-pH (mol/L)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$[\\mathrm{H_3O^+}] = 10^-\\mathrm{pH} (mol/L)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 230" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,43 +53,43 @@ window.EulerAcademy.registerAxis('chem-03', 'c03-ax1', `
 
                         <!-- Left Panel: Bronsted Transfer -->
                         <rect x="14" y="14" width="318" height="202" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="173" y="34" fill="#67e8f9" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">Transfert de proton H+</text>
+                        <foreignObject x="72" y="19" width="202.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.04px;font-weight:700;" data-svg-math="\\text{Transfert de proton} \\mathrm{H^+}"></div></foreignObject>
 
                         <rect x="28" y="48" width="116" height="34" rx="8" fill="rgba(244,63,94,0.16)" stroke="#fb7185" stroke-width="1.5"/>
-                        <text x="86" y="69" fill="#fecdd3" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Acide 1 (HA)</text>
+                        <foreignObject x="26" y="54.7" width="120.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fecdd3;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Acide} 1 (HA)"></div></foreignObject>
 
                         <rect x="200" y="48" width="116" height="34" rx="8" fill="rgba(56,189,248,0.16)" stroke="#38bdf8" stroke-width="1.5"/>
-                        <text x="258" y="69" fill="#bae6fd" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Base 2 (B)</text>
+                        <foreignObject x="205.5" y="54.7" width="105.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#bae6fd;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Base} 2 (B)"></div></foreignObject>
 
                         <!-- Proton curved arc -->
                         <path d="M 110 84 Q 173 116 234 84" fill="none" stroke="#34d399" stroke-width="2" marker-end="url(#arrBrH)"/>
-                        <text x="173" y="114" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">don de H+</text>
+                        <foreignObject x="126" y="100.4" width="94.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="don \\text{de} \\mathrm{H^+}"></div></foreignObject>
 
-                        <text x="173" y="142" fill="#cbd5e1" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">&lt;===&gt;</text>
+                        <foreignObject x="133" y="126.4" width="80.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:11.52px;font-weight:700;" data-svg-math="\\le \\implies"></div></foreignObject>
 
                         <rect x="28" y="156" width="116" height="34" rx="8" fill="rgba(56,189,248,0.12)" stroke="#0ea5e9" stroke-width="1.4"/>
-                        <text x="86" y="177" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Base 1 (A-)</text>
+                        <foreignObject x="30" y="162.7" width="112.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#7dd3fc;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Base} 1 (A-)"></div></foreignObject>
 
                         <rect x="200" y="156" width="116" height="34" rx="8" fill="rgba(244,63,94,0.12)" stroke="#f43f5e" stroke-width="1.4"/>
-                        <text x="258" y="177" fill="#fda4af" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Acide 2 (BH+)</text>
+                        <foreignObject x="194.5" y="162.7" width="127.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Acide} 2 (BH+)"></div></foreignObject>
 
                         <!-- Right Panel: pH Scale -->
                         <rect x="348" y="14" width="318" height="202" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="507" y="34" fill="#fde68a" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">Echelle pH = -log[H3O+]</text>
+                        <foreignObject x="402" y="19" width="210.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:11.04px;font-weight:700;" data-svg-math="\\text{Echelle} \\mathrm{pH} = -\\log [\\mathrm{H_3O^+}]"></div></foreignObject>
 
-                        <text x="380" y="70" fill="#fca5a5" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">pH=0</text>
-                        <text x="507" y="70" fill="#86efac" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">pH=7</text>
-                        <text x="634" y="70" fill="#a5b4fc" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">pH=14</text>
+                        <foreignObject x="340" y="56.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fca5a5;font-size:10.08px;font-weight:700;" data-svg-math="\\mathrm{pH}=0"></div></foreignObject>
+                        <foreignObject x="467" y="56.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#86efac;font-size:10.08px;font-weight:700;" data-svg-math="\\mathrm{pH}=7"></div></foreignObject>
+                        <foreignObject x="594" y="56.4" width="80.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a5b4fc;font-size:10.08px;font-weight:700;" data-svg-math="\\mathrm{pH}=14"></div></foreignObject>
 
                         <rect x="370" y="80" width="274" height="28" rx="6" fill="url(#phScaleGrad)" stroke="#cbd5e1" stroke-width="1"/>
                         <line x1="507" y1="75" x2="507" y2="114" stroke="#ffffff" stroke-width="1.8"/>
 
-                        <text x="382" y="132" fill="#fecaca" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">10^0</text>
-                        <text x="507" y="132" fill="#bbf7d0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">10^-7</text>
-                        <text x="632" y="132" fill="#c7d2fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">10^-14</text>
+                        <foreignObject x="342" y="119.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fecaca;font-size:9.6px;font-weight:700;" data-svg-math="10^{0}"></div></foreignObject>
+                        <foreignObject x="467" y="119.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#bbf7d0;font-size:9.6px;font-weight:700;" data-svg-math="10^{-7}"></div></foreignObject>
+                        <foreignObject x="592" y="119.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c7d2fe;font-size:9.6px;font-weight:700;" data-svg-math="10^{-14}"></div></foreignObject>
 
-                        <text x="507" y="164" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">[H3O+] en mol/L diminue x10 par unite</text>
-                        <text x="507" y="192" fill="#34d399" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Neutre (25 C) : [H3O+] = [HO-]</text>
+                        <foreignObject x="366" y="151.1" width="282.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.6px;" data-svg-math="[\\mathrm{H_3O^+}] \\text{en} mol/L \\text{diminue} x_{10} \\text{par unite}"></div></foreignObject>
+                        <foreignObject x="385" y="178.4" width="244.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Neutre} (25 C) : [\\mathrm{H_3O^+}] = [\\mathrm{HO^-}]"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

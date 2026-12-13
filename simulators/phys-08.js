@@ -225,7 +225,7 @@
         `;
         legend.innerHTML = `
           <span>التوتر $u_C(t)$ عند تفريغ مكثف ($E = 12\\text{ V}$) مقابل المرجع المثالي (خط متقطع عند الخمود الضعيف)</span>
-          <span class="font-mono text-cyan-300" dir="ltr">Rc = 2 sqrt(L/C)</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$R_c = 2\\sqrt{\\frac{L}{C}}$</span>
         `;
         sliderLabel.innerHTML = 'المقاومة الكلية $R_T = R + r$ ($\\Omega$):';
         metricsGrid.innerHTML = [
@@ -254,7 +254,7 @@
         `;
         legend.innerHTML = `
           <span>التربيع الطوري بين $u_C(t)$ (سماوي) و$i(t)$ (أحمر متقطع): عندما يبلغ $u_C$ ذروته ينعدم $i(t)$!</span>
-          <span class="font-mono text-amber-300" dir="ltr">T0 = 4pi ms = 12.57 ms</span>
+          <span class="text-amber-300 font-semibold" dir="ltr">$T_0 = 4\\pi\\text{ ms} = 12.57\\text{ ms}$</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t$ ($\\text{ms}$):';
         metricsGrid.innerHTML = [
@@ -282,7 +282,7 @@
         `;
         legend.innerHTML = `
           <span>الكهربائية $E_e$ (سماوي)، المغنطيسية $E_m$ (أخضر)، والكلية $E_T = E_e + E_m$ (ذهبي)</span>
-          <span class="font-mono text-emerald-300" dir="ltr">ET0 = 1.800 mJ | TE = T0/2 = 6.28 ms</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">$E_{T0} = 1.800\\text{ mJ} \\;\\mid\\; T_E = \\frac{T_0}{2} = 6.28\\text{ ms}$</span>
         `;
         sliderLabel.innerHTML = 'اللحظة الزمنية $t$ ($\\text{ms}$):';
         metricsGrid.innerHTML = [
@@ -310,7 +310,7 @@
         `;
         legend.innerHTML = `
           <span>إضافة مولد $u_G = k\\cdot i$ يعوّض مفعول جول عندما $k = R + r$ ($T_0 = 6.28\\text{ ms}$)</span>
-          <span class="font-mono text-purple-300" dir="ltr">L = 0.10 H | C = 10 uF | E = 8.0 V</span>
+          <span class="text-purple-300 font-semibold" dir="ltr">$L = 0.10\\text{ H} \\;\\mid\\; C = 10\\;\\mu\\text{F} \\;\\mid\\; E = 8.0\\text{ V}$</span>
         `;
         sliderLabel.innerHTML = 'معامل الصيانة $k$ ($\\Omega$):';
         metricsGrid.innerHTML = [
@@ -329,7 +329,7 @@
           $u_C + u_L + u_R = u_G \\implies \\frac{d^2 u_C}{dt^2} + \\frac{R+r-k}{L}\\frac{du_C}{dt} + \\frac{1}{LC}u_C = 0$.
         `;
       }
-      renderDynamicMath();
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -351,8 +351,8 @@
         const crit = Math.abs(Rt - Rc) <= 0.6;
         const T_ms = under ? (2 * Math.PI / Math.sqrt(w0 * w0 - lam * lam)) * 1000 : null;
 
-        statusEq.textContent = `Rc = ${Rc.toFixed(1)} Ohm | T0 = ${T0_ms.toFixed(2)} ms | RT = ${Rt.toFixed(0)} Ohm`;
-        sliderVal.textContent = `R_T = ${Rt.toFixed(0)} Ohm (${under ? (Rt === 0 ? 'دوري مثالي' : 'شبه دوري') : crit ? 'حرج' : 'لادوري'})`;
+        api.renderTex(statusEq, `R_c = ${Rc.toFixed(1)}\\;\\Omega \\;\\mid\\; T_0 = ${T0_ms.toFixed(2)}\\text{ ms} \\;\\mid\\; R_T = ${Rt.toFixed(0)}\\;\\Omega`);
+        api.setMathHtml(sliderVal, `$R_T = ${Rt.toFixed(0)}\\;\\Omega$ (${under ? (Rt === 0 ? 'دوري مثالي' : 'شبه دوري') : crit ? 'حرج' : 'لادوري'})`);
 
         const plane = c.createPlane(W, H, { originX: 54, originY: 196, scaleX: 13.0, scaleY: 11.5 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 46, xStep: 5, yMin: -14, yMax: 14, yStep: 4 });
@@ -371,17 +371,19 @@
           const p1 = solveRLC(T_ms / 1000, E, L, Cval, Rt).u;
           c.drawProjections(ctx, plane, T_ms, p1, { color: 'rgba(34,211,238,0.45)', dash: [3, 3] });
           c.drawPoint(ctx, plane, T_ms, p1, { fill: '#22d3ee', radius: 5 });
-          c.drawLabel(ctx, `T=${T_ms.toFixed(1)}ms`, plane.toPxX(T_ms) - 18, plane.toPxY(p1) - 12, { color: '#67e8f9', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$T = ${T_ms.toFixed(1)}\\text{ ms}$`, plane.toPxX(T_ms), plane.toPxY(p1) - 12, { color: '#67e8f9', font: 'bold 10px monospace', align: 'center' });
         }
 
-        c.drawLabel(ctx, 'uC (V)', 8, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (ms)', W - 54, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, '+12V', 14, plane.toPxY(12) + 4, { color: '#cbd5e1', font: 'bold 9.5px monospace' });
+        c.drawLabel(ctx, '$u_C\\;(\\text{V})$', 8, 22, { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\text{ms})$', W - 18, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
+        c.drawLabel(ctx, '$+12\\text{ V}$', 14, plane.toPxY(12) + 4, { color: '#cbd5e1', font: 'bold 9.5px monospace' });
 
-        hostEl.querySelector('#p8Val_reg').textContent = Rt === 0 ? 'دوري (LC)' : under ? 'شبه دوري' : crit ? 'حرج (Rc)' : 'لا دوري';
-        hostEl.querySelector('#p8Val_rc').textContent = `${Rc.toFixed(1)} Ohm`;
-        hostEl.querySelector('#p8Val_t0').textContent = `${T0_ms.toFixed(2)} ms`;
-        hostEl.querySelector('#p8Val_t').textContent = T_ms ? `${T_ms.toFixed(2)} ms` : 'غير متذبذب';
+        api.setMathHtml(hostEl.querySelector('#p8Val_reg'), Rt === 0 ? 'دوري ($LC$)' : under ? 'شبه دوري' : crit ? 'حرج ($R_c$)' : 'لا دوري');
+        api.renderTex(hostEl.querySelector('#p8Val_rc'), `${Rc.toFixed(1)}\\;\\Omega`);
+        api.renderTex(hostEl.querySelector('#p8Val_t0'), `${T0_ms.toFixed(2)}\\text{ ms}`);
+        const elT = hostEl.querySelector('#p8Val_t');
+        if (T_ms) api.renderTex(elT, `${T_ms.toFixed(2)}\\text{ ms}`);
+        else elT.textContent = 'غير متذبذب';
       } else if (state.mode === 'ideal-lc') {
         const L = 0.16;
         const Cval = 25e-6;
@@ -398,8 +400,8 @@
         const uNow = uFn(tNow);
         const iNow = iFn_mA(tNow);
 
-        statusEq.textContent = `uC = ${uNow.toFixed(2)} V | i = ${iNow.toFixed(1)} mA`;
-        sliderVal.textContent = `t = ${tNow.toFixed(2)} ms  (t/T0 = ${(tNow / T0_ms).toFixed(2)})`;
+        api.renderTex(statusEq, `u_C = ${uNow.toFixed(2)}\\text{ V} \\;\\mid\\; i = ${iNow.toFixed(1)}\\text{ mA}`);
+        api.renderTex(sliderVal, `t = ${tNow.toFixed(2)}\\text{ ms} \\;(t/T_0 = ${(tNow / T0_ms).toFixed(2)})`);
 
         const plane = c.createPlane(W, H, { originX: 56, originY: 196, scaleX: 22.0, scaleY: 11.5 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 27, xStep: 3, yMin: -14, yMax: 14, yStep: 4 });
@@ -415,20 +417,20 @@
 
         // Mark T0 and T0*2
         c.drawLine(ctx, plane, T0_ms, -13, T0_ms, 13, { color: 'rgba(251,191,36,0.4)', dash: [3, 3] });
-        c.drawLabel(ctx, 'T0=12.6ms', plane.toPxX(T0_ms) + 5, 34, { color: '#fde68a', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$T_0 = 12.6\\text{ ms}$', plane.toPxX(T0_ms) + 5, 34, { color: '#fde68a', font: 'bold 10px monospace' });
 
         // Moving markers at tNow
         c.drawLine(ctx, plane, tNow, -13, tNow, 13, { color: 'rgba(148,163,184,0.4)', dash: [2, 2] });
         c.drawPoint(ctx, plane, tNow, uNow, { fill: '#22d3ee', radius: 6 });
         if (state.showLC_i) c.drawPoint(ctx, plane, tNow, iNow / iScaleDiv, { fill: '#f43f5e', radius: 5.5 });
 
-        c.drawLabel(ctx, 'uC (V) & i (scaled)', 8, 22, { color: '#67e8f9', font: 'bold 10px monospace' });
-        c.drawLabel(ctx, 't (ms)', W - 54, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$u_C\\;(\\text{V})$ & $i$ (scaled)', 8, 22, { color: '#67e8f9', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\text{ms})$', W - 18, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#p8Val_lcu').textContent = `${uNow >= 0 ? '+' : ''}${uNow.toFixed(2)} V`;
-        hostEl.querySelector('#p8Val_lci').textContent = `${iNow >= 0 ? '+' : ''}${iNow.toFixed(1)} mA`;
-        hostEl.querySelector('#p8Val_lcamp').textContent = `${Um.toFixed(1)}V / ${Im_mA.toFixed(0)}mA`;
-        hostEl.querySelector('#p8Val_phi0').textContent = `${phi0.toFixed(3)} rad`;
+        api.renderTex(hostEl.querySelector('#p8Val_lcu'), `${uNow >= 0 ? '+' : ''}${uNow.toFixed(2)}\\text{ V}`);
+        api.renderTex(hostEl.querySelector('#p8Val_lci'), `${iNow >= 0 ? '+' : ''}${iNow.toFixed(1)}\\text{ mA}`);
+        api.renderTex(hostEl.querySelector('#p8Val_lcamp'), `${Um.toFixed(1)}\\text{ V} \\;/\\; ${Im_mA.toFixed(0)}\\text{ mA}`);
+        api.renderTex(hostEl.querySelector('#p8Val_phi0'), `${phi0.toFixed(3)}\\text{ rad}`);
       } else if (state.mode === 'energy-rlc') {
         const L = 0.16;
         const Cval = 25e-6;
@@ -447,8 +449,8 @@
         const cur = evalE(tNow);
         const EJ = Math.max(0, ET0 - cur.ET);
 
-        statusEq.textContent = `ET = ${cur.ET.toFixed(3)} mJ | EJ = ${EJ.toFixed(3)} mJ`;
-        sliderVal.textContent = `t = ${tNow.toFixed(2)} ms  (Ee = ${cur.Ee.toFixed(2)} mJ, Em = ${cur.Em.toFixed(2)} mJ)`;
+        api.renderTex(statusEq, `E_T = ${cur.ET.toFixed(3)}\\text{ mJ} \\;\\mid\\; E_J = ${EJ.toFixed(3)}\\text{ mJ}`);
+        api.renderTex(sliderVal, `t = ${tNow.toFixed(2)}\\text{ ms} \\;(E_e = ${cur.Ee.toFixed(2)}\\text{ mJ},\\; E_m = ${cur.Em.toFixed(2)}\\text{ mJ})`);
 
         const plane = c.createPlane(W, H, { originX: 56, originY: 332, scaleX: 19.2, scaleY: 140.0 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 31, xStep: 5, yMin: 0, yMax: 2.1, yStep: 0.3 });
@@ -462,7 +464,7 @@
         if (state.enKind === 'lc') {
           const TE = 2 * Math.PI;
           c.drawLine(ctx, plane, TE, 0, TE, 1.9, { color: 'rgba(168,85,247,0.45)', dash: [3, 3] });
-          c.drawLabel(ctx, 'TE = T0/2 = 6.28ms', plane.toPxX(TE) + 4, plane.toPxY(1.92), { color: '#d8b4fe', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, '$T_E = \\frac{T_0}{2} = 6.28\\text{ ms}$', plane.toPxX(TE) + 4, plane.toPxY(1.92), { color: '#d8b4fe', font: 'bold 10px monospace' });
         }
 
         c.drawLine(ctx, plane, tNow, 0, tNow, cur.ET, { color: 'rgba(251,191,36,0.45)', dash: [2, 2] });
@@ -470,13 +472,13 @@
         c.drawPoint(ctx, plane, tNow, cur.Em, { fill: '#34d399', radius: 4.5 });
         c.drawPoint(ctx, plane, tNow, cur.ET, { fill: '#fbbf24', radius: 6 });
 
-        c.drawLabel(ctx, 'Energie (mJ)', 8, 22, { color: '#fde68a', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (ms)', W - 54, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, 'Énergie ($\\text{mJ}$)', 8, 22, { color: '#fde68a', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\text{ms})$', W - 18, plane.originY + 22, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#p8Val_ee').textContent = `${cur.Ee.toFixed(3)} mJ`;
-        hostEl.querySelector('#p8Val_em').textContent = `${cur.Em.toFixed(3)} mJ`;
-        hostEl.querySelector('#p8Val_et').textContent = `${cur.ET.toFixed(3)} mJ`;
-        hostEl.querySelector('#p8Val_ej').textContent = `${EJ.toFixed(3)} mJ`;
+        api.renderTex(hostEl.querySelector('#p8Val_ee'), `${cur.Ee.toFixed(3)}\\text{ mJ}`);
+        api.renderTex(hostEl.querySelector('#p8Val_em'), `${cur.Em.toFixed(3)}\\text{ mJ}`);
+        api.renderTex(hostEl.querySelector('#p8Val_et'), `${cur.ET.toFixed(3)}\\text{ mJ}`);
+        api.renderTex(hostEl.querySelector('#p8Val_ej'), `${EJ.toFixed(3)}\\text{ mJ}`);
       } else {
         const L = 0.10;
         const Cval = 10e-6;
@@ -497,8 +499,8 @@
         };
 
         const exactMaint = Math.abs(Reff) <= 1.0;
-        statusEq.textContent = `R+r = 50.0 Ohm | k = ${k.toFixed(0)} Ohm => ${Reff > 1 ? 'خمود' : exactMaint ? 'صيانة جيبية التردد f0' : 'تضخم وإشباع'}`;
-        sliderVal.textContent = `k = ${k.toFixed(0)} Ohm (R+r-k = ${Reff >= 0 ? '+' : ''}${Reff.toFixed(0)} Ohm)`;
+        api.setMathHtml(statusEq, `$R+r = 50.0\\;\\Omega \\;\\mid\\; k = ${k.toFixed(0)}\\;\\Omega \\implies$ ${Reff > 1 ? 'خمود' : exactMaint ? 'صيانة جيبية التردد $f_0$' : 'تضخم وإشباع'}`);
+        api.renderTex(sliderVal, `k = ${k.toFixed(0)}\\;\\Omega \\;(R+r-k = ${Reff >= 0 ? '+' : ''}${Reff.toFixed(0)}\\;\\Omega)`);
 
         const plane = c.createPlane(W, H, { originX: 54, originY: 196, scaleX: 29.0, scaleY: 10.2 });
         c.drawGrid(ctx, plane, { xMin: 0, xMax: 21, xStep: 2, yMin: -16, yMax: 16, yStep: 4 });
@@ -507,7 +509,7 @@
         if (k > Rt + 1) {
           c.drawLine(ctx, plane, 0, U_sat, 20.5, U_sat, { color: 'rgba(168,85,247,0.45)', dash: [4, 4] });
           c.drawLine(ctx, plane, 0, -U_sat, 20.5, -U_sat, { color: 'rgba(168,85,247,0.45)', dash: [4, 4] });
-          c.drawLabel(ctx, '+U_sat = +14V', 64, plane.toPxY(U_sat) - 6, { color: '#d8b4fe', font: 'bold 9.5px monospace' });
+          c.drawLabel(ctx, '$+U_{\\text{sat}} = +14\\text{ V}$', 64, plane.toPxY(U_sat) - 6, { color: '#d8b4fe', font: 'bold 9.5px monospace' });
         }
 
         // Reference sustained cyan dashed when not exact
@@ -518,13 +520,13 @@
         const col = exactMaint ? '#34d399' : Reff > 1 ? '#f43f5e' : '#a855f7';
         c.plotCurve(ctx, plane, uMaintFn, 0, 20.5, { color: col, lineWidth: 3, step: 0.08 });
 
-        c.drawLabel(ctx, 'uC (V)', 8, 22, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 't (ms)', W - 54, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$u_C\\;(\\text{V})$', 8, 22, { color: '#6ee7b7', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t\\;(\\text{ms})$', W - 18, plane.originY + 18, { color: '#94a3b8', font: 'bold 10.5px monospace', align: 'right' });
 
-        hostEl.querySelector('#p8Val_kdiff').textContent = `${Reff >= 0 ? '+' : ''}${Reff.toFixed(1)} Ohm`;
+        api.renderTex(hostEl.querySelector('#p8Val_kdiff'), `${Reff >= 0 ? '+' : ''}${Reff.toFixed(1)}\\;\\Omega`);
         hostEl.querySelector('#p8Val_kreg').textContent = exactMaint ? 'صيانة جيبية دائمة' : Reff > 1 ? 'نظام شبه دوري مخمد' : 'نظام متضخم (إشباع)';
-        hostEl.querySelector('#p8Val_rdet').textContent = exactMaint ? 'r = 50 - 35 = 15.0 Ohm' : 'اضبط k = 50 Ohm أولاً';
-        hostEl.querySelector('#p8Val_pbal').textContent = exactMaint ? 'P_G = P_J (تعويض تام)' : Reff > 1 ? 'P_G < P_J (نقص طاقة)' : 'P_G > P_J (فائض طاقة)';
+        api.setMathHtml(hostEl.querySelector('#p8Val_rdet'), exactMaint ? '$r = 50 - 35 = 15.0\\;\\Omega$' : 'اضبط $k = 50\\;\\Omega$ أولاً');
+        api.setMathHtml(hostEl.querySelector('#p8Val_pbal'), exactMaint ? '$\\mathcal{P}_G = \\mathcal{P}_J$ (تعويض تام)' : Reff > 1 ? '$\\mathcal{P}_G \\lt \\mathcal{P}_J$ (نقص طاقة)' : '$\\mathcal{P}_G \\gt \\mathcal{P}_J$ (فائض طاقة)');
       }
     }
 

@@ -22,11 +22,11 @@
       xMin: 0.4, xMax: 8.0, defaultX: 3.5,
       f: (x) => (Math.abs(x + 1) < 0.08 ? NaN : x - 1 + 2 / (x + 1)),
       refLine: (x) => x - 1,
-      refLabel: 'y = x - 1',
-      formulaLabel: 'f(x) = x - 1 + 2/(x+1)',
-      limRatio: '1',
-      limDiff: 'b = -1',
-      nature: 'مقارب مائل (Asymptote oblique) معادلته $y = x - 1$، والمنحنى فوق المقارب على $]-1, +\\infty[$ لأن $\\frac{2}{x+1} > 0$.'
+      refLabel: '$y = x - 1$',
+      formulaLabel: '$f(x) = x - 1 + \\frac{2}{x+1}$',
+      limRatio: '$1$',
+      limDiff: '$b = -1$',
+      nature: 'مقارب مائل (Asymptote oblique) معادلته $y = x - 1$، والمنحنى فوق المقارب على $]-1, +\\infty[$ لأن $\\frac{2}{x+1} \\gt 0$.'
     },
     {
       id: 'bp-oy',
@@ -35,8 +35,8 @@
       f: (x) => 0.25 * x * x,
       refLine: null,
       refLabel: '',
-      formulaLabel: 'f(x) = 0.25 x^2',
-      limRatio: '+∞',
+      formulaLabel: '$f(x) = 0.25 x^2$',
+      limRatio: '$+\\infty$',
       limDiff: 'غير مطبق',
       nature: 'فرع شلجمي اتجاهه محور الأراتيب $(Oy)$ بجوار $+\\infty$ لأن $\\lim_{x\\to+\\infty} \\frac{f(x)}{x} = +\\infty$.'
     },
@@ -47,8 +47,8 @@
       f: (x) => 1.6 * Math.sqrt(Math.max(0, x)),
       refLine: null,
       refLabel: '',
-      formulaLabel: 'f(x) = 1.6 sqrt(x)',
-      limRatio: '0',
+      formulaLabel: '$f(x) = 1.6 \\sqrt{x}$',
+      limRatio: '$0$',
       limDiff: 'غير مطبق',
       nature: 'فرع شلجمي اتجاهه محور الأفاصيل $(Ox)$ بجوار $+\\infty$ لأن $\\lim_{x\\to+\\infty} \\frac{f(x)}{x} = 0$.'
     },
@@ -58,10 +58,10 @@
       xMin: 0.4, xMax: 8.0, defaultX: 4.0,
       f: (x) => x - Math.sqrt(Math.max(0, x)),
       refLine: (x) => x,
-      refLabel: 'y = x',
-      formulaLabel: 'f(x) = x - sqrt(x)',
-      limRatio: 'a = 1',
-      limDiff: '-∞',
+      refLabel: '$y = x$',
+      formulaLabel: '$f(x) = x - \\sqrt{x}$',
+      limRatio: '$a = 1$',
+      limDiff: '$-\\infty$',
       nature: 'فخ شهير: $\\lim_{x\\to+\\infty} \\frac{f(x)}{x} = 1$ لكن $\\lim_{x\\to+\\infty}(f(x)-x) = -\\infty$ $\\implies$ فرع شلجمي اتجاهه $y = x$ وليس مقارباً مائلاً!'
     }
   ];
@@ -133,13 +133,13 @@
                     ↺ ضبط افتراضي
                   </button>
                 </div>
-                <span id="m2StatusEq" class="text-[11px] text-cyan-300 font-mono" dir="ltr">h = 1.20</span>
+                <span id="m2StatusEq" class="text-[11px] text-cyan-300 font-mono" dir="ltr">$h = 1.20$</span>
               </div>
 
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
                   <span id="m2SliderLabel" class="text-slate-300">المسافة الأفقية $h = x - x_0$:</span>
-                  <span id="m2SliderVal" class="font-mono text-cyan-300" dir="ltr">1.20</span>
+                  <span id="m2SliderVal" class="font-mono text-cyan-300" dir="ltr">$1.20$</span>
                 </div>
                 <input id="m2MainSlider" type="range" min="-1.6" max="1.6" step="0.02" value="1.2" class="w-full accent-cyan-400 cursor-pointer" />
               </div>
@@ -233,7 +233,7 @@
             <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amber-400 inline-block"></span> منحنى $(C_f)$</span>
             ${bp.refLine ? `<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-emerald-400 inline-block"></span> المستقيم المرجعي ${bp.refLabel}</span>` : ''}
           </div>
-          <span class="font-mono text-amber-300" dir="ltr">${bp.formulaLabel}</span>
+          <span class="text-amber-300" dir="ltr">${bp.formulaLabel}</span>
         `;
         sliderLabel.innerHTML = 'الأفصول $x$ المتزايد نحو $+\\infty$:';
         metricsGrid.innerHTML = [
@@ -277,11 +277,7 @@
         `;
       }
 
-      api.renderMath(legend);
-      api.renderMath(sliderLabel);
-      api.renderMath(metricsGrid);
-      api.renderMath(banner);
-      api.renderMath(ruleBox);
+      api.renderMath(hostEl);
     }
 
     function drawFrame() {
@@ -297,8 +293,8 @@
         let h = state.hVal;
         if (Math.abs(h) < 0.03) h = 0;
 
-        sliderVal.textContent = `h = ${h.toFixed(2)}`;
-        statusEq.textContent = `x₀ = 1.00  |  h = ${h.toFixed(2)}`;
+        api.renderTex(sliderVal, `h = ${h.toFixed(2)}`);
+        api.renderTex(statusEq, `x_0 = 1.00 \\;\\mid\\; h = ${h.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 250, originY: 280, scale: 72 });
         c.drawGrid(ctx, plane, { xMin: -3, xMax: 5, yMin: -1, yMax: 4 });
@@ -322,11 +318,11 @@
             lineWidth: 2.4
           });
           c.drawPoint(ctx, plane, xm, ym, { fill: '#fbbf24', radius: 6 });
-          c.drawLabel(ctx, 'M(x₀+h)', plane.toPxX(xm) + 8, plane.toPxY(ym) - 10, { color: '#fde68a', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, '$M(x_0+h)$', plane.toPxX(xm) + 8, plane.toPxY(ym) - 10, { color: '#fde68a', font: 'bold 11px monospace' });
         }
 
         c.drawPoint(ctx, plane, x0, y0, { fill: '#34d399', radius: 6.5 });
-        c.drawLabel(ctx, 'A(1, 1.25)', plane.toPxX(x0) - 72, plane.toPxY(y0) - 12, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$A(1, 1.25)$', plane.toPxX(x0) - 10, plane.toPxY(y0) - 12, { color: '#6ee7b7', font: 'bold 11px monospace', align: 'right' });
 
         const affVal = y0 + mTan * h;
         const elSec = hostEl.querySelector('#m2Val_sec');
@@ -346,8 +342,8 @@
         const fp = df(x0);
         const fpp = ddf(x0);
 
-        sliderVal.textContent = `x₀ = ${x0.toFixed(2)}`;
-        statusEq.textContent = `f'(x₀) = ${fp.toFixed(2)}  |  f''(x₀) = ${fpp.toFixed(2)}`;
+        api.renderTex(sliderVal, `x_0 = ${x0.toFixed(2)}`);
+        api.renderTex(statusEq, `f'(x_0) = ${fp.toFixed(2)} \\;\\mid\\; f''(x_0) = ${fpp.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 340, originY: 205, scaleX: 105, scaleY: 38 });
         c.drawGrid(ctx, plane, { xMin: -3, xMax: 3, yMin: -5, yMax: 6, yStep: 1 });
@@ -361,7 +357,7 @@
         const tCol = Math.abs(x0) < 0.08 ? '#c084fc' : (x0 < 0 ? '#fda4af' : '#6ee7b7');
         c.drawLine(ctx, plane, x0 - 1.1, y0 + fp * (-1.1), x0 + 1.1, y0 + fp * 1.1, { color: tCol, lineWidth: 2.5 });
         c.drawPoint(ctx, plane, 0, 1, { fill: '#c084fc', radius: 5.5 });
-        c.drawLabel(ctx, 'I(0, 1)', plane.toPxX(0) + 10, plane.toPxY(1) - 8, { color: '#e9d5ff', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$I(0, 1)$', plane.toPxX(0) + 10, plane.toPxY(1) - 8, { color: '#e9d5ff', font: 'bold 11px monospace' });
         c.drawPoint(ctx, plane, x0, y0, { fill: '#ffffff', radius: 6 });
 
         const elFp = hostEl.querySelector('#m2Val_fp');
@@ -374,10 +370,10 @@
           elFpp.className = `font-mono font-bold text-sm ${Math.abs(fpp) < 0.35 ? 'text-purple-300' : (fpp > 0 ? 'text-emerald-400' : 'text-rose-400')}`;
         }
         if (elPos) {
-          elPos.textContent = Math.abs(x0) < 0.08 ? 'يخترق المماس عند I !' : (fpp > 0 ? 'المنحنى فوق المماس' : 'المنحنى تحت المماس');
+          api.setMathHtml(elPos, Math.abs(x0) < 0.08 ? 'يخترق المماس عند $I$ !' : (fpp > 0 ? 'المنحنى فوق المماس' : 'المنحنى تحت المماس'));
         }
         if (elConc) {
-          elConc.textContent = Math.abs(x0) < 0.08 ? 'نقطة انعطاف I(0, 1)' : (fpp > 0 ? 'مقعر نحو الموجب ∪' : 'مقعر نحو السالب ∩');
+          api.setMathHtml(elConc, Math.abs(x0) < 0.08 ? 'نقطة انعطاف $I(0, 1)$' : (fpp > 0 ? 'مقعر نحو الأعلى ($\\cup$)' : 'مقعر نحو الأسفل ($\\cap$)'));
         }
       } else if (state.mode === 'branches-infinies') {
         const bp = BRANCH_PRESETS[state.branchIdx];
@@ -386,8 +382,8 @@
         const ratio = fx / xVal;
         const gap = bp.refLine ? Math.abs(fx - bp.refLine(xVal)) : Math.abs(fx);
 
-        sliderVal.textContent = `x = ${xVal.toFixed(2)}`;
-        statusEq.textContent = `f(x)/x = ${ratio.toFixed(2)}`;
+        api.renderTex(sliderVal, `x = ${xVal.toFixed(2)}`);
+        api.renderTex(statusEq, `\\frac{f(x)}{x} = ${ratio.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 90, originY: 315, scaleX: 64, scaleY: 30 });
         c.drawGrid(ctx, plane, { xMin: -1, xMax: 9, yMin: -2, yMax: 10, yStep: 2 });
@@ -412,14 +408,14 @@
         const mf = df(x0);
         const minv = 1 / mf;
 
-        sliderVal.textContent = `x₀ = ${x0.toFixed(2)}`;
-        statusEq.textContent = `f'(${x0.toFixed(1)}) = ${mf.toFixed(2)}  |  (f⁻¹)'(${y0.toFixed(1)}) = ${minv.toFixed(2)}`;
+        api.renderTex(sliderVal, `x_0 = ${x0.toFixed(2)}`);
+        api.renderTex(statusEq, `f'(${x0.toFixed(1)}) = ${mf.toFixed(2)} \\;\\mid\\; (f^{-1})'(${y0.toFixed(1)}) = ${minv.toFixed(2)}`);
 
         const plane = c.createPlane(W, H, { originX: 250, originY: 265, scale: 62 });
         c.drawGrid(ctx, plane, { xMin: -4, xMax: 7, yMin: -3, yMax: 5 });
         c.drawAxes(ctx, plane);
         c.drawLine(ctx, plane, -2.5, -2.5, 4.5, 4.5, { color: 'rgba(251,191,36,0.6)', dash: [6, 4], lineWidth: 1.8 });
-        c.drawLabel(ctx, 'y = x', plane.toPxX(3.7), plane.toPxY(4.0), { color: '#fbbf24', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$y = x$', plane.toPxX(3.7), plane.toPxY(4.0), { color: '#fbbf24', font: 'bold 11px monospace' });
 
         c.plotCurve(ctx, plane, f, -1.7, 1.9, { color: '#22d3ee', lineWidth: 3 });
         c.plotInverseCurve(ctx, plane, f, -1.7, 1.9, { color: '#34d399', lineWidth: 3 });
@@ -430,15 +426,15 @@
 
         c.drawPoint(ctx, plane, x0, y0, { fill: '#22d3ee', radius: 6 });
         c.drawPoint(ctx, plane, y0, x0, { fill: '#34d399', radius: 6 });
-        c.drawLabel(ctx, 'A', plane.toPxX(x0) - 16, plane.toPxY(y0) - 10, { color: '#67e8f9', font: 'bold 11px monospace' });
-        c.drawLabel(ctx, "A'", plane.toPxX(y0) + 10, plane.toPxY(x0) + 14, { color: '#6ee7b7', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, '$A$', plane.toPxX(x0) - 16, plane.toPxY(y0) - 10, { color: '#67e8f9', font: 'bold 11px monospace' });
+        c.drawLabel(ctx, "$A'$", plane.toPxX(y0) + 10, plane.toPxY(x0) + 14, { color: '#6ee7b7', font: 'bold 11px monospace' });
 
         const elA = hostEl.querySelector('#m2Val_ptA');
         const elAp = hostEl.querySelector('#m2Val_ptAp');
         const elMf = hostEl.querySelector('#m2Val_mf');
         const elMinv = hostEl.querySelector('#m2Val_minv');
-        if (elA) elA.textContent = `(${x0.toFixed(2)}, ${y0.toFixed(2)})`;
-        if (elAp) elAp.textContent = `(${y0.toFixed(2)}, ${x0.toFixed(2)})`;
+        if (elA) api.renderTex(elA, `(${x0.toFixed(2)}, ${y0.toFixed(2)})`);
+        if (elAp) api.renderTex(elAp, `(${y0.toFixed(2)}, ${x0.toFixed(2)})`);
         if (elMf) elMf.textContent = mf.toFixed(3);
         if (elMinv) elMinv.textContent = minv.toFixed(3);
       }

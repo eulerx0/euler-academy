@@ -96,8 +96,8 @@ window.EulerAcademy.registerExam('phys-04', `
                     <text x="145" y="198" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">5.0</text>
                     <text x="186" y="198" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">7.2</text>
                     <text x="305" y="198" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">15.0</text>
-                    <text x="20" y="22" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace">a (10^6 Bq)</text>
-                    <text x="372" y="214" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">t (jours)</text>
+                    <foreignObject x="20" y="9.1" width="101.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="a (10^{6} Bq)"></div></foreignObject>
+                    <foreignObject x="285" y="201.1" width="87.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="t (\\text{jours})"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -176,8 +176,8 @@ window.EulerAcademy.registerExam('phys-04', `
                     <text x="56" y="105" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">0.693</text>
                     <text x="220" y="196" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">5.73</text>
                     <text x="335" y="196" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">10.0</text>
-                    <text x="20" y="22" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace">ln(a0/a)</text>
-                    <text x="380" y="214" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">t (10^3 ans)</text>
+                    <foreignObject x="20" y="9.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="\\ln (a0/a)"></div></foreignObject>
+                    <foreignObject x="272" y="201.1" width="108.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="t (10^{3} ans)"></div></foreignObject>
                   </svg>
                 </div>
               </div>

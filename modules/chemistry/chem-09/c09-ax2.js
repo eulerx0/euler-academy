@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardEsterificationKineticsAndEquilibrium">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 منحنيات الأسترة والحلمأة $n_{\\text{ester}}(t)$: أثر الحفاز/الحرارة، الوفرة ($r \\gt 67\\%$)، وصنف الكحول</span>
-                      <span class="text-[11px] font-mono text-emerald-400">K = 4 (Alcool 1er, r=67%) | Catalyseur = plus vite | Exces = meilleur r</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$K = 4 (\\text{Alcool} 1er, r=67\\%) \\;\\mid\\; \\text{Catalyseur} = \\text{plus vite} \\;\\mid\\; \\text{Exces} = \\text{meilleur} r$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -48,13 +48,13 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax2', `
 
                         <!-- Left Panel: Kinetics n_ester(t) (x: 12..405) -->
                         <rect x="12" y="12" width="394" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="209" y="29" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Evolution n_ester(t) / n0 (Alcool 1er, K=4)</text>
+                        <foreignObject x="55" y="16.8" width="308.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Evolution} n_{ester}(t) / n_{0} (\\text{Alcool} 1er, K=4)"></div></foreignObject>
 
                         <!-- Axes -->
                         <line x1="44" y1="195" x2="380" y2="195" stroke="#475569" stroke-width="1.4" marker-end="url(#arrC9Ax2)"/>
                         <line x1="50" y1="205" x2="50" y2="42" stroke="#475569" stroke-width="1.4" marker-end="url(#arrC9Ax2)"/>
-                        <text x="382" y="200" fill="#94a3b8" font-size="9" font-family="monospace">t</text>
-                        <text x="38" y="48" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">n/n0</text>
+                        <foreignObject x="382" y="188.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:8.64px;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="-12" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="n/n_{0}"></div></foreignObject>
 
                         <!-- Asymptote 0.67 (y=108.3), 0.95 (y=72.2), 1.00 (y=65) -->
                         <line x1="50" y1="108.3" x2="372" y2="108.3" stroke="#fbbf24" stroke-width="1" stroke-dasharray="4,3"/>
@@ -68,7 +68,7 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax2', `
 
                         <!-- Catalyst/Heat (amber dashed, fast to 0.67) -->
                         <polyline points="50.0,195.0 60.4,168.4 70.8,149.9 81.2,137.2 91.6,128.3 102.0,122.2 112.4,117.9 122.8,114.9 133.2,112.9 143.6,111.5 154.0,110.5 164.4,109.8 174.8,109.4 185.2,109.0 195.6,108.8 206.0,108.6 216.4,108.5 226.8,108.5 237.2,108.4 247.6,108.4 258.0,108.3 268.4,108.3 278.8,108.3 289.2,108.3 299.6,108.3 310.0,108.3 320.4,108.3 330.8,108.3 341.2,108.3 351.6,108.3 362.0,108.3" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
-                        <text x="116" y="138" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace">Catalyseur / T</text>
+                        <foreignObject x="116" y="127.1" width="104.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Catalyseur} / T"></div></foreignObject>
 
                         <!-- Normal Esterification (cyan, slow to 0.67) -->
                         <polyline points="50.0,195.0 60.4,184.7 70.8,175.6 81.2,167.6 91.6,160.5 102.0,154.3 112.4,148.8 122.8,144.0 133.2,139.8 143.6,136.0 154.0,132.7 164.4,129.8 174.8,127.3 185.2,125.0 195.6,123.0 206.0,121.3 216.4,119.7 226.8,118.4 237.2,117.2 247.6,116.1 258.0,115.2 268.4,114.4 278.8,113.6 289.2,113.0 299.6,112.4 310.0,111.9 320.4,111.5 330.8,111.1 341.2,110.8 351.6,110.5 362.0,110.2" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
@@ -76,11 +76,11 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax2', `
 
                         <!-- Hydrolysis starting at (1, 1) -> goes down to 0.67 -->
                         <polyline points="50.0,65.0 60.4,70.2 70.8,74.7 81.2,78.7 91.6,82.2 102.0,85.3 112.4,88.0 122.8,90.5 133.2,92.6 143.6,94.4 154.0,96.1 164.4,97.5 174.8,98.8 185.2,99.9 195.6,100.9 206.0,101.8 216.4,102.6 226.8,103.3 237.2,103.9 247.6,104.4 258.0,104.9 268.4,105.3 278.8,105.6 289.2,105.9 299.6,106.2 310.0,106.5 320.4,106.7 330.8,106.9 341.2,107.0 351.6,107.2 362.0,107.3" fill="none" stroke="#c084fc" stroke-width="2"/>
-                        <text x="152" y="88" fill="#d8b4fe" font-size="8" font-weight="bold" font-family="monospace">Hydrolyse (de 1.0 -&gt; 0.67)</text>
+                        <foreignObject x="152" y="77.8" width="167.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:7.68px;font-weight:700;" data-svg-math="\\text{Hydrolyse} (\\text{de} 1.0 \\to 0.67)"></div></foreignObject>
 
                         <!-- Right Panel: Alcohol Classes Bar Chart & K formula -->
                         <rect x="418" y="12" width="250" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="543" y="30" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Rendement equimolaire (n0, n0)</text>
+                        <foreignObject x="431" y="17.8" width="224.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Rendement equimolaire} (n_{0}, n_{0})"></div></foreignObject>
                         <line x1="430" y1="40" x2="656" y2="40" stroke="#334155" stroke-width="1"/>
 
                         <!-- 3 horizontal progress bars -->
@@ -97,12 +97,12 @@ window.EulerAcademy.registerAxis('chem-09', 'c09-ax2', `
                         <text x="436" y="144" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace">Alcool 3°</text>
                         <rect x="506" y="132" width="142" height="16" rx="4" fill="#0f172a" stroke="#334155"/>
                         <rect x="506" y="132" width="12" height="16" rx="4" fill="#f43f5e" fill-opacity="0.75"/>
-                        <text x="530" y="144" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace">~5-10%</text>
+                        <foreignObject x="530" y="133.1" width="61.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="~5-10\\%"></div></foreignObject>
 
                         <line x1="432" y1="166" x2="654" y2="166" stroke="#334155" stroke-width="1"/>
-                        <text x="543" y="186" fill="#e2e8f0" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">K(1°) = 4  |  K&#39;(Hydr.) = 1/4</text>
-                        <text x="543" y="205" fill="#fde68a" font-size="8" font-family="monospace" text-anchor="middle">H2O obligatoire dans K et Qr!</text>
-                        <text x="543" y="221" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">r = x_eq / x_max</text>
+                        <foreignObject x="444" y="175.1" width="198.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:8.16px;font-weight:700;" data-svg-math="K(1^\\circ) = 4 \\;\\mid\\; K'(\\text{Hydr}.) = 1/4"></div></foreignObject>
+                        <foreignObject x="449" y="194.8" width="188.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;" data-svg-math="\\mathrm{H_2O} \\text{obligatoire dans} K \\text{et} Q_r!"></div></foreignObject>
+                        <foreignObject x="485.5" y="210.8" width="115.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.49px;" data-svg-math="r = x_{\\text{éq}} / x_{\\max}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

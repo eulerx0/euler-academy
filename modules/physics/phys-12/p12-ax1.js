@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardProjectileTrajectoryAndApex">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التحليل الهندسي لحركة القذيفة في $(O, \\vec{i}, \\vec{j})$: السرعة في الذروة $S$ وتماثل المسار الشلجمي</span>
-                      <span class="text-[11px] font-mono text-cyan-400">vx = v0*cos(alpha) = Cte | S: vy=0 =&gt; vS = vx | ax=0, ay=-g</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$vx = v_{0} \\cdot \\cos (\\alpha ) = Cte \\;\\mid\\; S: vy=0 \\implies \\text{vS} = vx \\;\\mid\\; ax=0, ay=-g$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -60,9 +60,9 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax1', `
                         <!-- Axes x, y -->
                         <line x1="42" y1="192" x2="366" y2="192" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrP12Ax1Ax)"/>
                         <line x1="56" y1="202" x2="56" y2="42" stroke="#64748b" stroke-width="1.4" marker-end="url(#arrP12Ax1Ax)"/>
-                        <text x="48" y="48" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
-                        <text x="366" y="206" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="46" y="206" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="end">O</text>
+                        <foreignObject x="-2" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
+                        <foreignObject x="316" y="195.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="-4" y="195.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.87px;" data-svg-math="O"></div></foreignObject>
 
                         <!-- Parabola y(x) centered at S(196, 68), O(56, 192), P(336, 192) -->
                         <path d="M 56 192 Q 196 -56 336 192" fill="none" stroke="#34d399" stroke-width="2.4" stroke-linecap="round"/>
@@ -76,39 +76,39 @@ window.EulerAcademy.registerAxis('phys-12', 'p12-ax1', `
 
                         <!-- Horizontal v_S = vx arrow & downward g arrow at Apex S -->
                         <line x1="196" y1="68" x2="254" y2="68" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP12Ax1V)"/>
-                        <text x="228" y="57" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">S: vS = vx</text>
+                        <foreignObject x="185" y="46.1" width="86.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="S: \\text{vS} = vx"></div></foreignObject>
                         <line x1="196" y1="68" x2="196" y2="108" stroke="#fb7185" stroke-width="1.8" marker-end="url(#arrP12Ax1G)"/>
-                        <text x="206" y="103" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">g</text>
+                        <foreignObject x="206" y="92.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="g"></div></foreignObject>
 
                         <!-- Launch v0 vector at O(56, 192) -->
                         <line x1="56" y1="192" x2="106" y2="106" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP12Ax1V)"/>
                         <text x="98" y="100" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">v0</text>
-                        <text x="96" y="182" fill="#fde68a" font-size="8" font-family="monospace" text-anchor="start">alpha</text>
+                        <foreignObject x="96" y="171.8" width="53.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.68px;" data-svg-math="\\alpha"></div></foreignObject>
 
                         <!-- Range P -->
                         <circle cx="336" cy="192" r="3.4" fill="#fb7185"/>
-                        <text x="336" y="206" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">xP = 2xS</text>
-                        <text x="199" y="224" fill="#a7f3d0" font-size="7.5" font-weight="bold" font-family="monospace" text-anchor="middle">MRU selon Ox (ax=0) | Chute libre selon Oy (ay=-g)</text>
+                        <foreignObject x="296" y="195.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="xP = 2xS"></div></foreignObject>
+                        <foreignObject x="56.5" y="214.5" width="285.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.2px;font-weight:700;" data-svg-math="MRU \\text{selon} \\mathrm{Ox} (ax=0) \\;\\mid\\; \\text{Chute libre selon} Oy (ay=-g)"></div></foreignObject>
 
                         <!-- Right Panel: Key Equations Card (x: 398..668) -->
                         <rect x="398" y="12" width="270" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="533" y="30" fill="#6ee7b7" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">Formules Cles (2BAC PC)</text>
+                        <foreignObject x="446" y="18.4" width="174.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.83px;font-weight:700;" data-svg-math="\\text{Formules Cles} (2BAC PC)"></div></foreignObject>
 
                         <rect x="410" y="42" width="246" height="38" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
-                        <text x="533" y="57" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">1. Equation horaire (O):</text>
-                        <text x="533" y="71" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">x=(v0 cos a)t | y = -1/2 gt^2+(v0 sin a)t</text>
+                        <foreignObject x="452.5" y="46.8" width="161.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="1. \\text{Equation horaire} (O):"></div></foreignObject>
+                        <foreignObject x="416" y="61.5" width="234.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="x=(v_{0} \\cos a)t \\;\\mid\\; y = -1/2 gt^{2}+(v_{0} \\sin a)t"></div></foreignObject>
 
                         <rect x="410" y="88" width="246" height="38" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
                         <text x="533" y="103" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">2. Equation trajectoire:</text>
-                        <text x="533" y="117" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">y(x) = -[g/(2 v0^2 cos^2 a)]x^2 + (tan a)x</text>
+                        <foreignObject x="414" y="107.5" width="238.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="y(x) = -[g/(2 v_{0}^{2} \\cos ^{2} a)]x^{2} + (\\tan a)x"></div></foreignObject>
 
                         <rect x="410" y="134" width="246" height="38" rx="7" fill="#0f172a" stroke="#f59e0b" stroke-width="0.9"/>
-                        <text x="533" y="149" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">3. Fleche S &amp; Portee (y0=0):</text>
-                        <text x="533" y="163" fill="#e2e8f0" font-size="7.3" font-family="monospace" text-anchor="middle">yS=(v0 sin a)^2/(2g) | xP=v0^2 sin(2a)/g</text>
+                        <foreignObject x="442" y="138.8" width="182.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="3. \\text{Fleche} S \\&amp; \\text{Portee} (y_{0}=0):"></div></foreignObject>
+                        <foreignObject x="418.5" y="153.5" width="229.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.01px;" data-svg-math="yS=(v_{0} \\sin a)^{2}/(2g) \\;\\mid\\; xP=v_{0}^{2} \\sin (2a)/g"></div></foreignObject>
 
                         <rect x="410" y="180" width="246" height="40" rx="7" fill="rgba(244,63,94,0.10)" stroke="#fb7185" stroke-width="0.9"/>
-                        <text x="533" y="195" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Si lancement de y0 &gt; 0:</text>
-                        <text x="533" y="209" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">Resoudre y(t) = 0 (JAMAIS xP = 2xS!)</text>
+                        <foreignObject x="447.5" y="184.8" width="171.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="4. \\text{Si lancement de} y_{0} \\gt 0:"></div></foreignObject>
+                        <foreignObject x="430" y="199.5" width="206.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.91px;" data-svg-math="\\text{Resoudre} y(t) = 0 (\\text{JAMAIS} xP = 2xS!)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

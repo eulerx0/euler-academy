@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardLogBaseAndDerivative">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 مقارنة منحنيات $\\log_a(x)$ ($a \\gt 1$ مقابل $0 \\lt a \\lt 1$) ومسار $\\left(\\ln|u|\\right)' = \\frac{u'}{u}$</span>
-                      <span class="text-[11px] font-mono text-amber-400">log_(1/a)(x) = -log_a(x)</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$log_(1/a)(x) = -log_a(x)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 240" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,20 +53,20 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax3', `
                         <!-- Axes: Ox at y=120, Oy at x=76 -->
                         <line x1="42" y1="120" x2="380" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM5Ax3)"/>
                         <line x1="76" y1="216" x2="76" y2="24" stroke="#475569" stroke-width="1.5" marker-end="url(#arrM5Ax3)"/>
-                        <text x="384" y="124" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace">x</text>
-                        <text x="66" y="28" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="384" y="110.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="16" y="14.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- log_2(x) (a = 2 > 1, increasing cyan): passes through (1,0)->(126,120), (2,1)->(176,82), (4,2)->(276,44) -->
                         <path d="M 86 212 C 95 168, 108 136, 126 120 C 156 94, 210 64, 360 32" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
-                        <text x="278" y="34" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace">log2(x) (a &gt; 1)</text>
+                        <foreignObject x="278" y="21.1" width="128.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="log2(x) (a \\gt 1)"></div></foreignObject>
 
                         <!-- ln(x) reference (dashed emerald): passes through (1,0)->(126,120), (2.72,1)->(212,82) -->
                         <path d="M 90 212 C 102 162, 114 134, 126 120 C 168 96, 232 76, 360 58" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4,3"/>
-                        <text x="312" y="76" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace">ln(x)</text>
+                        <foreignObject x="312" y="63.1" width="60.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="\\ln (x)"></div></foreignObject>
 
                         <!-- log_{1/2}(x) (0 < a < 1, decreasing rose, reflection across y=0) -->
                         <path d="M 86 28 C 95 72, 108 104, 126 120 C 156 146, 210 176, 360 208" fill="none" stroke="#f43f5e" stroke-width="2.6"/>
-                        <text x="260" y="212" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace">log_(1/2)(x) (0&lt;a&lt;1)</text>
+                        <foreignObject x="260" y="199.1" width="162.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="log_(1/2)(x) (0 \\lt a \\lt 1)"></div></foreignObject>
 
                         <!-- Pivot Point (1,0) -->
                         <circle cx="126" cy="120" r="4.5" fill="#fbbf24"/>
@@ -76,13 +76,13 @@ window.EulerAcademy.registerAxis('math-05', 'm05-ax3', `
                         <rect x="414" y="12" width="254" height="216" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                         <text x="541" y="36" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Derivee &amp; Primitives</text>
                         <line x1="428" y1="48" x2="654" y2="48" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="72" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">(ln|u|)' = u' / u (u != 0)</text>
-                        <text x="541" y="96" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Prim(u'/u) = ln|u| + k</text>
+                        <foreignObject x="437.5" y="59.1" width="207.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="(\\ln |u|)' = u' / u (u \\neq 0)"></div></foreignObject>
+                        <foreignObject x="451" y="83.1" width="180.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Prim}(u'/u) = \\ln |u| + k"></div></foreignObject>
                         <line x1="428" y1="112" x2="654" y2="112" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="136" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">(log_a x)' = 1 / (x ln a)</text>
-                        <text x="541" y="160" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">a&lt;1 : ln a &lt; 0 =&gt; Decroit</text>
+                        <foreignObject x="441" y="123.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="(log_a x)' = 1 / (x \\ln a)"></div></foreignObject>
+                        <foreignObject x="441" y="147.1" width="200.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="a \\lt 1 : \\ln a \\lt 0 \\implies \\text{Decroit}"></div></foreignObject>
                         <line x1="428" y1="176" x2="654" y2="176" stroke="#334155" stroke-width="1"/>
-                        <text x="541" y="200" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">10^x = c (c&gt;0) &lt;=&gt; x = log c</text>
+                        <foreignObject x="431" y="187.1" width="220.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="10^x = c (c \\gt 0) \\iff x = \\log c"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

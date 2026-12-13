@@ -34,7 +34,7 @@ window.EulerAcademy.registerAxis('math-08', 'm08-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardQuadraticRootsSymmetry">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔷 تماثل الحلين المترافقين $z_1$ و$\\overline{z_1}$ بالنسبة للمحور الحقيقي ومثلث جذور $P(z) = z^3 - 9z^2 + 27z - 19$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Delta &lt; 0 =&gt; z2 = bar(z1) | z1 + z2 = -b/a | z1.z2 = c/a</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\Delta \\lt 0 \\implies z_{2} = bar(z_{1}) \\;\\mid\\; z_{1} + z_{2} = -b/a \\;\\mid\\; z_{1}.z_{2} = c/a$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,39 +50,39 @@ window.EulerAcademy.registerAxis('math-08', 'm08-ax2', `
                         <line x1="68" y1="214" x2="68" y2="26" stroke="#475569" stroke-width="1.4" marker-end="url(#arrM8Ax2)"/>
                         <text x="314" y="142" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">Re</text>
                         <text x="60" y="34" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">Im</text>
-                        <text x="60" y="139" fill="#94a3b8" font-size="9" font-family="monospace" text-anchor="end">O</text>
+                        <foreignObject x="10" y="127.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;" data-svg-math="O"></div></foreignObject>
 
                         <!-- Scale: O=(68, 126), xScale=40 px/unit, yScale=40 px/unit -> A(1,0)=(108,126), B(4, 1.732)=(228, 56.7), C(4,-1.732)=(228, 195.3) -->
                         <polygon points="108,126 228,56.7 228,195.3" fill="rgba(52,211,153,0.1)" stroke="#34d399" stroke-width="2"/>
                         <line x1="228" y1="56.7" x2="228" y2="195.3" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="3,3"/>
 
                         <circle cx="108" cy="126" r="4" fill="#fbbf24"/>
-                        <text x="108" y="114" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">A(z0=1)</text>
+                        <foreignObject x="68" y="101.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="A(z_{0}=1)"></div></foreignObject>
 
                         <circle cx="228" cy="56.7" r="4" fill="#22d3ee"/>
-                        <text x="234" y="52" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace">B(z1=4+iV3)</text>
+                        <foreignObject x="234" y="40.4" width="93.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="B(z_{1}=4+iV3)"></div></foreignObject>
 
                         <circle cx="228" cy="195.3" r="4" fill="#f43f5e"/>
-                        <text x="234" y="206" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace">C(z2=4-iV3)</text>
+                        <foreignObject x="234" y="194.4" width="93.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="C(z_{2}=4-iV3)"></div></foreignObject>
 
                         <text x="172" y="160" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Equilateral</text>
 
                         <!-- Right Panel: Discriminant Decision Tree -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="34" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">az^2 + bz + c = 0 (a,b,c reels)</text>
+                        <foreignObject x="387.5" y="21.1" width="241.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;font-weight:700;" data-svg-math="az^{2} + bz + c = 0 (a,b,c \\text{reels})"></div></foreignObject>
 
                         <rect x="364" y="46" width="288" height="38" rx="7" fill="#020617" stroke="#34d399" stroke-width="1.2"/>
-                        <text x="508" y="69" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Delta &gt; 0 : 2 reels (-b +- VDelta)/(2a)</text>
+                        <foreignObject x="373.5" y="57.4" width="269.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="\\Delta \\gt 0 : 2 \\text{reels} (-b +- \\text{VDelta})/(2a)"></div></foreignObject>
 
                         <rect x="364" y="92" width="288" height="36" rx="7" fill="#020617" stroke="#fbbf24" stroke-width="1.2"/>
-                        <text x="508" y="114" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Delta = 0 : 1 reel double z0 = -b/(2a)</text>
+                        <foreignObject x="376.5" y="102.4" width="263.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="\\Delta = 0 : 1 \\text{reel double} z_{0} = -b/(2a)"></div></foreignObject>
 
                         <rect x="364" y="136" width="288" height="42" rx="7" fill="#020617" stroke="#22d3ee" stroke-width="1.2"/>
-                        <text x="508" y="154" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Delta &lt; 0 : 2 conjugues dans C</text>
-                        <text x="508" y="170" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">z1,2 = (-b +- i.V(-Delta))/(2a)</text>
+                        <foreignObject x="401" y="142.4" width="214.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.64px;font-weight:700;" data-svg-math="\\Delta \\lt 0 : 2 \\text{conjugues dans} C"></div></foreignObject>
+                        <foreignObject x="403.5" y="159.1" width="209.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="z_{1},2 = (-b +- i.V(-\\Delta ))/(2a)"></div></foreignObject>
 
                         <rect x="364" y="186" width="288" height="36" rx="7" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.2"/>
-                        <text x="508" y="208" fill="#d8b4fe" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">Si P(z) a coeff. reels : P(z)=0 =&gt; P(bar z)=0</text>
+                        <foreignObject x="358.5" y="196.4" width="299.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:8.45px;font-weight:700;" data-svg-math="\\text{Si} P(z) a \\text{coeff}. \\text{reels} : P(z)=0 \\implies P(bar z)=0"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

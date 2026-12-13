@@ -74,8 +74,8 @@ window.EulerAcademy.registerExam('phys-03', `
                     <text x="315" y="191" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">2.5</text>
                     <text x="54" y="128" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">2.60</text>
                     <text x="54" y="52" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">6.50</text>
-                    <text x="34" y="24" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">L (cm)</text>
-                    <text x="240" y="214" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1/a (10^4 m^-1)</text>
+                    <foreignObject x="2" y="10.4" width="64.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="L (cm)"></div></foreignObject>
+                    <foreignObject x="174" y="201.1" width="132.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="1/a (10^{4} m^{-1})"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -134,8 +134,8 @@ window.EulerAcademy.registerExam('phys-03', `
                     <line x1="136" y1="98" x2="208" y2="128" stroke="#a78bfa" stroke-width="2"/>
                     <line x1="208" y1="128" x2="298" y2="174" stroke="#8b5cf6" stroke-width="2.4"/>
                     <line x1="298" y1="92" x2="298" y2="188" stroke="#94a3b8" stroke-width="2.5"/>
-                    <text x="306" y="116" fill="#fca5a5" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="start">Rouge (n=1.60)</text>
-                    <text x="306" y="178" fill="#c4b5fd" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="start">Violet (n=1.66)</text>
+                    <foreignObject x="306" y="103.8" width="112.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fca5a5;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Rouge} (n=1.60)"></div></foreignObject>
+                    <foreignObject x="306" y="165.8" width="112.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#c4b5fd;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Violet} (n=1.66)"></div></foreignObject>
                   </svg>
                 </div>
               </div>

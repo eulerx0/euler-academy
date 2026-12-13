@@ -38,7 +38,7 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardFluidFallForcesAndVtEuler">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔬 جرد القوى في مائع ومنحنى السرعة $v_G(t)$: التسارع البدئي $a_0$، الزمن المميز $\\tau$، وطريقة أولير</span>
-                      <span class="text-[11px] font-mono text-amber-400">dv/dt = A - B v^n | tau = v_lim / a0 | v_(i+1) = v_i + a_i * dt</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$dv/dt = A - B v^n \\;\\mid\\; \\tau = v_{\\lim} / a0 \\;\\mid\\; v_(i+1) = v_i + a_i \\cdot dt$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -59,7 +59,7 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
 
                         <!-- Left Panel: Forces in Fluid Column (x: 12..250) -->
                         <rect x="12" y="12" width="238" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="131" y="30" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Bilan des forces (Oz bas)</text>
+                        <foreignObject x="35" y="17.8" width="192.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Bilan} des \\text{forces} (Oz bas)"></div></foreignObject>
 
                         <!-- Viscous Fluid Beaker -->
                         <rect x="64" y="44" width="128" height="162" rx="6" fill="rgba(34,211,238,0.08)" stroke="#38bdf8" stroke-width="1.2"/>
@@ -67,8 +67,8 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
 
                         <!-- Downward Axis Oz on left -->
                         <line x1="36" y1="52" x2="36" y2="196" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrP11Ax1S)"/>
-                        <text x="36" y="46" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">O</text>
-                        <text x="36" y="210" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">z</text>
+                        <foreignObject x="2" y="35.1" width="68.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="O"></div></foreignObject>
+                        <foreignObject x="2" y="198.4" width="68.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="z"></div></foreignObject>
 
                         <!-- Sphere G at (128, 124) -->
                         <circle cx="128" cy="124" r="14" fill="rgba(245,158,11,0.30)" stroke="#fbbf24" stroke-width="1.8"/>
@@ -76,7 +76,7 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
 
                         <!-- Force P downward -->
                         <line x1="128" y1="124" x2="128" y2="194" stroke="#22d3ee" stroke-width="2.4" marker-end="url(#arrP11Ax1C)"/>
-                        <text x="140" y="184" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace">P = mg</text>
+                        <foreignObject x="140" y="173.1" width="61.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="P = mg"></div></foreignObject>
 
                         <!-- Force FA upward (left offset) -->
                         <line x1="122" y1="124" x2="122" y2="82" stroke="#34d399" stroke-width="2.1" marker-end="url(#arrP11Ax1G)"/>
@@ -84,18 +84,18 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
 
                         <!-- Force f upward (right offset) -->
                         <line x1="134" y1="124" x2="134" y2="70" stroke="#fb7185" stroke-width="2.1" marker-end="url(#arrP11Ax1R)"/>
-                        <text x="145" y="75" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace">f=-kv^n</text>
+                        <foreignObject x="145" y="64.1" width="65.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="f=-kv^n"></div></foreignObject>
 
-                        <text x="131" y="222" fill="#94a3b8" font-size="7.4" font-family="monospace" text-anchor="middle">Regime permanent : P = FA + f_lim</text>
+                        <foreignObject x="33" y="212.5" width="196.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.1px;" data-svg-math="\\text{Regime permanent} : P = FA + f_{lim}"></div></foreignObject>
 
                         <!-- Right Panel: v(t) Curve, Tangent tau & Euler Method (x: 264..668) -->
                         <rect x="264" y="12" width="404" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="466" y="30" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Courbe vG(t), temps tau et methode d&#39;Euler</text>
+                        <foreignObject x="315.5" y="17.8" width="301.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Courbe} vG(t), \\text{temps} \\tau \\text{et methode} d'Euler"></div></foreignObject>
 
                         <!-- Axes -->
                         <line x1="296" y1="186" x2="648" y2="186" stroke="#475569" stroke-width="1.4" marker-end="url(#arrP11Ax1S)"/>
                         <line x1="304" y1="196" x2="304" y2="48" stroke="#475569" stroke-width="1.4" marker-end="url(#arrP11Ax1S)"/>
-                        <text x="648" y="199" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="598" y="188.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="t"></div></foreignObject>
                         <text x="297" y="54" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">vG</text>
 
                         <!-- Regime background shading -->
@@ -106,13 +106,13 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
 
                         <!-- Asymptote v_lim (y=68) -->
                         <line x1="304" y1="68" x2="640" y2="68" stroke="#10b981" stroke-width="1.3" stroke-dasharray="5,3"/>
-                        <text x="298" y="71" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">v_lim</text>
+                        <foreignObject x="244" y="60.1" width="54.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="v_{\\lim}"></div></foreignObject>
 
                         <!-- Initial Tangent from (304, 186) intersecting v_lim=68 at tau=364 -->
                         <line x1="304" y1="186" x2="364" y2="68" stroke="#fbbf24" stroke-width="1.7" stroke-dasharray="4,2"/>
                         <line x1="364" y1="68" x2="364" y2="186" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,3"/>
-                        <text x="364" y="178" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">tau</text>
-                        <text x="342" y="102" fill="#fde68a" font-size="7.5" font-family="monospace">pente = a0</text>
+                        <foreignObject x="324" y="167.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="\\tau"></div></foreignObject>
+                        <foreignObject x="342" y="92.5" width="77.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.2px;" data-svg-math="\\text{pente} = a0"></div></foreignObject>
 
                         <!-- Speed Curve v(t) -->
                         <path d="M 304 186 C 334 128, 378 82, 464 70.5 C 510 68.5, 570 68, 638 68" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
@@ -122,9 +122,9 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax1', `
                         <circle cx="424" cy="83" r="3" fill="#fb7185"/>
                         <line x1="384" y1="100" x2="424" y2="100" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="2,2"/>
                         <line x1="424" y1="100" x2="424" y2="83" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="2,2"/>
-                        <text x="415" y="114" fill="#fda4af" font-size="7.2" font-weight="bold" font-family="monospace" text-anchor="middle">Euler: +ai*dt</text>
+                        <foreignObject x="368" y="104.5" width="94.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:6.91px;font-weight:700;" data-svg-math="\\text{Euler}: +ai \\cdot dt"></div></foreignObject>
 
-                        <text x="466" y="220" fill="#cbd5e1" font-size="7.5" font-family="monospace" text-anchor="middle">v(tau) = 0.63*v_lim (seulement si n=1) | tau = v_lim/a0 toujours</text>
+                        <foreignObject x="288" y="210.5" width="356.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.2px;" data-svg-math="v(\\tau ) = 0.63 \\cdot v_{\\lim} (\\text{seulement si} n=1) \\;\\mid\\; \\tau = v_{\\lim}/a0 \\text{toujours}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

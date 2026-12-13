@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('math-09', 'm09-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardFirstOrderODEFamily">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 حزمة الحلول $y(x) = k\\,e^{ax} - \\frac{b}{a}$: تقارب نحو المستقيم $y = -\\frac{b}{a}$ عند $a \\lt 0$ وتباعد عند $a \\gt 0$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">y(x) = k.exp(ax) - b/a | Equilibrium y = -b/a</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$y(x) = k.\\exp (ax) - b/a \\;\\mid\\; \\text{Equilibrium} y = -b/a$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,12 +47,12 @@ window.EulerAcademy.registerAxis('math-09', 'm09-ax1', `
 
                         <!-- Left Panel: a < 0 convergent family y' = -y + 2 -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">y' = -y + 2 (a = -1 &lt; 0)</text>
+                        <foreignObject x="79.5" y="16.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\dot{y} = -y + 2 (a = -1 \\lt 0)"></div></foreignObject>
 
                         <line x1="38" y1="198" x2="318" y2="198" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax1)"/>
                         <line x1="44" y1="208" x2="44" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax1)"/>
-                        <text x="318" y="212" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="38" y="48" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="268" y="201.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="-12" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Asymptote y = -b/a = 2 (y=124 px) -->
                         <polyline points="44.0,124.0 52.9,124.0 61.7,124.0 70.6,124.0 79.5,124.0 88.3,124.0 97.2,124.0 106.1,124.0 114.9,124.0 123.8,124.0 132.7,124.0 141.5,124.0 150.4,124.0 159.3,124.0 168.1,124.0 177.0,124.0 185.9,124.0 194.7,124.0 203.6,124.0 212.5,124.0 221.3,124.0 230.2,124.0 239.1,124.0 247.9,124.0 256.8,124.0 265.7,124.0 274.5,124.0 283.4,124.0 292.3,124.0 301.1,124.0 310.0,124.0" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,3"/>
@@ -61,19 +61,19 @@ window.EulerAcademy.registerAxis('math-09', 'm09-ax1', `
                         <polyline points="44.0,179.5 52.9,174.2 61.7,169.4 70.6,165.1 79.5,161.2 88.3,157.7 97.2,154.5 106.1,151.6 114.9,148.9 123.8,146.6 132.7,144.4 141.5,142.5 150.4,140.7 159.3,139.1 168.1,137.7 177.0,136.4 185.9,135.2 194.7,134.1 203.6,133.2 212.5,132.3 221.3,131.5 230.2,130.8 239.1,130.1 247.9,129.6 256.8,129.0 265.7,128.6 274.5,128.1 283.4,127.7 292.3,127.4 301.1,127.1 310.0,126.8" fill="none" stroke="#34d399" stroke-width="2.2"/>
 
                         <circle cx="44" cy="68.5" r="3" fill="#22d3ee"/>
-                        <text x="128" y="64" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace">k &gt; 0 (y0=3.5)</text>
-                        <text x="240" y="138" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">y = -b/a (k=0)</text>
-                        <text x="180" y="182" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace">k &lt; 0 (y0=0.5)</text>
-                        <text x="172" y="219" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">Asymptote y = 2 quand x -&gt; +inf</text>
+                        <foreignObject x="128" y="53.1" width="107.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="k \\gt 0 (y_{0}=3.5)"></div></foreignObject>
+                        <foreignObject x="186" y="127.1" width="108.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="y = -b/a (k=0)"></div></foreignObject>
+                        <foreignObject x="180" y="171.1" width="107.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="k \\lt 0 (y_{0}=0.5)"></div></foreignObject>
+                        <foreignObject x="72.5" y="208.8" width="199.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="\\text{Asymptote} y = 2 \\text{quand} x \\to +\\infty"></div></foreignObject>
 
                         <!-- Right Panel: a > 0 divergent family y' = 0.5y - 1 -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="29" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">y' = 0.5y - 1 (a = +0.5 &gt; 0)</text>
+                        <foreignObject x="402.5" y="16.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="\\dot{y} = 0.5y - 1 (a = +0.5 \\gt 0)"></div></foreignObject>
 
                         <line x1="374" y1="198" x2="654" y2="198" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax1)"/>
                         <line x1="424" y1="208" x2="424" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax1)"/>
-                        <text x="654" y="212" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="418" y="48" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="604" y="201.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="368" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Asymptote y = -b/a = 2 -->
                         <polyline points="380.0,124.0 388.9,124.0 397.7,124.0 406.6,124.0 415.5,124.0 424.3,124.0 433.2,124.0 442.1,124.0 450.9,124.0 459.8,124.0 468.7,124.0 477.5,124.0 486.4,124.0 495.3,124.0 504.1,124.0 513.0,124.0 521.9,124.0 530.7,124.0 539.6,124.0 548.5,124.0 557.3,124.0 566.2,124.0 575.1,124.0 583.9,124.0 592.8,124.0 601.7,124.0 610.5,124.0 619.4,124.0 628.3,124.0 637.1,124.0 646.0,124.0" fill="none" stroke="#fbbf24" stroke-width="1.8" stroke-dasharray="5,3"/>
@@ -81,10 +81,10 @@ window.EulerAcademy.registerAxis('math-09', 'm09-ax1', `
                         <polyline points="380.0,106.7 388.9,105.8 397.7,104.9 406.6,103.9 415.5,102.9 424.3,101.8 433.2,100.7 442.1,99.5 450.9,98.2 459.8,96.9 468.7,95.5 477.5,94.0 486.4,92.5 495.3,90.9 504.1,89.2 513.0,87.4 521.9,85.5 530.7,83.5 539.6,81.5 548.5,79.3 557.3,77.0 566.2,74.6 575.1,72.1 583.9,69.4 592.8,66.6 601.7,63.7 610.5,60.6 619.4,57.3 628.3,53.9 637.1,50.3 646.0,46.5" fill="none" stroke="#f43f5e" stroke-width="2.4"/>
                         <polyline points="380.0,141.3 388.9,142.2 397.7,143.1 406.6,144.1 415.5,145.1 424.3,146.2 433.2,147.3 442.1,148.5 450.9,149.8 459.8,151.1 468.7,152.5 477.5,154.0 486.4,155.5 495.3,157.1 504.1,158.8 513.0,160.6 521.9,162.5 530.7,164.5 539.6,166.5 548.5,168.7 557.3,171.0 566.2,173.4 575.1,175.9 583.9,178.6 592.8,181.4 601.7,184.3 610.5,187.4 619.4,190.7 628.3,194.1 637.1,197.7 646.0,201.5" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
 
-                        <text x="515" y="64" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace">k &gt; 0 (+inf)</text>
-                        <text x="580" y="114" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">y = -b/a</text>
-                        <text x="488" y="180" fill="#7dd3fc" font-size="8.5" font-weight="bold" font-family="monospace">k &lt; 0 (-inf)</text>
-                        <text x="508" y="219" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">Divergence pour x -&gt; +inf</text>
+                        <foreignObject x="515" y="53.1" width="95.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="k \\gt 0 (+\\infty )"></div></foreignObject>
+                        <foreignObject x="540" y="103.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="y = -b/a"></div></foreignObject>
+                        <foreignObject x="488" y="169.1" width="95.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#7dd3fc;font-size:8.16px;font-weight:700;" data-svg-math="k \\lt 0 (-\\infty )"></div></foreignObject>
+                        <foreignObject x="425" y="208.8" width="166.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="\\text{Divergence pour} x \\to +\\infty"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

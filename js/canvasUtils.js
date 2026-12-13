@@ -186,11 +186,180 @@
     ctx.restore();
   }
 
+  const canvasStates = new WeakMap();
+
+  function parseFontSpec(fontStr) {
+    const raw = String(fontStr || 'bold 11px monospace');
+    const sizeMatch = raw.match(/(\d+(?:\.\d+)?)px/i);
+    const pxSize = sizeMatch ? parseFloat(sizeMatch[1]) : 11;
+    const isBold = /\b(bold|700|800|900)\b/i.test(raw);
+    const isRtlText = /Cairo/i.test(raw);
+    return { pxSize, isBold, isRtlText };
+  }
+
+  function renderSegmentedMath(el, rawText, texOverride) {
+    const katexApi = global.katex;
+    const key = texOverride ? `T:${texOverride}` : `M:${rawText}`;
+    if (el.dataset.eulerCanvasKey === key && el.childNodes.length > 0) return;
+    el.textContent = '';
+
+    if (texOverride && katexApi && typeof katexApi.render === 'function') {
+      try {
+        katexApi.render(texOverride, el, { throwOnError: false, displayMode: false });
+        el.dataset.eulerCanvasKey = key;
+        return;
+      } catch (_) {}
+    }
+
+    const parts = String(rawText).split(/(\$\$[^$]+\$\$|\$[^$\n]+\$)/g);
+    for (const part of parts) {
+      if (!part) continue;
+      if ((part.startsWith('$$') && part.endsWith('$$') && part.length > 4) ||
+          (part.startsWith('$') && part.endsWith('$') && part.length > 2)) {
+        const isDisp = part.startsWith('$$');
+        const tex = isDisp ? part.slice(2, -2) : part.slice(1, -1);
+        const span = document.createElement('span');
+        if (katexApi && typeof katexApi.render === 'function') {
+          try {
+            katexApi.render(tex, span, { throwOnError: false, displayMode: false });
+          } catch (_) {
+            span.textContent = tex;
+          }
+        } else {
+          span.textContent = tex;
+        }
+        el.appendChild(span);
+      } else {
+        const txtSpan = document.createElement('span');
+        txtSpan.textContent = part;
+        el.appendChild(txtSpan);
+      }
+    }
+    el.dataset.eulerCanvasKey = key;
+  }
+
+  function getCanvasOverlayState(ctx) {
+    const canvas = ctx && ctx.canvas;
+    if (!canvas || !canvas.parentElement) return null;
+    let st = canvasStates.get(canvas);
+    if (!st) {
+      let stage = canvas.parentElement;
+      if (!stage.classList.contains('euler-canvas-stage')) {
+        stage = document.createElement('div');
+        stage.className = 'euler-canvas-stage';
+        canvas.parentElement.insertBefore(stage, canvas);
+        stage.appendChild(canvas);
+      }
+      let overlay = stage.querySelector(':scope > .euler-canvas-overlay');
+      if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'euler-canvas-overlay';
+        stage.appendChild(overlay);
+      }
+      st = {
+        canvas,
+        overlay,
+        pool: [],
+        slot: 0,
+        flushScheduled: false,
+        hooked: false
+      };
+      canvasStates.set(canvas, st);
+
+      if (!st.hooked) {
+        st.hooked = true;
+        const origClear = ctx.clearRect.bind(ctx);
+        const origFill = ctx.fillRect.bind(ctx);
+        const maybeReset = (x, y, w, h) => {
+          if (x <= 1 && y <= 1 && w >= canvas.width - 2 && h >= canvas.height - 2) {
+            beginFrame(ctx);
+          }
+        };
+        ctx.clearRect = function (x, y, w, h) {
+          maybeReset(x, y, w, h);
+          return origClear(x, y, w, h);
+        };
+        ctx.fillRect = function (x, y, w, h) {
+          maybeReset(x, y, w, h);
+          return origFill(x, y, w, h);
+        };
+      }
+    }
+    return st;
+  }
+
+  function scheduleOverlayPrune(st) {
+    if (st.flushScheduled) return;
+    st.flushScheduled = true;
+    const prune = () => {
+      st.flushScheduled = false;
+      for (let i = st.slot; i < st.pool.length; i++) {
+        st.pool[i].style.display = 'none';
+      }
+    };
+    if (typeof global.queueMicrotask === 'function') {
+      global.queueMicrotask(prune);
+    } else {
+      Promise.resolve().then(prune);
+    }
+  }
+
+  function beginFrame(ctx) {
+    const canvas = ctx && ctx.canvas;
+    if (!canvas) return;
+    const st = canvasStates.get(canvas);
+    if (!st) return;
+    st.slot = 0;
+    scheduleOverlayPrune(st);
+  }
+
   function drawLabel(ctx, text, pxX, pxY, opts = {}) {
+    const rawStr = String(text == null ? '' : text);
+    const hasTex = Boolean(opts.tex) || (!opts.rawCanvas && /\$(?!\{)/.test(rawStr));
+    if (hasTex && global.katex && typeof global.katex.render === 'function') {
+      const st = getCanvasOverlayState(ctx);
+      if (st && st.canvas.width > 0 && st.canvas.height > 0) {
+        const idx = st.slot++;
+        let node = st.pool[idx];
+        if (!node) {
+          node = document.createElement('div');
+          node.className = 'euler-canvas-lbl';
+          st.overlay.appendChild(node);
+          st.pool.push(node);
+        }
+        const { pxSize, isBold } = parseFontSpec(opts.font);
+        const align = opts.align || ctx.textAlign || 'left';
+        const baseline = opts.baseline || ctx.textBaseline || 'alphabetic';
+        const tx = align === 'center' ? '-50%' : (align === 'right' || align === 'end' ? '-100%' : '0%');
+        const ty = baseline === 'middle' ? '-50%' : (baseline === 'top' ? '0%' : '-82%');
+        const cqw = ((pxSize / st.canvas.width) * 100).toFixed(3);
+
+        node.style.display = 'inline-flex';
+        node.style.alignItems = 'center';
+        node.style.gap = '0.2em';
+        node.style.left = `${((pxX / st.canvas.width) * 100).toFixed(3)}%`;
+        node.style.top = `${((pxY / st.canvas.height) * 100).toFixed(3)}%`;
+        node.style.transform = `translate(${tx}, ${ty})`;
+        node.style.color = opts.color || '#e2e8f0';
+        node.style.fontSize = `${cqw}cqw`;
+        node.style.fontWeight = isBold ? '700' : '500';
+        if (/[\u0600-\u06FF]/.test(rawStr) && !opts.tex) {
+          node.style.direction = 'rtl';
+        } else {
+          node.style.direction = 'ltr';
+        }
+        renderSegmentedMath(node, rawStr, opts.tex);
+        scheduleOverlayPrune(st);
+        return;
+      }
+    }
+
     ctx.save();
     ctx.font = opts.font || 'bold 11px monospace';
     ctx.fillStyle = opts.color || '#e2e8f0';
-    ctx.fillText(text, pxX, pxY);
+    if (opts.align) ctx.textAlign = opts.align;
+    if (opts.baseline) ctx.textBaseline = opts.baseline;
+    ctx.fillText(rawStr, pxX, pxY);
     ctx.restore();
   }
 
@@ -204,6 +373,7 @@
     drawProjections,
     drawPoint,
     drawHalfTangentArrow,
-    drawLabel
+    drawLabel,
+    beginFrame
   };
 })(window);

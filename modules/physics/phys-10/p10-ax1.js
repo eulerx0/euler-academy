@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCartesianVsFrenetKinematics">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 أساس فريني $(M, \\vec{u}, \\vec{n})$ وتحليل التسارع $\\vec{a} = a_T\\vec{u} + a_N\\vec{n}$ مقابل الجداء السلمي $\\vec{a}\\cdot\\vec{v}$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">a = (dv/dt) u + (v^2 / rho) n | Dot Product Test</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$a = (dv/dt) u + (v^{2} / \\rho ) \\cap \\;\\mid\\; Dot \\text{Product Test}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -56,11 +56,11 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
 
                         <!-- Left Panel: Base de Frenet -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Base de Frenet (u, n) : a = aT.u + aN.n</text>
+                        <foreignObject x="31" y="16.8" width="282.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Base de Frenet} (u, n) : a = a_T.u + a_N.n"></div></foreignObject>
 
                         <!-- Curvature center & radius -->
                         <circle cx="192" cy="184" r="3" fill="#94a3b8"/>
-                        <text x="199" y="191" fill="#94a3b8" font-size="8.2" font-family="monospace">C (centre)</text>
+                        <foreignObject x="199" y="180.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:7.87px;" data-svg-math="C (\\text{centre})"></div></foreignObject>
                         <line x1="159.2" y1="93.8" x2="192" y2="184" stroke="#475569" stroke-width="1.1" stroke-dasharray="4,3"/>
 
                         <!-- Trajectory Arc -->
@@ -75,11 +75,11 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
                         <line x1="174.2" y1="135.1" x2="208.2" y2="129.1" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3,2"/>
 
                         <circle cx="159.2" cy="93.8" r="4" fill="#ffffff"/>
-                        <text x="148" y="83" fill="#ffffff" font-size="9" font-weight="bold" font-family="monospace">M</text>
+                        <foreignObject x="148" y="71.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#ffffff;font-size:8.64px;font-weight:700;" data-svg-math="M"></div></foreignObject>
                         <text x="205" y="70" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace">v, aT.u</text>
                         <text x="152" y="150" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">aN.n</text>
-                        <text x="215" y="132" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace">a = aT+aN</text>
-                        <text x="172" y="218" fill="#94a3b8" font-size="7.9" font-family="monospace" text-anchor="middle">n pointe toujours vers la concavite (rho)</text>
+                        <foreignObject x="215" y="120.4" width="81.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="a = a_T+a_N"></div></foreignObject>
+                        <foreignObject x="47" y="207.8" width="250.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.58px;" data-svg-math="n \\text{pointe toujours vers la concavite} (\\rho )"></div></foreignObject>
 
                         <!-- Right Panel: Dot product a . v -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
@@ -90,9 +90,9 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
                         <circle cx="386" cy="70" r="3.5" fill="#ffffff"/>
                         <line x1="386" y1="70" x2="444" y2="70" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP10Ax1C)"/>
                         <line x1="386" y1="70" x2="432" y2="85" stroke="#34d399" stroke-width="2" marker-end="url(#arrP10Ax1G)"/>
-                        <text x="415" y="61" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace">v</text>
-                        <text x="438" y="88" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace">a</text>
-                        <text x="466" y="62" fill="#6ee7b7" font-size="8.6" font-weight="bold" font-family="monospace">a . v &gt; 0 (aT &gt; 0)</text>
+                        <foreignObject x="415" y="50.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="v"></div></foreignObject>
+                        <foreignObject x="438" y="77.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="a"></div></foreignObject>
+                        <foreignObject x="466" y="51.1" width="131.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.26px;font-weight:700;" data-svg-math="a . v \\gt 0 (a_T \\gt 0)"></div></foreignObject>
                         <text x="466" y="79" fill="#cbd5e1" font-size="8.1" font-family="monospace">Accelere : ||v|| augmente</text>
 
                         <!-- Row 2: Decelerated -->
@@ -100,9 +100,9 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
                         <circle cx="418" cy="130" r="3.5" fill="#ffffff"/>
                         <line x1="418" y1="130" x2="464" y2="130" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP10Ax1C)"/>
                         <line x1="418" y1="130" x2="378" y2="144" stroke="#fb7185" stroke-width="2" marker-end="url(#arrP10Ax1R)"/>
-                        <text x="444" y="121" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace">v</text>
-                        <text x="382" y="122" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace">a</text>
-                        <text x="476" y="122" fill="#fda4af" font-size="8.6" font-weight="bold" font-family="monospace">a . v &lt; 0 (aT &lt; 0)</text>
+                        <foreignObject x="444" y="110.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="v"></div></foreignObject>
+                        <foreignObject x="382" y="111.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:7.68px;font-weight:700;" data-svg-math="a"></div></foreignObject>
+                        <foreignObject x="476" y="111.1" width="131.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.26px;font-weight:700;" data-svg-math="a . v \\lt 0 (a_T \\lt 0)"></div></foreignObject>
                         <text x="476" y="139" fill="#cbd5e1" font-size="8.1" font-family="monospace">Retarde : ||v|| diminue</text>
 
                         <!-- Row 3: Uniform -->
@@ -111,10 +111,10 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
                         <line x1="404" y1="176" x2="452" y2="176" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP10Ax1C)"/>
                         <line x1="404" y1="176" x2="404" y2="210" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrP10Ax1A)"/>
                         <rect x="404" y="176" width="8" height="8" fill="none" stroke="#94a3b8" stroke-width="1"/>
-                        <text x="430" y="169" fill="#67e8f9" font-size="8" font-weight="bold" font-family="monospace">v</text>
-                        <text x="416" y="206" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace">a=aN</text>
-                        <text x="466" y="182" fill="#fde68a" font-size="8.6" font-weight="bold" font-family="monospace">a . v = 0 (aT = 0)</text>
-                        <text x="466" y="199" fill="#cbd5e1" font-size="8.1" font-family="monospace">Uniforme : ||v|| = Cte</text>
+                        <foreignObject x="430" y="158.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.68px;font-weight:700;" data-svg-math="v"></div></foreignObject>
+                        <foreignObject x="416" y="195.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="a=a_N"></div></foreignObject>
+                        <foreignObject x="466" y="171.1" width="131.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.26px;font-weight:700;" data-svg-math="a . v = 0 (a_T = 0)"></div></foreignObject>
+                        <foreignObject x="466" y="188.8" width="147.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:7.78px;" data-svg-math="\\text{Uniforme} : \\|\\vec{v}\\| = Cte"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

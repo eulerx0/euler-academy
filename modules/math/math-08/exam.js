@@ -82,19 +82,19 @@ window.EulerAcademy.registerExam('math-08', `
                     <line x1="174" y1="34" x2="174" y2="170" stroke="#34d399" stroke-width="1.2" stroke-dasharray="3,3"/>
 
                     <circle cx="106" cy="102" r="3.8" fill="#fbbf24"/>
-                    <text x="98" y="92" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">A(1)</text>
+                    <foreignObject x="46" y="79.8" width="52.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="A(1)"></div></foreignObject>
                     <circle cx="174" cy="34" r="3.8" fill="#22d3ee"/>
-                    <text x="174" y="24" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">B(3+2i)</text>
+                    <foreignObject x="134" y="11.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="B(3+2i)"></div></foreignObject>
                     <circle cx="242" cy="102" r="3.8" fill="#34d399"/>
-                    <text x="248" y="92" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">E(5)</text>
+                    <foreignObject x="248" y="79.8" width="52.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="E(5)"></div></foreignObject>
                     <circle cx="174" cy="170" r="3.8" fill="#f43f5e"/>
-                    <text x="174" y="186" fill="#fda4af" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">C(3-2i)</text>
+                    <foreignObject x="134" y="173.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="C(3-2i)"></div></foreignObject>
 
                     <rect x="288" y="42" width="120" height="122" rx="8" fill="#0f172a" stroke="#1e293b"/>
                     <text x="348" y="68" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Carre ABEC</text>
-                    <text x="348" y="96" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">(B-A)/(C-A) = i</text>
-                    <text x="348" y="122" fill="#6ee7b7" font-size="8.5" font-family="monospace" text-anchor="middle">AB = AC = 2V2</text>
-                    <text x="348" y="148" fill="#fde68a" font-size="8.5" font-family="monospace" text-anchor="middle">AE = AB + AC</text>
+                    <foreignObject x="289.5" y="85.1" width="117.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="(B-A)/(C-A) = i"></div></foreignObject>
+                    <foreignObject x="295.5" y="111.1" width="105.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;" data-svg-math="AB = AC = 2V2"></div></foreignObject>
+                    <foreignObject x="298.5" y="137.1" width="99.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;" data-svg-math="AE = AB + AC"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -156,13 +156,13 @@ window.EulerAcademy.registerExam('math-08', `
                     <path d="M 178 112 A 60 60 0 0 0 148 60.1" fill="none" stroke="#22d3ee" stroke-width="1.5" stroke-dasharray="3,2"/>
 
                     <circle cx="118" cy="112" r="4" fill="#f43f5e"/>
-                    <text x="112" y="130" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">Omega</text>
+                    <foreignObject x="55" y="118.4" width="57.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\Omega"></div></foreignObject>
                     <circle cx="178" cy="112" r="3.8" fill="#cbd5e1"/>
-                    <text x="178" y="130" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">A</text>
+                    <foreignObject x="138" y="118.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="A"></div></foreignObject>
                     <circle cx="148" cy="60.1" r="4" fill="#22d3ee"/>
-                    <text x="148" y="48" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">B=R(A)</text>
+                    <foreignObject x="108" y="35.8" width="80.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="B=R(A)"></div></foreignObject>
                     <circle cx="238" cy="112" r="4" fill="#fbbf24"/>
-                    <text x="246" y="106" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace">C=h(A)</text>
+                    <foreignObject x="246" y="94.4" width="63.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="C=h(A)"></div></foreignObject>
 
                     <text x="334" y="48" fill="#d8b4fe" font-size="8.8" font-weight="bold" font-family="monospace" text-anchor="middle">OmBC rectangle en B !</text>
                     <text x="334" y="66" fill="#6ee7b7" font-size="8.5" font-family="monospace" text-anchor="middle">OmAB equilateral</text>

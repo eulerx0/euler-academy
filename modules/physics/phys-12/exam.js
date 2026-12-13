@@ -57,13 +57,13 @@ window.EulerAcademy.registerExam('phys-12', `
                     <!-- Launch v0 vector -->
                     <line x1="48" y1="158" x2="84" y2="100" stroke="#22d3ee" stroke-width="2" />
                     <text x="86" y="96" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">v0</text>
-                    <text x="178" y="42" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">S</text>
+                    <foreignObject x="138" y="31.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="S"></div></foreignObject>
                     <text x="43" y="55" fill="#fde68a" font-size="8" font-family="monospace" text-anchor="end">yS</text>
                     <text x="43" y="162" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="end">0</text>
                     <text x="178" y="174" fill="#fde68a" font-size="8" font-family="monospace" text-anchor="middle">30m</text>
                     <text x="265" y="174" fill="#fda4af" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">50m</text>
                     <text x="308" y="174" fill="#6ee7b7" font-size="8" font-family="monospace" text-anchor="middle">60m</text>
-                    <text x="257" y="136" fill="#fda4af" font-size="7.8" font-family="monospace" text-anchor="end">h=5.5m</text>
+                    <foreignObject x="199" y="125.8" width="58.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:7.49px;" data-svg-math="h=5.5m"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -130,13 +130,13 @@ window.EulerAcademy.registerExam('phys-12', `
                     <line x1="166" y1="40" x2="166" y2="72" stroke="#fda4af" stroke-width="1.4" />
 
                     <text x="44" y="143" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">v0</text>
-                    <text x="64" y="165" fill="#cbd5e1" font-size="8.2" font-family="monospace" text-anchor="end">O</text>
+                    <foreignObject x="14" y="154.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:7.87px;" data-svg-math="O"></div></foreignObject>
                     <text x="63" y="75" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">M1</text>
                     <text x="63" y="43" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">M2</text>
-                    <text x="174" y="59" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="start">Delta d</text>
+                    <foreignObject x="174" y="48.1" width="66.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\Delta d"></div></foreignObject>
 
-                    <text x="262" y="90" fill="#f59e0b" font-size="9.2" font-weight="bold" font-family="monospace" text-anchor="middle">(x) B = 0.200 T</text>
-                    <text x="262" y="114" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">F = q(v ^ B) vers le haut</text>
+                    <foreignObject x="200" y="78.4" width="124.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f59e0b;font-size:8.83px;font-weight:700;" data-svg-math="(x) B = 0.200 T"></div></foreignObject>
+                    <foreignObject x="179" y="103.8" width="166.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="F = q(v ^ B) \\text{vers le haut}"></div></foreignObject>
                   </svg>
                 </div>
               </div>

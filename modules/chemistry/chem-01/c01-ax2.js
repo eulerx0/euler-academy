@@ -134,7 +134,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardKineticFactors">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 مقارنة منحنيات التقدم $x(t)$ تحت تأثير العوامل الحركية (عند ثبات $x_{\\max}$)</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Same x_max &bull; Different t_f</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Same} x_{\\max} \\;\\bullet\\; \\text{Different} t_f$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -143,7 +143,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                           <span class="flex items-center gap-1.5 text-cyan-300"><span class="inline-block w-3 h-3 rounded-full bg-cyan-500/40 border border-cyan-400"></span> التجربة (2): مرجعية $(T_0, C_0)$</span>
                           <span class="flex items-center gap-1.5 text-violet-300"><span class="inline-block w-3 h-3 rounded-full bg-violet-500/40 border border-violet-400"></span> التجربة (3): $T_3 &lt; T_0$ أو تخفيف بالماء (بطيئة)</span>
                         </div>
-                        <span class="text-emerald-300 font-mono">x_f(1) = x_f(2) = x_f(3) = x_max</span>
+                        <span class="text-emerald-300 font-mono">$x_f(1) = x_f(2) = x_f(3) = x_{\\max}$</span>
                       </div>
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 280" class="w-full h-auto">
                         <defs>
@@ -160,13 +160,13 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                         <!-- Axes -->
                         <line x1="95" y1="228" x2="95" y2="28" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrKinAxis)"/>
                         <line x1="95" y1="228" x2="642" y2="228" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrKinAxis)"/>
-                        <text x="95" y="18" fill="#cbd5e1" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">x (mmol)</text>
-                        <text x="652" y="232" fill="#cbd5e1" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">t</text>
+                        <foreignObject x="44.5" y="1" width="101.0" height="25" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:12.48px;font-weight:700;" data-svg-math="x (\\text{mmol})"></div></foreignObject>
+                        <foreignObject x="626" y="215" width="52.0" height="25" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:12.48px;font-weight:700;" data-svg-math="t"></div></foreignObject>
                         <text x="82" y="242" fill="#64748b" font-size="11" font-family="monospace" text-anchor="end">0</text>
 
                         <!-- Asymptote line x_max -->
                         <line x1="95" y1="68" x2="625" y2="68" stroke="#34d399" stroke-width="1.6" stroke-dasharray="6,4"/>
-                        <text x="85" y="72" fill="#34d399" font-size="13" font-weight="bold" font-family="monospace" text-anchor="end">x_max</text>
+                        <foreignObject x="15" y="55" width="70.0" height="25" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#34d399;font-size:12.48px;font-weight:700;" data-svg-math="x_{\\max}"></div></foreignObject>
 
                         <!-- Curve 3 (Slowest: Low T or Diluted) -->
                         <path d="M 95 228 C 215 198, 375 102, 545 68 L 625 68" fill="none" stroke="#a78bfa" stroke-width="2.6" stroke-linecap="round"/>
@@ -180,28 +180,28 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                         <!-- Drop markers for tf1, tf2, tf3 -->
                         <line x1="215" y1="68" x2="215" y2="228" stroke="#fb7185" stroke-width="1.3" stroke-dasharray="3,4"/>
                         <circle cx="215" cy="68" r="4" fill="#fb7185"/>
-                        <text x="215" y="246" fill="#fda4af" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">t_f1</text>
+                        <foreignObject x="175" y="230.4" width="80.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:11.52px;font-weight:700;" data-svg-math="t_{f1}"></div></foreignObject>
 
                         <line x1="365" y1="68" x2="365" y2="228" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="3,4"/>
                         <circle cx="365" cy="68" r="4" fill="#22d3ee"/>
-                        <text x="365" y="246" fill="#67e8f9" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">t_f2</text>
+                        <foreignObject x="325" y="230.4" width="80.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.52px;font-weight:700;" data-svg-math="t_{f2}"></div></foreignObject>
 
                         <line x1="545" y1="68" x2="545" y2="228" stroke="#a78bfa" stroke-width="1.3" stroke-dasharray="3,4"/>
                         <circle cx="545" cy="68" r="4" fill="#a78bfa"/>
-                        <text x="545" y="246" fill="#c4b5fd" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">t_f3</text>
+                        <foreignObject x="505" y="230.4" width="80.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c4b5fd;font-size:11.52px;font-weight:700;" data-svg-math="t_{f3}"></div></foreignObject>
 
                         <!-- Curve Tag Badges inside safe whitespace -->
                         <rect x="130" y="34" width="128" height="22" rx="6" fill="rgba(251,113,133,0.14)" stroke="#fb7185" stroke-width="1"/>
-                        <text x="194" y="49" fill="#fda4af" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">(1) T1 &gt; T0 / C_max</text>
+                        <foreignObject x="108" y="34.7" width="172.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.56px;font-weight:700;" data-svg-math="(1) T_{1} \\gt T_{0} / C_{max}"></div></foreignObject>
 
                         <rect x="278" y="34" width="126" height="22" rx="6" fill="rgba(34,211,238,0.14)" stroke="#22d3ee" stroke-width="1"/>
-                        <text x="341" y="49" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">(2) Ref (T0, C0)</text>
+                        <foreignObject x="266" y="34.7" width="150.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="(2) Ref (T_{0}, C_{0})"></div></foreignObject>
 
                         <rect x="442" y="34" width="150" height="22" rx="6" fill="rgba(167,139,250,0.14)" stroke="#a78bfa" stroke-width="1"/>
-                        <text x="517" y="49" fill="#c4b5fd" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">(3) T3 &lt; T0 / Diluted</text>
+                        <foreignObject x="423.5" y="34.7" width="187.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#c4b5fd;font-size:10.56px;font-weight:700;" data-svg-math="(3) T_{3} \\lt T_{0} / \\text{Diluted}"></div></foreignObject>
 
                         <!-- Bottom inequality note -->
-                        <text x="380" y="268" fill="#34d399" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">t_f1 &lt; t_f2 &lt; t_f3   |   x_max invariant (if limiting n_0 fixed)</text>
+                        <foreignObject x="104" y="252.4" width="552.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:11.52px;font-weight:700;" data-svg-math="t_{f1} \\lt t_{f2} \\lt t_{f3} \\;\\mid\\; x_{\\max} \\text{invariant} (if \\text{limiting} n_0 \\text{fixed})"></div></foreignObject>
                       </svg>
                     </div>
                   </div>
@@ -239,7 +239,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardTrempeProtocol">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🧊 البروتوكول التجريبي للمعايرة الحركية بعد السقي الكيميائي</span>
-                      <span class="text-[11px] font-mono text-sky-400">Sampling V_p &rarr; Iced Water (0&deg;C) &rarr; Fast Titration</span>
+                      <span class="text-[11px] font-mono text-sky-400">$\\text{Sampling }V_p \\to \\text{Iced Water }(0^\\circ\\text{C}) \\to \\text{Fast Titration}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <div class="flex flex-wrap items-center justify-between gap-3 text-[11px] font-bold mb-2 pb-2 border-b border-slate-800/60">
@@ -248,7 +248,7 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                           <span class="flex items-center gap-1.5 text-sky-300"><span class="inline-block w-3 h-3 rounded-full bg-sky-500/40 border border-sky-400"></span> 2. السقي في الماء المثلج (تثبيت $n_p$)</span>
                           <span class="flex items-center gap-1.5 text-emerald-300"><span class="inline-block w-3 h-3 rounded-full bg-emerald-500/40 border border-emerald-400"></span> 3. معايرة سريعة لتحديد $V_E$</span>
                         </div>
-                        <span class="text-slate-400 font-mono">x(t_i) via n_tot = n_p * (V_tot / V_p)</span>
+                        <span class="text-slate-400 font-mono">$x(t_i) \\text{ via } n_{\\text{tot}} = n_p \\cdot \\frac{V_{\\text{tot}}}{V_p}$</span>
                       </div>
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 205" class="w-full h-auto">
                         <defs>
@@ -262,18 +262,18 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
 
                         <!-- Stage 1 Box: Slow Reaction Flask -->
                         <rect x="20" y="25" width="175" height="150" rx="12" fill="rgba(251,191,36,0.06)" stroke="#fbbf24" stroke-width="1.5"/>
-                        <text x="107" y="46" fill="#fde68a" font-size="12" font-weight="bold" font-family="monospace" text-anchor="middle">1. Reacteur (V_tot)</text>
+                        <foreignObject x="14.5" y="30.4" width="185.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:11.52px;font-weight:700;" data-svg-math="1. \\text{Reacteur} (V_{tot})"></div></foreignObject>
                         <!-- Beaker graphic -->
                         <path d="M 70 68 L 70 128 L 144 128 L 144 68" fill="none" stroke="#94a3b8" stroke-width="2"/>
                         <rect x="72" y="92" width="70" height="34" fill="rgba(245,158,11,0.35)"/>
                         <!-- Pipette -->
                         <line x1="107" y1="54" x2="107" y2="108" stroke="#f8fafc" stroke-width="2.5"/>
                         <text x="107" y="148" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Reaction lente en cours</text>
-                        <text x="107" y="165" fill="#94a3b8" font-size="11" font-family="monospace" text-anchor="middle">Prelevement V_p a t_i</text>
+                        <foreignObject x="13.5" y="150.7" width="187.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:10.56px;" data-svg-math="\\text{Prelevement} V_p a t_i"></div></foreignObject>
 
                         <!-- Arrow 1 -->
                         <line x1="202" y1="98" x2="245" y2="98" stroke="#38bdf8" stroke-width="2.2" marker-end="url(#arrTrempe1)"/>
-                        <text x="223" y="88" fill="#7dd3fc" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">V_p</text>
+                        <foreignObject x="183" y="73.7" width="80.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#7dd3fc;font-size:10.56px;font-weight:700;" data-svg-math="V_p"></div></foreignObject>
 
                         <!-- Stage 2 Box: Quenching Bath -->
                         <rect x="252" y="25" width="178" height="150" rx="12" fill="rgba(56,189,248,0.08)" stroke="#38bdf8" stroke-width="1.5"/>
@@ -283,8 +283,8 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                         <rect x="306" y="82" width="70" height="44" fill="rgba(56,189,248,0.28)"/>
                         <rect x="315" y="86" width="14" height="14" rx="2" fill="rgba(224,242,254,0.85)"/>
                         <rect x="352" y="90" width="13" height="13" rx="2" fill="rgba(224,242,254,0.85)"/>
-                        <text x="341" y="148" fill="#38bdf8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">T -&gt; 0 C  &amp;  [R] -&gt; 0</text>
-                        <text x="341" y="165" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="middle">n_p(t_i) bloque fixe !</text>
+                        <foreignObject x="247.5" y="133.7" width="187.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#38bdf8;font-size:10.56px;font-weight:700;" data-svg-math="T \\to 0 C \\&amp; [R] \\to 0"></div></foreignObject>
+                        <foreignObject x="243.5" y="150.7" width="195.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.56px;" data-svg-math="n_p(t_i) \\text{bloque fixe} !"></div></foreignObject>
 
                         <!-- Arrow 2 -->
                         <line x1="437" y1="98" x2="480" y2="98" stroke="#34d399" stroke-width="2.2" marker-end="url(#arrTrempe2)"/>
@@ -298,11 +298,11 @@ window.EulerAcademy.registerAxis('chem-01', 'c01-ax2', `
                         <line x1="573" y1="86" x2="573" y2="98" stroke="#34d399" stroke-width="1.8" stroke-dasharray="2,2"/>
                         <path d="M 540 94 L 540 128 L 606 128 L 606 94" fill="none" stroke="#94a3b8" stroke-width="2"/>
                         <rect x="542" y="106" width="62" height="20" fill="rgba(52,211,153,0.22)"/>
-                        <text x="573" y="148" fill="#34d399" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Lecture directe V_E</text>
-                        <text x="573" y="165" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="middle">V_E independant de V_glace</text>
+                        <foreignObject x="487" y="133.7" width="172.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#34d399;font-size:10.56px;font-weight:700;" data-svg-math="\\text{Lecture directe} V_E"></div></foreignObject>
+                        <foreignObject x="468" y="150.7" width="210.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.56px;" data-svg-math="V_E \\text{independant de} V_{glace}"></div></foreignObject>
 
                         <!-- Footer note -->
-                        <text x="340" y="195" fill="#94a3b8" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">n_tot(t_i) = n_p(t_i) x (V_tot / V_p)   [Reaction de dosage doit etre rapide et totale]</text>
+                        <foreignObject x="4" y="180.7" width="672.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:10.56px;font-weight:700;" data-svg-math="n_{tot}(t_i) = n_p(t_i) x (V_{tot} / V_p) [Reaction \\text{de dosage doit etre rapide et totale}]"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

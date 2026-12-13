@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('math-09', 'm09-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSecondOrderODERegimes">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🌊 سلوك الحلول في الرتبة الثانية حسب إشارة $\\Delta$: أسي ($\\Delta \\gt 0$)، مضروب في خطية ($\\Delta = 0$)، وجيبي ($\\Delta \\lt 0$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Delta &gt; 0 | Delta = 0 | Delta &lt; 0 (p +- iq)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\Delta \\gt 0 \\;\\mid\\; \\Delta = 0 \\;\\mid\\; \\Delta \\lt 0 (p +- iq)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -47,37 +47,37 @@ window.EulerAcademy.registerAxis('math-09', 'm09-ax2', `
 
                         <!-- Left Panel: Delta = 0 vs Delta > 0 -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Cas reels: Delta = 0 vs Delta &gt; 0</text>
+                        <foreignObject x="50.5" y="16.8" width="243.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="Cas \\text{reels}: \\Delta = 0 \\text{vs} \\Delta \\gt 0"></div></foreignObject>
 
                         <line x1="38" y1="172" x2="318" y2="172" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax2)"/>
                         <line x1="44" y1="200" x2="44" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax2)"/>
-                        <text x="318" y="186" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="38" y="48" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="268" y="175.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="-12" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Delta = 0 (amber curve) & Delta > 0 (cyan curve) -->
                         <polyline points="44.0,100.0 51.7,86.7 59.3,77.3 67.0,71.1 74.6,67.6 82.3,66.1 89.9,66.3 97.6,67.8 105.3,70.3 112.9,73.6 120.6,77.4 128.2,81.7 135.9,86.2 143.5,90.8 151.2,95.5 158.9,100.1 166.5,104.7 174.2,109.2 181.8,113.5 189.5,117.6 197.1,121.6 204.8,125.3 212.5,128.9 220.1,132.2 227.8,135.4 235.4,138.3 243.1,141.0 250.7,143.6 258.4,146.0 266.1,148.2 273.7,150.2 281.4,152.1 289.0,153.8 296.7,155.4 304.3,156.9 312.0,158.2" fill="none" stroke="#fbbf24" stroke-width="2.4"/>
                         <polyline points="44.0,100.0 51.7,104.5 59.3,109.3 67.0,114.2 74.6,119.0 82.3,123.6 89.9,128.0 97.6,132.1 105.3,135.9 112.9,139.5 120.6,142.7 128.2,145.7 135.9,148.4 143.5,150.9 151.2,153.1 158.9,155.1 166.5,156.9 174.2,158.6 181.8,160.0 189.5,161.3 197.1,162.5 204.8,163.5 212.5,164.5 220.1,165.3 227.8,166.1 235.4,166.7 243.1,167.3 250.7,167.8 258.4,168.3 266.1,168.7 273.7,169.1 281.4,169.4 289.0,169.7 296.7,170.0 304.3,170.2 312.0,170.4" fill="none" stroke="#22d3ee" stroke-width="2.2"/>
 
-                        <text x="158" y="64" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace">Delta=0: (ax+b)e^(r0.x)</text>
-                        <text x="148" y="142" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace">Delta&gt;0: ae^(r1.x)+be^(r2.x)</text>
+                        <foreignObject x="158" y="53.1" width="154.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="\\Delta =0: (ax+b)e^(r0.x)"></div></foreignObject>
+                        <foreignObject x="148" y="131.1" width="182.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="\\Delta \\gt 0: ae^(r1.x)+be^(r2.x)"></div></foreignObject>
                         <text x="172" y="218" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">Facteur x crucial en racine double</text>
 
                         <!-- Right Panel: Delta < 0 Complex Roots p +- iq -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="29" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Cas complexe: Delta &lt; 0 (p +- iq)</text>
+                        <foreignObject x="386.5" y="16.8" width="243.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="Cas \\text{complexe}: \\Delta \\lt 0 (p +- iq)"></div></foreignObject>
 
                         <line x1="376" y1="122" x2="654" y2="122" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax2)"/>
                         <line x1="382" y1="194" x2="382" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM9Ax2)"/>
-                        <text x="654" y="136" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="376" y="48" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="604" y="125.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="326" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- p=0 dashed cyan, p<0 solid emerald -->
                         <polyline points="382.0,71.6 387.9,73.6 393.8,79.3 399.7,88.4 405.6,100.0 411.6,113.4 417.5,127.5 423.4,141.1 429.3,153.3 435.2,163.0 441.1,169.5 447.0,172.3 452.9,171.2 458.8,166.3 464.8,157.9 470.7,146.7 476.6,133.6 482.5,119.6 488.4,105.8 494.3,93.2 500.2,82.9 506.1,75.6 512.0,72.0 518.0,72.2 523.9,76.3 529.8,84.0 535.7,94.6 541.6,107.4 547.5,121.3 553.4,135.2 559.3,148.2 565.2,159.1 571.2,167.1 577.1,171.5 583.0,172.2 588.9,168.9 594.8,162.0 600.7,151.9 606.6,139.5 612.5,125.8 618.4,111.8 624.4,98.5 630.3,87.1 636.2,78.4 642.1,73.1 648.0,71.6" fill="none" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,2" opacity="0.8"/>
                         <polyline points="382.0,66.0 387.9,70.4 393.8,78.4 399.7,89.0 405.6,101.4 411.6,114.3 417.5,126.7 423.4,137.8 429.3,146.8 435.2,153.2 441.1,156.7 447.0,157.2 452.9,155.0 458.8,150.5 464.8,144.1 470.7,136.6 476.6,128.6 482.5,120.7 488.4,113.5 494.3,107.6 500.2,103.3 506.1,100.7 512.0,99.9 518.0,100.9 523.9,103.5 529.8,107.2 535.7,111.8 541.6,116.8 547.5,121.8 553.4,126.4 559.3,130.2 565.2,133.2 571.2,135.1 577.1,135.8 583.0,135.4 588.9,134.0 594.8,131.8 600.7,129.0 606.6,126.0 612.5,122.8 618.4,119.9 624.4,117.3 630.3,115.4 636.2,114.0 642.1,113.4 648.0,113.5" fill="none" stroke="#34d399" stroke-width="2.4"/>
 
-                        <text x="520" y="54" fill="#7dd3fc" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">p = 0: sinusoide pure</text>
-                        <text x="508" y="198" fill="#6ee7b7" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">p &lt; 0: (a cos qx + b sin qx)e^(px)</text>
-                        <text x="508" y="218" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">Toujours q = sqrt(-Delta)/2 &gt; 0</text>
+                        <foreignObject x="446.5" y="43.1" width="147.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#7dd3fc;font-size:7.87px;font-weight:700;" data-svg-math="p = 0: \\text{sinusoide pure}"></div></foreignObject>
+                        <foreignObject x="398" y="187.1" width="220.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="p \\lt 0: (a \\cos qx + b \\sin qx)e^(px)"></div></foreignObject>
+                        <foreignObject x="408.5" y="205.1" width="199.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.2px;" data-svg-math="\\text{Toujours} q = \\sqrt{-\\Delta }/2 \\gt 0"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

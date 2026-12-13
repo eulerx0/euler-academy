@@ -127,7 +127,7 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardPrimitiveMethodPipeline">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🧭 استراتيجية التحويل الجبري قبل البحث عن الدالة الأصلية (4 مسارات ذهبية)</span>
-                      <span class="text-[11px] font-mono text-purple-400">Adapter la forme -&gt; Primitive immediate</span>
+                      <span class="text-[11px] text-purple-400" dir="ltr">$\\text{Adapter la forme} \\to \\text{Primitive immediate}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 220" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -137,8 +137,8 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax2', `
                           </marker>
                         </defs>
                         <rect x="200" y="14" width="280" height="44" rx="10" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="1.8"/>
-                        <text x="340" y="34" fill="#7dd3fc" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">Diagnostic de f(x)</text>
-                        <text x="340" y="50" fill="#cbd5e1" font-size="10.5" font-family="monospace" text-anchor="middle">Reperer u(x) et ajuster la cte alpha</text>
+                        <foreignObject x="254.5" y="19" width="171.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#7dd3fc;font-size:11.04px;font-weight:700;" data-svg-math="\\text{Diagnostic de} f(x)"></div></foreignObject>
+                        <foreignObject x="196.5" y="36.4" width="287.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;" data-svg-math="\\text{Reperer} u(x) \\text{et ajuster la} cte \\alpha"></div></foreignObject>
 
                         <path d="M 240 58 L 90 98" fill="none" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrM4Pipe)"/>
                         <path d="M 300 58 L 256 98" fill="none" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrM4Pipe)"/>
@@ -146,28 +146,28 @@ window.EulerAcademy.registerAxis('math-04', 'm04-ax2', `
                         <path d="M 440 58 L 590 98" fill="none" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrM4Pipe)"/>
 
                         <rect x="14" y="102" width="154" height="104" rx="10" fill="rgba(34,211,238,0.08)" stroke="#22d3ee" stroke-width="1.4"/>
-                        <text x="91" y="124" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">1) Forme u' * u^r</text>
-                        <text x="91" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">Radicaux -&gt; u^(p/q)</text>
-                        <text x="91" y="168" fill="#fbbf24" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">1/sqrt(u) -&gt; 2*sqrt(u)</text>
-                        <text x="91" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">r in Q \ {-1}</text>
+                        <foreignObject x="12.5" y="109.7" width="157.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:10.56px;font-weight:700;" data-svg-math="1) \\text{Forme} u' \\cdot u^r"></div></foreignObject>
+                        <foreignObject x="11.5" y="133.1" width="159.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="\\text{Radicaux} \\to u^(p/q)"></div></foreignObject>
+                        <foreignObject x="2" y="151.7" width="178.0" height="24" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fbbf24;font-size:9px;font-weight:700;" data-svg-math="1/\\sqrt{u} \\to 2 \\cdot \\sqrt{u}"></div></foreignObject>
+                        <foreignObject x="34" y="177.8" width="114.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="r \\in \\mathbb{Q} \\setminus \\{-1\\}"></div></foreignObject>
 
                         <rect x="180" y="102" width="154" height="104" rx="10" fill="rgba(52,211,153,0.08)" stroke="#34d399" stroke-width="1.4"/>
-                        <text x="257" y="124" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">2) Fraction (x-a)^n</text>
-                        <text x="257" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">Poser x = (x-a) + a</text>
+                        <foreignObject x="171" y="109.7" width="172.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="2) \\text{Fraction} (x-a)^n"></div></foreignObject>
+                        <foreignObject x="177.5" y="133.1" width="159.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="\\text{Poser} x = (x-a) + a"></div></foreignObject>
                         <text x="257" y="168" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Decomposer somme</text>
-                        <text x="257" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Puissances k &gt;= 2</text>
+                        <foreignObject x="187" y="177.8" width="140.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="\\text{Puissances} k \\ge 2"></div></foreignObject>
 
                         <rect x="346" y="102" width="154" height="104" rx="10" fill="rgba(251,191,36,0.08)" stroke="#fbbf24" stroke-width="1.4"/>
-                        <text x="423" y="124" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">3) Trigo Pair/Impair</text>
-                        <text x="423" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">cos^2 = (1+cos 2x)/2</text>
-                        <text x="423" y="168" fill="#fda4af" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">sin^3 = sin*(1-cos^2)</text>
+                        <foreignObject x="333" y="109.7" width="180.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="3) \\text{Trigo Pair}/Impair"></div></foreignObject>
+                        <foreignObject x="340" y="133.1" width="166.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="\\cos ^{2} = (1+\\cos 2x)/2"></div></foreignObject>
+                        <foreignObject x="336.5" y="155.1" width="173.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.6px;font-weight:700;" data-svg-math="\\sin ^{3} = \\sin \\cdot (1-\\cos ^{2})"></div></foreignObject>
                         <text x="423" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Faire sortir u'</text>
 
                         <rect x="512" y="102" width="154" height="104" rx="10" fill="rgba(192,132,252,0.08)" stroke="#c084fc" stroke-width="1.4"/>
-                        <text x="589" y="124" fill="#d8b4fe" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">4) Tangente &amp; 1/cos^2</text>
-                        <text x="589" y="146" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">tan' = 1 + tan^2</text>
-                        <text x="589" y="168" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Factoriser (1+tan^2)</text>
-                        <text x="589" y="190" fill="#94a3b8" font-size="9.5" font-family="monospace" text-anchor="middle">Sur ]-pi/2, pi/2[</text>
+                        <foreignObject x="500" y="109.7" width="178.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.56px;font-weight:700;" data-svg-math="4) \\text{Tangente} \\&amp; 1/\\cos ^{2}"></div></foreignObject>
+                        <foreignObject x="519.5" y="133.1" width="139.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.6px;" data-svg-math="\\tan ' = 1 + \\tan ^{2}"></div></foreignObject>
+                        <foreignObject x="506" y="155.1" width="166.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Factoriser} (1+\\tan ^{2})"></div></foreignObject>
+                        <foreignObject x="519" y="177.8" width="140.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:9.12px;" data-svg-math="\\text{Sur} ]-\\pi /2, \\pi /2["></div></foreignObject>
                       </svg>
                     </div>
                   </div>

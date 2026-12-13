@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('chem-07', 'c07-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardPileQuantitativeTimeline">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 السلسلة الحسابية لفاراداي والتطور الخطي لكميات المادة حتى نفاذ المتفاعل المحد عند $\\Delta t_{\\max}$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">I.dt = Q = n(e-).F = z.x.F =&gt; dm, C(t), dt_max</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$I.dt = Q = n(e^-).F = z.x.F \\implies dm, C(t), dt_{max}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 232" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,29 +50,29 @@ window.EulerAcademy.registerAxis('chem-07', 'c07-ax2', `
 
                         <!-- Left Panel: Linear evolution n(t) with constant I -->
                         <rect x="12" y="12" width="320" height="208" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Bilan lineaire a courant I = cte</text>
+                        <foreignObject x="53.5" y="16.8" width="237.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Bilan lineaire} a \\text{courant} I = cte"></div></foreignObject>
 
                         <line x1="46" y1="184" x2="314" y2="184" stroke="#475569" stroke-width="1.5" marker-end="url(#arrC7QAxis)"/>
                         <line x1="52" y1="194" x2="52" y2="40" stroke="#475569" stroke-width="1.5" marker-end="url(#arrC7QAxis)"/>
-                        <text x="316" y="198" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
-                        <text x="48" y="48" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">n</text>
+                        <foreignObject x="266" y="186.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="-2" y="36.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.64px;font-weight:700;" data-svg-math="n"></div></foreignObject>
 
                         <!-- Excess anode M1 (drops slowly, ends > 0) -->
                         <line x1="52" y1="62" x2="264" y2="112" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,3"/>
-                        <text x="118" y="64" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">M1 (exces)</text>
+                        <foreignObject x="74" y="53.1" width="88.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="M1 (\\text{exces})"></div></foreignObject>
 
                         <!-- Limiting cathode ion M2^m+ dropping to 0 at dt_max (x=264) -->
                         <line x1="52" y1="92" x2="264" y2="184" stroke="#f43f5e" stroke-width="2.5"/>
-                        <text x="188" y="176" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Reactif limitant -&gt; 0</text>
+                        <foreignObject x="112.5" y="165.1" width="151.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Reactif limitant} \\to 0"></div></foreignObject>
 
                         <!-- Progress z*x rising -->
                         <line x1="52" y1="184" x2="264" y2="92" stroke="#34d399" stroke-width="2.5"/>
-                        <text x="218" y="96" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">n(M2 depose)</text>
+                        <foreignObject x="168.5" y="85.1" width="99.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="n(M2 \\text{depose})"></div></foreignObject>
 
                         <!-- dt_max marker -->
                         <line x1="264" y1="60" x2="264" y2="184" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="3,3"/>
                         <circle cx="264" cy="184" r="3.5" fill="#fbbf24"/>
-                        <text x="264" y="199" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">dt_max</text>
+                        <foreignObject x="224" y="187.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="dt_{max}"></div></foreignObject>
 
                         <!-- Right Panel: Quantitative Chain Bridge -->
                         <rect x="348" y="12" width="320" height="208" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
@@ -81,29 +81,29 @@ window.EulerAcademy.registerAxis('chem-07', 'c07-ax2', `
                         <!-- Chain boxes -->
                         <rect x="366" y="46" width="84" height="36" rx="6" fill="#020617" stroke="#22d3ee" stroke-width="1.3"/>
                         <text x="408" y="62" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">I (A), dt (s)</text>
-                        <text x="408" y="75" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">1 h = 3600 s</text>
+                        <foreignObject x="360.5" y="64.8" width="95.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="1 h = 3600 s"></div></foreignObject>
 
                         <line x1="450" y1="64" x2="472" y2="64" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC7QStep)"/>
 
                         <rect x="474" y="46" width="82" height="36" rx="6" fill="#020617" stroke="#fbbf24" stroke-width="1.3"/>
-                        <text x="515" y="62" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Q = I . dt</text>
-                        <text x="515" y="75" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">en Coulomb (C)</text>
+                        <foreignObject x="469.5" y="50.4" width="91.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="Q = I . dt"></div></foreignObject>
+                        <foreignObject x="462" y="64.8" width="106.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="\\text{en Coulomb} (C)"></div></foreignObject>
 
                         <line x1="556" y1="64" x2="576" y2="64" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC7QStep)"/>
 
                         <rect x="578" y="46" width="76" height="36" rx="6" fill="#020617" stroke="#34d399" stroke-width="1.3"/>
-                        <text x="616" y="62" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">n(e-) = Q/F</text>
-                        <text x="616" y="75" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">F = 96500 C</text>
+                        <foreignObject x="567.5" y="50.4" width="97.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="n(e^-) = Q/F"></div></foreignObject>
+                        <foreignObject x="571" y="64.8" width="90.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.68px;" data-svg-math="F = 96500 C"></div></foreignObject>
 
                         <line x1="508" y1="88" x2="508" y2="110" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrC7QStep)"/>
 
                         <rect x="374" y="114" width="268" height="36" rx="7" fill="rgba(168,85,247,0.12)" stroke="#a855f7" stroke-width="1.3"/>
-                        <text x="508" y="131" fill="#d8b4fe" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Avancement: x = n(e-) / z = I.dt / (z.F)</text>
-                        <text x="508" y="144" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Attention au coefficient z (2, 3 ou 6 e-) !</text>
+                        <foreignObject x="364" y="118.8" width="288.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Avancement}: x = n(e^-) / z = I.dt / (z.F)"></div></foreignObject>
+                        <foreignObject x="376" y="133.8" width="264.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="\\text{Attention au coefficient} z (2, 3 \\text{ou} 6 e^-) !"></div></foreignObject>
 
                         <rect x="374" y="162" width="268" height="44" rx="7" fill="#020617" stroke="#334155" stroke-width="1"/>
-                        <text x="508" y="180" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Anode: dm1 = -a.x.M1 | Cathode: dm2 = +b.x.M2</text>
-                        <text x="508" y="196" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Capacite max: Qmax = z.xmax.F = I.dt_max</text>
+                        <foreignObject x="363" y="169.1" width="290.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Anode}: dm1 = -a.x.M1 \\;\\mid\\; \\text{Cathode}: dm2 = +b.x.M2"></div></foreignObject>
+                        <foreignObject x="377.5" y="185.1" width="261.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Capacite} \\max : \\text{Qmax} = z.xmax.F = I.dt_{max}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

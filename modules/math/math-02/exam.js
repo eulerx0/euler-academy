@@ -102,7 +102,7 @@ window.EulerAcademy.registerExam('math-02', `
               <div class="my-3 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamMath2Curves">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>📈 المنحنى $(C_f)$ ومنحنى الدالة العكسية $(C_{g^{-1}})$ بالتناظر حول $y = x$</span>
-                  <span class="text-[11px] font-mono text-emerald-400">Vertical at (0,1) &amp; Symmetry y=x</span>
+                  <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Vertical} at (0,1) \\& \\text{Symmetry} y=x$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 240" class="w-full h-auto">
@@ -121,40 +121,40 @@ window.EulerAcademy.registerExam('math-02', `
                     <!-- Axes -->
                     <line x1="180" y1="215" x2="180" y2="22" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrExamMath2)"/>
                     <line x1="140" y1="180" x2="540" y2="180" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrExamMath2)"/>
-                    <text x="170" y="28" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="end">y</text>
-                    <text x="548" y="184" fill="#cbd5e1" font-size="11" font-family="monospace" text-anchor="start">x</text>
+                    <foreignObject x="120" y="13.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.56px;" data-svg-math="y"></div></foreignObject>
+                    <foreignObject x="548" y="169.7" width="50.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:10.56px;" data-svg-math="x"></div></foreignObject>
                     <text x="172" y="194" fill="#64748b" font-size="10.5" font-family="monospace" text-anchor="end">0</text>
 
                     <!-- Scale 1 unit = 45px => (1,0)=(225,180), (0,1)=(180,135), (4,1)=(360,135), (1,4)=(225,0? scale=34: (0,1)=(180,146), (1,0)=(214,180), (4,1)=(316,146), (1,4)=(214,44) -->
                     <!-- Bisector y = x -->
                     <line x1="156" y1="204" x2="364" y2="-4" stroke="#fbbf24" stroke-width="1.3" stroke-dasharray="5,4"/>
-                    <text x="352" y="26" fill="#fbbf24" font-size="11" font-weight="bold" font-family="monospace" text-anchor="start">y = x</text>
+                    <foreignObject x="352" y="11.7" width="63.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fbbf24;font-size:10.56px;font-weight:700;" data-svg-math="y = x"></div></foreignObject>
 
                     <!-- Cf curve: from (0,1)->(180,146) vertical down to Min(1,0)->(214,180), then rising through (4,1)->(316,146) to (6,2.10)->(384,108) -->
                     <path d="M 180 146 C 180 174, 198 180, 214 180 C 254 180, 290 162, 316 146 C 344 128, 368 106, 396 76" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
                     <line x1="180" y1="146" x2="180" y2="174" stroke="#fb7185" stroke-width="2" marker-end="url(#arrExamM2Rose)"/>
                     <circle cx="180" cy="146" r="4" fill="#fb7185"/>
-                    <text x="168" y="148" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">A(0, 1)</text>
+                    <foreignObject x="92" y="134.4" width="76.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="A(0, 1)"></div></foreignObject>
                     <circle cx="214" cy="180" r="4" fill="#22d3ee"/>
                     <text x="214" y="196" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">1</text>
 
                     <!-- Tangent at (4,1) with slope 1/2 -->
                     <line x1="264" y1="172" x2="366" y2="121" stroke="#c084fc" stroke-width="1.5" stroke-dasharray="3,2"/>
                     <circle cx="316" cy="146" r="4" fill="#c084fc"/>
-                    <text x="328" y="156" fill="#e9d5ff" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">B(4, 1)</text>
+                    <foreignObject x="328" y="142.4" width="76.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#e9d5ff;font-size:10.08px;font-weight:700;" data-svg-math="B(4, 1)"></div></foreignObject>
 
                     <!-- Inverse Curve Cg^-1: vertical up at (0,1)->(180,146) through (1,4)->(214,44) -->
                     <path d="M 180 146 C 180 118, 194 78, 214 44 L 222 30" fill="none" stroke="#34d399" stroke-width="2.6"/>
                     <line x1="180" y1="146" x2="180" y2="112" stroke="#34d399" stroke-width="2" marker-end="url(#arrExamM2Em)"/>
                     <circle cx="214" cy="44" r="4" fill="#34d399"/>
-                    <text x="224" y="48" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">B'(1, 4)</text>
+                    <foreignObject x="224" y="34.4" width="83.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="B'(1, 4)"></div></foreignObject>
 
                     <!-- Curve Legend on right -->
                     <rect x="424" y="28" width="232" height="120" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.2"/>
-                    <text x="540" y="52" fill="#67e8f9" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Cf : f(x) = x + 1 - 2 sqrt(x)</text>
-                    <text x="540" y="76" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">Cg^-1 : (sqrt(x) + 1)^2</text>
-                    <text x="540" y="102" fill="#e9d5ff" font-size="10.5" font-family="monospace" text-anchor="middle">B(4,1) &lt;-&gt; B'(1,4) : 2 = 1/0.5</text>
-                    <text x="540" y="126" fill="#fda4af" font-size="10.5" font-family="monospace" text-anchor="middle">f'(1) = 0 =&gt; (Cg^-1) vert. x=0</text>
+                    <foreignObject x="416.5" y="34.3" width="247.0" height="26" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.9px;font-weight:700;" data-svg-math="\\mathcal{C}_f : f(x) = x + 1 - 2 \\sqrt{x}"></div></foreignObject>
+                    <foreignObject x="439" y="58.3" width="202.0" height="26" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.9px;font-weight:700;" data-svg-math="\\mathcal{C}_{g^{-1}} : (\\sqrt{x} + 1)^{2}"></div></foreignObject>
+                    <foreignObject x="418" y="88.4" width="244.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:10.08px;" data-svg-math="B(4,1) \\leftrightarrow B'(1,4) : 2 = 1/0.5"></div></foreignObject>
+                    <foreignObject x="418" y="112.4" width="244.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.08px;" data-svg-math="f'(1) = 0 \\implies (\\mathcal{C}_{g^{-1}}) \\text{vert}. x=0"></div></foreignObject>
                   </svg>
                 </div>
               </div>

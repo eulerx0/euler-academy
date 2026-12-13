@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardAMModulationAndTrapezoid">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 الدارة الضاربة $AD633$، التوتر المضمَّن الجيد ($U_{\\max}, U_{\\min}$)، وطيف الترددات مع شبه المنحرف $(X-Y)$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">m = (Umax - Umin)/(Umax + Umin) = (B - b)/(B + b)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$m = (\\text{Umax} - \\text{Umin})/(\\text{Umax} + \\text{Umin}) = (B - b)/(B + b)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 242" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -51,26 +51,26 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax1', `
 
                         <!-- Left Panel: AD633 Multiplier Box -->
                         <rect x="10" y="10" width="186" height="222" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="103" y="28" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Multiplieur (AD633)</text>
+                        <foreignObject x="26.5" y="15.8" width="153.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Multiplieur} (AD633)"></div></foreignObject>
 
                         <!-- Inputs E1, E2 and Output S -->
                         <line x1="22" y1="84" x2="72" y2="84" stroke="#34d399" stroke-width="1.8" marker-end="url(#arrP9Ax1)"/>
-                        <text x="20" y="72" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace">u1=s(t)+U0</text>
+                        <foreignObject x="20" y="61.1" width="84.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="u_{1}=s(t)+U0"></div></foreignObject>
                         <line x1="22" y1="146" x2="72" y2="146" stroke="#fbbf24" stroke-width="1.8" marker-end="url(#arrP9Ax1)"/>
-                        <text x="20" y="136" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">u2=p(t) (HF)</text>
+                        <foreignObject x="20" y="125.1" width="95.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="u_{2}=p(t) (HF)"></div></foreignObject>
 
                         <rect x="74" y="66" width="58" height="98" rx="8" fill="#0f172a" stroke="#22d3ee" stroke-width="2"/>
-                        <text x="103" y="121" fill="#67e8f9" font-size="22" font-weight="bold" font-family="monospace" text-anchor="middle">X</text>
+                        <foreignObject x="63" y="92.4" width="80.0" height="42" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:21.12px;font-weight:700;" data-svg-math="X"></div></foreignObject>
                         <text x="103" y="156" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">E1    E2</text>
 
                         <line x1="132" y1="115" x2="180" y2="115" stroke="#22d3ee" stroke-width="2" marker-end="url(#arrP9Ax1C)"/>
-                        <text x="157" y="103" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">us(t)</text>
-                        <text x="103" y="196" fill="#cbd5e1" font-size="8.5" font-family="monospace" text-anchor="middle">us = k.(s+U0).p</text>
-                        <text x="103" y="214" fill="#a78bfa" font-size="8.5" font-family="monospace" text-anchor="middle">m = Sm/U0 &lt; 1</text>
+                        <foreignObject x="117" y="92.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="us(t)"></div></foreignObject>
+                        <foreignObject x="44.5" y="185.1" width="117.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;" data-svg-math="us = k.(s+U0).p"></div></foreignObject>
+                        <foreignObject x="50.5" y="203.1" width="105.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a78bfa;font-size:8.16px;" data-svg-math="m = Sm/U0 \\lt 1"></div></foreignObject>
 
                         <!-- Middle Panel: Good AM Waveform (x: 204..456) -->
                         <rect x="204" y="10" width="254" height="222" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="331" y="28" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Onde modulee (m=0.5 &lt; 1)</text>
+                        <foreignObject x="238.5" y="15.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Onde modulee} (m=0.5 \\lt 1)"></div></foreignObject>
                         <line x1="214" y1="122" x2="448" y2="122" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP9Ax1)"/>
                         <line x1="220" y1="196" x2="220" y2="42" stroke="#475569" stroke-width="1.2" marker-end="url(#arrP9Ax1)"/>
 
@@ -84,7 +84,7 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax1', `
                         <text x="394" y="54" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace">Umax</text>
                         <line x1="220" y1="102" x2="313" y2="102" stroke="#c084fc" stroke-width="1" stroke-dasharray="2,3"/>
                         <text x="303" y="114" fill="#d8b4fe" font-size="8.5" font-weight="bold" font-family="monospace">Umin</text>
-                        <text x="313" y="216" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Ts (1 periode s(t)) | Fp &gt;= 10 fs</text>
+                        <foreignObject x="202.5" y="205.1" width="221.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="Ts (1 \\text{periode} s(t)) \\;\\mid\\; Fp \\ge 10 fs"></div></foreignObject>
 
                         <!-- Right Panel: Top = Spectrum, Bottom = Trapezoid (X-Y) -->
                         <rect x="466" y="10" width="204" height="106" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
@@ -94,17 +94,17 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax1', `
                         <line x1="528" y1="92" x2="528" y2="74" stroke="#34d399" stroke-width="2.6"/>
                         <line x1="608" y1="92" x2="608" y2="74" stroke="#34d399" stroke-width="2.6"/>
                         <text x="568" y="106" fill="#67e8f9" font-size="8" font-family="monospace" text-anchor="middle">Fp</text>
-                        <text x="524" y="106" fill="#6ee7b7" font-size="8" font-family="monospace" text-anchor="middle">Fp-fs</text>
-                        <text x="612" y="106" fill="#6ee7b7" font-size="8" font-family="monospace" text-anchor="middle">Fp+fs</text>
-                        <text x="576" y="45" fill="#67e8f9" font-size="8" font-family="monospace">A</text>
-                        <text x="615" y="75" fill="#6ee7b7" font-size="7.5" font-family="monospace">mA/2</text>
+                        <foreignObject x="484" y="95.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.68px;" data-svg-math="Fp-fs"></div></foreignObject>
+                        <foreignObject x="572" y="95.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.68px;" data-svg-math="Fp+fs"></div></foreignObject>
+                        <foreignObject x="576" y="34.8" width="50.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.68px;" data-svg-math="A"></div></foreignObject>
+                        <foreignObject x="615" y="65.5" width="50.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.2px;" data-svg-math="mA/2"></div></foreignObject>
 
                         <rect x="466" y="124" width="204" height="108" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="568" y="140" fill="#d8b4fe" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Trapeze (Mode X-Y)</text>
+                        <foreignObject x="498" y="128.4" width="140.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Trapeze} (\\text{Mode} X-Y)"></div></foreignObject>
                         <polygon points="520,168 622,150 622,216 520,198" fill="rgba(192,132,252,0.18)" stroke="#c084fc" stroke-width="2"/>
-                        <text x="508" y="186" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">b</text>
-                        <text x="633" y="186" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace">B</text>
-                        <text x="572" y="226" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">B = 2Umax | b = 2Umin</text>
+                        <foreignObject x="458" y="174.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="b"></div></foreignObject>
+                        <foreignObject x="633" y="174.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="B"></div></foreignObject>
+                        <foreignObject x="500" y="215.8" width="144.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="B = 2Umax \\;\\mid\\; b = 2Umin"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

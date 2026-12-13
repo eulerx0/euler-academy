@@ -47,7 +47,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardOpticalDispersion">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🌈 التمثيل البصري لحدود الطيف المرئي ($400\\text{ nm} - 800\\text{ nm}$) وتبدد الضوء الأبيض عبر موشور زجاجي</span>
-                      <span class="text-[11px] font-mono text-purple-400">n_V &gt; n_R  |  v_V &lt; v_R  |  nu = constante</span>
+                      <span class="text-[11px] text-purple-400" dir="ltr">$n_V \\gt n_R \\;\\mid\\; v_V \\lt v_R \\;\\mid\\; nu = \\text{constante}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 250" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -65,7 +65,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax2', `
 
                         <!-- Left Panel: Visible Spectrum -->
                         <rect x="14" y="14" width="312" height="222" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="170" y="36" fill="#67e8f9" font-size="11.5" font-weight="bold" font-family="monospace" text-anchor="middle">1) Spectre Visible (Vide)</text>
+                        <foreignObject x="57" y="21" width="226.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:11.04px;font-weight:700;" data-svg-math="1) \\text{Spectre Visible} (\\text{Vide})"></div></foreignObject>
                         <text x="30" y="72" fill="#a78bfa" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">UV</text>
                         <text x="308" y="72" fill="#fb7185" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">IR</text>
 
@@ -81,8 +81,8 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax2', `
                         <text x="292" y="150" fill="#fca5a5" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">800 nm</text>
 
                         <!-- Bottom laws in Left Panel -->
-                        <text x="170" y="182" fill="#fde68a" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">lambda_0 = c / nu</text>
-                        <text x="170" y="206" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">n = c / v = lambda_0 / lambda</text>
+                        <foreignObject x="91.5" y="167.7" width="157.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.56px;font-weight:700;" data-svg-math="\\text{lambda}_0 = c / nu"></div></foreignObject>
+                        <foreignObject x="46.5" y="191.7" width="247.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="n = c / v = \\text{lambda}_0 / \\lambda"></div></foreignObject>
 
                         <!-- Right Panel: Prism Dispersion -->
                         <rect x="342" y="14" width="324" height="222" rx="10" fill="rgba(15,23,42,0.75)" stroke="#1e293b" stroke-width="1.2"/>
@@ -90,7 +90,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax2', `
 
                         <!-- Prism Triangle -->
                         <polygon points="468,62 418,176 518,176" fill="rgba(56,189,248,0.14)" stroke="#38bdf8" stroke-width="2"/>
-                        <text x="468" y="168" fill="#7dd3fc" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Verre (n)</text>
+                        <foreignObject x="422.5" y="155.1" width="91.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#7dd3fc;font-size:9.6px;font-weight:700;" data-svg-math="\\text{Verre} (n)"></div></foreignObject>
 
                         <!-- White light incident beam -->
                         <line x1="354" y1="138" x2="443" y2="119" stroke="#f8fafc" stroke-width="3.2"/>
@@ -112,7 +112,7 @@ window.EulerAcademy.registerAxis('phys-03', 'p03-ax2', `
                         <text x="586" y="131" fill="#fca5a5" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">Rouge (min)</text>
                         <text x="586" y="187" fill="#c4b5fd" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="start">Violet (max)</text>
 
-                        <text x="504" y="218" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">n(Violet) &gt; n(Rouge) =&gt; v_V &lt; v_R</text>
+                        <foreignObject x="371" y="204.4" width="266.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="n(\\text{Violet}) \\gt n(\\text{Rouge}) \\implies v_V \\lt v_R"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

@@ -182,12 +182,12 @@
           <button type="button" data-p9-am="crit" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${Math.abs(state.mVal - 1.0) <= 0.04 ? 'bg-amber-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">الحد الحرج $m=1.00$</button>
           <button type="button" data-p9-am="over" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.mVal > 1.04 ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">فرط التضمين $m=1.35$</button>
           <span class="text-xs text-slate-400 font-semibold px-1">نسبة الترددات:</span>
-          <button type="button" data-p9-ratio="14" class="px-2 py-1 rounded-lg text-xs font-mono font-bold ${state.ratioK === 14 ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">Fp=14 fs</button>
-          <button type="button" data-p9-ratio="5" class="px-2 py-1 rounded-lg text-xs font-mono font-bold ${state.ratioK === 5 ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">Fp=5 fs</button>
+          <button type="button" data-p9-ratio="14" class="px-2 py-1 rounded-lg text-xs font-bold ${state.ratioK === 14 ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">$F_p = 14\\,f_s$</button>
+          <button type="button" data-p9-ratio="5" class="px-2 py-1 rounded-lg text-xs font-bold ${state.ratioK === 5 ? 'bg-rose-500 text-slate-950' : 'bg-slate-800 text-slate-300'} transition">$F_p = 5\\,f_s$</button>
         `;
         legend.innerHTML = `
           <span>التوتر المضمَّن <bdi class="math-inline" dir="ltr">$u_s(t) = A[1 + m\\cos(2\\pi f_s t)]\\cos(2\\pi F_p t)$</bdi> مع $A = 2.0\\text{ V}$</span>
-          <span class="font-mono text-cyan-300" dir="ltr">t / Ts in [0, 1.5]</span>
+          <span class="text-cyan-300 font-semibold" dir="ltr">$t / T_s \\in [0,\\; 1.5]$</span>
         `;
         sliderLabel.innerHTML = 'نسبة التضمين <bdi class="math-inline" dir="ltr">$m = \\frac{S_m}{U_0}$</bdi>:';
         metricsGrid.innerHTML = [
@@ -212,8 +212,8 @@
           <button type="button" data-p9-view="spec" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.viewKind === 'spec' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">طيف الترددات ($F_p \\pm f_s$)</button>
         `;
         legend.innerHTML = state.viewKind === 'trap'
-          ? `<span>ربط $X = s(t)+U_0$ و$Y = u_s(t)$: راقب تحول شبه المنحرف ($m\\lt 1$) إلى مثلث ($m=1$) ثم <b>فراشة</b> ($m\\gt 1$)!</span><span class="font-mono text-amber-300" dir="ltr">Mode X-Y</span>`
-          : `<span>التحليل الطيفي: الحزة المركزية بوسع $A$ والحزتان الجانبيتان $F_p \\pm f_s$ بوسع <bdi class="math-inline" dir="ltr">$\\frac{mA}{2}$</bdi></span><span class="font-mono text-cyan-300" dir="ltr">Fp=50kHz, fs=5kHz</span>`;
+          ? `<span>ربط $X = s(t)+U_0$ و$Y = u_s(t)$: راقب تحول شبه المنحرف ($m\\lt 1$) إلى مثلث ($m=1$) ثم <b>فراشة</b> ($m\\gt 1$)!</span><span class="text-amber-300 font-semibold" dir="ltr">Mode $X-Y$</span>`
+          : `<span>التحليل الطيفي: الحزة المركزية بوسع $A$ والحزتان الجانبيتان $F_p \\pm f_s$ بوسع <bdi class="math-inline" dir="ltr">$\\frac{mA}{2}$</bdi></span><span class="text-cyan-300 font-semibold" dir="ltr">$F_p = 50\\text{ kHz},\\; f_s = 5\\text{ kHz}$</span>`;
         sliderLabel.innerHTML = 'نسبة التضمين $m$:';
         metricsGrid.innerHTML = state.viewKind === 'trap'
           ? [
@@ -245,7 +245,7 @@
         `;
         legend.innerHTML = `
           <span>التقويم الأحادي عبر الصمام الثنائي (رمادي) + توتر الغلاف عبر $R_2//C_2$ مع <bdi class="math-inline" dir="ltr">$T_p = 0.0625\\,T_s$</bdi></span>
-          <span class="font-mono text-emerald-300" dir="ltr">Passe-bas (Diode + RC)</span>
+          <span class="text-emerald-300 font-semibold" dir="ltr">Passe-bas (Diode + $RC$)</span>
         `;
         sliderLabel.innerHTML = 'النسبة البُعدية <bdi class="math-inline" dir="ltr">$\\tau / T_s$</bdi> (مع $T_p / T_s = 0.0625$):';
         metricsGrid.innerHTML = [
@@ -270,8 +270,8 @@
           <button type="button" data-p9-stage="hp" class="px-2.5 py-1.5 rounded-xl text-xs font-bold ${state.stageKind === 'hp' ? 'bg-cyan-500 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'} transition">3. حذف المستمر $C_3 R_3$ (` + 'Passe-haut' + `)</button>
         `;
         legend.innerHTML = state.stageKind === 'lc'
-          ? `<span>توليف مكثف الانتقاء $C_1$ (مع $L = 1.60\\text{ mH}$) ليلتقط رنين $f_0 = \\frac{1}{2\\pi\\sqrt{LC_1}}$ تردد المحطة $F_p = 125\\text{ kHz}$</span><span class="font-mono text-purple-300" dir="ltr">f0 = Fp = 125 kHz</span>`
-          : `<span>حذف المركبة المستمرة $+U'_0$ عبر مرشح التوالي $C_3 - R_3$ لاسترجاع الإشارة $s(t)$ متمركزة حول $0\\text{ V}$</span><span class="font-mono text-cyan-300" dir="ltr">u_out(t) = k&#39;.s(t)</span>`;
+          ? `<span>توليف مكثف الانتقاء $C_1$ (مع $L = 1.60\\text{ mH}$) ليلتقط رنين $f_0 = \\frac{1}{2\\pi\\sqrt{LC_1}}$ تردد المحطة $F_p = 125\\text{ kHz}$</span><span class="text-purple-300 font-semibold" dir="ltr">$f_0 = F_p = 125\\text{ kHz}$</span>`
+          : `<span>حذف المركبة المستمرة $+U'_0$ عبر مرشح التوالي $C_3 - R_3$ لاسترجاع الإشارة $s(t)$ متمركزة حول $0\\text{ V}$</span><span class="text-cyan-300 font-semibold" dir="ltr">$u_{\\text{out}}(t) = k'\\,s(t)$</span>`;
         sliderLabel.innerHTML = state.stageKind === 'lc' ? 'سعة مكثف الانتقاء $C_1$ ($\\text{nF}$):' : 'التوتر المستمر المضاف $U\'_0$ ($\\text{V}$):';
         metricsGrid.innerHTML = state.stageKind === 'lc'
           ? [
@@ -329,21 +329,21 @@
           step: 0.003
         });
 
-        c.drawLabel(ctx, 't / Ts', plane.toPxX(1.38), plane.toPxY(-0.5), { color: '#94a3b8', font: 'bold 10.5px monospace' });
-        c.drawLabel(ctx, 'us(t) [V]', plane.toPxX(0.03), plane.toPxY(4.5), { color: '#67e8f9', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$t / T_s$', plane.toPxX(1.38), plane.toPxY(-0.5), { color: '#94a3b8', font: 'bold 10.5px monospace' });
+        c.drawLabel(ctx, '$u_s(t)\\;[\\text{V}]$', plane.toPxX(0.03), plane.toPxY(4.5), { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
         const uMax = A * (1 + m);
         const uMin = A * (1 - m);
-        sliderVal.textContent = `m = ${m.toFixed(2)}`;
-        statusEq.textContent = `m = ${m.toFixed(2)} ${m < 1 ? '< 1' : m > 1 ? '> 1 (OVER!)' : '= 1'} | Fp = ${rk} fs`;
-        hostEl.querySelector('#p9Val_m').textContent = m.toFixed(2);
-        hostEl.querySelector('#p9Val_uv').textContent = `${uMax.toFixed(2)} / ${uMin.toFixed(2)} V`;
-        hostEl.querySelector('#p9Val_rat').textContent = rk >= 10 ? `${rk} (ممتاز)` : `${rk} (ضعيف < 10!)`;
-        hostEl.querySelector('#p9Val_diag').textContent = m > 1.001
+        api.renderTex(sliderVal, `m = ${m.toFixed(2)}`);
+        api.renderTex(statusEq, `m = ${m.toFixed(2)} ${m < 1 ? '\\lt 1' : m > 1 ? '\\gt 1\\;(\\text{OVER!})' : '= 1'} \\;\\mid\\; F_p = ${rk}\\,f_s`);
+        api.renderTex(hostEl.querySelector('#p9Val_m'), m.toFixed(2));
+        api.renderTex(hostEl.querySelector('#p9Val_uv'), `${uMax.toFixed(2)} \\;/\\; ${uMin.toFixed(2)}\\text{ V}`);
+        api.setMathHtml(hostEl.querySelector('#p9Val_rat'), rk >= 10 ? `$ ${rk}$ (ممتاز)` : `$ ${rk}$ (ضعيف $\\lt 10$!)`);
+        api.setMathHtml(hostEl.querySelector('#p9Val_diag'), m > 1.001
           ? 'فرط التضمين (تشويه!)'
           : rk < 10
-            ? 'حاملة غير كافية Fp < 10fs'
-            : Math.abs(m - 1) <= 0.02 ? 'الحد الحرج m = 1' : 'تضمين جيد m < 1';
+            ? 'حاملة غير كافية ($F_p \\lt 10f_s$)'
+            : Math.abs(m - 1) <= 0.02 ? 'الحد الحرج ($m = 1$)' : 'تضمين جيد ($m \\lt 1$)');
       } else if (state.mode === 'trapezoid') {
         const m = state.mTrap;
         const A = 2.0;
@@ -381,18 +381,18 @@
           }
           ctx.restore();
 
-          c.drawLabel(ctx, `B = ${(2 * yR).toFixed(2)}V`, plane.toPxX(xR) + 8, plane.toPxY(0), { color: '#fbbf24', font: 'bold 11px monospace' });
-          c.drawLabel(ctx, `b = ${(2 * Math.abs(yL)).toFixed(2)}V`, plane.toPxX(xL) - 66, plane.toPxY(0) - 10, { color: '#34d399', font: 'bold 11px monospace' });
-          c.drawLabel(ctx, 'X = u1(t)', plane.toPxX(3.1), plane.toPxY(-0.6), { color: '#94a3b8', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$B = ${(2 * yR).toFixed(2)}\\text{ V}$`, plane.toPxX(xR) + 8, plane.toPxY(0), { color: '#fbbf24', font: 'bold 11px monospace' });
+          c.drawLabel(ctx, `$b = ${(2 * Math.abs(yL)).toFixed(2)}\\text{ V}$`, plane.toPxX(xL) - 8, plane.toPxY(0) - 10, { color: '#34d399', font: 'bold 11px monospace', align: 'right' });
+          c.drawLabel(ctx, '$X = u_1(t)$', plane.toPxX(3.1), plane.toPxY(-0.6), { color: '#94a3b8', font: 'bold 10.5px monospace' });
 
-          sliderVal.textContent = `m = ${m.toFixed(2)}`;
-          statusEq.textContent = `B = ${(2 * yR).toFixed(2)}V | b = ${(2 * Math.abs(yL)).toFixed(2)}V | Xmin = ${xL.toFixed(2)}V`;
-          hostEl.querySelector('#p9Val_B').textContent = `${(2 * yR).toFixed(2)} V`;
-          hostEl.querySelector('#p9Val_b').textContent = `${(2 * yL).toFixed(2)} V`;
-          hostEl.querySelector('#p9Val_tm').textContent = m.toFixed(2);
-          hostEl.querySelector('#p9Val_shape').textContent = m > 1.001
-            ? 'فراشة متقاطعة (m > 1!)'
-            : Math.abs(m - 1) <= 0.02 ? 'مثلث برأس منعدم (m = 1)' : 'شبه منحرف مفتوح (m < 1)';
+          api.renderTex(sliderVal, `m = ${m.toFixed(2)}`);
+          api.renderTex(statusEq, `B = ${(2 * yR).toFixed(2)}\\text{ V} \\;\\mid\\; b = ${(2 * Math.abs(yL)).toFixed(2)}\\text{ V} \\;\\mid\\; X_{\\min} = ${xL.toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_B'), `${(2 * yR).toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_b'), `${(2 * yL).toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_tm'), m.toFixed(2));
+          api.setMathHtml(hostEl.querySelector('#p9Val_shape'), m > 1.001
+            ? 'فراشة متقاطعة ($m \\gt 1$!)'
+            : Math.abs(m - 1) <= 0.02 ? 'مثلث برأس منعدم ($m = 1$)' : 'شبه منحرف مفتوح ($m \\lt 1$)');
         } else {
           const plane = c.createPlane(W, H, { originX: 70, originY: 325, scaleX: 11.5, scaleY: 98 });
           // Custom frequency axis 30 .. 70 kHz -> map f-30
@@ -406,23 +406,23 @@
             const fx = fKHz - 25;
             c.drawLine(ctx, plane, fx, 0, fx, val, { color: col, lineWidth: 5 });
             c.drawPoint(ctx, plane, fx, val, { fill: col, radius: 4.5, stroke: '#ffffff' });
-            c.drawLabel(ctx, `${fKHz}kHz`, plane.toPxX(fx) - 18, plane.toPxY(0) + 16, { color: col, font: 'bold 10px monospace' });
-            c.drawLabel(ctx, lbl, plane.toPxX(fx) - 22, plane.toPxY(val) - 10, { color: col, font: 'bold 10px monospace' });
+            c.drawLabel(ctx, `$ ${fKHz}\\text{ kHz}$`, plane.toPxX(fx), plane.toPxY(0) + 16, { color: col, font: 'bold 10px monospace', align: 'center' });
+            c.drawLabel(ctx, lbl, plane.toPxX(fx), plane.toPxY(val) - 10, { color: col, font: 'bold 10px monospace', align: 'center' });
           };
-          drawSpike(45, hSide, '#34d399', `${hSide.toFixed(2)}V`);
-          drawSpike(50, A, '#22d3ee', `A=${A.toFixed(1)}V`);
-          drawSpike(55, hSide, '#34d399', `${hSide.toFixed(2)}V`);
+          drawSpike(45, hSide, '#34d399', `$ ${hSide.toFixed(2)}\\text{ V}$`);
+          drawSpike(50, A, '#22d3ee', `$A = ${A.toFixed(1)}\\text{ V}$`);
+          drawSpike(55, hSide, '#34d399', `$ ${hSide.toFixed(2)}\\text{ V}$`);
 
           // Bandwidth span bar
           c.drawLine(ctx, plane, 20, 2.35, 30, 2.35, { color: '#fbbf24', lineWidth: 2, dash: [4, 3] });
-          c.drawLabel(ctx, 'DeltaF = 2fs = 10 kHz', plane.toPxX(25) - 58, plane.toPxY(2.35) - 8, { color: '#fde68a', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$\\Delta F = 2f_s = 10\\text{ kHz}$', plane.toPxX(25), plane.toPxY(2.35) - 8, { color: '#fde68a', font: 'bold 10.5px monospace', align: 'center' });
 
-          sliderVal.textContent = `m = ${m.toFixed(2)}`;
-          statusEq.textContent = `A = ${A.toFixed(2)}V | mA/2 = ${hSide.toFixed(2)}V | DeltaF = 10 kHz`;
-          hostEl.querySelector('#p9Val_B').textContent = `${A.toFixed(2)} V`;
-          hostEl.querySelector('#p9Val_b').textContent = `${hSide.toFixed(2)} V`;
-          hostEl.querySelector('#p9Val_tm').textContent = '10.0 kHz';
-          hostEl.querySelector('#p9Val_shape').textContent = '45 / 50 / 55 kHz';
+          api.renderTex(sliderVal, `m = ${m.toFixed(2)}`);
+          api.renderTex(statusEq, `A = ${A.toFixed(2)}\\text{ V} \\;\\mid\\; \\frac{mA}{2} = ${hSide.toFixed(2)}\\text{ V} \\;\\mid\\; \\Delta F = 10\\text{ kHz}`);
+          api.renderTex(hostEl.querySelector('#p9Val_B'), `${A.toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_b'), `${hSide.toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_tm'), '10.0\\text{ kHz}');
+          api.renderTex(hostEl.querySelector('#p9Val_shape'), '45 \\;/\\; 50 \\;/\\; 55\\text{ kHz}');
         }
       } else if (state.mode === 'demod-rc') {
         const tau = state.tauNorm;
@@ -477,13 +477,13 @@
         ctx.stroke();
         ctx.restore();
 
-        c.drawLabel(ctx, 'u_env(t) [RC]', plane.toPxX(0.05), plane.toPxY(3.75), { color: col, font: 'bold 11px monospace' });
-        c.drawLabel(ctx, 'Ideal Envelope', plane.toPxX(0.85), plane.toPxY(3.55), { color: '#fcd34d', font: 'bold 10px monospace' });
+        c.drawLabel(ctx, '$u_{\\text{env}}(t)\\;[RC]$', plane.toPxX(0.05), plane.toPxY(3.75), { color: col, font: 'bold 11px monospace' });
+        c.drawLabel(ctx, 'Enveloppe idéale', plane.toPxX(0.85), plane.toPxY(3.55), { color: '#fcd34d', font: 'bold 10px monospace' });
 
-        sliderVal.textContent = `tau / Ts = ${tau.toFixed(2)}`;
-        statusEq.textContent = `Tp/Ts = 0.0625 | tau/Tp = ${(tau / tp).toFixed(1)} | tau/Ts = ${tau.toFixed(2)}`;
-        hostEl.querySelector('#p9Val_ts').textContent = tau.toFixed(2);
-        hostEl.querySelector('#p9Val_tp').textContent = (tau / tp).toFixed(2);
+        api.renderTex(sliderVal, `\\tau / T_s = ${tau.toFixed(2)}`);
+        api.renderTex(statusEq, `T_p/T_s = 0.0625 \\;\\mid\\; \\tau/T_p = ${(tau / tp).toFixed(1)} \\;\\mid\\; \\tau/T_s = ${tau.toFixed(2)}`);
+        api.renderTex(hostEl.querySelector('#p9Val_ts'), tau.toFixed(2));
+        api.renderTex(hostEl.querySelector('#p9Val_tp'), (tau / tp).toFixed(2));
         hostEl.querySelector('#p9Val_dstate').textContent = tau < tp * 1.3
           ? 'سيء: تموج الحاملة!'
           : tau >= 0.7 ? 'سيء: تفريغ بطيء!' : 'كشف غلاف جيد!';
@@ -503,7 +503,7 @@
           const toPlot = (fKHz) => fKHz - 55;
           const xt = toPlot(fpTarget);
           c.drawLine(ctx, plane, xt, 0, xt, 3.6, { color: '#34d399', lineWidth: 2, dash: [6, 4] });
-          c.drawLabel(ctx, 'Station Fp = 125 kHz', plane.toPxX(xt) - 54, plane.toPxY(3.65), { color: '#6ee7b7', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, 'Station $F_p = 125\\text{ kHz}$', plane.toPxX(xt), plane.toPxY(3.65), { color: '#6ee7b7', font: 'bold 10px monospace', align: 'center' });
 
           // Resonance curve around f0
           const bw = 9.0;
@@ -514,14 +514,14 @@
 
           const x0p = Math.max(5, Math.min(130, toPlot(f0)));
           c.drawPoint(ctx, plane, x0p, 3.2, { fill: '#f59e0b', radius: 5.5, stroke: '#ffffff' });
-          c.drawLabel(ctx, `f0=${f0.toFixed(1)}kHz`, plane.toPxX(x0p) - 24, plane.toPxY(3.2) - 10, { color: '#fde68a', font: 'bold 10px monospace' });
+          c.drawLabel(ctx, `$f_0 = ${f0.toFixed(1)}\\text{ kHz}$`, plane.toPxX(x0p), plane.toPxY(3.2) - 10, { color: '#fde68a', font: 'bold 10px monospace', align: 'center' });
 
           const diff = Math.abs(f0 - fpTarget);
-          sliderVal.textContent = `C1 = ${c1.toFixed(2)} nF`;
-          statusEq.textContent = `f0 = ${f0.toFixed(1)} kHz vs Fp = 125 kHz`;
-          hostEl.querySelector('#p9Val_s1').textContent = `${c1.toFixed(2)} nF`;
-          hostEl.querySelector('#p9Val_s2').textContent = `${f0.toFixed(1)} kHz`;
-          hostEl.querySelector('#p9Val_s3').textContent = `${diff.toFixed(1)} kHz`;
+          api.renderTex(sliderVal, `C_1 = ${c1.toFixed(2)}\\text{ nF}`);
+          api.renderTex(statusEq, `f_0 = ${f0.toFixed(1)}\\text{ kHz} \\;\\text{vs}\\; F_p = 125\\text{ kHz}`);
+          api.renderTex(hostEl.querySelector('#p9Val_s1'), `${c1.toFixed(2)}\\text{ nF}`);
+          api.renderTex(hostEl.querySelector('#p9Val_s2'), `${f0.toFixed(1)}\\text{ kHz}`);
+          api.renderTex(hostEl.querySelector('#p9Val_s3'), `${diff.toFixed(1)}\\text{ kHz}`);
           hostEl.querySelector('#p9Val_s4').textContent = diff <= 4 ? 'انتقاء ممتاز!' : 'خارج الرنين';
         } else {
           const u0 = state.u0Dc;
@@ -541,14 +541,14 @@
             lineWidth: 2.8,
             step: 0.015
           });
-          c.drawLabel(ctx, `u_env = s(t) + ${u0.toFixed(1)}V`, plane.toPxX(0.05), plane.toPxY(u0 + 1.55), { color: '#fda4af', font: 'bold 10.5px monospace' });
-          c.drawLabel(ctx, 's(t) apres Passe-haut', plane.toPxX(0.55), plane.toPxY(-1.75), { color: '#67e8f9', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, `$u_{\\text{env}} = s(t) + ${u0.toFixed(1)}\\text{ V}$`, plane.toPxX(0.05), plane.toPxY(u0 + 1.55), { color: '#fda4af', font: 'bold 10.5px monospace' });
+          c.drawLabel(ctx, '$s(t)$ après Passe-haut', plane.toPxX(0.55), plane.toPxY(-1.75), { color: '#67e8f9', font: 'bold 10.5px monospace' });
 
-          sliderVal.textContent = `U0' = ${u0.toFixed(2)} V`;
-          statusEq.textContent = `Avant: <u_env> = +${u0.toFixed(2)}V | Apres: <s> = 0.00V`;
-          hostEl.querySelector('#p9Val_s1').textContent = `${u0.toFixed(2)} V`;
-          hostEl.querySelector('#p9Val_s2').textContent = `+${u0.toFixed(2)} V`;
-          hostEl.querySelector('#p9Val_s3').textContent = '0.00 V';
+          api.renderTex(sliderVal, `U'_0 = ${u0.toFixed(2)}\\text{ V}`);
+          api.renderTex(statusEq, `\\langle u_{\\text{env}} \\rangle = +${u0.toFixed(2)}\\text{ V} \\;\\longrightarrow\\; \\langle s \\rangle = 0.00\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_s1'), `${u0.toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_s2'), `+${u0.toFixed(2)}\\text{ V}`);
+          api.renderTex(hostEl.querySelector('#p9Val_s3'), '0.00\\text{ V}');
           hostEl.querySelector('#p9Val_s4').textContent = 'Passe-haut';
         }
       }

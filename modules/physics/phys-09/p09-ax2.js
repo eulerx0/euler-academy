@@ -39,7 +39,7 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardAMDemodulationChain">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📻 التبيانة الكاملة لمستقبِل إذاعي AM (الطوابق الثلاثة) ومنحنيات الإشارة في كل مرحلة ومقارنة $\\tau = RC$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Passe-bande (LC) -&gt; Passe-bas (Diode+RC) -&gt; Passe-haut (C&#39;R&#39;)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Passe}-bande (LC) \\to \\text{Passe}-bas (\\text{Diode}+RC) \\to \\text{Passe}-haut (C'R')$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 258" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -56,8 +56,8 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax2', `
                         <line x1="478" y1="16" x2="478" y2="112" stroke="#334155" stroke-width="1" stroke-dasharray="4,3"/>
 
                         <text x="108" y="24" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">1. Circuit Bouchon LC</text>
-                        <text x="342" y="24" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">2. Detecteur d&#39;enveloppe (RC)</text>
-                        <text x="574" y="24" fill="#d8b4fe" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">3. Suppression U0 (Passe-haut)</text>
+                        <foreignObject x="243" y="13.1" width="198.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="2. \\text{Detecteur} d'enveloppe (RC)"></div></foreignObject>
+                        <foreignObject x="472.5" y="13.1" width="203.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:8.16px;font-weight:700;" data-svg-math="3. \\text{Suppression} U0 (\\text{Passe}-haut)"></div></foreignObject>
 
                         <!-- Antenna & Stage 1 (LC parallel) -->
                         <polyline points="30,30 38,44 46,30" fill="none" stroke="#34d399" stroke-width="1.8"/>
@@ -72,7 +72,7 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax2', `
                         <line x1="92" y1="48" x2="92" y2="56" stroke="#94a3b8" stroke-width="1.6"/>
                         <path d="M 92 56 A 5 5 0 0 1 92 66 A 5 5 0 0 1 92 76 A 5 5 0 0 1 92 86" fill="none" stroke="#38bdf8" stroke-width="2"/>
                         <line x1="92" y1="86" x2="92" y2="98" stroke="#94a3b8" stroke-width="1.6"/>
-                        <text x="76" y="76" fill="#7dd3fc" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">L</text>
+                        <foreignObject x="26" y="64.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#7dd3fc;font-size:8.64px;font-weight:700;" data-svg-math="L"></div></foreignObject>
 
                         <!-- Variable Capacitor C1 -->
                         <line x1="154" y1="48" x2="154" y2="69" stroke="#94a3b8" stroke-width="1.6"/>
@@ -86,7 +86,7 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax2', `
                         <polygon points="234,39 234,57 254,48" fill="#fbbf24" stroke="#fde68a" stroke-width="1.4"/>
                         <line x1="254" y1="39" x2="254" y2="57" stroke="#fde68a" stroke-width="2.2"/>
                         <line x1="254" y1="48" x2="520" y2="48" stroke="#94a3b8" stroke-width="1.8"/>
-                        <text x="244" y="34" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">D</text>
+                        <foreignObject x="204" y="23.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="D"></div></foreignObject>
 
                         <!-- Resistor R2 -->
                         <line x1="316" y1="48" x2="316" y2="58" stroke="#94a3b8" stroke-width="1.6"/>
@@ -114,27 +114,27 @@ window.EulerAcademy.registerAxis('phys-09', 'p09-ax2', `
 
                         <circle cx="644" cy="48" r="3" fill="#c084fc"/>
                         <circle cx="644" cy="98" r="3" fill="#94a3b8"/>
-                        <text x="644" y="76" fill="#e9d5ff" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">s(t)</text>
+                        <foreignObject x="610" y="65.1" width="68.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:8.16px;font-weight:700;" data-svg-math="s(t)"></div></foreignObject>
 
                         <!-- Bottom Panel: Three Waveform Diagnostics (y: 128..248) -->
                         <!-- Subpanel A: Rectified + Good Envelope -->
                         <rect x="10" y="128" width="274" height="122" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="147" y="145" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Kachef Jayyid: Tp &lt;&lt; R2C2 &lt; Ts</text>
+                        <foreignObject x="45.5" y="134.1" width="203.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Kachef Jayyid}: Tp \\ll R2C2 \\lt Ts"></div></foreignObject>
                         <line x1="26" y1="220" x2="274" y2="220" stroke="#475569" stroke-width="1.2"/>
                         <polyline points="38.0,164.0 43.1,220.0 48.2,220.0 53.3,166.7 58.4,220.0 63.6,220.0 68.7,173.9 73.8,220.0 78.9,220.0 84.0,183.9 89.1,220.0 94.2,220.0 99.3,193.8 104.4,220.0 109.6,220.0 114.7,201.1 119.8,220.0 124.9,220.0 130.0,203.7 135.1,220.0 140.2,220.0 145.3,201.1 150.4,220.0 155.6,220.0 160.7,193.8 165.8,220.0 170.9,220.0 176.0,183.9 181.1,220.0 186.2,220.0 191.3,173.9 196.4,220.0 201.6,220.0 206.7,166.7 211.8,220.0 216.9,220.0 222.0,164.0 227.1,220.0 232.2,220.0 237.3,166.7 242.4,220.0 247.6,220.0 252.7,173.9 257.8,220.0 262.9,220.0 268.0,183.9" fill="none" stroke="rgba(148,163,184,0.45)" stroke-width="1"/>
                         <polyline points="38.0,164.0 40.6,168.2 43.1,172.0 45.7,175.6 48.2,178.9 50.8,181.9 53.3,166.7 55.9,170.6 58.4,174.3 61.0,177.7 63.6,180.8 66.1,183.7 68.7,173.9 71.2,177.4 73.8,180.5 76.3,183.5 78.9,186.2 81.4,188.7 84.0,183.9 86.6,186.6 89.1,189.0 91.7,191.3 94.2,193.5 96.8,195.4 99.3,193.8 101.9,195.8 104.4,197.6 107.0,199.2 109.6,200.8 112.1,202.2 114.7,201.1 117.2,202.5 119.8,203.8 122.3,205.0 124.9,206.1 127.4,207.1 130.0,203.7 132.6,204.9 135.1,206.1 137.7,207.1 140.2,208.1 142.8,208.9 145.3,201.1 147.9,202.5 150.4,203.8 153.0,205.0 155.6,206.1 158.1,207.1 160.7,193.8 163.2,195.8 165.8,197.6 168.3,199.2 170.9,200.8 173.4,202.2 176.0,183.9 178.6,186.6 181.1,189.0 183.7,191.3 186.2,193.5 188.8,195.4 191.3,173.9 193.9,177.4 196.4,180.5 199.0,183.5 201.6,186.2 204.1,188.7 206.7,166.7 209.2,170.6 211.8,174.3 214.3,177.7 216.9,180.8 219.4,183.7 222.0,164.0 224.6,168.2 227.1,172.0 229.7,175.6 232.2,178.9 234.8,181.9 237.3,166.7 239.9,170.6 242.4,174.3 245.0,177.7 247.6,180.8 250.1,183.7 252.7,173.9 255.2,177.4 257.8,180.5 260.3,183.5 262.9,186.2 265.4,188.7 268.0,183.9" fill="none" stroke="#34d399" stroke-width="2.1"/>
-                        <text x="147" y="238" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Diode + RC (suivi precis + decalage U0&#39;)</text>
+                        <foreignObject x="23" y="227.8" width="248.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="\\text{Diode} + RC (\\text{suivi precis} + \\text{decalage} U0')"></div></foreignObject>
 
                         <!-- Subpanel B: Bad Envelope (tau >= Ts) -->
                         <rect x="292" y="128" width="194" height="122" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="389" y="145" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Mauvais: tau &gt;= Ts (trop lent)</text>
+                        <foreignObject x="287.5" y="134.1" width="203.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Mauvais}: \\tau \\ge Ts (\\text{trop lent})"></div></foreignObject>
                         <line x1="306" y1="220" x2="478" y2="220" stroke="#475569" stroke-width="1.2"/>
                         <polyline points="316.0,164.0 318.7,164.6 321.3,165.3 324.0,165.9 326.7,166.5 329.3,167.1 332.0,167.8 334.7,168.4 337.3,169.0 340.0,169.5 342.7,170.1 345.3,170.7 348.0,171.3 350.7,171.8 353.3,172.4 356.0,172.9 358.7,173.5 361.3,174.0 364.0,174.5 366.7,175.1 369.3,175.6 372.0,176.1 374.7,176.6 377.3,177.1 380.0,177.6 382.7,178.1 385.3,178.6 388.0,179.0 390.7,179.5 393.3,180.0 396.0,180.4 398.7,180.9 401.3,181.3 404.0,181.8 406.7,182.2 409.3,182.7 412.0,183.1 414.7,183.5 417.3,183.9 420.0,179.6 422.7,180.0 425.3,180.5 428.0,180.9 430.7,170.3 433.3,170.9 436.0,171.4 438.7,172.0 441.3,172.6 444.0,164.0 446.7,164.6 449.3,165.3 452.0,165.9 454.7,166.5 457.3,167.1 460.0,167.8 462.7,168.4 465.3,169.0 468.0,169.5 470.7,170.1 473.3,170.7 476.0,171.3" fill="none" stroke="#f43f5e" stroke-width="2.2"/>
-                        <text x="389" y="238" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Decharge trop lente (distorsion)</text>
+                        <foreignObject x="287" y="227.8" width="204.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.68px;" data-svg-math="\\text{Decharge trop lente} (\\text{distorsion})"></div></foreignObject>
 
                         <!-- Subpanel C: Centered Audio Signal s(t) after Stage 3 -->
                         <rect x="494" y="128" width="176" height="122" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="582" y="145" fill="#d8b4fe" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Sortie Passe-haut: U0 supprime</text>
+                        <foreignObject x="486" y="134.1" width="192.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Sortie Passe}-haut: U0 \\text{supprime}"></div></foreignObject>
                         <line x1="502" y1="192" x2="660" y2="192" stroke="#475569" stroke-width="1.2"/>
                         <polyline points="504.0,170.0 507.8,170.4 511.6,171.7 515.4,173.7 519.2,176.4 523.0,179.8 526.8,183.6 530.6,187.7 534.4,192.0 538.2,196.3 542.0,200.4 545.8,204.2 549.6,207.6 553.4,210.3 557.2,212.3 561.0,213.6 564.8,214.0 568.6,213.6 572.4,212.3 576.2,210.3 580.0,207.6 583.8,204.2 587.6,200.4 591.4,196.3 595.2,192.0 599.0,187.7 602.8,183.6 606.6,179.8 610.4,176.4 614.2,173.7 618.0,171.7 621.8,170.4 625.6,170.0 629.4,170.4 633.2,171.7 637.0,173.7 640.8,176.4 644.6,179.8 648.4,183.6 652.2,187.7 656.0,192.0" fill="none" stroke="#c084fc" stroke-width="2.2"/>
                         <text x="582" y="238" fill="#cbd5e1" font-size="8" font-family="monospace" text-anchor="middle">Signal centre autour de 0 V</text>

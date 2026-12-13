@@ -40,7 +40,7 @@ window.EulerAcademy.registerAxis('math-08', 'm08-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardEulerCircleAndFactoring">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⭕ الدائرة المثلثية لـ $e^{i\\theta}$، التأويل الهندسي لـ $\\cos\\theta$ وزاوية المنتصف $1 + e^{i\\theta}$، وخلاصة أويلر وموافر</span>
-                      <span class="text-[11px] font-mono text-cyan-400">e^(i.theta) | cos = (e^it + e^-it)/2 | 1 + e^it = 2cos(t/2)e^(it/2)</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$e^(i.\\theta ) \\;\\mid\\; \\cos = (e^it + e^-it)/2 \\;\\mid\\; 1 + e^it = 2cos(t/2)e^(it/2)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -77,33 +77,33 @@ window.EulerAcademy.registerAxis('math-08', 'm08-ax1', `
                         <text x="225" y="142" fill="#cbd5e1" font-size="9" font-weight="bold" font-family="monospace">1</text>
 
                         <circle cx="196.3" cy="72.8" r="3.8" fill="#34d399"/>
-                        <text x="194" y="64" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">e^(it)</text>
+                        <foreignObject x="131" y="52.4" width="63.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="e^(it)"></div></foreignObject>
 
                         <circle cx="196.3" cy="183.2" r="3.8" fill="#f43f5e"/>
-                        <text x="196" y="198" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">e^(-it)</text>
+                        <foreignObject x="156" y="186.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="e^(-it)"></div></foreignObject>
 
                         <circle cx="196.3" cy="128" r="3" fill="#22d3ee"/>
-                        <text x="186" y="121" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">cos t</text>
+                        <foreignObject x="131" y="110.1" width="55.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="\\cos t"></div></foreignObject>
 
-                        <text x="270" y="65" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">1+e^(it)</text>
-                        <text x="276" y="100" fill="#fde68a" font-size="8" font-family="monospace" text-anchor="middle">arg = t/2</text>
+                        <foreignObject x="230" y="53.4" width="80.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="1+e^(it)"></div></foreignObject>
+                        <foreignObject x="236" y="89.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;" data-svg-math="arg = t/2"></div></foreignObject>
 
                         <!-- Right Panel: Core Rules Summary Cards -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <text x="508" y="34" fill="#e2e8f0" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle">Moivre, Euler &amp; Sommes</text>
 
                         <rect x="364" y="46" width="288" height="36" rx="7" fill="#020617" stroke="#22d3ee" stroke-width="1.2"/>
-                        <text x="508" y="68" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Moivre: (e^(it))^n = cos(nt) + i.sin(nt)</text>
+                        <foreignObject x="364" y="55.8" width="288.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Moivre}: (e^(it))^n = \\cos (nt) + i.\\sin (nt)"></div></foreignObject>
 
                         <rect x="364" y="90" width="288" height="44" rx="7" fill="#020617" stroke="#34d399" stroke-width="1.2"/>
-                        <text x="508" y="108" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">cos(t) = (e^it + e^-it)/2</text>
-                        <text x="508" y="124" fill="#6ee7b7" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">sin(t) = (e^it - e^-it)/(2i)</text>
+                        <foreignObject x="416.5" y="96.4" width="183.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="\\cos (t) = (e^it + e^-it)/2"></div></foreignObject>
+                        <foreignObject x="407.5" y="112.4" width="201.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.64px;font-weight:700;" data-svg-math="\\sin (t) = (e^it - e^-it)/(2i)"></div></foreignObject>
 
                         <rect x="364" y="142" width="288" height="38" rx="7" fill="#020617" stroke="#fbbf24" stroke-width="1.2"/>
-                        <text x="508" y="165" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Somme: sum(e^ikt) = (1-e^i(n+1)t)/(1-e^it)</text>
+                        <foreignObject x="364.5" y="150" width="287.0" height="22" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.1px;font-weight:700;" data-svg-math="\\text{Somme}: \\sum (e^ikt) = (1-e^i(n+1)t)/(1-e^it)"></div></foreignObject>
 
                         <rect x="364" y="188" width="288" height="34" rx="7" fill="rgba(244,63,94,0.12)" stroke="#f43f5e" stroke-width="1.2"/>
-                        <text x="508" y="209" fill="#fda4af" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">Regle d'or: |z| = r &gt; 0 OBLIGATOIRE !</text>
+                        <foreignObject x="380" y="197.4" width="256.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.64px;font-weight:700;" data-svg-math="\\text{Regle} d'or: |z| = r \\gt 0 \\text{OBLIGATOIRE} !"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

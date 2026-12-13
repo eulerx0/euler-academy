@@ -33,7 +33,7 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRLCRegimesAndSetup">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 التركيب التجريبي بموضعَي الشحن والتفريغ ومنحنيات الأنظمة الثلاثة ($u_C(t)$ وتأثير $R_T$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Pseudo-periodique (T ~ T0) | Critique (Rc) | Aperiodique</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Pseudo}-periodique (T ~ T_{0}) \\;\\mid\\; \\text{Critique} (Rc) \\;\\mid\\; \\text{Aperiodique}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -48,19 +48,19 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax1', `
 
                         <!-- Left Panel: 2-Position RLC Switch Circuit -->
                         <rect x="12" y="12" width="250" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="137" y="30" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Circuit RLC (pos 1 -&gt; 2)</text>
+                        <foreignObject x="44.5" y="17.8" width="185.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Circuit} RLC (pos 1 \\to 2)"></div></foreignObject>
 
                         <!-- Left generator loop + switch K -->
                         <polyline points="42,190 42,64 78,64" fill="none" stroke="#64748b" stroke-width="1.8"/>
                         <circle cx="42" cy="128" r="14" fill="#0f172a" stroke="#34d399" stroke-width="1.8"/>
                         <line x1="42" y1="114" x2="42" y2="142" stroke="#34d399" stroke-width="1.8"/>
-                        <text x="20" y="132" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace">E</text>
+                        <foreignObject x="20" y="119.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="E"></div></foreignObject>
 
                         <!-- Two-way switch & node -->
                         <circle cx="78" cy="64" r="2.8" fill="#34d399"/>
                         <text x="78" y="54" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">1</text>
                         <circle cx="106" cy="54" r="2.8" fill="#fbbf24"/>
-                        <text x="106" y="44" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">K</text>
+                        <foreignObject x="66" y="33.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="K"></div></foreignObject>
                         <circle cx="136" cy="64" r="2.8" fill="#22d3ee"/>
                         <text x="136" y="54" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">2</text>
                         <line x1="106" y1="54" x2="132" y2="63" stroke="#fbbf24" stroke-width="2"/>
@@ -70,12 +70,12 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax1', `
                         <line x1="92" y1="112" x2="120" y2="112" stroke="#22d3ee" stroke-width="2.4"/>
                         <line x1="92" y1="122" x2="120" y2="122" stroke="#22d3ee" stroke-width="2.4"/>
                         <polyline points="106,122 106,190 42,190" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
-                        <text x="82" y="121" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="end">C</text>
+                        <foreignObject x="32" y="108.8" width="50.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="C"></div></foreignObject>
 
                         <!-- Right branch R + Coil (L, r) -->
                         <polyline points="136,64 218,64 218,86" fill="none" stroke="#94a3b8" stroke-width="1.8"/>
                         <rect x="208" y="86" width="20" height="36" rx="2" fill="#0f172a" stroke="#fbbf24" stroke-width="1.6"/>
-                        <text x="198" y="108" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">R</text>
+                        <foreignObject x="148" y="96.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="R"></div></foreignObject>
                         <line x1="218" y1="122" x2="218" y2="132" stroke="#94a3b8" stroke-width="1.8"/>
                         <path d="M 218 132 A 8 8 0 0 1 218 148 A 8 8 0 0 1 218 164 A 8 8 0 0 1 218 180" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
                         <text x="200" y="160" fill="#7dd3fc" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">(L,r)</text>
@@ -92,9 +92,9 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax1', `
                         <rect x="276" y="12" width="392" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
                         <line x1="296" y1="126" x2="652" y2="126" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax1)"/>
                         <line x1="304" y1="206" x2="304" y2="28" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax1)"/>
-                        <text x="652" y="140" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="602" y="128.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
                         <text x="298" y="36" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">uC</text>
-                        <text x="298" y="57" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">E</text>
+                        <foreignObject x="248" y="46.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="E"></div></foreignObject>
 
                         <!-- Pseudo-periodic (cyan) -->
                         <polyline points="304.0,54.0 315.2,66.8 326.4,91.7 337.6,121.5 348.8,148.7 360.0,167.4 371.2,174.1 382.4,168.9 393.6,154.3 404.8,135.0 416.0,116.0 427.2,101.6 438.4,94.6 449.6,95.8 460.8,103.8 472.0,116.0 483.2,129.0 494.4,139.7 505.6,146.0 516.8,146.8 528.0,142.7 539.2,135.2 550.4,126.5 561.6,118.8 572.8,113.7 584.0,112.0 595.2,113.8 606.4,118.2 617.6,123.9 628.8,129.4 640.0,133.4" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
@@ -111,9 +111,9 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax1', `
                         <text x="374" y="38" fill="#67e8f9" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">T ~ T0</text>
 
                         <!-- Legend box bottom right (completely clear space y=172..222) -->
-                        <text x="530" y="182" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace">Pseudo-periodique (Rt faible)</text>
-                        <text x="530" y="198" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace">Critique (Rt = Rc)</text>
-                        <text x="530" y="214" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace">Aperiodique (Rt &gt; Rc)</text>
+                        <foreignObject x="530" y="171.1" width="148.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Pseudo}-periodique (Rt \\text{faible})"></div></foreignObject>
+                        <foreignObject x="530" y="187.1" width="130.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Critique} (Rt = Rc)"></div></foreignObject>
+                        <foreignObject x="530" y="203.1" width="147.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="\\text{Aperiodique} (Rt \\gt Rc)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

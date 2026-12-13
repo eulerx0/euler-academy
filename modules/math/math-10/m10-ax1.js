@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardIntegralSignedAreaAndMeanValue">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 التأويل الهندسي: إشارة التكامل وعلاقة شال ($\\int_a^c f + \\int_c^b f$) مقابل القيمة المتوسطة $\\mu$ وتأطير $m \\le f \\le M$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Signed Area (Chasles) &amp; Mean Value Bounds</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{Signed Area} (\\text{Chasles}) \\& \\text{Mean Value Bounds}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -53,8 +53,8 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax1', `
 
                         <line x1="34" y1="145" x2="318" y2="145" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM10Ax1)"/>
                         <line x1="44" y1="208" x2="44" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM10Ax1)"/>
-                        <text x="318" y="159" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="38" y="48" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="268" y="148.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="-12" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Positive & Negative shaded regions -->
                         <polygon points="62.8,145.0 62.8,145.0 68.7,136.7 74.6,128.7 80.4,121.1 86.3,113.9 92.2,107.4 98.1,101.6 104.0,96.6 109.8,92.5 115.7,89.3 121.6,87.1 127.5,85.9 133.4,85.7 139.2,86.5 145.1,88.2 151.0,90.9 156.9,94.5 162.8,98.8 168.6,103.8 174.5,109.5 180.4,115.6 186.3,122.2 192.2,129.0 198.0,136.0 203.9,143.0 205.6,145.0" fill="rgba(34,211,238,0.20)" />
@@ -66,12 +66,12 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax1', `
                         <circle cx="62.8" cy="145" r="2.8" fill="#22d3ee"/>
                         <circle cx="205.6" cy="145" r="3" fill="#fbbf24"/>
                         <circle cx="298" cy="145" r="2.8" fill="#fb7185"/>
-                        <text x="63" y="159" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">a</text>
-                        <text x="197" y="159" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">c</text>
-                        <text x="298" y="137" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">b</text>
-                        <text x="133" y="124" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">+Aire (&gt;0)</text>
-                        <text x="262" y="175" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">-Aire (&lt;0)</text>
-                        <text x="172" y="220" fill="#94a3b8" font-size="8" font-family="monospace" text-anchor="middle">Int(a-&gt;b) f = Int(a-&gt;c) f + Int(c-&gt;b) f</text>
+                        <foreignObject x="23" y="148.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="a"></div></foreignObject>
+                        <foreignObject x="157" y="148.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="c"></div></foreignObject>
+                        <foreignObject x="258" y="126.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="b"></div></foreignObject>
+                        <foreignObject x="89" y="113.1" width="88.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="+Aire ( \\gt 0)"></div></foreignObject>
+                        <foreignObject x="218" y="164.1" width="88.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="-Aire ( \\lt 0)"></div></foreignObject>
+                        <foreignObject x="51" y="207.1" width="242.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.2px;" data-svg-math="\\int_{a }^{b} f = \\int_{a }^{c} f + \\int_{c }^{b} f"></div></foreignObject>
 
                         <!-- Right Panel: Mean Value & Framing m <= f <= M -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
@@ -79,8 +79,8 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax1', `
 
                         <line x1="372" y1="196" x2="654" y2="196" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM10Ax1)"/>
                         <line x1="382" y1="206" x2="382" y2="42" stroke="#475569" stroke-width="1.3" marker-end="url(#arrM10Ax1)"/>
-                        <text x="654" y="210" fill="#94a3b8" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                        <text x="376" y="48" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                        <foreignObject x="604" y="199.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                        <foreignObject x="326" y="37.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                         <!-- Mean value rectangle mu * (b - a) -->
                         <rect x="407.2" y="105.8" width="218.4" height="90.2" fill="rgba(251,191,36,0.12)" stroke="none"/>
@@ -88,9 +88,9 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax1', `
                         <line x1="382" y1="84.1" x2="625.6" y2="84.1" stroke="#fb7185" stroke-width="1.2" stroke-dasharray="4,3"/>
                         <line x1="382" y1="105.8" x2="625.6" y2="105.8" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="5,3"/>
                         <line x1="382" y1="131.8" x2="625.6" y2="131.8" stroke="#34d399" stroke-width="1.2" stroke-dasharray="4,3"/>
-                        <text x="377" y="87" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">M</text>
+                        <foreignObject x="327" y="76.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="M"></div></foreignObject>
                         <text x="377" y="109" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">mu</text>
-                        <text x="377" y="135" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">m</text>
+                        <foreignObject x="327" y="124.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="m"></div></foreignObject>
 
                         <!-- Vertical guides a, c, b -->
                         <line x1="407.2" y1="127.8" x2="407.2" y2="196" stroke="#64748b" stroke-width="1.1" stroke-dasharray="3,2"/>
@@ -100,12 +100,12 @@ window.EulerAcademy.registerAxis('math-10', 'm10-ax1', `
                         <polyline points="407.2,127.8 413.3,122.9 419.3,118.0 425.4,113.2 431.5,108.6 437.5,104.2 443.6,100.1 449.7,96.4 455.7,93.1 461.8,90.2 467.9,87.9 473.9,86.1 480.0,84.9 486.1,84.2 492.1,84.1 498.2,84.6 504.3,85.5 510.3,87.0 516.4,89.0 522.5,91.3 528.5,94.0 534.6,97.1 540.7,100.3 546.7,103.7 552.8,107.2 558.9,110.8 564.9,114.2 571.0,117.6 577.1,120.7 583.1,123.6 589.2,126.1 595.3,128.2 601.3,129.9 607.4,131.1 613.5,131.7 619.5,131.8 625.6,131.4" fill="none" stroke="#34d399" stroke-width="2.4"/>
                         <circle cx="548.8" cy="105.8" r="3.4" fill="#fbbf24"/>
 
-                        <text x="407" y="209" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">a</text>
-                        <text x="549" y="209" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">c</text>
-                        <text x="626" y="209" fill="#cbd5e1" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">b</text>
-                        <text x="564" y="96" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="start">f(c)=mu</text>
-                        <text x="478" y="166" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">mu(b-a) = Int f</text>
-                        <text x="508" y="224" fill="#94a3b8" font-size="7.8" font-family="monospace" text-anchor="middle">m(b-a) &lt;= Int(a-&gt;b) f(x)dx &lt;= M(b-a)</text>
+                        <foreignObject x="367" y="198.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="a"></div></foreignObject>
+                        <foreignObject x="509" y="198.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="c"></div></foreignObject>
+                        <foreignObject x="586" y="198.1" width="80.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:8.16px;font-weight:700;" data-svg-math="b"></div></foreignObject>
+                        <foreignObject x="564" y="85.8" width="64.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="f(c)=\\mu"></div></foreignObject>
+                        <foreignObject x="421" y="155.1" width="114.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="\\mu (b-a) = Int f"></div></foreignObject>
+                        <foreignObject x="397.5" y="211.1" width="221.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.02px;" data-svg-math="m(b-a) \\le \\int_{a }^{b} f(x)dx \\le M(b-a)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

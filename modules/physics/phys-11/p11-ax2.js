@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardVerticalFreeFallUpVsDown">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 مقارنة السقوط الحر نحو الأسفل ($a_z=+g$) والقذف الشاقولي نحو الأعلى ($a_z=-g$، الذروة $S$)</span>
-                      <span class="text-[11px] font-mono text-amber-400">Chute libre : P seul =&gt; a = g (independant de m)</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\text{Chute libre} : P \\text{seul} \\implies a = g (\\text{independant de} m)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -50,13 +50,13 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax2', `
 
                         <!-- Left Panel: Downward Free Fall v_0=0 (Oz down) (x: 12..326) -->
                         <rect x="12" y="12" width="314" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="169" y="30" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Chute libre sans v0 (Oz bas : az = +g)</text>
+                        <foreignObject x="31.5" y="17.8" width="275.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Chute libre sans} v_{0} (Oz bas : az = +g)"></div></foreignObject>
 
                         <!-- Axes v(t) -->
                         <line x1="48" y1="186" x2="306" y2="186" stroke="#475569" stroke-width="1.4" marker-end="url(#arrP11Ax2S)"/>
                         <line x1="56" y1="196" x2="56" y2="48" stroke="#475569" stroke-width="1.4" marker-end="url(#arrP11Ax2S)"/>
-                        <text x="306" y="199" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">t</text>
-                        <text x="48" y="54" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">v(t)</text>
+                        <foreignObject x="256" y="188.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="-2" y="43.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="v(t)"></div></foreignObject>
 
                         <!-- Triangle area h = 1/2 g t^2 -->
                         <polygon points="56,186 246,72 246,186" fill="rgba(34,211,238,0.16)" stroke="none"/>
@@ -64,20 +64,20 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax2', `
                         <line x1="246" y1="72" x2="246" y2="186" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <circle cx="246" cy="72" r="3.5" fill="#fbbf24"/>
 
-                        <text x="150" y="96" fill="#67e8f9" font-size="8.4" font-weight="bold" font-family="monospace" transform="rotate(-30 150 96)">v(t) = g*t (pente = g)</text>
-                        <text x="182" y="156" fill="#bae6fd" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Aire = h = 1/2 g t^2</text>
-                        <text x="246" y="199" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">t_sol</text>
+                        <foreignObject x="150" y="85.1" width="152.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:8.06px;font-weight:700;" data-svg-math="v(t) = g \\cdot t (\\text{pente} = g)"></div></foreignObject>
+                        <foreignObject x="111" y="145.1" width="142.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#bae6fd;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Aire} = h = 1/2 g t^{2}"></div></foreignObject>
+                        <foreignObject x="206" y="188.8" width="80.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.68px;font-weight:700;" data-svg-math="t_{sol}"></div></foreignObject>
 
-                        <text x="169" y="220" fill="#cbd5e1" font-size="7.5" font-family="monospace" text-anchor="middle">Independant de m (tube a vide) | v_sol = sqrt(2gh)</text>
+                        <foreignObject x="26.5" y="207.8" width="285.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.75px;" data-svg-math="\\text{Independant de} m (\\text{tube} a \\text{vide}) \\;\\mid\\; v_{sol} = \\sqrt{2gh}"></div></foreignObject>
 
                         <!-- Right Panel: Vertical Upward Throw (Oz up) (x: 340..668) -->
                         <rect x="340" y="12" width="328" height="221" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="504" y="30" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Lancer vertical vers le HAUT (Oz haut : az = -g)</text>
+                        <foreignObject x="334" y="17.8" width="340.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Lancer vertical vers le HAUT} (Oz \\text{haut} : az = -g)"></div></foreignObject>
 
                         <!-- Axes vz(t) centered at t-axis y=124 -->
                         <line x1="376" y1="124" x2="646" y2="124" stroke="#475569" stroke-width="1.4" marker-end="url(#arrP11Ax2S)"/>
                         <line x1="384" y1="196" x2="384" y2="46" stroke="#475569" stroke-width="1.4" marker-end="url(#arrP11Ax2S)"/>
-                        <text x="646" y="117" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="596" y="106.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.16px;" data-svg-math="t"></div></foreignObject>
                         <text x="378" y="52" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">vz</text>
 
                         <!-- Shaded climb (vz > 0) vs fall (vz < 0) -->
@@ -87,15 +87,15 @@ window.EulerAcademy.registerAxis('phys-11', 'p11-ax2', `
                         <!-- Line vz(t) = -gt + v0 -->
                         <line x1="384" y1="62" x2="624" y2="186" stroke="#fbbf24" stroke-width="2.5"/>
                         <circle cx="384" cy="62" r="3.4" fill="#fbbf24"/>
-                        <text x="378" y="65" fill="#fde68a" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">+v0</text>
+                        <foreignObject x="328" y="54.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:7.87px;font-weight:700;" data-svg-math="+v_{0}"></div></foreignObject>
 
                         <circle cx="504" cy="124" r="4.2" fill="#f43f5e" stroke="#ffffff" stroke-width="1"/>
-                        <text x="504" y="109" fill="#fda4af" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="middle">Sommet S (vz=0)</text>
-                        <text x="504" y="139" fill="#fda4af" font-size="7.8" font-family="monospace" text-anchor="middle">tS = v0/g (a = -g !)</text>
+                        <foreignObject x="447" y="98.1" width="114.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.87px;font-weight:700;" data-svg-math="\\text{Sommet} S (vz=0)"></div></foreignObject>
+                        <foreignObject x="436" y="128.8" width="136.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:7.49px;" data-svg-math="tS = v_{0}/g (a = -g !)"></div></foreignObject>
 
-                        <text x="424" y="104" fill="#fde68a" font-size="7.4" font-family="monospace" text-anchor="middle">Montee (MRUD)</text>
-                        <text x="582" y="148" fill="#6ee7b7" font-size="7.4" font-family="monospace" text-anchor="middle">Descente (MRUA)</text>
-                        <text x="504" y="220" fill="#cbd5e1" font-size="7.4" font-family="monospace" text-anchor="middle">pente = -g | z_max = z0 + v0^2 / (2g)</text>
+                        <foreignObject x="376.5" y="94.5" width="95.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:7.1px;" data-svg-math="\\text{Montee} (\\text{MRUD})"></div></foreignObject>
+                        <foreignObject x="529.5" y="138.5" width="105.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.1px;" data-svg-math="\\text{Descente} (\\text{MRUA})"></div></foreignObject>
+                        <foreignObject x="396" y="210.5" width="216.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:7.1px;" data-svg-math="\\text{pente} = -g \\;\\mid\\; z_{max} = z_{0} + v_{0}^{2} / (2g)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

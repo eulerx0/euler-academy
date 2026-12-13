@@ -37,7 +37,7 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardIdealLCWavesAndEnergy">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>⚡ التربيع الطوري بين $u_C(t)$ و$i(t)$ (دور $T_0$) وتبادل الطاقتين $E_e$ و$E_m$ في $LC$ (دور $T_E = \\frac{T_0}{2}$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">ET = 1/2 C.Um^2 = 1/2 L.Im^2 = cte | TE = T0/2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\text{ET} = 1/2 C.Um^{2} = 1/2 L.Im^{2} = cte \\;\\mid\\; TE = T_{0}/2$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -49,11 +49,11 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax2', `
 
                         <!-- Left Panel: Quadrature uC(t) and i(t) -->
                         <rect x="12" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="172" y="29" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Quadrature: uC(t) et i(t)</text>
+                        <foreignObject x="76" y="16.8" width="192.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Quadrature}: u_C(t) \\text{et} i(t)"></div></foreignObject>
 
                         <line x1="38" y1="128" x2="320" y2="128" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax2)"/>
                         <line x1="44" y1="208" x2="44" y2="38" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax2)"/>
-                        <text x="320" y="142" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
+                        <foreignObject x="270" y="130.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
                         <text x="38" y="48" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">Um</text>
 
                         <!-- uC(t) cyan cos, i(t) rose -sin -->
@@ -62,31 +62,31 @@ window.EulerAcademy.registerAxis('phys-08', 'p08-ax2', `
 
                         <line x1="244" y1="60" x2="244" y2="128" stroke="#fbbf24" stroke-width="1.2" stroke-dasharray="3,3"/>
                         <text x="244" y="142" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">T0</text>
-                        <text x="94" y="216" fill="#fda4af" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">i(t) en -sin</text>
-                        <text x="234" y="216" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">uC(t) en cos</text>
+                        <foreignObject x="44.5" y="205.1" width="99.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:8.16px;font-weight:700;" data-svg-math="i(t) \\text{en} -\\sin"></div></foreignObject>
+                        <foreignObject x="184.5" y="205.1" width="99.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="u_C(t) \\text{en} \\cos"></div></foreignObject>
 
                         <!-- Right Panel: Energy Exchange Ee, Em and ET = cte -->
                         <rect x="348" y="12" width="320" height="220" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="508" y="29" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Conservation de ET (TE = T0/2)</text>
+                        <foreignObject x="396" y="16.8" width="224.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Conservation de ET} (TE = T_{0}/2)"></div></foreignObject>
 
                         <line x1="378" y1="186" x2="656" y2="186" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax2)"/>
                         <line x1="384" y1="196" x2="384" y2="38" stroke="#475569" stroke-width="1.3" marker-end="url(#arrP8Ax2)"/>
-                        <text x="656" y="200" fill="#94a3b8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="end">t</text>
-                        <text x="378" y="46" fill="#fde68a" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="end">E</text>
+                        <foreignObject x="606" y="188.4" width="50.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:8.64px;font-weight:700;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="328" y="35.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fde68a;font-size:8.16px;font-weight:700;" data-svg-math="E"></div></foreignObject>
 
                         <!-- ET constant line y=66 -->
                         <line x1="384" y1="66" x2="644" y2="66" stroke="#fbbf24" stroke-width="2" stroke-dasharray="5,3"/>
-                        <text x="514" y="56" fill="#fde68a" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">ET = Ee + Em = cte</text>
+                        <foreignObject x="444" y="44.4" width="140.0" height="17" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.64px;font-weight:700;" data-svg-math="\\text{ET} = Ee + Em = cte"></div></foreignObject>
 
                         <!-- Ee (cyan) & Em (emerald) -->
                         <polyline points="384.0,66.0 394.4,77.5 404.8,107.5 415.2,144.5 425.6,174.5 436.0,186.0 446.4,174.5 456.8,144.5 467.2,107.5 477.6,77.5 488.0,66.0 498.4,77.5 508.8,107.5 519.2,144.5 529.6,174.5 540.0,186.0 550.4,174.5 560.8,144.5 571.2,107.5 581.6,77.5 592.0,66.0 602.4,77.5 612.8,107.5 623.2,144.5 633.6,174.5 644.0,186.0" fill="none" stroke="#22d3ee" stroke-width="2.4"/>
                         <polyline points="384.0,186.0 394.4,174.5 404.8,144.5 415.2,107.5 425.6,77.5 436.0,66.0 446.4,77.5 456.8,107.5 467.2,144.5 477.6,174.5 488.0,186.0 498.4,174.5 508.8,144.5 519.2,107.5 529.6,77.5 540.0,66.0 550.4,77.5 560.8,107.5 571.2,144.5 581.6,174.5 592.0,186.0 602.4,174.5 612.8,144.5 623.2,107.5 633.6,77.5 644.0,66.0" fill="none" stroke="#34d399" stroke-width="2.4"/>
 
                         <line x1="488" y1="66" x2="488" y2="186" stroke="#a855f7" stroke-width="1" stroke-dasharray="3,3"/>
-                        <text x="488" y="200" fill="#d8b4fe" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">TE = T0/2</text>
+                        <foreignObject x="447" y="189.1" width="82.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:8.16px;font-weight:700;" data-svg-math="TE = T_{0}/2"></div></foreignObject>
                         <text x="592" y="200" fill="#94a3b8" font-size="8.5" font-family="monospace" text-anchor="middle">T0</text>
-                        <text x="436" y="216" fill="#67e8f9" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Ee = 1/2 CuC^2</text>
-                        <text x="572" y="216" fill="#6ee7b7" font-size="8.5" font-weight="bold" font-family="monospace" text-anchor="middle">Em = 1/2 Li^2</text>
+                        <foreignObject x="380.5" y="205.1" width="111.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:8.16px;font-weight:700;" data-svg-math="Ee = 1/2 CuC^{2}"></div></foreignObject>
+                        <foreignObject x="519.5" y="205.1" width="105.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:8.16px;font-weight:700;" data-svg-math="Em = 1/2 Li^{2}"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

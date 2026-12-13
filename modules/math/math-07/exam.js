@@ -106,16 +106,16 @@ window.EulerAcademy.registerExam('math-07', `
                     <rect width="420" height="185" rx="12" fill="#020617"/>
                     <line x1="40" y1="120" x2="380" y2="120" stroke="#475569" stroke-width="1.5" marker-end="url(#arrExM7_1)"/>
                     <line x1="210" y1="165" x2="210" y2="20" stroke="#475569" stroke-width="1.5" marker-end="url(#arrExM7_1)"/>
-                    <text x="394" y="124" fill="#94a3b8" font-size="10" font-weight="bold" font-family="monospace">x</text>
-                    <text x="200" y="26" fill="#cbd5e1" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">g(x)</text>
+                    <foreignObject x="394" y="111.1" width="50.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:9.6px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                    <foreignObject x="147" y="13.1" width="53.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:9.6px;font-weight:700;" data-svg-math="g(x)"></div></foreignObject>
 
                     <!-- Exact g(x) curve -->
                     <path d="M 93.0,103.9 L 97.5,104.3 L 102.0,104.8 L 106.5,105.3 L 111.0,105.8 L 115.5,106.4 L 120.0,106.9 L 124.5,107.5 L 129.0,108.2 L 133.5,108.9 L 138.0,109.5 L 142.5,110.3 L 147.0,111.0 L 151.5,111.8 L 156.0,112.6 L 160.5,113.4 L 165.0,114.2 L 169.5,115.0 L 174.0,115.8 L 178.5,116.6 L 183.0,117.3 L 187.5,118.0 L 192.0,118.6 L 196.5,119.2 L 201.0,119.6 L 205.5,119.9 L 210.0,120.0 L 214.5,119.9 L 219.0,119.5 L 223.5,118.8 L 228.0,117.7 L 232.5,116.1 L 237.0,114.0 L 241.5,111.3 L 246.0,107.8 L 250.5,103.4 L 255.0,98.0 L 259.5,91.4 L 264.0,83.4 L 268.5,73.8 L 273.0,62.3 L 277.5,48.7" fill="none" stroke="#22d3ee" stroke-width="2.5"/>
                     <line x1="66" y1="98" x2="180" y2="98" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.2"/>
-                    <text x="58" y="92" fill="#94a3b8" font-size="9.5" font-weight="bold" font-family="monospace">y = 1 (-inf)</text>
+                    <foreignObject x="58" y="79.8" width="104.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:9.12px;font-weight:700;" data-svg-math="y = 1 (-\\infty )"></div></foreignObject>
                     <circle cx="210" cy="120" r="4.5" fill="#fbbf24"/>
-                    <text x="210" y="142" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Min g(0) = 0</text>
-                    <text x="285" y="54" fill="#67e8f9" font-size="9.5" font-weight="bold" font-family="monospace">g(x) &gt;= 0 sur R</text>
+                    <foreignObject x="156" y="129.8" width="108.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="Min g(0) = 0"></div></foreignObject>
+                    <foreignObject x="285" y="41.8" width="123.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:9.12px;font-weight:700;" data-svg-math="g(x) \\ge 0 \\text{sur} R"></div></foreignObject>
                   </svg>
                 </div>
               </div>
@@ -135,7 +135,7 @@ window.EulerAcademy.registerExam('math-07', `
               <div class="my-2 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamMath7Curve">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>📉 إنشاء $(C_f)$ والمقارب المائل $(D): y = x + 2$ بجوار $-\\infty$ ونقطة الانعطاف $O(0,0)$</span>
-                  <span class="text-[11px] font-mono text-emerald-400">Asymptote D: y=x+2 | Inflexion (0,0) | Intersection (2,4)</span>
+                  <span class="text-[11px] text-emerald-400" dir="ltr">$\\text{Asymptote} D: y=x+2 \\;\\mid\\; \\text{Inflexion} (0,0) \\;\\mid\\; \\text{Intersection} (2,4)$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 215" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -146,22 +146,22 @@ window.EulerAcademy.registerExam('math-07', `
                     </defs>
                     <line x1="56" y1="132" x2="620" y2="132" stroke="#475569" stroke-width="1.5" marker-end="url(#arrExM7_2)"/>
                     <line x1="280" y1="196" x2="280" y2="20" stroke="#475569" stroke-width="1.5" marker-end="url(#arrExM7_2)"/>
-                    <text x="646" y="136" fill="#94a3b8" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">x</text>
-                    <text x="272" y="26" fill="#cbd5e1" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">y</text>
+                    <foreignObject x="596" y="122.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#94a3b8;font-size:10.08px;font-weight:700;" data-svg-math="x"></div></foreignObject>
+                    <foreignObject x="222" y="12.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#cbd5e1;font-size:10.08px;font-weight:700;" data-svg-math="y"></div></foreignObject>
 
                     <!-- Asymptote D: y = x + 2 -->
                     <line x1="63" y1="159" x2="441.2" y2="49.2" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="5,4"/>
-                    <text x="454" y="48" fill="#d8b4fe" font-size="10" font-weight="bold" font-family="monospace">(D): y = x + 2</text>
+                    <foreignObject x="454" y="35.1" width="121.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#d8b4fe;font-size:9.6px;font-weight:700;" data-svg-math="(D): y = x + 2"></div></foreignObject>
 
                     <!-- Curve f(x) exact path -->
                     <path d="M 69.2,160.4 L 75.4,158.9 L 81.6,157.4 L 87.8,155.9 L 94.0,154.5 L 100.2,153.1 L 106.4,151.7 L 112.6,150.3 L 118.8,148.9 L 125.0,147.6 L 131.2,146.4 L 137.4,145.2 L 143.6,144.0 L 149.8,142.8 L 156.0,141.7 L 162.2,140.7 L 168.4,139.7 L 174.6,138.8 L 180.8,137.9 L 187.0,137.1 L 193.2,136.3 L 199.4,135.6 L 205.6,134.9 L 211.8,134.4 L 218.0,133.9 L 224.2,133.4 L 230.4,133.0 L 236.6,132.7 L 242.8,132.5 L 249.0,132.3 L 255.2,132.2 L 261.4,132.1 L 267.6,132.0 L 273.8,132.0 L 280.0,132.0 L 286.2,132.0 L 292.4,132.0 L 298.6,131.9 L 304.8,131.8 L 311.0,131.5 L 317.2,131.1 L 323.4,130.5 L 329.6,129.7 L 335.8,128.5 L 342.0,126.9 L 348.2,124.9 L 354.4,122.2 L 360.6,118.8 L 366.8,114.6 L 373.0,109.3 L 379.2,102.9 L 385.4,95.0 L 391.6,85.4 L 397.8,73.8 L 404.0,60.0 L 410.2,43.5" fill="none" stroke="#22d3ee" stroke-width="2.6"/>
 
                     <!-- Key Points: Inflection (0,0) and Intersection (2,4) -->
                     <circle cx="280" cy="132" r="4.5" fill="#fbbf24"/>
-                    <text x="292" y="150" fill="#fde68a" font-size="9.5" font-weight="bold" font-family="monospace">O(0,0) Inflexion</text>
+                    <foreignObject x="292" y="137.8" width="129.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.12px;font-weight:700;" data-svg-math="O(0,0) \\text{Inflexion}"></div></foreignObject>
                     <circle cx="404" cy="60" r="4.5" fill="#34d399"/>
-                    <text x="414" y="68" fill="#6ee7b7" font-size="9.5" font-weight="bold" font-family="monospace">A(2,4)</text>
-                    <text x="390" y="34" fill="#67e8f9" font-size="10" font-weight="bold" font-family="monospace" text-anchor="end">(Cf) BP (Oy)</text>
+                    <foreignObject x="414" y="55.8" width="65.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A(2,4)"></div></foreignObject>
+                    <foreignObject x="282" y="21.1" width="108.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:9.6px;font-weight:700;" data-svg-math="(\\mathcal{C}_f) BP (Oy)"></div></foreignObject>
                   </svg>
                 </div>
               </div>

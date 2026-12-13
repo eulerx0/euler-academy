@@ -80,10 +80,10 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax3', `
                         <!-- Horizontal tangents at max and min -->
                         <line x1="72" y1="71" x2="132" y2="71" stroke="#fbbf24" stroke-width="1.8"/>
                         <circle cx="102" cy="71" r="4.5" fill="#fbbf24"/>
-                        <text x="102" y="57" fill="#fde68a" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Max (+ -&gt; -)</text>
+                        <foreignObject x="44" y="43.4" width="116.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:10.08px;font-weight:700;" data-svg-math="Max (+ \\to -)"></div></foreignObject>
                         <line x1="214" y1="158" x2="274" y2="158" stroke="#34d399" stroke-width="1.8"/>
                         <circle cx="244" cy="158" r="4.5" fill="#34d399"/>
-                        <text x="244" y="182" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Min (- -&gt; +)</text>
+                        <foreignObject x="186" y="168.4" width="116.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="Min (- \\to +)"></div></foreignObject>
 
                         <!-- Right Panel: Inflection point & tangent crossing -->
                         <rect x="350" y="16" width="314" height="188" rx="12" fill="rgba(168,85,247,0.05)" stroke="#1e293b" stroke-width="1.3"/>
@@ -95,9 +95,9 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax3', `
                         <!-- Crossing oblique tangent at inflection -->
                         <line x1="418" y1="88" x2="596" y2="132" stroke="#c084fc" stroke-width="1.9" stroke-dasharray="5,3"/>
                         <circle cx="507" cy="110" r="5" fill="#c084fc" stroke="#ffffff" stroke-width="1.5"/>
-                        <text x="424" y="152" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">f'' &lt; 0 (Sous T)</text>
-                        <text x="590" y="166" fill="#6ee7b7" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">f'' &gt; 0 (Sur T)</text>
-                        <text x="507" y="74" fill="#e9d5ff" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Point I(x0, f(x0))</text>
+                        <foreignObject x="352" y="138.4" width="144.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="f'' \\lt 0 (\\text{Sous} T)"></div></foreignObject>
+                        <foreignObject x="521.5" y="152.4" width="137.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.08px;font-weight:700;" data-svg-math="f'' \\gt 0 (\\text{Sur} T)"></div></foreignObject>
+                        <foreignObject x="427.5" y="60.4" width="159.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:10.08px;font-weight:700;" data-svg-math="\\text{Point} I(x_{0}, f(x_{0}))"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

@@ -58,20 +58,20 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardSqueezeAndMonotone">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🖼️ المقارنة البصرية لمصداقي التقارب الرتيب والدركيين (Gendarmes)</span>
-                      <span class="text-[11px] font-mono text-emerald-400">l &lt;= M vs v_n &lt;= u_n &lt;= w_n</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$l \\le M \\text{vs} v_n \\le u_n \\le w_n$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 220" class="w-full h-auto">
                         <!-- Left Panel: Monotone l <= M -->
                         <rect x="16" y="16" width="314" height="188" rx="12" fill="rgba(16,185,129,0.04)" stroke="#1e293b" stroke-width="1.3"/>
-                        <text x="173" y="36" fill="#6ee7b7" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">1) Croissante &lt;= M : l pas forcement M</text>
+                        <foreignObject x="16" y="21.7" width="314.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:10.56px;font-weight:700;" data-svg-math="1) \\text{Croissante} \\le M : l pas \\text{forcement} M"></div></foreignObject>
                         <line x1="42" y1="172" x2="310" y2="172" stroke="#475569" stroke-width="1.3"/>
                         <line x1="48" y1="180" x2="48" y2="50" stroke="#475569" stroke-width="1.3"/>
                         <!-- Upper bound M higher than limit l -->
                         <line x1="48" y1="62" x2="306" y2="62" stroke="#fb7185" stroke-width="1.4" stroke-dasharray="5,4"/>
-                        <text x="42" y="66" fill="#fda4af" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">M</text>
+                        <foreignObject x="-8" y="52.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#fda4af;font-size:10.08px;font-weight:700;" data-svg-math="M"></div></foreignObject>
                         <line x1="48" y1="98" x2="306" y2="98" stroke="#22d3ee" stroke-width="1.4" stroke-dasharray="4,3"/>
-                        <text x="42" y="102" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">l</text>
+                        <foreignObject x="-8" y="88.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="l"></div></foreignObject>
                         <!-- Points approaching l = 98 from below -->
                         <circle cx="70" cy="158" r="4" fill="#34d399"/>
                         <circle cx="105" cy="134" r="4" fill="#34d399"/>
@@ -80,21 +80,21 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax2', `
                         <circle cx="210" cy="104" r="4" fill="#34d399"/>
                         <circle cx="245" cy="101" r="4" fill="#34d399"/>
                         <circle cx="280" cy="100" r="4" fill="#34d399"/>
-                        <text x="180" y="190" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Ex: u_n = 2 - 1/n &lt;= 5 -&gt; lim = 2</text>
+                        <foreignObject x="53" y="177.1" width="254.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.6px;" data-svg-math="Ex: u_n = 2 - 1/n \\le 5 \\to \\lim = 2"></div></foreignObject>
 
                         <!-- Right Panel: Squeeze theorem v_n <= u_n <= w_n -->
                         <rect x="350" y="16" width="314" height="188" rx="12" fill="rgba(168,85,247,0.05)" stroke="#1e293b" stroke-width="1.3"/>
-                        <text x="507" y="36" fill="#d8b4fe" font-size="11" font-weight="bold" font-family="monospace" text-anchor="middle">2) Gendarmes : v_n &lt;= u_n &lt;= w_n</text>
+                        <foreignObject x="372.5" y="21.7" width="269.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#d8b4fe;font-size:10.56px;font-weight:700;" data-svg-math="2) \\text{Gendarmes} : v_n \\le u_n \\le w_n"></div></foreignObject>
                         <line x1="376" y1="172" x2="644" y2="172" stroke="#475569" stroke-width="1.3"/>
                         <line x1="382" y1="180" x2="382" y2="50" stroke="#475569" stroke-width="1.3"/>
                         <!-- Target limit l at y=112 -->
                         <line x1="382" y1="112" x2="642" y2="112" stroke="#22d3ee" stroke-width="1.3" stroke-dasharray="4,3"/>
-                        <text x="376" y="116" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="end">l</text>
+                        <foreignObject x="326" y="102.4" width="50.0" height="20" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:10.08px;font-weight:700;" data-svg-math="l"></div></foreignObject>
                         <!-- Upper envelope w_n and lower envelope v_n -->
                         <path d="M 392 58 C 445 78, 515 102, 640 109" fill="none" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4,3"/>
-                        <text x="414" y="64" fill="#fde68a" font-size="10" font-weight="bold" font-family="monospace" text-anchor="start">w_n -&gt; l</text>
+                        <foreignObject x="414" y="51.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:9.6px;font-weight:700;" data-svg-math="w_n \\to l"></div></foreignObject>
                         <path d="M 392 164 C 445 144, 515 122, 640 115" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="4,3"/>
-                        <text x="414" y="158" fill="#6ee7b7" font-size="10" font-weight="bold" font-family="monospace" text-anchor="start">v_n -&gt; l</text>
+                        <foreignObject x="414" y="145.1" width="80.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="v_n \\to l"></div></foreignObject>
                         <!-- Oscillating u_n pinched between v_n and w_n -->
                         <circle cx="408" cy="70" r="3.8" fill="#c084fc"/>
                         <circle cx="442" cy="140" r="3.8" fill="#c084fc"/>
@@ -103,7 +103,7 @@ window.EulerAcademy.registerAxis('math-03', 'm03-ax2', `
                         <circle cx="544" cy="105" r="3.8" fill="#c084fc"/>
                         <circle cx="578" cy="117" r="3.8" fill="#c084fc"/>
                         <circle cx="612" cy="111" r="3.8" fill="#c084fc"/>
-                        <text x="514" y="190" fill="#e9d5ff" font-size="10" font-family="monospace" text-anchor="middle">u_n oscille mais lim u_n = l !</text>
+                        <foreignObject x="397" y="177.1" width="234.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e9d5ff;font-size:9.6px;" data-svg-math="u_n \\text{oscille mais} \\lim u_n = l !"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

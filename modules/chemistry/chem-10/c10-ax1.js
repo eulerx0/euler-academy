@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardRefluxVsAnhydrideReaction">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🔬 التركيب التجريبي للتسخين بالارتداد ومقارنة حصيلة الأسترة: الحمض الكربوكسيلي مقابل أنهيدريد الحمض</span>
-                      <span class="text-[11px] font-mono text-emerald-400">Eau bas-&gt;haut | Anhydride : rapide &amp; total (100%)</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$Eau bas \\to \\text{haut} \\;\\mid\\; \\text{Anhydride} : \\text{rapide} \\& \\text{total} (100\\%)$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 250" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -54,7 +54,7 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax1', `
 
                         <!-- Left Panel: Chauffage a reflux (x: 12..324) -->
                         <rect x="12" y="12" width="312" height="226" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="168" y="30" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Chauffage a reflux (sans perte de matiere)</text>
+                        <foreignObject x="17.5" y="17.8" width="301.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Chauffage} a \\text{reflux} (\\text{sans perte de matiere})"></div></foreignObject>
 
                         <!-- Vertical Condenser Jacket -->
                         <rect x="128" y="48" width="28" height="84" rx="5" fill="rgba(34,211,238,0.12)" stroke="#38bdf8" stroke-width="1.4"/>
@@ -65,15 +65,15 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax1', `
                         <circle cx="142" cy="112" r="7" fill="#0f172a" stroke="#64748b" stroke-width="1.2"/>
 
                         <!-- Open top indicator -->
-                        <text x="142" y="42" fill="#94a3b8" font-size="7.5" font-family="monospace" text-anchor="middle">Ouvert (P = Patm)</text>
+                        <foreignObject x="83.5" y="32.5" width="117.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.2px;" data-svg-math="\\text{Ouvert} (P = \\text{Patm})"></div></foreignObject>
 
                         <!-- Cooling Water IN (Bottom) & OUT (Top) -->
                         <line x1="188" y1="120" x2="158" y2="120" stroke="#22d3ee" stroke-width="1.8" marker-end="url(#arrCyanC10Ax1)"/>
-                        <text x="193" y="118" fill="#67e8f9" font-size="7.8" font-weight="bold" font-family="monospace">Eau froide (BAS)</text>
+                        <foreignObject x="193" y="107.8" width="111.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.49px;font-weight:700;" data-svg-math="Eau \\text{froide} (BAS)"></div></foreignObject>
                         <text x="193" y="129" fill="#94a3b8" font-size="7.2" font-family="monospace">Entree obligatoire</text>
 
                         <line x1="156" y1="60" x2="188" y2="60" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrAmberC10Ax1)"/>
-                        <text x="193" y="58" fill="#fde68a" font-size="7.8" font-weight="bold" font-family="monospace">Eau tiede (HAUT)</text>
+                        <foreignObject x="193" y="47.8" width="111.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.49px;font-weight:700;" data-svg-math="Eau \\text{tiede} (\\text{HAUT})"></div></foreignObject>
                         <text x="193" y="69" fill="#94a3b8" font-size="7.2" font-family="monospace">Sortie evitant bulles</text>
 
                         <!-- Ballon (Round-bottom flask) & Chauffe-ballon -->
@@ -86,24 +86,24 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax1', `
 
                         <!-- Chauffe-ballon base -->
                         <path d="M 106 184 L 178 184 L 184 212 L 100 212 Z" fill="#1e293b" stroke="#475569" stroke-width="1.4"/>
-                        <text x="142" y="201" fill="#f87171" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">Chauffe-ballon</text>
+                        <foreignObject x="89" y="190.8" width="106.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#f87171;font-size:7.68px;font-weight:700;" data-svg-math="\\text{Chauffe}-ballon"></div></foreignObject>
 
                         <!-- Left labels pointing to flask & pierre ponce -->
                         <text x="22" y="160" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace">Milieu</text>
                         <text x="22" y="170" fill="#6ee7b7" font-size="7.8" font-weight="bold" font-family="monospace">reactionnel</text>
-                        <text x="22" y="188" fill="#cbd5e1" font-size="7.5" font-family="monospace">+ Pierre ponce</text>
+                        <foreignObject x="22" y="178.5" width="97.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#cbd5e1;font-size:7.2px;" data-svg-math="+ \\text{Pierre ponce}"></div></foreignObject>
                         <text x="22" y="198" fill="#94a3b8" font-size="7.0" font-family="monospace">(regule ebullition)</text>
-                        <text x="168" y="229" fill="#94a3b8" font-size="7.6" font-family="monospace" text-anchor="middle">Vapeurs condensees retombent -&gt; aucun reactif perdu</text>
+                        <foreignObject x="21" y="219.5" width="294.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#94a3b8;font-size:7.3px;" data-svg-math="\\text{Vapeurs condensees retombent} \\to \\text{aucun reactif perdu}"></div></foreignObject>
 
                         <!-- Right Panel: Kinetics Acid vs Anhydride (x: 338..668) -->
                         <rect x="338" y="12" width="330" height="226" rx="10" fill="rgba(15,23,42,0.72)" stroke="#1e293b" stroke-width="1.2"/>
-                        <text x="503" y="30" fill="#cbd5e1" font-size="9.5" font-weight="bold" font-family="monospace" text-anchor="middle">Comparaison : Acide vs Anhydride (x / xmax)</text>
+                        <foreignObject x="349" y="17.8" width="308.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:9.12px;font-weight:700;" data-svg-math="\\text{Comparaison} : \\text{Acide vs Anhydride} (x / \\text{xmax})"></div></foreignObject>
 
                         <!-- Axes -->
                         <line x1="376" y1="184" x2="646" y2="184" stroke="#475569" stroke-width="1.4" marker-end="url(#arrC10Ax1)"/>
                         <line x1="382" y1="194" x2="382" y2="48" stroke="#475569" stroke-width="1.4" marker-end="url(#arrC10Ax1)"/>
-                        <text x="649" y="188" fill="#94a3b8" font-size="8.5" font-family="monospace">t</text>
-                        <text x="374" y="54" fill="#67e8f9" font-size="8.2" font-weight="bold" font-family="monospace" text-anchor="end">r</text>
+                        <foreignObject x="649" y="177.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#94a3b8;font-size:8.16px;" data-svg-math="t"></div></foreignObject>
+                        <foreignObject x="324" y="43.1" width="50.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-end;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="r"></div></foreignObject>
 
                         <!-- Asymptotes r = 100% (y=64) and r = 67% (y=103.6) -->
                         <line x1="382" y1="64" x2="638" y2="64" stroke="#10b981" stroke-width="1" stroke-dasharray="4,3"/>
@@ -114,20 +114,20 @@ window.EulerAcademy.registerAxis('chem-10', 'c10-ax1', `
 
                         <!-- Curve 1: Anhydride + Alcool (Rapide & Total -> 100%) -->
                         <path d="M 382 184 C 392 92, 412 65, 455 64 L 635 64" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                        <text x="458" y="56" fill="#6ee7b7" font-size="8" font-weight="bold" font-family="monospace">Anhydride + R&#39;-OH (Rapide, Total -&gt;)</text>
+                        <foreignObject x="458" y="45.8" width="220.0" height="15" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#6ee7b7;font-size:7.68px;font-weight:700;" data-svg-math="\\text{Anhydride} + R'-OH (\\text{Rapide}, \\text{Total} \\to )"></div></foreignObject>
 
                         <!-- Curve 2: Acide + Alcool + Catalyseur (Plus rapide, s'arrete a 67%) -->
                         <path d="M 382 184 C 415 128, 450 105, 510 103.6 L 635 103.6" fill="none" stroke="#22d3ee" stroke-width="2" stroke-dasharray="5,3"/>
-                        <text x="485" y="122" fill="#67e8f9" font-size="7.6" font-weight="bold" font-family="monospace">Acide + Alcool + H3O+ (eq: 67%)</text>
+                        <foreignObject x="485" y="112.5" width="186.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#67e8f9;font-size:7.3px;font-weight:700;" data-svg-math="\\text{Acide} + \\text{Alcool} + \\mathrm{H_3O^+} (eq: 67\\%)"></div></foreignObject>
 
                         <!-- Curve 3: Acide + Alcool sans catalyseur (Lent, 67%) -->
                         <path d="M 382 184 C 455 152, 520 112, 625 105" fill="none" stroke="#f59e0b" stroke-width="2"/>
-                        <text x="515" y="142" fill="#fde68a" font-size="7.6" font-family="monospace">Acide + Alcool seul (Lent)</text>
+                        <foreignObject x="515" y="132.5" width="160.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fde68a;font-size:7.3px;" data-svg-math="\\text{Acide} + \\text{Alcool seul} (\\text{Lent})"></div></foreignObject>
 
                         <!-- Bottom summary box inside right panel -->
                         <rect x="352" y="196" width="302" height="32" rx="6" fill="rgba(16,185,129,0.08)" stroke="#10b981" stroke-width="0.9"/>
-                        <text x="503" y="209" fill="#a7f3d0" font-size="7.6" font-weight="bold" font-family="monospace" text-anchor="middle">Produit secondaire : R-COOH (pas de H2O)</text>
-                        <text x="503" y="221" fill="#cbd5e1" font-size="7.2" font-family="monospace" text-anchor="middle">=&gt; Aucune hydrolyse inverse + Reactif eau interdit !</text>
+                        <foreignObject x="384.5" y="199.5" width="237.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#a7f3d0;font-size:7.3px;font-weight:700;" data-svg-math="\\text{Produit secondaire} : R-COOH (pas \\text{de} \\mathrm{H_2O})"></div></foreignObject>
+                        <foreignObject x="360.5" y="211.5" width="285.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.91px;" data-svg-math="\\implies \\text{Aucune hydrolyse inverse} + \\text{Reactif} eau \\text{interdit} !"></div></foreignObject>
                       </svg>
                     </div>
                   </div>
