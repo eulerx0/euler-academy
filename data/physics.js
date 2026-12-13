@@ -636,10 +636,17 @@ window.EulerAcademy.registerSubject({
       "num": "14",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "3 من 3 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر المتذبذبات والفرض 20/20)",
       "titleAr": "المجموعات الميكانيكية المتذبذبة",
       "titleFr": "Systèmes mécaniques oscillants",
       "summary": "النواس المرن، نواس اللي، النواس الوازن، والنواس البسيط، المعادلات التفاضلية، الدور الخاص $T_0$، وظاهرة الخمود والرنين الميكانيكي.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°14 (20/20)",
+      "simulator": {
+        "navLabel": "🕰️ مختبر المتذبذبات الميكانيكية (4 أنماط)",
+        "script": "./simulators/phys-14.js"
+      },
       "axes": [
         {
           "id": "p14-ax1",

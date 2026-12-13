@@ -2484,31 +2484,64 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-14 to verify p14-ax1..ax3, SVGs, KaTeX & details toggleAll
+      // Cold deep-link open phys-14 to verify p14-ax1..ax3, lexique, simulator, master exam, SVGs, KaTeX & details toggleAll
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-14`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const phys14Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys14-master-solution');
+        const tr = document.querySelector('[onclick*="phys14-master-solution"]');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardP14Ax1ElasticPendulum')
+          sol && !sol.classList.contains('hidden')
+          && tr && tr.getAttribute('aria-expanded') === 'true'
+          && document.getElementById('svgCardP14Ax1ElasticPendulum')
           && document.getElementById('svgCardP14Ax2TorsionAndPesant')
           && document.getElementById('svgCardP14Ax3DampingAndResonance')
+          && document.getElementById('svgCardExamPhys14SpringCurve')
+          && document.getElementById('svgCardExamPhys14PesantHoop')
           && axDetails.length === 3 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys14Open) issues.push(`[${vp.name}] phys-14: #btnToggleAllSolutions did not expand all 3 axis <details> or SVG cards missing`);
+      if (!phys14Open) issues.push(`[${vp.name}] phys-14: #btnToggleAllSolutions did not expand #phys14-master-solution and all 3 axis <details> or SVG cards missing`);
       const phys14Stats = await inspectDom('lesson-phys-14');
-      if (phys14Stats.katexCount < 455) issues.push(`[${vp.name}] phys-14 expected >=455 KaTeX nodes, got ${phys14Stats.katexCount}`);
+      if (phys14Stats.katexCount < 660) issues.push(`[${vp.name}] phys-14 expected >=660 KaTeX nodes, got ${phys14Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys14Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys14-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length === 3 && axDetails.every((d) => !d.open);
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 3 && axDetails.every((d) => !d.open));
       });
-      if (!phys14Collapsed) issues.push(`[${vp.name}] phys-14: #btnToggleAllSolutions did not collapse axis <details>`);
+      if (!phys14Collapsed) issues.push(`[${vp.name}] phys-14: #btnToggleAllSolutions did not collapse #phys14-master-solution and axis <details>`);
+      for (const p14Mode of ['elastic-osc', 'torsion-pesant', 'damping-types', 'resonance']) {
+        await page.click(`[data-p14-mode="${p14Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys14-sim-${p14Mode}`);
+        if (p14Mode === 'elastic-osc') {
+          await page.click('[data-p14-cfg="vert"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys14-sim-cfg-vert');
+          await page.click('[data-p14-cfg="incline"]');
+        } else if (p14Mode === 'torsion-pesant') {
+          await page.click('[data-p14-pend="torsion"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys14-sim-pend-torsion');
+          await page.click('[data-p14-pend="pesant"]');
+        } else if (p14Mode === 'damping-types') {
+          await page.click('[data-p14-damp="solid_dry"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys14-sim-damp-solid');
+          await page.click('[data-p14-damp="fluid_weak"]');
+        } else if (p14Mode === 'resonance') {
+          await page.click('[data-p14-res="strong"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys14-sim-res-strong');
+          await page.click('[data-p14-res="weak"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
