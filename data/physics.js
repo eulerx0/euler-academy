@@ -690,7 +690,8 @@ window.EulerAcademy.registerSubject({
       "id": "phys-15",
       "num": "15",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
-      "status": "upcoming",
+      "status": "active",
+      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
       "titleAr": "المظاهر الطاقية للتذبذبات الميكانيكية",
       "titleFr": "Aspects énergétiques des oscillations mécaniques",
       "summary": "شغل قوة، طاقة الوضع المرنة $E_{pe} = \\frac{1}{2}kx^2$، طاقة الوضع اللي $E_{pt} = \\frac{1}{2}C\\theta^2$، طاقة الوضع الثقالية، والطاقة الميكانيكية للنواس المرن والوازن ولي.",
@@ -699,13 +700,25 @@ window.EulerAcademy.registerSubject({
           "id": "p15-ax1",
           "num": "المحور 01",
           "titleAr": "شغل قوة الارتداد وطاقة الوضع المرنة $E_{pe} = \\frac{1}{2}kx^2 + Cte$ والدراسة الطاقية للنواس المرن",
-          "titleFr": "Étude énergétique du pendule élastique"
+          "titleFr": "Étude énergétique du pendule élastique",
+          "status": "completed",
+          "requirements": [
+            "حساب شغل قوة الارتداد $W_{A\\to B}(\\vec{T}) = \\frac{1}{2}K(x_A^2 - x_B^2) = -\\Delta E_{pe}$ وتعبير طاقة الوضع المرنة $E_{pe} = \\frac{1}{2}Kx^2 + \\text{Cte}$.",
+            "دمج $E_{pp} + E_{pe} = \\frac{1}{2}Kx^2$ عند التوازن في الوضعين المائل والرأسي وكتابة الطاقة الميكانيكية $E_m = \\frac{1}{2}m\\dot{x}^2 + \\frac{1}{2}Kx^2$.",
+            "استغلال مخططات الطاقة $E(x)$ و $E(t)$ (بدور طاقي $\\frac{T_0}{2}$) وانحفاظ $E_m$ أو تناقصها بالاحتكاك ($\\Delta E_m = W(\\vec{f}) \\lt 0$)."
+          ]
         },
         {
           "id": "p15-ax2",
           "num": "المحور 02",
           "titleAr": "الدراسة الطاقية لنواس اللي ($E_{pt} = \\frac{1}{2}C\\theta^2$) وللنواس الوازن وانحفاظ أو عدم انحفاظ الطاقة الميكانيكية $E_m$",
-          "titleFr": "Étude énergétique du pendule de torsion et du pendule pesant"
+          "titleFr": "Étude énergétique du pendule de torsion et du pendule pesant",
+          "status": "completed",
+          "requirements": [
+            "حساب شغل مزدوجة اللي $W_{1\\to 2} = \\frac{1}{2}C(\\theta_1^2 - \\theta_2^2)$ وتوظيف $E_m = \\frac{1}{2}J_{\\Delta}\\dot{\\theta}^2 + \\frac{1}{2}C\\theta^2$ ومخططات الطاقة.",
+            "استغلال طاقة الوضع الثقالية الدقيقة $E_{pp} = mgd(1 - \\cos\\theta)$ وتقريب الذبذبات الصغيرة ($E_{pp} \\approx \\frac{1}{2}mgd\\theta^2$ بالراديان) في النواس الوازن.",
+            "تطبيق انحفاظ أو تغير الطاقة الميكانيكية لاستنتاج السرعات الزاوية وعزم الاحتكاك المقاوم $|\\mathcal{M}_f|$ وعتبة الدوران المستمر $2mgd$."
+          ]
         }
       ]
     }
