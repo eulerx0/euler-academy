@@ -90,7 +90,7 @@ window.EulerAcademy.registerAxis('math-11', 'm11-ax1', `
 
                         <rect x="382" y="42" width="272" height="40" rx="7" fill="#0f172a" stroke="#22d3ee" stroke-width="0.9"/>
                         <foreignObject x="414" y="46.1" width="208.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#67e8f9;font-size:7.87px;font-weight:700;" data-svg-math="1. \\text{Plan orthogonal} / \\text{parallele} :"></div></foreignObject>
-                        <foreignObject x="376.5" y="62.5" width="283.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="(P) \\text{perp} (P') \\iff n.n'=0 \\;\\mid\\; (P)//(P') \\iff \\cap = k \\cdot n'"></div></foreignObject>
+                        <foreignObject x="376.5" y="60.5" width="283.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:7.3px;" data-svg-math="(P) \\perp (P') \\iff \\vec{n}\\cdot\\vec{n}'=0 \\;\\mid\\; (P)//(P') \\iff \\vec{n} = k\\cdot\\vec{n}'"></div></foreignObject>
 
                         <rect x="382" y="90" width="272" height="40" rx="7" fill="#0f172a" stroke="#10b981" stroke-width="0.9"/>
                         <foreignObject x="427.5" y="94.1" width="181.0" height="16" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:7.87px;font-weight:700;" data-svg-math="2. \\text{Droite} (D) \\text{et Plan} (P) :"></div></foreignObject>

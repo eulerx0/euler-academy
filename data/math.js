@@ -618,6 +618,7 @@ window.EulerAcademy.registerSubject({
     {
       "id": "math-12",
       "num": "12",
+      "updatedAt": "2026-12-10T05:00:00Z",
       "semester": 2,
       "status": "active",
       "progressText": "مكتمل (100% — المعجم ومختبر الاحتمالات والفرض 20/20)",

@@ -1,6 +1,6 @@
 window.EulerAcademy.registerExam('chem-05', `
 
-        <div id="masterExam" class="mt-16 pt-12 border-t border-slate-800/80">
+        <div id="masterExam" class="scroll-mt-28 mt-16 pt-12 border-t border-slate-800/80">
           <div class="glass rounded-3xl p-4 sm:p-8 border border-amber-500/30 shadow-2xl">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
               <div>
@@ -117,7 +117,7 @@ window.EulerAcademy.registerExam('chem-05', `
                 <div class="my-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamChem5Titration">
                   <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                     <span>📈 منحنى معايرة الخل المخفف $(S)$ بالصودا: المماسات المتوازية، التكافؤ $E$، ونصف التكافؤ</span>
-                    <span class="text-[11px] text-amber-400" dir="ltr">$V_{BE} = 16.0 mL \\;\\mid\\; \\mathrm{\\mathrm{pH}}_E = 8.55$</span>
+                    <span class="text-[11px] text-amber-400" dir="ltr">$V_{BE} = 16.0\\text{ mL} \\;\\mid\\; \\mathrm{pH}_E = 8.55$</span>
                   </div>
                   <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                     <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 225" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">

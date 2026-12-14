@@ -126,7 +126,7 @@ window.EulerAcademy.registerAxis('phys-13', 'p13-ax1', `
 
                         <rect x="392" y="180" width="264" height="40" rx="7" fill="rgba(245,158,11,0.10)" stroke="#fbbf24" stroke-width="0.9"/>
                         <text x="524" y="195" fill="#fde68a" font-size="8" font-weight="bold" font-family="monospace" text-anchor="middle">4. Relation Independante du Temps &amp; Tours</text>
-                        <foreignObject x="370" y="199.5" width="308.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.91px;" data-svg-math="wB^{2} - wA^{2} = 2 \\cdot \\ddot{\\theta} \\cdot (\\Delta \\theta ), \\cap = |Dtheta|/(2pi)"></div></foreignObject>
+                        <foreignObject x="370" y="199.5" width="308.0" height="14" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#cbd5e1;font-size:6.91px;" data-svg-math="\\dot{\\theta}_B^{2} - \\dot{\\theta}_A^{2} = 2 \\ddot{\\theta} \\Delta\\theta,\\; n = |\\Delta\\theta|/(2\\pi)"></div></foreignObject>
                       </svg>
                     </div>
                   </div>

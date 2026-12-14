@@ -1,6 +1,6 @@
 window.EulerAcademy.registerExam('chem-04', `
 
-        <div id="masterExam" class="mt-16 pt-12 border-t border-slate-800/80">
+        <div id="masterExam" class="scroll-mt-28 mt-16 pt-12 border-t border-slate-800/80">
           <div class="glass rounded-3xl p-4 sm:p-8 border border-amber-500/30 shadow-2xl">
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6 mb-8">
               <div>

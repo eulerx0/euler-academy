@@ -67,7 +67,7 @@ window.EulerAcademy.registerAxis('math-02', 'm02-ax2', `
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
                   <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <span class="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">2. اشتقاق المركب $g \\circ f$ ومشتقة الدالة العكسية $f^{-1}$</span>
-                    <span class="text-xs text-emerald-400 font-mono">Dérivée de g∘f et f⁻¹</span>
+                    <span class="text-xs text-emerald-400 font-mono">Dérivée de $g \\circ f$ et $f^{-1}$</span>
                   </div>
 
                   <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-200 leading-relaxed mb-4">

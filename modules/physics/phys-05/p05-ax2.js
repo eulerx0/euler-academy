@@ -72,7 +72,7 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax2', `
 
                         <!-- Bottom Level: Products He-4 + n -->
                         <line x1="230" y1="192" x2="365" y2="192" stroke="#34d399" stroke-width="2.6"/>
-                        <foreignObject x="239" y="197.1" width="118.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="He-4 + \\cap (E2)"></div></foreignObject>
+                        <foreignObject x="239" y="197.1" width="118.0" height="19" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.6px;font-weight:700;" data-svg-math="\\text{He}-4 + n\\;(E2)"></div></foreignObject>
 
                         <!-- Arrow 1: Upward absorption +Sum El(react) = +10.70 MeV -->
                         <line x1="150" y1="112" x2="150" y2="58" stroke="#fbbf24" stroke-width="2" marker-end="url(#arrP5Up)"/>

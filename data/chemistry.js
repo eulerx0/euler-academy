@@ -389,6 +389,7 @@ window.EulerAcademy.registerSubject({
     {
       "id": "chem-10",
       "num": "10",
+      "updatedAt": "2026-12-08T11:00:00Z",
       "unit": "الجزء 4: التحكم في تطور المجموعات الكيميائية",
       "status": "active",
       "progressText": "مكتمل (100% — المعجم ومختبر التطور والتصبن والفرض 20/20)",

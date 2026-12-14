@@ -47,7 +47,7 @@ window.EulerAcademy.registerExam('math-06', `
               <div class="my-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardExamMath6Locus">
                 <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                   <span>⭕ الشكل الإرشادي للتمرين 1 (س 3): الدائرة المحيطة بالقطر $[AB]$ واستثناء $B(2i)$</span>
-                  <span class="text-[11px] text-rose-400" dir="ltr">$Z in iR \\iff Re(Z)=0, z \\neq 2i$</span>
+                  <span class="text-[11px] text-rose-400" dir="ltr">$Z \\in i\\mathbb{R} \\iff \\mathrm{Re}(Z)=0,\\; z \\neq 2i$</span>
                 </div>
                 <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                   <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 215" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
@@ -77,16 +77,16 @@ window.EulerAcademy.registerExam('math-06', `
 
                     <!-- Excluded hollow point B(2i) at (290, 51) -->
                     <circle cx="290" cy="51" r="5" fill="#050811" stroke="#f43f5e" stroke-width="2.2"/>
-                    <foreignObject x="304" y="37.8" width="97.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="B(2i) \\text{exclu}"></div></foreignObject>
+                    <foreignObject x="304" y="37.8" width="97.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:flex-start;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="B(2i)\\;\\text{exclu}"></div></foreignObject>
 
                     <!-- Right Info Box -->
                     <rect x="408" y="12" width="260" height="190" rx="10" fill="rgba(15,23,42,0.85)" stroke="#334155" stroke-width="1.3"/>
                     <text x="538" y="38" fill="#67e8f9" font-size="10.5" font-weight="bold" font-family="monospace" text-anchor="middle">Equation du Cercle</text>
                     <line x1="422" y1="50" x2="654" y2="50" stroke="#334155" stroke-width="1"/>
                     <foreignObject x="436" y="69.8" width="204.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e2e8f0;font-size:9.12px;font-weight:700;" data-svg-math="(x+1/2)^{2} + (y-3/2)^{2} = 1/2"></div></foreignObject>
-                    <foreignObject x="419.5" y="98.4" width="237.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.55px;font-weight:700;" data-svg-math="\\text{Centre} W(-1/2; 3/2), R=\\sqrt{2}/2"></div></foreignObject>
-                    <foreignObject x="432.5" y="135.8" width="211.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A(-1+i) \\text{inclus} (Z = 0 in iR)"></div></foreignObject>
-                    <foreignObject x="442" y="163.8" width="192.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="B(2i) \\text{EXCLU} (\\text{Denom} = 0 !)"></div></foreignObject>
+                    <foreignObject x="415" y="98.4" width="246.0" height="23" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fde68a;font-size:8.55px;font-weight:700;" data-svg-math="\\text{Centre } W(-1/2; 3/2),\\; R=\\sqrt{2}/2"></div></foreignObject>
+                    <foreignObject x="424" y="135.8" width="228.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#6ee7b7;font-size:9.12px;font-weight:700;" data-svg-math="A(-1+i)\\;\\text{inclus } (Z = 0 \\in i\\mathbb{R})"></div></foreignObject>
+                    <foreignObject x="434" y="163.8" width="208.0" height="18" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#fda4af;font-size:9.12px;font-weight:700;" data-svg-math="B(2i)\\;\\text{EXCLU } (\\text{D\\'{e}nom.} = 0\\,! )"></div></foreignObject>
                   </svg>
                 </div>
               </div>

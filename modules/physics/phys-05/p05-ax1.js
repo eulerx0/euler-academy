@@ -36,7 +36,7 @@ window.EulerAcademy.registerAxis('phys-05', 'p05-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardAstonCurveAndStability">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>🗺️ منحنى أستون ($-\\frac{E_\\ell}{A} = f(A)$): منطقة الاستقرار ($40 \\lesssim A \\lesssim 190$)، الاندماج، والانشطار</span>
-                      <span class="text-[11px] text-amber-400" dir="ltr">$\\text{Courbe} d'Aston : Min \\text{en} -8.8 MeV/nucl \\implies \\text{Stabilite} \\max$</span>
+                      <span class="text-[11px] text-amber-400" dir="ltr">$\\text{Courbe d'Aston} : \\min\\;\\text{en}\\;-8.8\\text{ MeV/nucl} \\implies \\text{Stabilit\\'{e}}\\;\\max$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">

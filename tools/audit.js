@@ -93,6 +93,21 @@ function checkTextIntegrity(label, text, errors) {
     if (seg.includes('\t')) {
       errors.push(`${label}: literal TAB char (single-backslash \\t escape like \\text/\\times/\\to) inside math delimiters: ${JSON.stringify(seg.slice(0, 80))}`);
     }
+    if (/\\mathrm\{\\mathrm\{|\\text\{\\text\{/.test(seg)) {
+      errors.push(`${label}: nested \\mathrm/\\text macro inside math delimiters: ${JSON.stringify(seg.slice(0, 80))}`);
+    }
+    if (/\s+in\s+/.test(seg)) {
+      errors.push(`${label}: suspect unescaped "in" (use \\in) inside math delimiters: ${JSON.stringify(seg.slice(0, 80))}`);
+    }
+  }
+  for (const svgMathMatch of text.matchAll(/data-svg-math="([^"]+)"/g)) {
+    const expr = svgMathMatch[1];
+    if (/\\mathrm\{\\mathrm\{|\\text\{\\text\{/.test(expr)) {
+      errors.push(`${label}: nested \\mathrm/\\text macro in data-svg-math: ${JSON.stringify(expr.slice(0, 80))}`);
+    }
+    if (/\s+in\s+/.test(expr)) {
+      errors.push(`${label}: suspect unescaped "in" (use \\in) in data-svg-math: ${JSON.stringify(expr.slice(0, 80))}`);
+    }
   }
 
   // 4. Forbidden internal terms
@@ -150,6 +165,9 @@ function runStaticAudit() {
     }
     for (const term of FORBIDDEN_INTERNAL_TERMS) {
       if (code.includes(term)) errors.push(`${rel}: forbidden internal term "${term}" detected`);
+    }
+    if (code.includes('glass-panel')) {
+      errors.push(`${rel}: undefined CSS class "glass-panel" detected (use "glass")`);
     }
     if (rel.startsWith('modules/') && !rel.endsWith('lexique.js') && !rel.endsWith('exam.js')) {
       if (/rounded-2xl p-[56]">/.test(code)) {
@@ -241,8 +259,17 @@ function runStaticAudit() {
         } else {
           vm.runInContext(fs.readFileSync(examFile, 'utf8'), sandbox, { filename: examFile });
           const examHtml = api.getExamContent(lesson.id);
-          if (!examHtml) errors.push(`Exam not registered for ${lesson.id}`);
-          else checkTextIntegrity(`${lesson.id}/exam.js`, examHtml, errors);
+          if (!examHtml) {
+            errors.push(`Exam not registered for ${lesson.id}`);
+          } else {
+            if (!examHtml.includes('id="masterExam"') && !examHtml.includes("id='masterExam'")) {
+              errors.push(`${lesson.id}/exam.js: missing id="masterExam" anchor for #lessonQuickNavBar`);
+            }
+            if (!examHtml.includes('scroll-mt-28')) {
+              errors.push(`${lesson.id}/exam.js: missing scroll-mt-28 on masterExam container`);
+            }
+            checkTextIntegrity(`${lesson.id}/exam.js`, examHtml, errors);
+          }
         }
       }
 
@@ -459,7 +486,19 @@ async function runBrowserAudit() {
             });
           }
 
-          return { katexCount, katexErrors, katexArabic, hasBadTokens, unrendered, overflow, svgIssues };
+          // Verify all Quick Nav jump targets resolve cleanly when lessonView is active
+          const navIssues = [];
+          if (lessonView && !lessonView.classList.contains('hidden')) {
+            document.querySelectorAll('#lessonQuickNavBar [data-scroll-to]').forEach((navBtn) => {
+              const tid = navBtn.getAttribute('data-scroll-to');
+              const target = tid ? document.getElementById(tid) : null;
+              if (!target || target.classList.contains('hidden')) {
+                navIssues.push(`missing-or-hidden-scroll-target:${tid}`);
+              }
+            });
+          }
+
+          return { katexCount, katexErrors, katexArabic, hasBadTokens, unrendered, overflow, svgIssues, navIssues };
         });
 
         if (res.katexErrors.length > 0) issues.push(`[${vp.name}] ${label}: KaTeX errors: ${JSON.stringify(res.katexErrors)}`);
@@ -468,6 +507,7 @@ async function runBrowserAudit() {
         if (res.unrendered.length > 0) issues.push(`[${vp.name}] ${label}: unrendered $ tokens: ${JSON.stringify(res.unrendered)}`);
         if (res.overflow) issues.push(`[${vp.name}] ${label}: horizontal overflow detected`);
         if (res.svgIssues.length > 0) issues.push(`[${vp.name}] ${label}: SVG layout issues: ${JSON.stringify(res.svgIssues)}`);
+        if (res.navIssues.length > 0) issues.push(`[${vp.name}] ${label}: Quick Nav anchor issues: ${JSON.stringify(res.navIssues)}`);
         return res;
       };
 

@@ -96,7 +96,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardUltrasonicDiffraction">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📡 تبيانة التركيب التجريبي لإبراز حيود الموجات فوق الصوتية في الهواء (مطلب رسمي في الإطار المرجعي)</span>
-                      <span class="text-[11px] text-emerald-400" dir="ltr">$E (40 kHz) + \\text{Fente} (a \\le 8.5 mm) + R$</span>
+                      <span class="text-[11px] text-emerald-400" dir="ltr">$E\\,(40\\text{ kHz}) + \\text{Fente}\\,(a \\le 8.5\\text{ mm}) + R$</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed mb-3">
                       للكشف عن حيود موجة فوق صوتية ترددها $N = 40\\text{ kHz}$ (طول موجتها في الهواء $\\lambda = \\frac{340}{40000} = 8.5\\text{ mm}$)، نضع أمام الباعث $E$ حاجزاً به فتحة عرضها قابل للضبط بحيث <b>$a \\le \\lambda$</b> (مثلاً $a = 6.0\\text{ mm}$)، ونُحرّك المستقبل $R$ على قوس دائري حول الفتحة مع معاينة التوتر $U_R$ على راسم التذبذب: <b>نلتقط إشارة واضحة حتى عند الزوايا $\\theta &gt; 0$ خارج الحزمة المستقيمة</b>، مما يثبت حدوث الحيود!
@@ -114,7 +114,7 @@ window.EulerAcademy.registerAxis('phys-02', 'p02-ax3', `
 
                         <!-- Emitter E -->
                         <rect x="26" y="70" width="88" height="44" rx="8" fill="rgba(34,211,238,0.12)" stroke="#22d3ee" stroke-width="1.8"/>
-                        <foreignObject x="17.5" y="81.7" width="105.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e0f2fe;font-size:10.56px;font-weight:700;" data-svg-math="E (40 kHz)"></div></foreignObject>
+                        <foreignObject x="17.5" y="81.7" width="105.0" height="21" class="euler-svg-fo"><div xmlns="http://www.w3.org/1999/xhtml" class="euler-svg-fo-inner" style="justify-content:center;color:#e0f2fe;font-size:10.56px;font-weight:700;" data-svg-math="E\\,(40\\text{ kHz})"></div></foreignObject>
 
                         <!-- Incident waves -->
                         <line x1="138" y1="62" x2="138" y2="122" stroke="#22d3ee" stroke-width="2"/>

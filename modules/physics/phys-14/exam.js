@@ -1,6 +1,6 @@
 window.EulerAcademy.registerExam('phys-14', `
 
-        <div class="glass-panel rounded-3xl p-6 sm:p-8 border border-amber-500/30 space-y-6">
+        <div id="masterExam" class="scroll-mt-28 glass rounded-3xl p-4 sm:p-8 border border-amber-500/30 space-y-6">
           <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-800 pb-5">
             <div>
               <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-bold mb-2">

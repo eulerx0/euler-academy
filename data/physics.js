@@ -536,6 +536,7 @@ window.EulerAcademy.registerSubject({
     {
       "id": "phys-12",
       "num": "12",
+      "updatedAt": "2026-12-11T05:00:00Z",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
       "progressText": "مكتمل (100% — المعجم ومختبر الحركات المستوية والفرض 20/20)",
@@ -591,6 +592,7 @@ window.EulerAcademy.registerSubject({
     {
       "id": "phys-13",
       "num": "13",
+      "updatedAt": "2026-12-12T05:00:00Z",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
       "progressText": "مكتمل (100% — المعجم ومختبر الدوران والفرض 20/20)",
@@ -634,6 +636,7 @@ window.EulerAcademy.registerSubject({
     {
       "id": "phys-14",
       "num": "14",
+      "updatedAt": "2026-12-13T11:16:15Z",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
       "progressText": "مكتمل (100% — المعجم ومختبر المتذبذبات والفرض 20/20)",
@@ -689,6 +692,7 @@ window.EulerAcademy.registerSubject({
     {
       "id": "phys-15",
       "num": "15",
+      "updatedAt": "2026-12-13T17:16:04Z",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
       "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",

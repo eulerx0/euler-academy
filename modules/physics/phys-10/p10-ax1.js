@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-10', 'p10-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardCartesianVsFrenetKinematics">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📈 أساس فريني $(M, \\vec{u}, \\vec{n})$ وتحليل التسارع $\\vec{a} = a_T\\vec{u} + a_N\\vec{n}$ مقابل الجداء السلمي $\\vec{a}\\cdot\\vec{v}$</span>
-                      <span class="text-[11px] text-cyan-400" dir="ltr">$a = (dv/dt) u + (v^{2} / \\rho ) \\cap \\;\\mid\\; Dot \\text{Product Test}$</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$\\vec{a} = \\frac{dv}{dt}\\,\\vec{u} + \\frac{v^{2}}{\\rho}\\,\\vec{n} \\;\\mid\\; \\text{Dot Product Test}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">

@@ -174,7 +174,7 @@ window.EulerAcademy.registerAxis('math-01', 'm01-ax4', `
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
                   <div class="flex items-center justify-between mb-3">
                     <span class="px-3 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20 text-xs font-bold">4. الخوارزمية الجبرية الصارمة</span>
-                    <span class="text-xs text-slate-400">Algorithme de Détermination de f⁻¹(x)</span>
+                    <span class="text-xs text-slate-400">Algorithme de Détermination de $f^{-1}(x)$</span>
                   </div>
                   <h4 class="text-lg font-bold text-white mb-2">منهجية تحديد الصيغة الصريحة لـ $f^{-1}(x)$ لكل $x \\in J$</h4>
                   <p class="text-sm text-slate-300 leading-relaxed mb-4">
@@ -546,7 +546,7 @@ window.EulerAcademy.registerAxis('math-01', 'm01-ax4', `
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
                   <div class="flex items-center justify-between mb-3">
                     <span class="px-3 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold">10. اشتقاق الدالة العكسية والتأويلات الهندسية</span>
-                    <span class="text-xs text-slate-400">Dérivabilité de f⁻¹ & Demi-tangentes</span>
+                    <span class="text-xs text-slate-400">Dérivabilité de $f^{-1}$ &amp; Demi-tangentes</span>
                   </div>
                   <h4 class="text-lg font-bold text-white mb-2">مبرهنة قابلية اشتقاق الدالة العكسية والمماسات العمودية</h4>
                   <p class="text-sm text-slate-300 leading-relaxed mb-4">

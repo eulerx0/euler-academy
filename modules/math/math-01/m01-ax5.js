@@ -149,7 +149,7 @@ window.EulerAcademy.registerAxis('math-01', 'm01-ax5', `
                 <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 sm:p-6">
                   <div class="flex items-center justify-between mb-3">
                     <span class="px-3 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-xs font-bold">4. الاتصال والاشتقاق لمركب جذر نوني</span>
-                    <span class="text-xs text-slate-400">Continuité & Dérivation de ⁿ√u(x)</span>
+                    <span class="text-xs text-slate-400">Continuité &amp; Dérivation de $\\sqrt[n]{u(x)}$</span>
                   </div>
                   <h4 class="text-lg font-bold text-white mb-2">اتصال، اشتقاق، ونهايات الدوال من صنف $\\sqrt[n]{u(x)}$</h4>
 
