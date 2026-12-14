@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-15', 'p15-ax1', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardP15Ax1ElasticEnergy">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 مخططا الطاقة للنواس المرن: تغيرات $(E_c, E_p, E_m)$ بدلالة الأفصول $x$ وبدلالة الزمن $t$</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Em = 1/2 K Xm^2 = 1/2 m v_max^2 | T_energie = T0 / 2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$E_m = \\frac{1}{2}K X_m^2 = \\frac{1}{2}m v_{\\max}^2 \\;\\mid\\; T_e = \\frac{T_0}{2}$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">

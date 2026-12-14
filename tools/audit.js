@@ -399,36 +399,55 @@ async function runBrowserAudit() {
         }
       });
 
+      const vpStartMs = Date.now();
       const inspectDom = async (label) => {
-        const res = await page.evaluate(() => {
-          const katexCount = document.querySelectorAll('.katex').length;
-          const katexErrors = Array.from(document.querySelectorAll('.katex-error')).map((e) => e.textContent);
-          const visibleText = document.body.innerText;
+        const isSimOnly = /(?:^|-)sim-/.test(label);
+        const res = await page.evaluate((simOnly) => {
+          const catalogView = document.getElementById('catalogView');
+          const lessonView = document.getElementById('lessonView');
+          const simHost = document.getElementById('lessonSimulatorHost');
+          const lessonVisible = Boolean(lessonView && !lessonView.classList.contains('hidden'));
+          const scope = simOnly && simHost
+            ? simHost
+            : (lessonVisible ? lessonView : (catalogView && !catalogView.classList.contains('hidden') ? catalogView : document.body));
+
+          const katexCount = scope.querySelectorAll('.katex').length;
+          const katexErrors = Array.from(scope.querySelectorAll('.katex-error')).map((e) => e.textContent);
+          const visibleText = scope.innerText || '';
           const hasBadTokens = /\bundefined\b|\bNaN\b/.test(visibleText);
 
-          // Check visible text nodes for unrendered $...$
+          // Check visible text nodes for unrendered $...$ using FILTER_REJECT on hidden/katex subtrees
           const unrendered = [];
-          const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+          const walker = document.createTreeWalker(scope, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+            acceptNode(n) {
+              if (n.nodeType === Node.ELEMENT_NODE) {
+                const tag = n.tagName;
+                if (tag === 'SCRIPT' || tag === 'STYLE' || n.classList.contains('katex') || n.classList.contains('hidden')) {
+                  return NodeFilter.FILTER_REJECT;
+                }
+                if (tag === 'DETAILS' && !n.open) {
+                  // Closed details keep only their <summary> visible; check direct summary later or let inner loop check display
+                }
+                if (window.getComputedStyle(n).display === 'none') {
+                  return NodeFilter.FILTER_REJECT;
+                }
+                return NodeFilter.FILTER_SKIP;
+              }
+              return n.textContent.includes('$') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+            }
+          });
           let node;
           while ((node = walker.nextNode())) {
-            if (!node.textContent.includes('$')) continue;
             const el = node.parentElement;
-            if (!el || el.closest('.katex') || el.closest('script') || el.closest('style')) continue;
-            // Walk ancestors for display:none
-            let cur = el;
-            let hidden = false;
-            while (cur) {
-              if (window.getComputedStyle(cur).display === 'none') { hidden = true; break; }
-              cur = cur.parentElement;
-            }
-            if (!hidden) unrendered.push(node.textContent.trim().slice(0, 80));
+            if (!el || el.closest('details:not([open]) > :not(summary)')) continue;
+            unrendered.push(node.textContent.trim().slice(0, 80));
           }
 
           const overflow = document.documentElement.scrollWidth > window.innerWidth + 1;
 
           // Check rendered KaTeX nodes for leaked Arabic text (e.g., from broken $$ delimiters)
           const katexArabic = [];
-          document.querySelectorAll('.katex-html').forEach((kh) => {
+          scope.querySelectorAll('.katex-html').forEach((kh) => {
             if (/[\u0600-\u06FF]/.test(kh.textContent || '')) {
               katexArabic.push((kh.textContent || '').trim().slice(0, 60));
             }
@@ -436,8 +455,7 @@ async function runBrowserAudit() {
 
           // Check visible SVGs inside lessonView for text / KaTeX foreignObject clipping or overlaps
           const svgIssues = [];
-          const lessonView = document.getElementById('lessonView');
-          if (lessonView && !lessonView.classList.contains('hidden')) {
+          if (!simOnly && lessonVisible) {
             lessonView.querySelectorAll('svg').forEach((svg, idx) => {
               const sr = svg.getBoundingClientRect();
               if (sr.width === 0 || sr.height === 0) return;
@@ -488,7 +506,7 @@ async function runBrowserAudit() {
 
           // Verify all Quick Nav jump targets resolve cleanly when lessonView is active
           const navIssues = [];
-          if (lessonView && !lessonView.classList.contains('hidden')) {
+          if (!simOnly && lessonVisible) {
             document.querySelectorAll('#lessonQuickNavBar [data-scroll-to]').forEach((navBtn) => {
               const tid = navBtn.getAttribute('data-scroll-to');
               const target = tid ? document.getElementById(tid) : null;
@@ -499,7 +517,7 @@ async function runBrowserAudit() {
           }
 
           return { katexCount, katexErrors, katexArabic, hasBadTokens, unrendered, overflow, svgIssues, navIssues };
-        });
+        }, isSimOnly);
 
         if (res.katexErrors.length > 0) issues.push(`[${vp.name}] ${label}: KaTeX errors: ${JSON.stringify(res.katexErrors)}`);
         if (res.katexArabic.length > 0) issues.push(`[${vp.name}] ${label}: Arabic text leaked inside rendered KaTeX: ${JSON.stringify(res.katexArabic)}`);
@@ -2583,36 +2601,68 @@ async function runBrowserAudit() {
         }
       }
 
-      // Cold deep-link open phys-15 to verify p15-ax1..ax2, SVGs, KaTeX & details toggleAll
+      // Cold deep-link open phys-15 to verify p15-ax1..ax2, Lexique, #phys15-master-solution, 4 sim modes, SVGs & KaTeX
       await page.goto('about:blank');
       await page.goto(`${url}#/lesson/phys-15`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(700);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(250);
       const phys15Open = await page.evaluate(() => {
+        const sol = document.getElementById('phys15-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
         return Boolean(
-          document.getElementById('svgCardP15Ax1ElasticEnergy')
+          sol && !sol.classList.contains('hidden')
+          && document.getElementById('svgCardP15Ax1ElasticEnergy')
           && document.getElementById('svgCardP15Ax2AngularEnergy')
+          && document.getElementById('svgCardExamPhys15SpringEnergy')
+          && document.getElementById('svgCardExamPhys15TorsionPlot')
           && axDetails.length === 2 && axDetails.every((d) => d.open)
         );
       });
-      if (!phys15Open) issues.push(`[${vp.name}] phys-15: #btnToggleAllSolutions did not expand all 2 axis <details> or SVG cards missing`);
+      if (!phys15Open) issues.push(`[${vp.name}] phys-15: #btnToggleAllSolutions did not expand #phys15-master-solution and all 2 axis <details> or SVG cards missing`);
       const phys15Stats = await inspectDom('lesson-phys-15');
-      if (phys15Stats.katexCount < 300) issues.push(`[${vp.name}] phys-15 expected >=300 KaTeX nodes, got ${phys15Stats.katexCount}`);
+      if (phys15Stats.katexCount < 500) issues.push(`[${vp.name}] phys-15 expected >=500 KaTeX nodes, got ${phys15Stats.katexCount}`);
       await page.click('#btnToggleAllSolutions');
       await page.waitForTimeout(100);
       const phys15Collapsed = await page.evaluate(() => {
+        const sol = document.getElementById('phys15-master-solution');
         const axDetails = Array.from(document.querySelectorAll('#lessonAxesContainer details'));
-        return axDetails.length === 2 && axDetails.every((d) => !d.open);
+        return Boolean(sol && sol.classList.contains('hidden') && axDetails.length === 2 && axDetails.every((d) => !d.open));
       });
-      if (!phys15Collapsed) issues.push(`[${vp.name}] phys-15: #btnToggleAllSolutions did not collapse axis <details>`);
+      if (!phys15Collapsed) issues.push(`[${vp.name}] phys-15: #btnToggleAllSolutions did not collapse #phys15-master-solution and axis <details>`);
+      for (const p15Mode of ['elastic-parabola', 'damped-work', 'torsion-energy', 'pesant-barrier']) {
+        await page.click(`[data-p15-mode="${p15Mode}"]`);
+        await page.waitForTimeout(150);
+        await inspectDom(`phys15-sim-${p15Mode}`);
+        if (p15Mode === 'elastic-parabola') {
+          await page.click('[data-p15-setup="vert"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys15-sim-setup-vert');
+          await page.click('[data-p15-setup="incline"]');
+        } else if (p15Mode === 'damped-work') {
+          await page.click('[data-p15-fric="strong"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys15-sim-fric-strong');
+          await page.click('[data-p15-fric="light"]');
+        } else if (p15Mode === 'torsion-energy') {
+          await page.click('[data-p15-tors="braked"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys15-sim-tors-braked');
+          await page.click('[data-p15-tors="work"]');
+        } else if (p15Mode === 'pesant-barrier') {
+          await page.click('[data-p15-pesant="rotate"]');
+          await page.waitForTimeout(100);
+          await inspectDom('phys15-sim-pesant-rotate');
+          await page.click('[data-p15-pesant="large"]');
+        }
+      }
 
       if (consoleErrors.length) issues.push(`[${vp.name}] console errors: ${JSON.stringify(consoleErrors)}`);
       if (pageErrors.length) issues.push(`[${vp.name}] page errors: ${JSON.stringify(pageErrors)}`);
       if (failedRequests.length) issues.push(`[${vp.name}] failed local requests: ${JSON.stringify(failedRequests)}`);
 
       await page.close();
+      console.log(`Browser audit [${vp.name}] finished in ${((Date.now() - vpStartMs) / 1000).toFixed(1)}s.`);
     }
 
     // Strict Offline file:// verification (network disabled)

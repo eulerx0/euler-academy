@@ -35,7 +35,7 @@ window.EulerAcademy.registerAxis('phys-15', 'p15-ax2', `
                   <div class="my-4 bg-slate-950 border border-slate-800 rounded-2xl p-2.5 sm:p-4" id="svgCardP15Ax2AngularEnergy">
                     <div class="text-xs font-bold text-slate-300 mb-2 flex flex-wrap items-center justify-between gap-2">
                       <span>📊 مقارنة المنحنيات الطاقية: نواس اللي (قطع مكافئ تام) مقابل النواس الوازن (بئر الجهد $mgd(1-\\cos\\theta)$ وعتبة $2mgd$)</span>
-                      <span class="text-[11px] font-mono text-cyan-400">Ept = 1/2 C theta^2 | Epp = mgd(1 - cos theta) ~ 1/2 mgd theta^2</span>
+                      <span class="text-[11px] text-cyan-400" dir="ltr">$E_{pt} = \\frac{1}{2}C\\theta^2 \\;\\mid\\; E_{pp} = mgd(1-\\cos\\theta) \\approx \\frac{1}{2}mgd\\theta^2$</span>
                     </div>
                     <div class="bg-[#050811] rounded-xl border border-slate-800/80 p-2 sm:p-3">
                       <svg direction="ltr" style="direction: ltr;" viewBox="0 0 680 245" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">

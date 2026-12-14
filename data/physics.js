@@ -692,13 +692,20 @@ window.EulerAcademy.registerSubject({
     {
       "id": "phys-15",
       "num": "15",
-      "updatedAt": "2026-12-13T17:16:04Z",
+      "updatedAt": "2026-12-14T05:00:00Z",
       "unit": "الجزء 4: الميكانيك (Mécanique)",
       "status": "active",
-      "progressText": "2 من 2 محاور مكتملة — 100% من المحاور (متبقي ختام الدرس)",
+      "progressText": "مكتمل (100% — المعجم ومختبر الطاقة الميكانيكية والفرض 20/20)",
       "titleAr": "المظاهر الطاقية للتذبذبات الميكانيكية",
       "titleFr": "Aspects énergétiques des oscillations mécaniques",
       "summary": "شغل قوة، طاقة الوضع المرنة $E_{pe} = \\frac{1}{2}kx^2$، طاقة الوضع اللي $E_{pt} = \\frac{1}{2}C\\theta^2$، طاقة الوضع الثقالية، والطاقة الميكانيكية للنواس المرن والوازن ولي.",
+      "hasLexique": true,
+      "hasExam": true,
+      "examNavLabel": "📝 الفرض المحروس N°15 (20/20)",
+      "simulator": {
+        "navLabel": "⚡ مختبر الطاقة الميكانيكية (4 أنماط)",
+        "script": "./simulators/phys-15.js"
+      },
       "axes": [
         {
           "id": "p15-ax1",
